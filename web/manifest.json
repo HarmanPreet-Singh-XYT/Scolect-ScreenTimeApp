@@ -69,6 +69,12 @@
       "js": ["content_block.js"],
       "run_at": "document_idle",
       "all_frames": false
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["media_probe.js"],
+      "run_at": "document_idle",
+      "all_frames": true
     }
   ],
 

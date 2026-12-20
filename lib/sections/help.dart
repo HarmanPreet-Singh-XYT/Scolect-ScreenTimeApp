@@ -81,82 +81,7 @@ class _HelpState extends State<Help> {
     if (_cachedL10n == l10n && _cachedFaqData != null) return _cachedFaqData!;
     _cachedL10n = l10n;
 
-    _cachedFaqData = [
-      FaqCategory(name: l10n.faqCategoryGeneral, icon: FluentIcons.info, faqs: [
-        FaqEntry(question: l10n.faqGeneralQ1, answer: l10n.faqGeneralA1),
-        FaqEntry(question: l10n.faqGeneralQ2, answer: l10n.faqGeneralA2),
-        FaqEntry(question: l10n.faqGeneralQ3, answer: l10n.faqGeneralA3),
-        FaqEntry(question: l10n.faqGeneralQ4, answer: l10n.faqGeneralA4),
-        FaqEntry(question: l10n.faqGeneralQ5, answer: l10n.faqGeneralA5),
-        FaqEntry(question: l10n.faqGeneralQ6, answer: l10n.faqGeneralA6),
-      ]),
-      FaqCategory(
-          name: l10n.faqCategoryApplications,
-          icon: FluentIcons.app_icon_default,
-          faqs: [
-            FaqEntry(question: l10n.faqAppsQ1, answer: l10n.faqAppsA1),
-            FaqEntry(question: l10n.faqAppsQ2, answer: l10n.faqAppsA2),
-            FaqEntry(question: l10n.faqAppsQ3, answer: l10n.faqAppsA3),
-            FaqEntry(question: l10n.faqAppsQ4, answer: l10n.faqAppsA4),
-            FaqEntry(question: l10n.faqAppsQ5, answer: l10n.faqAppsA5),
-          ]),
-      FaqCategory(
-          name: l10n.faqCategoryReports,
-          icon: FluentIcons.chart,
-          faqs: [
-            FaqEntry(question: l10n.faqReportsQ1, answer: l10n.faqReportsA1),
-            FaqEntry(question: l10n.faqReportsQ2, answer: l10n.faqReportsA2),
-            FaqEntry(question: l10n.faqReportsQ3, answer: l10n.faqReportsA3),
-            FaqEntry(question: l10n.faqReportsQ4, answer: l10n.faqReportsA4),
-          ]),
-      FaqCategory(
-          name: l10n.faqCategoryAlerts,
-          icon: FluentIcons.ringer,
-          faqs: [
-            FaqEntry(question: l10n.faqAlertsQ1, answer: l10n.faqAlertsA1),
-            FaqEntry(question: l10n.faqAlertsQ2, answer: l10n.faqAlertsA2),
-            FaqEntry(question: l10n.faqAlertsQ3, answer: l10n.faqAlertsA3),
-            FaqEntry(question: l10n.faqAlertsQ4, answer: l10n.faqAlertsA4),
-          ]),
-      FaqCategory(
-          name: l10n.faqCategoryFocusMode,
-          icon: FluentIcons.focus,
-          faqs: [
-            FaqEntry(question: l10n.faqFocusQ1, answer: l10n.faqFocusA1),
-            FaqEntry(question: l10n.faqFocusQ2, answer: l10n.faqFocusA2),
-            FaqEntry(question: l10n.faqFocusQ3, answer: l10n.faqFocusA3),
-            FaqEntry(question: l10n.faqFocusQ4, answer: l10n.faqFocusA4),
-          ]),
-      FaqCategory(
-          name: l10n.faqCategorySettings,
-          icon: FluentIcons.settings,
-          faqs: [
-            FaqEntry(question: l10n.faqSettingsQ1, answer: l10n.faqSettingsA1),
-            FaqEntry(question: l10n.faqSettingsQ2, answer: l10n.faqSettingsA2),
-            FaqEntry(question: l10n.faqSettingsQ3, answer: l10n.faqSettingsA3),
-            FaqEntry(question: l10n.faqSettingsQ4, answer: l10n.faqSettingsA4),
-          ]),
-      FaqCategory(
-          name: l10n.faqCategoryBrowser,
-          icon: FluentIcons.edge_logo,
-          faqs: [
-            FaqEntry(question: l10n.faqBrowserQ1, answer: l10n.faqBrowserA1),
-            FaqEntry(question: l10n.faqBrowserQ2, answer: l10n.faqBrowserA2),
-            FaqEntry(question: l10n.faqBrowserQ3, answer: l10n.faqBrowserA3),
-            FaqEntry(question: l10n.faqBrowserQ4, answer: l10n.faqBrowserA4),
-            FaqEntry(question: l10n.faqBrowserQ5, answer: l10n.faqBrowserA5),
-            FaqEntry(question: l10n.faqBrowserQ6, answer: l10n.faqBrowserA6),
-          ]),
-      FaqCategory(
-          name: l10n.faqCategoryTroubleshooting,
-          icon: FluentIcons.repair,
-          faqs: [
-            FaqEntry(question: l10n.faqTroubleQ1, answer: l10n.faqTroubleA1),
-            FaqEntry(question: l10n.faqTroubleQ2, answer: l10n.faqTroubleA2),
-            FaqEntry(question: l10n.faqTroubleQ3, answer: l10n.faqTroubleA3),
-            FaqEntry(question: l10n.faqTroubleQ4, answer: l10n.faqTroubleA4),
-          ]),
-    ];
+    _cachedFaqData = buildFaqData(l10n);
     return _cachedFaqData!;
   }
 
@@ -797,3 +722,82 @@ class _EmptyState extends StatelessWidget {
     );
   }
 }
+
+/// The help centre's questions and answers in the user's language. Also used
+/// by the AI assistant so it answers from the same source.
+List<FaqCategory> buildFaqData(AppLocalizations l10n) => [
+      FaqCategory(name: l10n.faqCategoryGeneral, icon: FluentIcons.info, faqs: [
+        FaqEntry(question: l10n.faqGeneralQ1, answer: l10n.faqGeneralA1),
+        FaqEntry(question: l10n.faqGeneralQ2, answer: l10n.faqGeneralA2),
+        FaqEntry(question: l10n.faqGeneralQ3, answer: l10n.faqGeneralA3),
+        FaqEntry(question: l10n.faqGeneralQ4, answer: l10n.faqGeneralA4),
+        FaqEntry(question: l10n.faqGeneralQ5, answer: l10n.faqGeneralA5),
+        FaqEntry(question: l10n.faqGeneralQ6, answer: l10n.faqGeneralA6),
+      ]),
+      FaqCategory(
+          name: l10n.faqCategoryApplications,
+          icon: FluentIcons.app_icon_default,
+          faqs: [
+            FaqEntry(question: l10n.faqAppsQ1, answer: l10n.faqAppsA1),
+            FaqEntry(question: l10n.faqAppsQ2, answer: l10n.faqAppsA2),
+            FaqEntry(question: l10n.faqAppsQ3, answer: l10n.faqAppsA3),
+            FaqEntry(question: l10n.faqAppsQ4, answer: l10n.faqAppsA4),
+            FaqEntry(question: l10n.faqAppsQ5, answer: l10n.faqAppsA5),
+          ]),
+      FaqCategory(
+          name: l10n.faqCategoryReports,
+          icon: FluentIcons.chart,
+          faqs: [
+            FaqEntry(question: l10n.faqReportsQ1, answer: l10n.faqReportsA1),
+            FaqEntry(question: l10n.faqReportsQ2, answer: l10n.faqReportsA2),
+            FaqEntry(question: l10n.faqReportsQ3, answer: l10n.faqReportsA3),
+            FaqEntry(question: l10n.faqReportsQ4, answer: l10n.faqReportsA4),
+          ]),
+      FaqCategory(
+          name: l10n.faqCategoryAlerts,
+          icon: FluentIcons.ringer,
+          faqs: [
+            FaqEntry(question: l10n.faqAlertsQ1, answer: l10n.faqAlertsA1),
+            FaqEntry(question: l10n.faqAlertsQ2, answer: l10n.faqAlertsA2),
+            FaqEntry(question: l10n.faqAlertsQ3, answer: l10n.faqAlertsA3),
+            FaqEntry(question: l10n.faqAlertsQ4, answer: l10n.faqAlertsA4),
+          ]),
+      FaqCategory(
+          name: l10n.faqCategoryFocusMode,
+          icon: FluentIcons.focus,
+          faqs: [
+            FaqEntry(question: l10n.faqFocusQ1, answer: l10n.faqFocusA1),
+            FaqEntry(question: l10n.faqFocusQ2, answer: l10n.faqFocusA2),
+            FaqEntry(question: l10n.faqFocusQ3, answer: l10n.faqFocusA3),
+            FaqEntry(question: l10n.faqFocusQ4, answer: l10n.faqFocusA4),
+          ]),
+      FaqCategory(
+          name: l10n.faqCategorySettings,
+          icon: FluentIcons.settings,
+          faqs: [
+            FaqEntry(question: l10n.faqSettingsQ1, answer: l10n.faqSettingsA1),
+            FaqEntry(question: l10n.faqSettingsQ2, answer: l10n.faqSettingsA2),
+            FaqEntry(question: l10n.faqSettingsQ3, answer: l10n.faqSettingsA3),
+            FaqEntry(question: l10n.faqSettingsQ4, answer: l10n.faqSettingsA4),
+          ]),
+      FaqCategory(
+          name: l10n.faqCategoryBrowser,
+          icon: FluentIcons.edge_logo,
+          faqs: [
+            FaqEntry(question: l10n.faqBrowserQ1, answer: l10n.faqBrowserA1),
+            FaqEntry(question: l10n.faqBrowserQ2, answer: l10n.faqBrowserA2),
+            FaqEntry(question: l10n.faqBrowserQ3, answer: l10n.faqBrowserA3),
+            FaqEntry(question: l10n.faqBrowserQ4, answer: l10n.faqBrowserA4),
+            FaqEntry(question: l10n.faqBrowserQ5, answer: l10n.faqBrowserA5),
+            FaqEntry(question: l10n.faqBrowserQ6, answer: l10n.faqBrowserA6),
+          ]),
+      FaqCategory(
+          name: l10n.faqCategoryTroubleshooting,
+          icon: FluentIcons.repair,
+          faqs: [
+            FaqEntry(question: l10n.faqTroubleQ1, answer: l10n.faqTroubleA1),
+            FaqEntry(question: l10n.faqTroubleQ2, answer: l10n.faqTroubleA2),
+            FaqEntry(question: l10n.faqTroubleQ3, answer: l10n.faqTroubleA3),
+            FaqEntry(question: l10n.faqTroubleQ4, answer: l10n.faqTroubleA4),
+          ]),
+];

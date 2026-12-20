@@ -3654,60 +3654,249 @@
   "mcpToolSetBlockingBehavior": "Set what happens at a limit",
   "mcpToolSetIdleTimeout": "Set the idle timeout",
   "mcpChangeCatLimit": "Set a limit of {limit} a day for the category “{category}” (now: {previous})",
-  "@mcpChangeCatLimit": {"placeholders": {"category": {"type": "String"}, "limit": {"type": "String"}, "previous": {"type": "String"}}},
+  "@mcpChangeCatLimit": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
   "mcpChangeCatLimitSoft": "Set a soft limit of {limit} a day for the category “{category}” (an overlay you can dismiss; now: {previous})",
-  "@mcpChangeCatLimitSoft": {"placeholders": {"category": {"type": "String"}, "limit": {"type": "String"}, "previous": {"type": "String"}}},
+  "@mcpChangeCatLimitSoft": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
   "mcpChangeCatLimitDelete": "Remove the daily limit for the category “{category}”",
-  "@mcpChangeCatLimitDelete": {"placeholders": {"category": {"type": "String"}}},
+  "@mcpChangeCatLimitDelete": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
   "mcpChangeCatLimitExclude": "Exclude “{name}” from the limit for the category “{category}”",
-  "@mcpChangeCatLimitExclude": {"placeholders": {"name": {"type": "String"}, "category": {"type": "String"}}},
+  "@mcpChangeCatLimitExclude": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
   "mcpChangeCatLimitInclude": "Include “{name}” in the limit for the category “{category}” again",
-  "@mcpChangeCatLimitInclude": {"placeholders": {"name": {"type": "String"}, "category": {"type": "String"}}},
+  "@mcpChangeCatLimitInclude": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
   "mcpChangeManualAdd": "Log {minutes} as “{label}” in the manual time log",
-  "@mcpChangeManualAdd": {"placeholders": {"minutes": {"type": "String"}, "label": {"type": "String"}}},
+  "@mcpChangeManualAdd": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "mcpChangeManualDelete": "Delete the manual time entry “{label}”",
-  "@mcpChangeManualDelete": {"placeholders": {"label": {"type": "String"}}},
+  "@mcpChangeManualDelete": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "mcpChangeStopwatchStart": "Start the stopwatch for “{label}”",
-  "@mcpChangeStopwatchStart": {"placeholders": {"label": {"type": "String"}}},
+  "@mcpChangeStopwatchStart": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "mcpChangeStopwatchStop": "Stop the stopwatch “{label}” and record the time",
-  "@mcpChangeStopwatchStop": {"placeholders": {"label": {"type": "String"}}},
+  "@mcpChangeStopwatchStop": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "mcpChangeFocusSettings": "Change focus settings: {details}",
-  "@mcpChangeFocusSettings": {"placeholders": {"details": {"type": "String"}}},
+  "@mcpChangeFocusSettings": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
   "mcpChangeAlertSettings": "Change alert settings: {details}",
-  "@mcpChangeAlertSettings": {"placeholders": {"details": {"type": "String"}}},
+  "@mcpChangeAlertSettings": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
   "mcpChangeNotificationTypes": "Change notifications: {details}",
-  "@mcpChangeNotificationTypes": {"placeholders": {"details": {"type": "String"}}},
+  "@mcpChangeNotificationTypes": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
   "mcpChangeDigestSet": "Turn on the daily digest at {hour}",
-  "@mcpChangeDigestSet": {"placeholders": {"hour": {"type": "String"}}},
+  "@mcpChangeDigestSet": {
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      }
+    }
+  },
   "mcpChangeDigestOff": "Turn off the daily digest",
   "mcpChangeIdle": "Treat me as idle after {seconds} without input",
-  "@mcpChangeIdle": {"placeholders": {"seconds": {"type": "String"}}},
+  "@mcpChangeIdle": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "mcpChangeBlockingSoft": "When a limit is reached, show an overlay that can be dismissed",
   "mcpChangeBlockingNone": "When a limit is reached, only remind me",
   "mcpChangeRuleUpdate": "Change the category rule for “{text}”: it now goes to “{category}”",
-  "@mcpChangeRuleUpdate": {"placeholders": {"text": {"type": "String"}, "category": {"type": "String"}}},
+  "@mcpChangeRuleUpdate": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
   "mcpChangeRuleEnable": "Turn on the category rule for “{text}”",
-  "@mcpChangeRuleEnable": {"placeholders": {"text": {"type": "String"}}},
+  "@mcpChangeRuleEnable": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
   "mcpChangeRuleDisable": "Turn off the category rule for “{text}”",
-  "@mcpChangeRuleDisable": {"placeholders": {"text": {"type": "String"}}},
+  "@mcpChangeRuleDisable": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
   "mcpChangeRuleDelete": "Delete the category rule for “{text}”",
-  "@mcpChangeRuleDelete": {"placeholders": {"text": {"type": "String"}}},
+  "@mcpChangeRuleDelete": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
   "mcpChangeRuleMove": "Move the category rule for “{text}” to position {position}",
-  "@mcpChangeRuleMove": {"placeholders": {"text": {"type": "String"}, "position": {"type": "String"}}},
+  "@mcpChangeRuleMove": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      },
+      "position": {
+        "type": "String"
+      }
+    }
+  },
   "mcpChangeCategoryCreate": "Create the category “{name}”",
-  "@mcpChangeCategoryCreate": {"placeholders": {"name": {"type": "String"}}},
+  "@mcpChangeCategoryCreate": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "mcpChangeItemRename": "Rename “{name}” to “{newName}”",
-  "@mcpChangeItemRename": {"placeholders": {"name": {"type": "String"}, "newName": {"type": "String"}}},
+  "@mcpChangeItemRename": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "newName": {
+        "type": "String"
+      }
+    }
+  },
   "mcpChangeVisibilityPrivate": "Make the category “{category}” private",
-  "@mcpChangeVisibilityPrivate": {"placeholders": {"category": {"type": "String"}}},
+  "@mcpChangeVisibilityPrivate": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
   "mcpChangeVisibilityHidden": "Hide the category “{category}”",
-  "@mcpChangeVisibilityHidden": {"placeholders": {"category": {"type": "String"}}},
+  "@mcpChangeVisibilityHidden": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
   "mcpChangeMarkPrivate": "Mark “{name}” private",
-  "@mcpChangeMarkPrivate": {"placeholders": {"name": {"type": "String"}}},
+  "@mcpChangeMarkPrivate": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "mcpChangeBrowserRename": "Rename the browser “{oldName}” to “{newName}”",
-  "@mcpChangeBrowserRename": {"placeholders": {"oldName": {"type": "String"}, "newName": {"type": "String"}}},
+  "@mcpChangeBrowserRename": {
+    "placeholders": {
+      "oldName": {
+        "type": "String"
+      },
+      "newName": {
+        "type": "String"
+      }
+    }
+  },
   "mcpChangeInsightDismiss": "Dismiss the insight “{title}”",
-  "@mcpChangeInsightDismiss": {"placeholders": {"title": {"type": "String"}}},
+  "@mcpChangeInsightDismiss": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "mcpChangeFocusShortBreak": "Start a short break",
   "mcpChangeFocusLongBreak": "Start a long break",
   "mcpUndoStaleValue": "It was changed since, so nothing was reverted.",
@@ -3722,17 +3911,56 @@
   "mcpTokenKeepWarning": "Copy it into your assistant's settings. Use the buttons below to copy ready-made settings.",
   "@mcpTokenKeepWarning": {},
   "mcpRevokeConfirmTitle": "Remove {client}?",
-  "@mcpRevokeConfirmTitle": {"placeholders": {"client": {"type": "String"}}},
+  "@mcpRevokeConfirmTitle": {
+    "placeholders": {
+      "client": {
+        "type": "String"
+      }
+    }
+  },
   "mcpRevokeConfirmBody": "{client} loses access immediately and its token stops working.",
-  "@mcpRevokeConfirmBody": {"placeholders": {"client": {"type": "String"}}},
+  "@mcpRevokeConfirmBody": {
+    "placeholders": {
+      "client": {
+        "type": "String"
+      }
+    }
+  },
   "mcpNewTokenConfirmTitle": "Create a new token for {client}?",
-  "@mcpNewTokenConfirmTitle": {"placeholders": {"client": {"type": "String"}}},
+  "@mcpNewTokenConfirmTitle": {
+    "placeholders": {
+      "client": {
+        "type": "String"
+      }
+    }
+  },
   "mcpNewTokenConfirmBody": "The current token stops working right away. You will need to give {client} the new one.",
-  "@mcpNewTokenConfirmBody": {"placeholders": {"client": {"type": "String"}}},
+  "@mcpNewTokenConfirmBody": {
+    "placeholders": {
+      "client": {
+        "type": "String"
+      }
+    }
+  },
   "mcpApprovalCountdown": "Expires in {seconds}s",
-  "@mcpApprovalCountdown": {"placeholders": {"seconds": {"type": "int"}}},
+  "@mcpApprovalCountdown": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "mcpApprovalQueue": "Request {current} of {total}",
-  "@mcpApprovalQueue": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "@mcpApprovalQueue": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "mcpApprovalSessionNote": "\"Allow for 30 minutes\" covers only this kind of change from this assistant.",
   "@mcpApprovalSessionNote": {},
   "mcpApprovalCareful": "This changes how limits, blocking, tracking or privacy work. Check it carefully.",
@@ -3778,7 +4006,13 @@
   "mcpCatTracking": "Tracking",
   "@mcpCatTracking": {},
   "mcpCopyFor": "Copy for {app}",
-  "@mcpCopyFor": {"placeholders": {"app": {"type": "String"}}},
+  "@mcpCopyFor": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
   "mcpCopyJson": "Copy as JSON",
   "@mcpCopyJson": {},
   "mcpConnectTokenHint": "Pick an assistant and its token is filled in below, ready to copy. Assistants created before this update need a New token first.",
@@ -3788,5 +4022,376 @@
   "mcpConnectChoose": "Assistant to fill in",
   "@mcpConnectChoose": {},
   "mcpConnectPlaceholder": "Placeholder (no token)",
-  "@mcpConnectPlaceholder": {}
+  "@mcpConnectPlaceholder": {},
+  "aiButtonLabel": "Assistant",
+  "aiButtonTooltip": "Open the AI assistant",
+  "aiPageTitle": "Assistant",
+  "aiNewChat": "New chat",
+  "aiHistory": "Chats",
+  "aiSettingsButton": "AI settings",
+  "aiChangeModel": "Change model",
+  "aiGreeting": "What do you want to look at?",
+  "aiGreetingSub": "Ask about your screen time. The assistant reads your usage and, only with your approval, changes limits and settings.",
+  "aiStarterWeekTitle": "How was my week?",
+  "aiStarterWeekArea": "Overview",
+  "aiStarterWeekPrompt": "Give me a short review of my screen time this week: the total, my top apps and websites, and how it compares with last week.",
+  "aiStarterDistractTitle": "What distracts me most?",
+  "aiStarterDistractArea": "Apps and websites",
+  "aiStarterDistractPrompt": "Which apps and websites take most of my time without being productive? Show the numbers and point out patterns, such as the time of day.",
+  "aiStarterLimitsTitle": "Suggest healthy limits",
+  "aiStarterLimitsArea": "Limits",
+  "aiStarterLimitsPrompt": "Look at my recent usage and suggest sensible daily limits for the apps and websites where I spend the most time. Explain each one, and ask me before setting anything.",
+  "aiStarterFocusTitle": "Plan my focus time",
+  "aiStarterFocusArea": "Focus",
+  "aiStarterFocusPrompt": "Based on when I am usually most active and what distracts me, suggest a focus schedule for tomorrow.",
+  "aiComposerHint": "Ask about your screen time…",
+  "aiSend": "Send",
+  "aiStop": "Stop",
+  "aiPrivacyRemote": "Answers come from {provider}. The screen-time data the assistant reads is sent to it.",
+  "@aiPrivacyRemote": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "aiPrivacyLocal": "Runs on this computer. Nothing is sent over the internet.",
+  "aiSetupTitle": "Connect a model",
+  "aiSetupBody": "Add your own API key, or use a model that runs on this computer. Nothing is sent anywhere until you do.",
+  "aiSetupAdd": "Add a provider",
+  "aiSetupLocal": "Use a local model",
+  "aiSetupLocalMissing": "No local model server was found at localhost:11434. Start Ollama, or add a provider by hand.",
+  "aiSetupLocalFound": "Found Ollama with {count} models.",
+  "@aiSetupLocalFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiNoModelTitle": "Choose a model",
+  "aiNoModelBody": "This provider has no model selected yet. Open AI settings and fetch or add a model.",
+  "aiConsentTitle": "Send your data to {provider}?",
+  "@aiConsentTitle": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "aiConsentBody": "To answer, the assistant sends what it reads (such as app and website names and the time spent) to {provider}. Private and hidden items are never included. You decide what it can read in AI settings.",
+  "@aiConsentBody": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "aiConsentAllow": "Allow",
+  "aiConsentReview": "Review what it can read",
+  "aiSteps": "{count, plural, one{1 step} other{{count} steps}}",
+  "@aiSteps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiStepDenied": "Declined",
+  "aiStepFailed": "Failed",
+  "aiStepRunning": "Running {tool}…",
+  "@aiStepRunning": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "aiThinking": "Thinking…",
+  "aiCopy": "Copy",
+  "aiCopied": "Copied",
+  "aiRegenerate": "Try again",
+  "aiEditMessage": "Edit",
+  "aiEditSend": "Send again",
+  "aiCancel": "Cancel",
+  "aiCutOff": "This answer was cut off.",
+  "aiStoppedNote": "Stopped.",
+  "aiChangesNotUndone": "Changes the assistant already made are not undone. You can undo them in AI settings.",
+  "aiRetry": "Retry",
+  "aiRetrying": "Retrying in {seconds}s…",
+  "@aiRetrying": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "aiToolsUnsupported": "This model cannot use tools, so it can chat but cannot read your data. Pick another model for that.",
+  "aiErrAuth": "The key was rejected. Check the API key in AI settings.",
+  "aiErrRate": "Too many requests, or no credit left. Try again later.",
+  "aiErrNotFound": "The address or the model was not found. Check them in AI settings.",
+  "aiErrContext": "This conversation is too long for the model. Start a new chat.",
+  "aiErrBad": "The provider rejected the request: {detail}",
+  "@aiErrBad": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "aiErrServer": "The provider had a problem. Try again in a moment.",
+  "aiErrNetwork": "Could not reach the provider. Check your connection and the address.",
+  "aiErrMalformed": "The provider sent an answer that could not be read.",
+  "aiErrFiltered": "The model declined to answer this.",
+  "aiApprovalTitle": "The assistant wants to make a change",
+  "aiHistoryEmpty": "No saved chats yet.",
+  "aiHistoryOff": "Chats are not being saved. You can turn that on in AI settings.",
+  "aiHistorySearch": "Search chats",
+  "aiHistoryRename": "Rename",
+  "aiHistoryDelete": "Delete",
+  "aiDeleteChatTitle": "Delete this chat?",
+  "aiDeleteChatBody": "It is removed from this device and cannot be recovered.",
+  "aiUntitledChat": "New chat",
+  "aiSettingsTitle": "AI settings",
+  "aiSettingsBack": "Back to chat",
+  "aiTabProviders": "Providers",
+  "aiTabAssistant": "Assistant",
+  "aiTabAccess": "Data access",
+  "aiTabTools": "Tools",
+  "aiTabMcp": "MCP server",
+  "aiProvidersIntro": "Use your own account with any provider. Keys stay on this device.",
+  "aiProvidersEmpty": "No providers yet.",
+  "aiAddProvider": "Add a provider",
+  "aiEditProvider": "Edit",
+  "aiProviderPreset": "Provider",
+  "aiProviderName": "Name",
+  "aiProviderType": "API type",
+  "aiTypeOpenai": "OpenAI-compatible",
+  "aiTypeAnthropic": "Anthropic",
+  "aiTypeGoogle": "Google Gemini",
+  "aiProviderUrl": "Address",
+  "aiProviderUrlInvalid": "Enter a full address, such as https://api.example.com/v1",
+  "aiProviderFinalUrl": "Requests go to: {url}",
+  "@aiProviderFinalUrl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "aiProviderPlainHttp": "This address is not encrypted. Only use it for a program on this computer or a network you trust.",
+  "aiProviderKey": "API key",
+  "aiProviderKeySaved": "A key is saved. Type a new one to replace it.",
+  "aiProviderKeyNone": "No key needed for this provider.",
+  "aiProviderGetKey": "Get a key",
+  "aiProviderKeyChangedNote": "Changing the address removes the saved key, so it is never sent to a different host.",
+  "aiProviderKeyFailed": "This computer could not store the key safely, so nothing was saved.",
+  "aiProviderTest": "Test connection",
+  "aiProviderTestOk": "Connected.",
+  "aiProviderFetchModels": "Fetch models",
+  "aiProviderFetched": "Found {count} models.",
+  "@aiProviderFetched": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiProviderModels": "Models in the chat",
+  "aiProviderModelsHint": "Tick the models you want to choose from in the chat.",
+  "aiProviderNoModelList": "This service did not list its models. Add one by name below.",
+  "aiProviderAddModel": "Add a model by name",
+  "aiProviderAddModelHint": "Model name",
+  "aiProviderDefault": "Default",
+  "aiProviderLocalBadge": "On this computer",
+  "aiProviderSave": "Save",
+  "aiProviderRemove": "Remove provider",
+  "aiProviderRemoveConfirm": "Remove {name}? Its saved key is deleted.",
+  "@aiProviderRemoveConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "aiProviderNameRequired": "Give the provider a name.",
+  "aiAllowWritesTitle": "Allow changes",
+  "aiAllowWritesDesc": "Let the assistant change limits and settings. Each change still needs your approval.",
+  "aiSaveHistoryTitle": "Save chats on this device",
+  "aiSaveHistoryDesc": "Keep conversations so you can open them again. Turn off to keep nothing.",
+  "aiMaxStepsTitle": "Steps per answer",
+  "aiMaxStepsDesc": "How many tool calls the assistant may make for one question.",
+  "aiInstructionsTitle": "Your instructions",
+  "aiInstructionsDesc": "Added to every chat, for example how you like answers written.",
+  "aiInstructionsHint": "For example: keep answers short and use minutes, not seconds.",
+  "aiCompactTitle": "Compact tool list",
+  "aiCompactDesc": "Sends a short list of tools and lets the assistant look up the rest. Uses far fewer tokens.",
+  "aiClearChats": "Delete all chats",
+  "aiClearChatsConfirm": "Delete every saved chat? This cannot be undone.",
+  "aiClearChatsDone": "All chats were deleted.",
+  "aiAccessIntro": "What the assistant can read. This is separate from what other apps can read through the MCP server.",
+  "aiConsentedTitle": "Providers you allowed to receive data",
+  "aiConsentedNone": "None yet.",
+  "aiConsentRevoke": "Ask again",
+  "aiToolsIntro": "Switch individual tools off, or make changes always ask. Careful tools start off.",
+  "aiToolsNone": "No tools are available here.",
+  "aiMcpNote": "Let apps like Claude, ChatGPT or Cursor read your screen time and, only if you approve, change limits. Turn sharing on, pick your app, and copy the setup. This is separate from the assistant built into Scolect.",
+  "aiWebReadOnly": "In the browser extension the assistant can read website time but cannot change anything.",
+  "aiCardTitle": "AI assistant",
+  "aiCardDescription": "Chat with a model about your screen time using your own API key, and let other apps connect through MCP.",
+  "aiCardOpen": "Open AI settings",
+  "aiCardStatusProvider": "{count, plural, one{1 provider set up} other{{count} providers set up}}",
+  "@aiCardStatusProvider": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiCardStatusNone": "No provider set up yet",
+  "aiEffortLabel": "Reasoning",
+  "aiEffortAuto": "Auto",
+  "aiEffortOff": "Off",
+  "aiEffortLow": "Low",
+  "aiEffortMedium": "Medium",
+  "aiEffortHigh": "High",
+  "aiEffortHint": "How much the model thinks before answering. Higher is slower and uses more tokens. Not every model supports it.",
+  "aiProfileTitle": "About you",
+  "aiProfileDesc": "Shared with the assistant in every chat so it can address you and answer your way.",
+  "aiProfileNameHint": "What should it call you?",
+  "aiProfileAboutHint": "Anything it should know: your goals, schedule, what you want to cut down on.",
+  "aiMemoryTitle": "Memory",
+  "aiMemoryDesc": "Short notes the assistant keeps in mind in every chat. They stay on this device and go to your provider with each message.",
+  "aiMemoryEnableTitle": "Use memory",
+  "aiMemoryAdd": "Add a note",
+  "aiMemoryHint": "For example: I study 9 to 12, don't suggest limits during that time.",
+  "aiMemoryEmpty": "No notes yet.",
+  "aiMemoryRemove": "Remove",
+  "aiMemoryFull": "Memory is full. Remove a note to add another.",
+  "aiAutoCompactTitle": "Summarise long chats",
+  "aiAutoCompactDesc": "When a chat gets long, older messages are replaced by a short summary so the conversation keeps going. The full chat stays on screen.",
+  "aiCompacting": "Summarising the earlier conversation…",
+  "aiRemember": "Remember this",
+  "aiRemembered": "Saved to memory",
+  "aiConnectLink": "Use Claude, ChatGPT or another app",
+  "aiConnectTitle": "Use your own AI app with Scolect",
+  "aiConnectIntro": "Already use an AI app like Claude, ChatGPT or Cursor? You can let it see your screen time, so you can ask it questions there instead of here. It takes about a minute.",
+  "aiConnectStep1Title": "Turn on sharing",
+  "aiConnectStep1Body": "This lets apps on this computer ask Scolect for your usage. Nothing leaves your computer unless that app sends it.",
+  "aiConnectStep2Title": "Pick your app and copy the setup",
+  "aiConnectStep2Body": "Choose your app from the list. Scolect shows exactly what to copy and where to paste it.",
+  "aiConnectStep3Title": "Paste it and restart your app",
+  "aiConnectStep3Body": "Then ask it something like \"How much time did I spend on YouTube this week?\"",
+  "aiConnectStep4Title": "You stay in control",
+  "aiConnectStep4Body": "Apps can only read what you allow, and Scolect asks you before anything is changed.",
+  "aiConnectOn": "Sharing is on",
+  "aiConnectOff": "Sharing is off",
+  "aiConnectOpenSetup": "Pick my app and copy the setup",
+  "aiConnectClose": "Close",
+  "aiSetupConnectChip": "Connect a model",
+  "aiToolHelp": "Looked up the help guide",
+  "aiToolRemember": "Saved a note to memory",
+  "aiToolForget": "Removed a note from memory",
+  "aiCodeCopy": "Copy code",
+  "aiPrivateChat": "Private chat (not saved)",
+  "aiPrivateBanner": "Private chat: this conversation won't be saved.",
+  "aiMoreMenu": "More",
+  "aiCopyChat": "Copy chat as Markdown",
+  "aiChatCopied": "Chat copied",
+  "aiWhatIsSent": "What gets sent",
+  "aiSentTitle": "What the model receives",
+  "aiSentBody": "With every message, the provider you chose receives the instructions below, your conversation so far and the results of the tools it used. Nothing else leaves your computer.",
+  "aiSentNothing": "Send a message first to see what is sent.",
+  "aiSentTools": "Tools offered ({count})",
+  "@aiSentTools": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiSentSystem": "Instructions",
+  "aiTokensUsed": "{amount} tokens used in this chat",
+  "@aiTokensUsed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "aiAutoDeleteTitle": "Delete old chats",
+  "aiAutoDeleteDesc": "Saved chats older than this are removed automatically. Pinned chats stay.",
+  "aiAutoDeleteNever": "Never",
+  "aiAutoDeleteDays": "After {count} days",
+  "@aiAutoDeleteDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiWizardStart": "Set up with a guide",
+  "aiWizardStep": "Step {step} of {total}",
+  "@aiWizardStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "aiWizardPickTitle": "Which model do you want to use?",
+  "aiWizardPickBody": "The assistant needs a model to think with. Pick one below; you can change it any time.",
+  "aiWizardLocalName": "On this computer",
+  "aiWizardLocalDesc": "Runs on your computer with Ollama. Private, no account, no key.",
+  "aiWizardCloudDesc": "From the company's cloud. Needs an account and a key; they may charge for use.",
+  "aiWizardOther": "Something else…",
+  "aiWizardKeyTitle": "Add your {name} key",
+  "@aiWizardKeyTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "aiWizardKeyBody": "A key is like a password that lets Scolect talk to {name} for you. Create one on their website, then paste it here.",
+  "@aiWizardKeyBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "aiWizardGetKey": "Open {name}'s key page",
+  "@aiWizardGetKey": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "aiWizardKeyHint": "Paste your key here",
+  "aiWizardKeyStays": "Your key is stored securely on this computer and is only sent to this company.",
+  "aiWizardLocalBody": "Install and start Ollama first, then press Next. Scolect will look for it on this computer.",
+  "aiWizardNext": "Next",
+  "aiWizardBack": "Back",
+  "aiWizardModelsTitle": "Choose your models",
+  "aiWizardModelsBody": "Tick one or more. You can switch between them in the chat.",
+  "aiWizardPrivacy": "When you ask a question, the data it needs (such as app names and times) is sent to {name}. You can limit what it can read in the assistant's settings.",
+  "@aiWizardPrivacy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "aiWizardFinish": "Start chatting",
+  "aiWizardNoModels": "Connected, but no models were listed. Close this and add one by hand in settings.",
+  "aiWizardKeyMissing": "Paste your key first.",
+  "aiHistoryPin": "Pin",
+  "aiHistoryUnpin": "Unpin",
+  "countBackgroundAudioTitle": "Count sites playing sound in other tabs",
+  "countBackgroundAudioDescription": "Also count time for a site that is playing audio or video in a tab you are not looking at, such as music or a video you listen to while working. Off by default."
 }

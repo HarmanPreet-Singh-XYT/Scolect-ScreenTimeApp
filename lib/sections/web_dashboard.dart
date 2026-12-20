@@ -5,6 +5,9 @@
 // left sidebar, top app bar, theme customization) but tailored for website tracking.
 
 import 'dart:ui' show lerpDouble;
+import 'package:screentime/ai/ui/ai_chat_page.dart';
+import 'package:screentime/ai/ui/ai_settings_page.dart';
+import 'package:screentime/ai/ui/ai_title_button.dart';
 import 'package:fluent_ui/fluent_ui.dart';
 import 'dart:async';
 import 'package:screentime/web/web_location_helper.dart'
@@ -76,6 +79,10 @@ class _WebDashboardState extends State<WebDashboard>
       curve: Curves.easeInOutCubic,
     );
     _sidebarAnimController.value = 1.0;
+
+    AiNavigator.goTo = (i) {
+      if (mounted) setState(() => _selectedIndex = i);
+    };
 
     if (kIsWeb) {
       _hashSub = subscribeHashChange(_checkHashNavigation);
@@ -226,6 +233,15 @@ class _WebDashboardState extends State<WebDashboard>
             // ── Top App Bar (Enhanced Title Bar styled) ─────────────────────
             _WebTitleBar(
               mode: _mode,
+              aiSelected: _selectedIndex == kAiChatIndex || _selectedIndex == kAiSettingsIndex,
+              onAi: () => setState(() {
+                if (_selectedIndex == kAiChatIndex || _selectedIndex == kAiSettingsIndex) {
+                  _selectedIndex = AiNavigator.previousIndex;
+                } else {
+                  AiNavigator.previousIndex = _selectedIndex;
+                  _selectedIndex = kAiChatIndex;
+                }
+              }),
               onToggleSidebar: _toggleSidebar,
               isSidebarExpanded: _isSidebarExpanded,
               isMobile: isMobile,
@@ -396,6 +412,10 @@ class _WebDashboardState extends State<WebDashboard>
         );
       case 6:
         return const Help(key: ValueKey('native_help'));
+      case kAiChatIndex:
+        return const AiChatPage(key: ValueKey('ai_chat'));
+      case kAiSettingsIndex:
+        return const AiSettingsPage(key: ValueKey('ai_settings'));
       default:
         return const SizedBox.shrink();
     }
@@ -406,12 +426,16 @@ class _WebDashboardState extends State<WebDashboard>
 
 class _WebTitleBar extends StatelessWidget {
   final ExtensionMode mode;
+  final bool aiSelected;
+  final VoidCallback onAi;
   final VoidCallback onToggleSidebar;
   final bool isSidebarExpanded;
   final bool isMobile;
 
   const _WebTitleBar({
     required this.mode,
+    required this.aiSelected,
+    required this.onAi,
     required this.onToggleSidebar,
     required this.isSidebarExpanded,
     required this.isMobile,
@@ -480,6 +504,8 @@ class _WebTitleBar extends StatelessWidget {
           // Theme Toggle
           _ThemeToggleButton(),
           const SizedBox(width: 4),
+
+          AiTitleButton(isDark: isDark, selected: aiSelected, compact: isMobile, onPressed: onAi),
 
           // Private Mode Toggle
           PrivateModeToggleButton(isDark: isDark),

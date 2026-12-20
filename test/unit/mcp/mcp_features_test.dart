@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:screentime/l10n/app_localizations_en.dart';
-import 'package:screentime/mcp/mcp_actions.dart';
 import 'package:screentime/mcp/mcp_approvals.dart';
 import 'package:screentime/mcp/mcp_change.dart';
 import 'package:screentime/mcp/mcp_data.dart';

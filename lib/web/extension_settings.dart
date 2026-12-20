@@ -123,6 +123,7 @@ class ExtensionSettings {
   bool _pauseOnTabUnfocus = false;
   bool _ignoreIdleOnMedia = true;
   bool _ignoreWindowBlurOnMedia = true;
+  bool _countBackgroundAudio = false;
   String _privacyPasswordHash = '';
   String _privacyPasswordSalt = '';
   bool _privacyIncludeInTotals = true;
@@ -143,6 +144,7 @@ class ExtensionSettings {
   bool get pauseOnTabUnfocus => _pauseOnTabUnfocus;
   bool get ignoreIdleOnMedia => _ignoreIdleOnMedia;
   bool get ignoreWindowBlurOnMedia => _ignoreWindowBlurOnMedia;
+  bool get countBackgroundAudio => _countBackgroundAudio;
   String get privacyPasswordHash => _privacyPasswordHash;
   String get privacyPasswordSalt => _privacyPasswordSalt;
   bool get privacyIncludeInTotals => _privacyIncludeInTotals;
@@ -168,6 +170,7 @@ class ExtensionSettings {
     _pauseOnTabUnfocus = raw['pauseOnTabUnfocus'] as bool? ?? false;
     _ignoreIdleOnMedia = raw['ignoreIdleOnMedia'] as bool? ?? true;
     _ignoreWindowBlurOnMedia = raw['ignoreWindowBlurOnMedia'] as bool? ?? true;
+    _countBackgroundAudio = raw['countBackgroundAudio'] as bool? ?? false;
     _privacyPasswordHash = raw['privacyPasswordHash'] as String? ?? '';
     _privacyPasswordSalt = raw['privacyPasswordSalt'] as String? ?? '';
     _privacyIncludeInTotals = raw['privacyIncludeInTotals'] as bool? ?? true;
@@ -245,12 +248,14 @@ class ExtensionSettings {
     bool? pauseOnTabUnfocus,
     bool? ignoreIdleOnMedia,
     bool? ignoreWindowBlurOnMedia,
+    bool? countBackgroundAudio,
   }) async {
     await _ensureLoaded();
     if (pauseOnWindowBlur != null) _pauseOnWindowBlur = pauseOnWindowBlur;
     if (pauseOnTabUnfocus != null) _pauseOnTabUnfocus = pauseOnTabUnfocus;
     if (ignoreIdleOnMedia != null) _ignoreIdleOnMedia = ignoreIdleOnMedia;
     if (ignoreWindowBlurOnMedia != null) _ignoreWindowBlurOnMedia = ignoreWindowBlurOnMedia;
+    if (countBackgroundAudio != null) _countBackgroundAudio = countBackgroundAudio;
     await _persist();
   }
 
@@ -365,6 +370,7 @@ class ExtensionSettings {
     _pauseOnTabUnfocus = false;
     _ignoreIdleOnMedia = true;
     _ignoreWindowBlurOnMedia = true;
+    _countBackgroundAudio = false;
     _privacyPasswordHash = '';
     _privacyPasswordSalt = '';
     _privacyIncludeInTotals = true;
@@ -387,6 +393,7 @@ class ExtensionSettings {
         'pauseOnTabUnfocus': false,
         'ignoreIdleOnMedia': true,
         'ignoreWindowBlurOnMedia': true,
+        'countBackgroundAudio': false,
         'metadata': <String, dynamic>{},
       },
     });
@@ -426,6 +433,7 @@ class ExtensionSettings {
         'pauseOnTabUnfocus': _pauseOnTabUnfocus,
         'ignoreIdleOnMedia': _ignoreIdleOnMedia,
         'ignoreWindowBlurOnMedia': _ignoreWindowBlurOnMedia,
+        'countBackgroundAudio': _countBackgroundAudio,
         'privacyPasswordHash': _privacyPasswordHash,
         'privacyPasswordSalt': _privacyPasswordSalt,
         'privacyIncludeInTotals': _privacyIncludeInTotals,

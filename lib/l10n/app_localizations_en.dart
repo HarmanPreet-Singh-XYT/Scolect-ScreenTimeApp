@@ -6184,4 +6184,803 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mcpConnectPlaceholder => 'Placeholder (no token)';
+
+  @override
+  String get aiButtonLabel => 'Assistant';
+
+  @override
+  String get aiButtonTooltip => 'Open the AI assistant';
+
+  @override
+  String get aiPageTitle => 'Assistant';
+
+  @override
+  String get aiNewChat => 'New chat';
+
+  @override
+  String get aiHistory => 'Chats';
+
+  @override
+  String get aiSettingsButton => 'AI settings';
+
+  @override
+  String get aiChangeModel => 'Change model';
+
+  @override
+  String get aiGreeting => 'What do you want to look at?';
+
+  @override
+  String get aiGreetingSub =>
+      'Ask about your screen time. The assistant reads your usage and, only with your approval, changes limits and settings.';
+
+  @override
+  String get aiStarterWeekTitle => 'How was my week?';
+
+  @override
+  String get aiStarterWeekArea => 'Overview';
+
+  @override
+  String get aiStarterWeekPrompt =>
+      'Give me a short review of my screen time this week: the total, my top apps and websites, and how it compares with last week.';
+
+  @override
+  String get aiStarterDistractTitle => 'What distracts me most?';
+
+  @override
+  String get aiStarterDistractArea => 'Apps and websites';
+
+  @override
+  String get aiStarterDistractPrompt =>
+      'Which apps and websites take most of my time without being productive? Show the numbers and point out patterns, such as the time of day.';
+
+  @override
+  String get aiStarterLimitsTitle => 'Suggest healthy limits';
+
+  @override
+  String get aiStarterLimitsArea => 'Limits';
+
+  @override
+  String get aiStarterLimitsPrompt =>
+      'Look at my recent usage and suggest sensible daily limits for the apps and websites where I spend the most time. Explain each one, and ask me before setting anything.';
+
+  @override
+  String get aiStarterFocusTitle => 'Plan my focus time';
+
+  @override
+  String get aiStarterFocusArea => 'Focus';
+
+  @override
+  String get aiStarterFocusPrompt =>
+      'Based on when I am usually most active and what distracts me, suggest a focus schedule for tomorrow.';
+
+  @override
+  String get aiComposerHint => 'Ask about your screen time…';
+
+  @override
+  String get aiSend => 'Send';
+
+  @override
+  String get aiStop => 'Stop';
+
+  @override
+  String aiPrivacyRemote(String provider) {
+    return 'Answers come from $provider. The screen-time data the assistant reads is sent to it.';
+  }
+
+  @override
+  String get aiPrivacyLocal =>
+      'Runs on this computer. Nothing is sent over the internet.';
+
+  @override
+  String get aiSetupTitle => 'Connect a model';
+
+  @override
+  String get aiSetupBody =>
+      'Add your own API key, or use a model that runs on this computer. Nothing is sent anywhere until you do.';
+
+  @override
+  String get aiSetupAdd => 'Add a provider';
+
+  @override
+  String get aiSetupLocal => 'Use a local model';
+
+  @override
+  String get aiSetupLocalMissing =>
+      'No local model server was found at localhost:11434. Start Ollama, or add a provider by hand.';
+
+  @override
+  String aiSetupLocalFound(int count) {
+    return 'Found Ollama with $count models.';
+  }
+
+  @override
+  String get aiNoModelTitle => 'Choose a model';
+
+  @override
+  String get aiNoModelBody =>
+      'This provider has no model selected yet. Open AI settings and fetch or add a model.';
+
+  @override
+  String aiConsentTitle(String provider) {
+    return 'Send your data to $provider?';
+  }
+
+  @override
+  String aiConsentBody(String provider) {
+    return 'To answer, the assistant sends what it reads (such as app and website names and the time spent) to $provider. Private and hidden items are never included. You decide what it can read in AI settings.';
+  }
+
+  @override
+  String get aiConsentAllow => 'Allow';
+
+  @override
+  String get aiConsentReview => 'Review what it can read';
+
+  @override
+  String aiSteps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count steps',
+      one: '1 step',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aiStepDenied => 'Declined';
+
+  @override
+  String get aiStepFailed => 'Failed';
+
+  @override
+  String aiStepRunning(String tool) {
+    return 'Running $tool…';
+  }
+
+  @override
+  String get aiThinking => 'Thinking…';
+
+  @override
+  String get aiCopy => 'Copy';
+
+  @override
+  String get aiCopied => 'Copied';
+
+  @override
+  String get aiRegenerate => 'Try again';
+
+  @override
+  String get aiEditMessage => 'Edit';
+
+  @override
+  String get aiEditSend => 'Send again';
+
+  @override
+  String get aiCancel => 'Cancel';
+
+  @override
+  String get aiCutOff => 'This answer was cut off.';
+
+  @override
+  String get aiStoppedNote => 'Stopped.';
+
+  @override
+  String get aiChangesNotUndone =>
+      'Changes the assistant already made are not undone. You can undo them in AI settings.';
+
+  @override
+  String get aiRetry => 'Retry';
+
+  @override
+  String aiRetrying(int seconds) {
+    return 'Retrying in ${seconds}s…';
+  }
+
+  @override
+  String get aiToolsUnsupported =>
+      'This model cannot use tools, so it can chat but cannot read your data. Pick another model for that.';
+
+  @override
+  String get aiErrAuth =>
+      'The key was rejected. Check the API key in AI settings.';
+
+  @override
+  String get aiErrRate =>
+      'Too many requests, or no credit left. Try again later.';
+
+  @override
+  String get aiErrNotFound =>
+      'The address or the model was not found. Check them in AI settings.';
+
+  @override
+  String get aiErrContext =>
+      'This conversation is too long for the model. Start a new chat.';
+
+  @override
+  String aiErrBad(String detail) {
+    return 'The provider rejected the request: $detail';
+  }
+
+  @override
+  String get aiErrServer =>
+      'The provider had a problem. Try again in a moment.';
+
+  @override
+  String get aiErrNetwork =>
+      'Could not reach the provider. Check your connection and the address.';
+
+  @override
+  String get aiErrMalformed =>
+      'The provider sent an answer that could not be read.';
+
+  @override
+  String get aiErrFiltered => 'The model declined to answer this.';
+
+  @override
+  String get aiApprovalTitle => 'The assistant wants to make a change';
+
+  @override
+  String get aiHistoryEmpty => 'No saved chats yet.';
+
+  @override
+  String get aiHistoryOff =>
+      'Chats are not being saved. You can turn that on in AI settings.';
+
+  @override
+  String get aiHistorySearch => 'Search chats';
+
+  @override
+  String get aiHistoryRename => 'Rename';
+
+  @override
+  String get aiHistoryDelete => 'Delete';
+
+  @override
+  String get aiDeleteChatTitle => 'Delete this chat?';
+
+  @override
+  String get aiDeleteChatBody =>
+      'It is removed from this device and cannot be recovered.';
+
+  @override
+  String get aiUntitledChat => 'New chat';
+
+  @override
+  String get aiSettingsTitle => 'AI settings';
+
+  @override
+  String get aiSettingsBack => 'Back to chat';
+
+  @override
+  String get aiTabProviders => 'Providers';
+
+  @override
+  String get aiTabAssistant => 'Assistant';
+
+  @override
+  String get aiTabAccess => 'Data access';
+
+  @override
+  String get aiTabTools => 'Tools';
+
+  @override
+  String get aiTabMcp => 'MCP server';
+
+  @override
+  String get aiProvidersIntro =>
+      'Use your own account with any provider. Keys stay on this device.';
+
+  @override
+  String get aiProvidersEmpty => 'No providers yet.';
+
+  @override
+  String get aiAddProvider => 'Add a provider';
+
+  @override
+  String get aiEditProvider => 'Edit';
+
+  @override
+  String get aiProviderPreset => 'Provider';
+
+  @override
+  String get aiProviderName => 'Name';
+
+  @override
+  String get aiProviderType => 'API type';
+
+  @override
+  String get aiTypeOpenai => 'OpenAI-compatible';
+
+  @override
+  String get aiTypeAnthropic => 'Anthropic';
+
+  @override
+  String get aiTypeGoogle => 'Google Gemini';
+
+  @override
+  String get aiProviderUrl => 'Address';
+
+  @override
+  String get aiProviderUrlInvalid =>
+      'Enter a full address, such as https://api.example.com/v1';
+
+  @override
+  String aiProviderFinalUrl(String url) {
+    return 'Requests go to: $url';
+  }
+
+  @override
+  String get aiProviderPlainHttp =>
+      'This address is not encrypted. Only use it for a program on this computer or a network you trust.';
+
+  @override
+  String get aiProviderKey => 'API key';
+
+  @override
+  String get aiProviderKeySaved =>
+      'A key is saved. Type a new one to replace it.';
+
+  @override
+  String get aiProviderKeyNone => 'No key needed for this provider.';
+
+  @override
+  String get aiProviderGetKey => 'Get a key';
+
+  @override
+  String get aiProviderKeyChangedNote =>
+      'Changing the address removes the saved key, so it is never sent to a different host.';
+
+  @override
+  String get aiProviderKeyFailed =>
+      'This computer could not store the key safely, so nothing was saved.';
+
+  @override
+  String get aiProviderTest => 'Test connection';
+
+  @override
+  String get aiProviderTestOk => 'Connected.';
+
+  @override
+  String get aiProviderFetchModels => 'Fetch models';
+
+  @override
+  String aiProviderFetched(int count) {
+    return 'Found $count models.';
+  }
+
+  @override
+  String get aiProviderModels => 'Models in the chat';
+
+  @override
+  String get aiProviderModelsHint =>
+      'Tick the models you want to choose from in the chat.';
+
+  @override
+  String get aiProviderNoModelList =>
+      'This service did not list its models. Add one by name below.';
+
+  @override
+  String get aiProviderAddModel => 'Add a model by name';
+
+  @override
+  String get aiProviderAddModelHint => 'Model name';
+
+  @override
+  String get aiProviderDefault => 'Default';
+
+  @override
+  String get aiProviderLocalBadge => 'On this computer';
+
+  @override
+  String get aiProviderSave => 'Save';
+
+  @override
+  String get aiProviderRemove => 'Remove provider';
+
+  @override
+  String aiProviderRemoveConfirm(String name) {
+    return 'Remove $name? Its saved key is deleted.';
+  }
+
+  @override
+  String get aiProviderNameRequired => 'Give the provider a name.';
+
+  @override
+  String get aiAllowWritesTitle => 'Allow changes';
+
+  @override
+  String get aiAllowWritesDesc =>
+      'Let the assistant change limits and settings. Each change still needs your approval.';
+
+  @override
+  String get aiSaveHistoryTitle => 'Save chats on this device';
+
+  @override
+  String get aiSaveHistoryDesc =>
+      'Keep conversations so you can open them again. Turn off to keep nothing.';
+
+  @override
+  String get aiMaxStepsTitle => 'Steps per answer';
+
+  @override
+  String get aiMaxStepsDesc =>
+      'How many tool calls the assistant may make for one question.';
+
+  @override
+  String get aiInstructionsTitle => 'Your instructions';
+
+  @override
+  String get aiInstructionsDesc =>
+      'Added to every chat, for example how you like answers written.';
+
+  @override
+  String get aiInstructionsHint =>
+      'For example: keep answers short and use minutes, not seconds.';
+
+  @override
+  String get aiCompactTitle => 'Compact tool list';
+
+  @override
+  String get aiCompactDesc =>
+      'Sends a short list of tools and lets the assistant look up the rest. Uses far fewer tokens.';
+
+  @override
+  String get aiClearChats => 'Delete all chats';
+
+  @override
+  String get aiClearChatsConfirm =>
+      'Delete every saved chat? This cannot be undone.';
+
+  @override
+  String get aiClearChatsDone => 'All chats were deleted.';
+
+  @override
+  String get aiAccessIntro =>
+      'What the assistant can read. This is separate from what other apps can read through the MCP server.';
+
+  @override
+  String get aiConsentedTitle => 'Providers you allowed to receive data';
+
+  @override
+  String get aiConsentedNone => 'None yet.';
+
+  @override
+  String get aiConsentRevoke => 'Ask again';
+
+  @override
+  String get aiToolsIntro =>
+      'Switch individual tools off, or make changes always ask. Careful tools start off.';
+
+  @override
+  String get aiToolsNone => 'No tools are available here.';
+
+  @override
+  String get aiMcpNote =>
+      'Let apps like Claude, ChatGPT or Cursor read your screen time and, only if you approve, change limits. Turn sharing on, pick your app, and copy the setup. This is separate from the assistant built into Scolect.';
+
+  @override
+  String get aiWebReadOnly =>
+      'In the browser extension the assistant can read website time but cannot change anything.';
+
+  @override
+  String get aiCardTitle => 'AI assistant';
+
+  @override
+  String get aiCardDescription =>
+      'Chat with a model about your screen time using your own API key, and let other apps connect through MCP.';
+
+  @override
+  String get aiCardOpen => 'Open AI settings';
+
+  @override
+  String aiCardStatusProvider(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count providers set up',
+      one: '1 provider set up',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aiCardStatusNone => 'No provider set up yet';
+
+  @override
+  String get aiEffortLabel => 'Reasoning';
+
+  @override
+  String get aiEffortAuto => 'Auto';
+
+  @override
+  String get aiEffortOff => 'Off';
+
+  @override
+  String get aiEffortLow => 'Low';
+
+  @override
+  String get aiEffortMedium => 'Medium';
+
+  @override
+  String get aiEffortHigh => 'High';
+
+  @override
+  String get aiEffortHint =>
+      'How much the model thinks before answering. Higher is slower and uses more tokens. Not every model supports it.';
+
+  @override
+  String get aiProfileTitle => 'About you';
+
+  @override
+  String get aiProfileDesc =>
+      'Shared with the assistant in every chat so it can address you and answer your way.';
+
+  @override
+  String get aiProfileNameHint => 'What should it call you?';
+
+  @override
+  String get aiProfileAboutHint =>
+      'Anything it should know: your goals, schedule, what you want to cut down on.';
+
+  @override
+  String get aiMemoryTitle => 'Memory';
+
+  @override
+  String get aiMemoryDesc =>
+      'Short notes the assistant keeps in mind in every chat. They stay on this device and go to your provider with each message.';
+
+  @override
+  String get aiMemoryEnableTitle => 'Use memory';
+
+  @override
+  String get aiMemoryAdd => 'Add a note';
+
+  @override
+  String get aiMemoryHint =>
+      'For example: I study 9 to 12, don\'t suggest limits during that time.';
+
+  @override
+  String get aiMemoryEmpty => 'No notes yet.';
+
+  @override
+  String get aiMemoryRemove => 'Remove';
+
+  @override
+  String get aiMemoryFull => 'Memory is full. Remove a note to add another.';
+
+  @override
+  String get aiAutoCompactTitle => 'Summarise long chats';
+
+  @override
+  String get aiAutoCompactDesc =>
+      'When a chat gets long, older messages are replaced by a short summary so the conversation keeps going. The full chat stays on screen.';
+
+  @override
+  String get aiCompacting => 'Summarising the earlier conversation…';
+
+  @override
+  String get aiRemember => 'Remember this';
+
+  @override
+  String get aiRemembered => 'Saved to memory';
+
+  @override
+  String get aiConnectLink => 'Use Claude, ChatGPT or another app';
+
+  @override
+  String get aiConnectTitle => 'Use your own AI app with Scolect';
+
+  @override
+  String get aiConnectIntro =>
+      'Already use an AI app like Claude, ChatGPT or Cursor? You can let it see your screen time, so you can ask it questions there instead of here. It takes about a minute.';
+
+  @override
+  String get aiConnectStep1Title => 'Turn on sharing';
+
+  @override
+  String get aiConnectStep1Body =>
+      'This lets apps on this computer ask Scolect for your usage. Nothing leaves your computer unless that app sends it.';
+
+  @override
+  String get aiConnectStep2Title => 'Pick your app and copy the setup';
+
+  @override
+  String get aiConnectStep2Body =>
+      'Choose your app from the list. Scolect shows exactly what to copy and where to paste it.';
+
+  @override
+  String get aiConnectStep3Title => 'Paste it and restart your app';
+
+  @override
+  String get aiConnectStep3Body =>
+      'Then ask it something like \"How much time did I spend on YouTube this week?\"';
+
+  @override
+  String get aiConnectStep4Title => 'You stay in control';
+
+  @override
+  String get aiConnectStep4Body =>
+      'Apps can only read what you allow, and Scolect asks you before anything is changed.';
+
+  @override
+  String get aiConnectOn => 'Sharing is on';
+
+  @override
+  String get aiConnectOff => 'Sharing is off';
+
+  @override
+  String get aiConnectOpenSetup => 'Pick my app and copy the setup';
+
+  @override
+  String get aiConnectClose => 'Close';
+
+  @override
+  String get aiSetupConnectChip => 'Connect a model';
+
+  @override
+  String get aiToolHelp => 'Looked up the help guide';
+
+  @override
+  String get aiToolRemember => 'Saved a note to memory';
+
+  @override
+  String get aiToolForget => 'Removed a note from memory';
+
+  @override
+  String get aiCodeCopy => 'Copy code';
+
+  @override
+  String get aiPrivateChat => 'Private chat (not saved)';
+
+  @override
+  String get aiPrivateBanner =>
+      'Private chat: this conversation won\'t be saved.';
+
+  @override
+  String get aiMoreMenu => 'More';
+
+  @override
+  String get aiCopyChat => 'Copy chat as Markdown';
+
+  @override
+  String get aiChatCopied => 'Chat copied';
+
+  @override
+  String get aiWhatIsSent => 'What gets sent';
+
+  @override
+  String get aiSentTitle => 'What the model receives';
+
+  @override
+  String get aiSentBody =>
+      'With every message, the provider you chose receives the instructions below, your conversation so far and the results of the tools it used. Nothing else leaves your computer.';
+
+  @override
+  String get aiSentNothing => 'Send a message first to see what is sent.';
+
+  @override
+  String aiSentTools(int count) {
+    return 'Tools offered ($count)';
+  }
+
+  @override
+  String get aiSentSystem => 'Instructions';
+
+  @override
+  String aiTokensUsed(String amount) {
+    return '$amount tokens used in this chat';
+  }
+
+  @override
+  String get aiAutoDeleteTitle => 'Delete old chats';
+
+  @override
+  String get aiAutoDeleteDesc =>
+      'Saved chats older than this are removed automatically. Pinned chats stay.';
+
+  @override
+  String get aiAutoDeleteNever => 'Never';
+
+  @override
+  String aiAutoDeleteDays(int count) {
+    return 'After $count days';
+  }
+
+  @override
+  String get aiWizardStart => 'Set up with a guide';
+
+  @override
+  String aiWizardStep(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get aiWizardPickTitle => 'Which model do you want to use?';
+
+  @override
+  String get aiWizardPickBody =>
+      'The assistant needs a model to think with. Pick one below; you can change it any time.';
+
+  @override
+  String get aiWizardLocalName => 'On this computer';
+
+  @override
+  String get aiWizardLocalDesc =>
+      'Runs on your computer with Ollama. Private, no account, no key.';
+
+  @override
+  String get aiWizardCloudDesc =>
+      'From the company\'s cloud. Needs an account and a key; they may charge for use.';
+
+  @override
+  String get aiWizardOther => 'Something else…';
+
+  @override
+  String aiWizardKeyTitle(String name) {
+    return 'Add your $name key';
+  }
+
+  @override
+  String aiWizardKeyBody(String name) {
+    return 'A key is like a password that lets Scolect talk to $name for you. Create one on their website, then paste it here.';
+  }
+
+  @override
+  String aiWizardGetKey(String name) {
+    return 'Open $name\'s key page';
+  }
+
+  @override
+  String get aiWizardKeyHint => 'Paste your key here';
+
+  @override
+  String get aiWizardKeyStays =>
+      'Your key is stored securely on this computer and is only sent to this company.';
+
+  @override
+  String get aiWizardLocalBody =>
+      'Install and start Ollama first, then press Next. Scolect will look for it on this computer.';
+
+  @override
+  String get aiWizardNext => 'Next';
+
+  @override
+  String get aiWizardBack => 'Back';
+
+  @override
+  String get aiWizardModelsTitle => 'Choose your models';
+
+  @override
+  String get aiWizardModelsBody =>
+      'Tick one or more. You can switch between them in the chat.';
+
+  @override
+  String aiWizardPrivacy(String name) {
+    return 'When you ask a question, the data it needs (such as app names and times) is sent to $name. You can limit what it can read in the assistant\'s settings.';
+  }
+
+  @override
+  String get aiWizardFinish => 'Start chatting';
+
+  @override
+  String get aiWizardNoModels =>
+      'Connected, but no models were listed. Close this and add one by hand in settings.';
+
+  @override
+  String get aiWizardKeyMissing => 'Paste your key first.';
+
+  @override
+  String get aiHistoryPin => 'Pin';
+
+  @override
+  String get aiHistoryUnpin => 'Unpin';
+
+  @override
+  String get countBackgroundAudioTitle =>
+      'Count sites playing sound in other tabs';
+
+  @override
+  String get countBackgroundAudioDescription =>
+      'Also count time for a site that is playing audio or video in a tab you are not looking at, such as music or a video you listen to while working. Off by default.';
 }

@@ -6141,4 +6141,804 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get mcpConnectPlaceholder => 'Placeholder (tanpa token)';
+
+  @override
+  String get aiButtonLabel => 'Asisten';
+
+  @override
+  String get aiButtonTooltip => 'Buka asisten AI';
+
+  @override
+  String get aiPageTitle => 'Asisten';
+
+  @override
+  String get aiNewChat => 'Obrolan baru';
+
+  @override
+  String get aiHistory => 'Obrolan';
+
+  @override
+  String get aiSettingsButton => 'Pengaturan AI';
+
+  @override
+  String get aiChangeModel => 'Ganti model';
+
+  @override
+  String get aiGreeting => 'Apa yang ingin Anda lihat?';
+
+  @override
+  String get aiGreetingSub =>
+      'Tanyakan tentang waktu layar Anda. Asisten membaca penggunaan Anda dan hanya mengubah batas dan pengaturan dengan persetujuan Anda.';
+
+  @override
+  String get aiStarterWeekTitle => 'Bagaimana minggu saya?';
+
+  @override
+  String get aiStarterWeekArea => 'Ringkasan';
+
+  @override
+  String get aiStarterWeekPrompt =>
+      'Berikan ringkasan singkat waktu layar saya minggu ini: total, aplikasi dan situs teratas, serta perbandingannya dengan minggu lalu.';
+
+  @override
+  String get aiStarterDistractTitle => 'Apa yang paling mengganggu?';
+
+  @override
+  String get aiStarterDistractArea => 'Aplikasi dan situs web';
+
+  @override
+  String get aiStarterDistractPrompt =>
+      'Aplikasi dan situs apa yang menyita waktu saya tanpa produktif? Tunjukkan angkanya dan sebutkan pola, seperti waktu dalam sehari.';
+
+  @override
+  String get aiStarterLimitsTitle => 'Sarankan batas yang sehat';
+
+  @override
+  String get aiStarterLimitsArea => 'Batas';
+
+  @override
+  String get aiStarterLimitsPrompt =>
+      'Lihat penggunaan terbaru saya dan sarankan batas harian yang wajar untuk aplikasi dan situs yang paling banyak menyita waktu. Jelaskan masing-masing dan tanyakan dulu sebelum menetapkan apa pun.';
+
+  @override
+  String get aiStarterFocusTitle => 'Rencanakan waktu fokus saya';
+
+  @override
+  String get aiStarterFocusArea => 'Fokus';
+
+  @override
+  String get aiStarterFocusPrompt =>
+      'Berdasarkan kapan saya biasanya paling aktif dan apa yang mengganggu, sarankan jadwal fokus untuk besok.';
+
+  @override
+  String get aiComposerHint => 'Tanyakan tentang waktu layar Anda…';
+
+  @override
+  String get aiSend => 'Kirim';
+
+  @override
+  String get aiStop => 'Berhenti';
+
+  @override
+  String aiPrivacyRemote(String provider) {
+    return 'Jawaban berasal dari $provider. Data waktu layar yang dibaca asisten dikirim ke sana.';
+  }
+
+  @override
+  String get aiPrivacyLocal =>
+      'Berjalan di komputer ini. Tidak ada yang dikirim lewat internet.';
+
+  @override
+  String get aiSetupTitle => 'Hubungkan model';
+
+  @override
+  String get aiSetupBody =>
+      'Tambahkan kunci API Anda sendiri, atau gunakan model yang berjalan di komputer ini. Tidak ada yang dikirim sebelum Anda melakukannya.';
+
+  @override
+  String get aiSetupAdd => 'Tambah penyedia';
+
+  @override
+  String get aiSetupLocal => 'Gunakan model lokal';
+
+  @override
+  String get aiSetupLocalMissing =>
+      'Server model lokal tidak ditemukan di localhost:11434. Jalankan Ollama atau tambahkan penyedia secara manual.';
+
+  @override
+  String aiSetupLocalFound(int count) {
+    return 'Ollama ditemukan dengan $count model.';
+  }
+
+  @override
+  String get aiNoModelTitle => 'Pilih model';
+
+  @override
+  String get aiNoModelBody =>
+      'Penyedia ini belum punya model terpilih. Buka pengaturan AI lalu ambil atau tambahkan model.';
+
+  @override
+  String aiConsentTitle(String provider) {
+    return 'Kirim data Anda ke $provider?';
+  }
+
+  @override
+  String aiConsentBody(String provider) {
+    return 'Untuk menjawab, asisten mengirim apa yang dibacanya (seperti nama aplikasi dan situs serta waktu yang dihabiskan) ke $provider. Item pribadi dan tersembunyi tidak pernah disertakan. Anda menentukan apa yang boleh dibacanya di pengaturan AI.';
+  }
+
+  @override
+  String get aiConsentAllow => 'Izinkan';
+
+  @override
+  String get aiConsentReview => 'Tinjau apa yang bisa dibacanya';
+
+  @override
+  String aiSteps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count langkah',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aiStepDenied => 'Ditolak';
+
+  @override
+  String get aiStepFailed => 'Gagal';
+
+  @override
+  String aiStepRunning(String tool) {
+    return 'Menjalankan $tool…';
+  }
+
+  @override
+  String get aiThinking => 'Berpikir…';
+
+  @override
+  String get aiCopy => 'Salin';
+
+  @override
+  String get aiCopied => 'Disalin';
+
+  @override
+  String get aiRegenerate => 'Coba lagi';
+
+  @override
+  String get aiEditMessage => 'Edit';
+
+  @override
+  String get aiEditSend => 'Kirim ulang';
+
+  @override
+  String get aiCancel => 'Batal';
+
+  @override
+  String get aiCutOff => 'Jawaban ini terpotong.';
+
+  @override
+  String get aiStoppedNote => 'Dihentikan.';
+
+  @override
+  String get aiChangesNotUndone =>
+      'Perubahan yang sudah dibuat asisten tidak dibatalkan. Anda dapat mengurungkannya di pengaturan AI.';
+
+  @override
+  String get aiRetry => 'Coba lagi';
+
+  @override
+  String aiRetrying(int seconds) {
+    return 'Mencoba lagi dalam $seconds dtk…';
+  }
+
+  @override
+  String get aiToolsUnsupported =>
+      'Model ini tidak bisa memakai alat, jadi hanya bisa mengobrol dan tidak bisa membaca data Anda. Pilih model lain untuk itu.';
+
+  @override
+  String get aiErrAuth => 'Kunci ditolak. Periksa kunci API di pengaturan AI.';
+
+  @override
+  String get aiErrRate =>
+      'Terlalu banyak permintaan atau kredit habis. Coba lagi nanti.';
+
+  @override
+  String get aiErrNotFound =>
+      'Alamat atau model tidak ditemukan. Periksa di pengaturan AI.';
+
+  @override
+  String get aiErrContext =>
+      'Percakapan ini terlalu panjang untuk model. Mulai obrolan baru.';
+
+  @override
+  String aiErrBad(String detail) {
+    return 'Penyedia menolak permintaan: $detail';
+  }
+
+  @override
+  String get aiErrServer =>
+      'Penyedia mengalami masalah. Coba lagi sebentar lagi.';
+
+  @override
+  String get aiErrNetwork =>
+      'Tidak dapat menjangkau penyedia. Periksa koneksi dan alamat.';
+
+  @override
+  String get aiErrMalformed =>
+      'Penyedia mengirim respons yang tidak dapat dibaca.';
+
+  @override
+  String get aiErrFiltered => 'Model menolak menjawab.';
+
+  @override
+  String get aiApprovalTitle => 'Asisten ingin membuat perubahan';
+
+  @override
+  String get aiHistoryEmpty => 'Belum ada obrolan tersimpan.';
+
+  @override
+  String get aiHistoryOff =>
+      'Obrolan tidak disimpan. Anda dapat mengaktifkannya di pengaturan AI.';
+
+  @override
+  String get aiHistorySearch => 'Cari obrolan';
+
+  @override
+  String get aiHistoryRename => 'Ganti nama';
+
+  @override
+  String get aiHistoryDelete => 'Hapus';
+
+  @override
+  String get aiDeleteChatTitle => 'Hapus obrolan ini?';
+
+  @override
+  String get aiDeleteChatBody =>
+      'Obrolan dihapus dari perangkat ini dan tidak dapat dipulihkan.';
+
+  @override
+  String get aiUntitledChat => 'Obrolan baru';
+
+  @override
+  String get aiSettingsTitle => 'Pengaturan AI';
+
+  @override
+  String get aiSettingsBack => 'Kembali ke obrolan';
+
+  @override
+  String get aiTabProviders => 'Penyedia';
+
+  @override
+  String get aiTabAssistant => 'Asisten';
+
+  @override
+  String get aiTabAccess => 'Akses data';
+
+  @override
+  String get aiTabTools => 'Alat';
+
+  @override
+  String get aiTabMcp => 'Server MCP';
+
+  @override
+  String get aiProvidersIntro =>
+      'Gunakan akun Anda sendiri dengan penyedia apa pun. Kunci tetap di perangkat ini.';
+
+  @override
+  String get aiProvidersEmpty => 'Belum ada penyedia.';
+
+  @override
+  String get aiAddProvider => 'Tambah penyedia';
+
+  @override
+  String get aiEditProvider => 'Edit';
+
+  @override
+  String get aiProviderPreset => 'Penyedia';
+
+  @override
+  String get aiProviderName => 'Nama';
+
+  @override
+  String get aiProviderType => 'Jenis API';
+
+  @override
+  String get aiTypeOpenai => 'Kompatibel dengan OpenAI';
+
+  @override
+  String get aiTypeAnthropic => 'Anthropic';
+
+  @override
+  String get aiTypeGoogle => 'Google Gemini';
+
+  @override
+  String get aiProviderUrl => 'Alamat';
+
+  @override
+  String get aiProviderUrlInvalid =>
+      'Masukkan alamat lengkap, seperti https://api.example.com/v1';
+
+  @override
+  String aiProviderFinalUrl(String url) {
+    return 'Permintaan dikirim ke: $url';
+  }
+
+  @override
+  String get aiProviderPlainHttp =>
+      'Alamat ini tidak dienkripsi. Gunakan hanya untuk program di komputer ini atau jaringan tepercaya.';
+
+  @override
+  String get aiProviderKey => 'Kunci API';
+
+  @override
+  String get aiProviderKeySaved =>
+      'Sebuah kunci tersimpan. Ketik kunci baru untuk menggantinya.';
+
+  @override
+  String get aiProviderKeyNone => 'Penyedia ini tidak memerlukan kunci.';
+
+  @override
+  String get aiProviderGetKey => 'Dapatkan kunci';
+
+  @override
+  String get aiProviderKeyChangedNote =>
+      'Mengubah alamat menghapus kunci tersimpan, agar tidak pernah dikirim ke host lain.';
+
+  @override
+  String get aiProviderKeyFailed =>
+      'Komputer ini tidak dapat menyimpan kunci dengan aman, jadi tidak ada yang disimpan.';
+
+  @override
+  String get aiProviderTest => 'Uji koneksi';
+
+  @override
+  String get aiProviderTestOk => 'Terhubung.';
+
+  @override
+  String get aiProviderFetchModels => 'Ambil model';
+
+  @override
+  String aiProviderFetched(int count) {
+    return 'Ditemukan $count model.';
+  }
+
+  @override
+  String get aiProviderModels => 'Model di obrolan';
+
+  @override
+  String get aiProviderModelsHint =>
+      'Centang model yang ingin Anda pilih di obrolan.';
+
+  @override
+  String get aiProviderNoModelList =>
+      'Layanan ini tidak mencantumkan modelnya. Tambahkan satu berdasarkan nama di bawah.';
+
+  @override
+  String get aiProviderAddModel => 'Tambah model berdasarkan nama';
+
+  @override
+  String get aiProviderAddModelHint => 'Nama model';
+
+  @override
+  String get aiProviderDefault => 'Default';
+
+  @override
+  String get aiProviderLocalBadge => 'Di komputer ini';
+
+  @override
+  String get aiProviderSave => 'Simpan';
+
+  @override
+  String get aiProviderRemove => 'Hapus penyedia';
+
+  @override
+  String aiProviderRemoveConfirm(String name) {
+    return 'Hapus $name? Kunci tersimpannya ikut dihapus.';
+  }
+
+  @override
+  String get aiProviderNameRequired => 'Beri nama penyedia.';
+
+  @override
+  String get aiAllowWritesTitle => 'Izinkan perubahan';
+
+  @override
+  String get aiAllowWritesDesc =>
+      'Biarkan asisten mengubah batas dan pengaturan. Setiap perubahan tetap memerlukan persetujuan Anda.';
+
+  @override
+  String get aiSaveHistoryTitle => 'Simpan obrolan di perangkat ini';
+
+  @override
+  String get aiSaveHistoryDesc =>
+      'Menyimpan percakapan agar dapat dibuka lagi. Matikan agar tidak ada yang tersimpan.';
+
+  @override
+  String get aiMaxStepsTitle => 'Langkah per jawaban';
+
+  @override
+  String get aiMaxStepsDesc =>
+      'Berapa kali asisten boleh memanggil alat untuk satu pertanyaan.';
+
+  @override
+  String get aiInstructionsTitle => 'Instruksi Anda';
+
+  @override
+  String get aiInstructionsDesc =>
+      'Ditambahkan ke setiap obrolan, misalnya cara Anda ingin jawaban ditulis.';
+
+  @override
+  String get aiInstructionsHint =>
+      'Contoh: jawaban singkat, dalam menit bukan detik.';
+
+  @override
+  String get aiCompactTitle => 'Daftar alat ringkas';
+
+  @override
+  String get aiCompactDesc =>
+      'Mengirim daftar alat yang pendek dan membiarkan asisten mencari sisanya. Memakai jauh lebih sedikit token.';
+
+  @override
+  String get aiClearChats => 'Hapus semua obrolan';
+
+  @override
+  String get aiClearChatsConfirm =>
+      'Hapus semua obrolan tersimpan? Tindakan ini tidak dapat dibatalkan.';
+
+  @override
+  String get aiClearChatsDone => 'Semua obrolan dihapus.';
+
+  @override
+  String get aiAccessIntro =>
+      'Apa yang dapat dibaca asisten. Ini terpisah dari apa yang dapat dibaca aplikasi lain lewat server MCP.';
+
+  @override
+  String get aiConsentedTitle => 'Penyedia yang Anda izinkan menerima data';
+
+  @override
+  String get aiConsentedNone => 'Belum ada.';
+
+  @override
+  String get aiConsentRevoke => 'Tanya lagi';
+
+  @override
+  String get aiToolsIntro =>
+      'Matikan alat tertentu, atau buat perubahan selalu meminta persetujuan. Alat sensitif dimulai dalam keadaan mati.';
+
+  @override
+  String get aiToolsNone => 'Tidak ada alat yang tersedia di sini.';
+
+  @override
+  String get aiMcpNote =>
+      'Biarkan aplikasi seperti Claude, ChatGPT, atau Cursor membaca waktu layar Anda dan, hanya jika Anda setuju, mengubah batas. Aktifkan berbagi, pilih aplikasi Anda, dan salin pengaturannya. Ini terpisah dari asisten bawaan Scolect.';
+
+  @override
+  String get aiWebReadOnly =>
+      'Di ekstensi browser, asisten dapat membaca waktu situs web tetapi tidak dapat mengubah apa pun.';
+
+  @override
+  String get aiCardTitle => 'Asisten AI';
+
+  @override
+  String get aiCardDescription =>
+      'Mengobrol dengan model tentang waktu layar Anda memakai kunci API sendiri, dan izinkan aplikasi lain terhubung lewat MCP.';
+
+  @override
+  String get aiCardOpen => 'Buka pengaturan AI';
+
+  @override
+  String aiCardStatusProvider(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count penyedia diatur',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aiCardStatusNone => 'Belum ada penyedia yang diatur';
+
+  @override
+  String get aiEffortLabel => 'Penalaran';
+
+  @override
+  String get aiEffortAuto => 'Otomatis';
+
+  @override
+  String get aiEffortOff => 'Mati';
+
+  @override
+  String get aiEffortLow => 'Rendah';
+
+  @override
+  String get aiEffortMedium => 'Sedang';
+
+  @override
+  String get aiEffortHigh => 'Tinggi';
+
+  @override
+  String get aiEffortHint =>
+      'Seberapa lama model berpikir sebelum menjawab. Makin tinggi makin lambat dan memakai lebih banyak token. Tidak semua model mendukungnya.';
+
+  @override
+  String get aiProfileTitle => 'Tentang Anda';
+
+  @override
+  String get aiProfileDesc =>
+      'Dibagikan ke asisten di setiap obrolan agar ia menyapa Anda dan menjawab sesuai gaya Anda.';
+
+  @override
+  String get aiProfileNameHint => 'Apa panggilan untuk Anda?';
+
+  @override
+  String get aiProfileAboutHint =>
+      'Hal yang perlu diketahui: tujuan, jadwal, apa yang ingin Anda kurangi.';
+
+  @override
+  String get aiMemoryTitle => 'Memori';
+
+  @override
+  String get aiMemoryDesc =>
+      'Catatan singkat yang diingat asisten di setiap obrolan. Tetap di perangkat ini dan dikirim ke penyedia Anda bersama setiap pesan.';
+
+  @override
+  String get aiMemoryEnableTitle => 'Gunakan memori';
+
+  @override
+  String get aiMemoryAdd => 'Tambah catatan';
+
+  @override
+  String get aiMemoryHint =>
+      'Contoh: saya belajar jam 9 sampai 12, jangan sarankan batas pada waktu itu.';
+
+  @override
+  String get aiMemoryEmpty => 'Belum ada catatan.';
+
+  @override
+  String get aiMemoryRemove => 'Hapus';
+
+  @override
+  String get aiMemoryFull =>
+      'Memori penuh. Hapus satu catatan untuk menambah yang lain.';
+
+  @override
+  String get aiAutoCompactTitle => 'Ringkas obrolan panjang';
+
+  @override
+  String get aiAutoCompactDesc =>
+      'Saat obrolan panjang, pesan lama diganti ringkasan singkat agar percakapan berlanjut. Obrolan lengkap tetap tampil di layar.';
+
+  @override
+  String get aiCompacting => 'Meringkas percakapan sebelumnya…';
+
+  @override
+  String get aiRemember => 'Ingat ini';
+
+  @override
+  String get aiRemembered => 'Disimpan ke memori';
+
+  @override
+  String get aiConnectLink => 'Pakai Claude, ChatGPT, atau aplikasi lain';
+
+  @override
+  String get aiConnectTitle =>
+      'Gunakan aplikasi AI Anda sendiri dengan Scolect';
+
+  @override
+  String get aiConnectIntro =>
+      'Sudah memakai aplikasi AI seperti Claude, ChatGPT, atau Cursor? Anda bisa mengizinkannya melihat waktu layar Anda, sehingga bertanya di sana, bukan di sini. Hanya sekitar satu menit.';
+
+  @override
+  String get aiConnectStep1Title => 'Aktifkan berbagi';
+
+  @override
+  String get aiConnectStep1Body =>
+      'Ini memungkinkan aplikasi di komputer ini meminta penggunaan Anda dari Scolect. Tidak ada yang keluar dari komputer kecuali aplikasi itu mengirimnya.';
+
+  @override
+  String get aiConnectStep2Title => 'Pilih aplikasi dan salin pengaturannya';
+
+  @override
+  String get aiConnectStep2Body =>
+      'Pilih aplikasi Anda dari daftar. Scolect menunjukkan persis apa yang disalin dan ke mana menempelkannya.';
+
+  @override
+  String get aiConnectStep3Title => 'Tempel lalu mulai ulang aplikasi';
+
+  @override
+  String get aiConnectStep3Body =>
+      'Lalu tanyakan sesuatu seperti \"Berapa lama saya di YouTube minggu ini?\"';
+
+  @override
+  String get aiConnectStep4Title => 'Anda tetap memegang kendali';
+
+  @override
+  String get aiConnectStep4Body =>
+      'Aplikasi hanya membaca apa yang Anda izinkan, dan Scolect bertanya dulu sebelum mengubah apa pun.';
+
+  @override
+  String get aiConnectOn => 'Berbagi aktif';
+
+  @override
+  String get aiConnectOff => 'Berbagi nonaktif';
+
+  @override
+  String get aiConnectOpenSetup =>
+      'Pilih aplikasi saya dan salin pengaturannya';
+
+  @override
+  String get aiConnectClose => 'Tutup';
+
+  @override
+  String get aiSetupConnectChip => 'Hubungkan model';
+
+  @override
+  String get aiToolHelp => 'Melihat panduan bantuan';
+
+  @override
+  String get aiToolRemember => 'Menyimpan catatan ke memori';
+
+  @override
+  String get aiToolForget => 'Menghapus catatan dari memori';
+
+  @override
+  String get aiCodeCopy => 'Salin kode';
+
+  @override
+  String get aiPrivateChat => 'Obrolan pribadi (tidak disimpan)';
+
+  @override
+  String get aiPrivateBanner =>
+      'Obrolan pribadi: percakapan ini tidak akan disimpan.';
+
+  @override
+  String get aiMoreMenu => 'Lainnya';
+
+  @override
+  String get aiCopyChat => 'Salin obrolan sebagai Markdown';
+
+  @override
+  String get aiChatCopied => 'Obrolan disalin';
+
+  @override
+  String get aiWhatIsSent => 'Apa yang dikirim';
+
+  @override
+  String get aiSentTitle => 'Apa yang diterima model';
+
+  @override
+  String get aiSentBody =>
+      'Setiap pesan, penyedia yang Anda pilih menerima instruksi di bawah, percakapan sejauh ini, dan hasil alat yang digunakan. Tidak ada yang lain yang keluar dari komputer Anda.';
+
+  @override
+  String get aiSentNothing =>
+      'Kirim pesan dulu untuk melihat apa yang dikirim.';
+
+  @override
+  String aiSentTools(int count) {
+    return 'Alat yang ditawarkan ($count)';
+  }
+
+  @override
+  String get aiSentSystem => 'Instruksi';
+
+  @override
+  String aiTokensUsed(String amount) {
+    return '$amount token digunakan dalam obrolan ini';
+  }
+
+  @override
+  String get aiAutoDeleteTitle => 'Hapus obrolan lama';
+
+  @override
+  String get aiAutoDeleteDesc =>
+      'Obrolan tersimpan yang lebih lama dari ini dihapus otomatis. Yang disematkan tetap ada.';
+
+  @override
+  String get aiAutoDeleteNever => 'Tidak pernah';
+
+  @override
+  String aiAutoDeleteDays(int count) {
+    return 'Setelah $count hari';
+  }
+
+  @override
+  String get aiWizardStart => 'Siapkan dengan panduan';
+
+  @override
+  String aiWizardStep(int step, int total) {
+    return 'Langkah $step dari $total';
+  }
+
+  @override
+  String get aiWizardPickTitle => 'Model mana yang ingin Anda pakai?';
+
+  @override
+  String get aiWizardPickBody =>
+      'Asisten butuh model untuk berpikir. Pilih satu; bisa diganti kapan saja.';
+
+  @override
+  String get aiWizardLocalName => 'Di komputer ini';
+
+  @override
+  String get aiWizardLocalDesc =>
+      'Berjalan di komputer Anda dengan Ollama. Privat, tanpa akun atau kunci.';
+
+  @override
+  String get aiWizardCloudDesc =>
+      'Dari cloud perusahaan. Perlu akun dan kunci; mungkin berbayar.';
+
+  @override
+  String get aiWizardOther => 'Lainnya…';
+
+  @override
+  String aiWizardKeyTitle(String name) {
+    return 'Tambahkan kunci $name';
+  }
+
+  @override
+  String aiWizardKeyBody(String name) {
+    return 'Kunci seperti kata sandi yang memungkinkan Scolect berbicara dengan $name untuk Anda. Buat di situs mereka, lalu tempel di sini.';
+  }
+
+  @override
+  String aiWizardGetKey(String name) {
+    return 'Buka halaman kunci $name';
+  }
+
+  @override
+  String get aiWizardKeyHint => 'Tempel kunci Anda di sini';
+
+  @override
+  String get aiWizardKeyStays =>
+      'Kunci Anda disimpan dengan aman di komputer ini dan hanya dikirim ke perusahaan ini.';
+
+  @override
+  String get aiWizardLocalBody =>
+      'Instal dan jalankan Ollama dulu, lalu tekan Berikutnya. Scolect akan mencarinya di komputer ini.';
+
+  @override
+  String get aiWizardNext => 'Berikutnya';
+
+  @override
+  String get aiWizardBack => 'Kembali';
+
+  @override
+  String get aiWizardModelsTitle => 'Pilih model Anda';
+
+  @override
+  String get aiWizardModelsBody =>
+      'Centang satu atau lebih. Anda bisa berpindah di antaranya dalam obrolan.';
+
+  @override
+  String aiWizardPrivacy(String name) {
+    return 'Saat Anda bertanya, data yang dibutuhkan (seperti nama aplikasi dan waktu) dikirim ke $name. Anda dapat membatasi yang boleh dibaca di pengaturan asisten.';
+  }
+
+  @override
+  String get aiWizardFinish => 'Mulai mengobrol';
+
+  @override
+  String get aiWizardNoModels =>
+      'Terhubung, tetapi tidak ada model yang terdaftar. Tutup dan tambahkan satu secara manual di pengaturan.';
+
+  @override
+  String get aiWizardKeyMissing => 'Tempel kunci Anda dulu.';
+
+  @override
+  String get aiHistoryPin => 'Sematkan';
+
+  @override
+  String get aiHistoryUnpin => 'Lepas sematan';
+
+  @override
+  String get countBackgroundAudioTitle =>
+      'Hitung situs yang memutar suara di tab lain';
+
+  @override
+  String get countBackgroundAudioDescription =>
+      'Hitung juga waktu situs yang memutar audio atau video di tab yang tidak sedang Anda lihat, misalnya musik atau video yang didengarkan sambil bekerja. Nonaktif secara default.';
 }

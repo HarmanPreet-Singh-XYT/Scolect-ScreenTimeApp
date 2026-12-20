@@ -6297,4 +6297,809 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mcpConnectPlaceholder => 'Espace réservé (sans jeton)';
+
+  @override
+  String get aiButtonLabel => 'Assistant';
+
+  @override
+  String get aiButtonTooltip => 'Ouvrir l\'assistant IA';
+
+  @override
+  String get aiPageTitle => 'Assistant';
+
+  @override
+  String get aiNewChat => 'Nouvelle discussion';
+
+  @override
+  String get aiHistory => 'Discussions';
+
+  @override
+  String get aiSettingsButton => 'Réglages IA';
+
+  @override
+  String get aiChangeModel => 'Changer de modèle';
+
+  @override
+  String get aiGreeting => 'Que voulez-vous examiner ?';
+
+  @override
+  String get aiGreetingSub =>
+      'Posez des questions sur votre temps d\'écran. L\'assistant lit votre utilisation et, seulement avec votre accord, modifie les limites et les réglages.';
+
+  @override
+  String get aiStarterWeekTitle => 'Comment s\'est passée ma semaine ?';
+
+  @override
+  String get aiStarterWeekArea => 'Vue d\'ensemble';
+
+  @override
+  String get aiStarterWeekPrompt =>
+      'Fais-moi un court bilan de mon temps d\'écran cette semaine : le total, mes principales applications et sites web, et la comparaison avec la semaine dernière.';
+
+  @override
+  String get aiStarterDistractTitle => 'Qu\'est-ce qui me distrait le plus ?';
+
+  @override
+  String get aiStarterDistractArea => 'Applications et sites web';
+
+  @override
+  String get aiStarterDistractPrompt =>
+      'Quelles applications et quels sites web prennent le plus de mon temps sans être productifs ? Montre les chiffres et repère des tendances, comme l\'heure de la journée.';
+
+  @override
+  String get aiStarterLimitsTitle => 'Suggérer des limites saines';
+
+  @override
+  String get aiStarterLimitsArea => 'Limites';
+
+  @override
+  String get aiStarterLimitsPrompt =>
+      'Regarde mon utilisation récente et propose des limites quotidiennes raisonnables pour les applications et sites web où je passe le plus de temps. Explique chacune et demande-moi avant de rien régler.';
+
+  @override
+  String get aiStarterFocusTitle => 'Planifier mes temps de concentration';
+
+  @override
+  String get aiStarterFocusArea => 'Concentration';
+
+  @override
+  String get aiStarterFocusPrompt =>
+      'D\'après les moments où je suis le plus actif et ce qui me distrait, propose un programme de concentration pour demain.';
+
+  @override
+  String get aiComposerHint => 'Posez une question sur votre temps d\'écran…';
+
+  @override
+  String get aiSend => 'Envoyer';
+
+  @override
+  String get aiStop => 'Arrêter';
+
+  @override
+  String aiPrivacyRemote(String provider) {
+    return 'Les réponses viennent de $provider. Les données de temps d\'écran lues par l\'assistant lui sont envoyées.';
+  }
+
+  @override
+  String get aiPrivacyLocal =>
+      'Fonctionne sur cet ordinateur. Rien n\'est envoyé sur Internet.';
+
+  @override
+  String get aiSetupTitle => 'Connecter un modèle';
+
+  @override
+  String get aiSetupBody =>
+      'Ajoutez votre propre clé d\'API, ou utilisez un modèle qui fonctionne sur cet ordinateur. Rien n\'est envoyé tant que vous ne l\'avez pas fait.';
+
+  @override
+  String get aiSetupAdd => 'Ajouter un fournisseur';
+
+  @override
+  String get aiSetupLocal => 'Utiliser un modèle local';
+
+  @override
+  String get aiSetupLocalMissing =>
+      'Aucun serveur de modèles local trouvé sur localhost:11434. Lancez Ollama ou ajoutez un fournisseur manuellement.';
+
+  @override
+  String aiSetupLocalFound(int count) {
+    return 'Ollama trouvé avec $count modèles.';
+  }
+
+  @override
+  String get aiNoModelTitle => 'Choisir un modèle';
+
+  @override
+  String get aiNoModelBody =>
+      'Aucun modèle n\'est encore sélectionné pour ce fournisseur. Ouvrez les réglages IA, puis récupérez ou ajoutez un modèle.';
+
+  @override
+  String aiConsentTitle(String provider) {
+    return 'Envoyer vos données à $provider ?';
+  }
+
+  @override
+  String aiConsentBody(String provider) {
+    return 'Pour répondre, l\'assistant envoie ce qu\'il lit (comme les noms d\'applications et de sites web et le temps passé) à $provider. Les éléments privés et masqués ne sont jamais inclus. Vous décidez de ce qu\'il peut lire dans les réglages IA.';
+  }
+
+  @override
+  String get aiConsentAllow => 'Autoriser';
+
+  @override
+  String get aiConsentReview => 'Revoir ce qu\'il peut lire';
+
+  @override
+  String aiSteps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count étapes',
+      one: '1 étape',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aiStepDenied => 'Refusé';
+
+  @override
+  String get aiStepFailed => 'Échec';
+
+  @override
+  String aiStepRunning(String tool) {
+    return 'Exécution de $tool…';
+  }
+
+  @override
+  String get aiThinking => 'Réflexion…';
+
+  @override
+  String get aiCopy => 'Copier';
+
+  @override
+  String get aiCopied => 'Copié';
+
+  @override
+  String get aiRegenerate => 'Réessayer';
+
+  @override
+  String get aiEditMessage => 'Modifier';
+
+  @override
+  String get aiEditSend => 'Renvoyer';
+
+  @override
+  String get aiCancel => 'Annuler';
+
+  @override
+  String get aiCutOff => 'Cette réponse a été interrompue.';
+
+  @override
+  String get aiStoppedNote => 'Arrêté.';
+
+  @override
+  String get aiChangesNotUndone =>
+      'Les modifications déjà faites par l\'assistant ne sont pas annulées. Vous pouvez les annuler dans les réglages IA.';
+
+  @override
+  String get aiRetry => 'Réessayer';
+
+  @override
+  String aiRetrying(int seconds) {
+    return 'Nouvelle tentative dans $seconds s…';
+  }
+
+  @override
+  String get aiToolsUnsupported =>
+      'Ce modèle ne peut pas utiliser d\'outils : il peut discuter, mais pas lire vos données. Choisissez un autre modèle pour cela.';
+
+  @override
+  String get aiErrAuth =>
+      'La clé a été refusée. Vérifiez la clé d\'API dans les réglages IA.';
+
+  @override
+  String get aiErrRate =>
+      'Trop de requêtes, ou plus de crédit. Réessayez plus tard.';
+
+  @override
+  String get aiErrNotFound =>
+      'L\'adresse ou le modèle est introuvable. Vérifiez-les dans les réglages IA.';
+
+  @override
+  String get aiErrContext =>
+      'Cette conversation est trop longue pour le modèle. Commencez une nouvelle discussion.';
+
+  @override
+  String aiErrBad(String detail) {
+    return 'Le fournisseur a refusé la requête : $detail';
+  }
+
+  @override
+  String get aiErrServer =>
+      'Le fournisseur a rencontré un problème. Réessayez dans un instant.';
+
+  @override
+  String get aiErrNetwork =>
+      'Impossible de joindre le fournisseur. Vérifiez votre connexion et l\'adresse.';
+
+  @override
+  String get aiErrMalformed =>
+      'Le fournisseur a renvoyé une réponse illisible.';
+
+  @override
+  String get aiErrFiltered => 'Le modèle a refusé de répondre.';
+
+  @override
+  String get aiApprovalTitle => 'L\'assistant veut faire une modification';
+
+  @override
+  String get aiHistoryEmpty => 'Aucune discussion enregistrée pour l\'instant.';
+
+  @override
+  String get aiHistoryOff =>
+      'Les discussions ne sont pas enregistrées. Vous pouvez l\'activer dans les réglages IA.';
+
+  @override
+  String get aiHistorySearch => 'Rechercher des discussions';
+
+  @override
+  String get aiHistoryRename => 'Renommer';
+
+  @override
+  String get aiHistoryDelete => 'Supprimer';
+
+  @override
+  String get aiDeleteChatTitle => 'Supprimer cette discussion ?';
+
+  @override
+  String get aiDeleteChatBody =>
+      'Elle est supprimée de cet appareil et ne peut pas être récupérée.';
+
+  @override
+  String get aiUntitledChat => 'Nouvelle discussion';
+
+  @override
+  String get aiSettingsTitle => 'Réglages IA';
+
+  @override
+  String get aiSettingsBack => 'Retour à la discussion';
+
+  @override
+  String get aiTabProviders => 'Fournisseurs';
+
+  @override
+  String get aiTabAssistant => 'Assistant';
+
+  @override
+  String get aiTabAccess => 'Accès aux données';
+
+  @override
+  String get aiTabTools => 'Outils';
+
+  @override
+  String get aiTabMcp => 'Serveur MCP';
+
+  @override
+  String get aiProvidersIntro =>
+      'Utilisez votre propre compte avec n\'importe quel fournisseur. Les clés restent sur cet appareil.';
+
+  @override
+  String get aiProvidersEmpty => 'Aucun fournisseur pour l\'instant.';
+
+  @override
+  String get aiAddProvider => 'Ajouter un fournisseur';
+
+  @override
+  String get aiEditProvider => 'Modifier';
+
+  @override
+  String get aiProviderPreset => 'Fournisseur';
+
+  @override
+  String get aiProviderName => 'Nom';
+
+  @override
+  String get aiProviderType => 'Type d\'API';
+
+  @override
+  String get aiTypeOpenai => 'Compatible OpenAI';
+
+  @override
+  String get aiTypeAnthropic => 'Anthropic';
+
+  @override
+  String get aiTypeGoogle => 'Google Gemini';
+
+  @override
+  String get aiProviderUrl => 'Adresse';
+
+  @override
+  String get aiProviderUrlInvalid =>
+      'Saisissez une adresse complète, par exemple https://api.example.com/v1';
+
+  @override
+  String aiProviderFinalUrl(String url) {
+    return 'Les requêtes vont à : $url';
+  }
+
+  @override
+  String get aiProviderPlainHttp =>
+      'Cette adresse n\'est pas chiffrée. Ne l\'utilisez que pour un programme de cet ordinateur ou un réseau de confiance.';
+
+  @override
+  String get aiProviderKey => 'Clé d\'API';
+
+  @override
+  String get aiProviderKeySaved =>
+      'Une clé est enregistrée. Saisissez-en une nouvelle pour la remplacer.';
+
+  @override
+  String get aiProviderKeyNone => 'Ce fournisseur n\'a pas besoin de clé.';
+
+  @override
+  String get aiProviderGetKey => 'Obtenir une clé';
+
+  @override
+  String get aiProviderKeyChangedNote =>
+      'Modifier l\'adresse supprime la clé enregistrée, afin qu\'elle ne soit jamais envoyée à un autre hôte.';
+
+  @override
+  String get aiProviderKeyFailed =>
+      'Cet ordinateur n\'a pas pu stocker la clé de façon sécurisée ; rien n\'a été enregistré.';
+
+  @override
+  String get aiProviderTest => 'Tester la connexion';
+
+  @override
+  String get aiProviderTestOk => 'Connecté.';
+
+  @override
+  String get aiProviderFetchModels => 'Récupérer les modèles';
+
+  @override
+  String aiProviderFetched(int count) {
+    return '$count modèles trouvés.';
+  }
+
+  @override
+  String get aiProviderModels => 'Modèles dans la discussion';
+
+  @override
+  String get aiProviderModelsHint =>
+      'Cochez les modèles que vous voulez pouvoir choisir dans la discussion.';
+
+  @override
+  String get aiProviderNoModelList =>
+      'Ce service n\'a pas listé ses modèles. Ajoutez-en un par son nom ci-dessous.';
+
+  @override
+  String get aiProviderAddModel => 'Ajouter un modèle par son nom';
+
+  @override
+  String get aiProviderAddModelHint => 'Nom du modèle';
+
+  @override
+  String get aiProviderDefault => 'Par défaut';
+
+  @override
+  String get aiProviderLocalBadge => 'Sur cet ordinateur';
+
+  @override
+  String get aiProviderSave => 'Enregistrer';
+
+  @override
+  String get aiProviderRemove => 'Retirer le fournisseur';
+
+  @override
+  String aiProviderRemoveConfirm(String name) {
+    return 'Retirer $name ? Sa clé enregistrée est supprimée.';
+  }
+
+  @override
+  String get aiProviderNameRequired => 'Donnez un nom au fournisseur.';
+
+  @override
+  String get aiAllowWritesTitle => 'Autoriser les modifications';
+
+  @override
+  String get aiAllowWritesDesc =>
+      'Permet à l\'assistant de modifier les limites et les réglages. Chaque modification demande toujours votre accord.';
+
+  @override
+  String get aiSaveHistoryTitle =>
+      'Enregistrer les discussions sur cet appareil';
+
+  @override
+  String get aiSaveHistoryDesc =>
+      'Conserve les conversations pour pouvoir les rouvrir. Désactivez pour ne rien conserver.';
+
+  @override
+  String get aiMaxStepsTitle => 'Étapes par réponse';
+
+  @override
+  String get aiMaxStepsDesc =>
+      'Combien d\'appels d\'outils l\'assistant peut faire pour une question.';
+
+  @override
+  String get aiInstructionsTitle => 'Vos instructions';
+
+  @override
+  String get aiInstructionsDesc =>
+      'Ajoutées à chaque discussion, par exemple la façon dont vous aimez que les réponses soient rédigées.';
+
+  @override
+  String get aiInstructionsHint =>
+      'Par exemple : réponses courtes, en minutes plutôt qu\'en secondes.';
+
+  @override
+  String get aiCompactTitle => 'Liste d\'outils compacte';
+
+  @override
+  String get aiCompactDesc =>
+      'Envoie une courte liste d\'outils et laisse l\'assistant chercher le reste. Utilise beaucoup moins de jetons.';
+
+  @override
+  String get aiClearChats => 'Supprimer toutes les discussions';
+
+  @override
+  String get aiClearChatsConfirm =>
+      'Supprimer toutes les discussions enregistrées ? Cette action est irréversible.';
+
+  @override
+  String get aiClearChatsDone => 'Toutes les discussions ont été supprimées.';
+
+  @override
+  String get aiAccessIntro =>
+      'Ce que l\'assistant peut lire. C\'est indépendant de ce que d\'autres applications peuvent lire via le serveur MCP.';
+
+  @override
+  String get aiConsentedTitle =>
+      'Fournisseurs autorisés à recevoir des données';
+
+  @override
+  String get aiConsentedNone => 'Aucun pour l\'instant.';
+
+  @override
+  String get aiConsentRevoke => 'Redemander';
+
+  @override
+  String get aiToolsIntro =>
+      'Désactivez des outils précis, ou faites en sorte que les modifications demandent toujours. Les outils sensibles sont désactivés au départ.';
+
+  @override
+  String get aiToolsNone => 'Aucun outil disponible ici.';
+
+  @override
+  String get aiMcpNote =>
+      'Laissez des applis comme Claude, ChatGPT ou Cursor lire votre temps d\'écran et, seulement si vous approuvez, modifier les limites. Activez le partage, choisissez votre appli et copiez la configuration. C\'est indépendant de l\'assistant intégré à Scolect.';
+
+  @override
+  String get aiWebReadOnly =>
+      'Dans l\'extension de navigateur, l\'assistant peut lire le temps passé sur les sites web mais ne peut rien modifier.';
+
+  @override
+  String get aiCardTitle => 'Assistant IA';
+
+  @override
+  String get aiCardDescription =>
+      'Discutez avec un modèle de votre temps d\'écran avec votre propre clé d\'API, et laissez d\'autres applications se connecter via MCP.';
+
+  @override
+  String get aiCardOpen => 'Ouvrir les réglages IA';
+
+  @override
+  String aiCardStatusProvider(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fournisseurs configurés',
+      one: '1 fournisseur configuré',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aiCardStatusNone => 'Aucun fournisseur configuré pour l\'instant';
+
+  @override
+  String get aiEffortLabel => 'Raisonnement';
+
+  @override
+  String get aiEffortAuto => 'Auto';
+
+  @override
+  String get aiEffortOff => 'Désactivé';
+
+  @override
+  String get aiEffortLow => 'Faible';
+
+  @override
+  String get aiEffortMedium => 'Moyen';
+
+  @override
+  String get aiEffortHigh => 'Élevé';
+
+  @override
+  String get aiEffortHint =>
+      'Combien le modèle réfléchit avant de répondre. Plus c\'est élevé, plus c\'est lent et gourmand en jetons. Tous les modèles ne le gèrent pas.';
+
+  @override
+  String get aiProfileTitle => 'À propos de vous';
+
+  @override
+  String get aiProfileDesc =>
+      'Partagé avec l\'assistant dans chaque discussion pour qu\'il s\'adresse à vous et réponde à votre façon.';
+
+  @override
+  String get aiProfileNameHint => 'Comment doit-il vous appeler ?';
+
+  @override
+  String get aiProfileAboutHint =>
+      'Ce qu\'il doit savoir : vos objectifs, votre emploi du temps, ce que vous voulez réduire.';
+
+  @override
+  String get aiMemoryTitle => 'Mémoire';
+
+  @override
+  String get aiMemoryDesc =>
+      'Courtes notes que l\'assistant garde en tête dans chaque discussion. Elles restent sur cet appareil et partent chez votre fournisseur avec chaque message.';
+
+  @override
+  String get aiMemoryEnableTitle => 'Utiliser la mémoire';
+
+  @override
+  String get aiMemoryAdd => 'Ajouter une note';
+
+  @override
+  String get aiMemoryHint =>
+      'Par exemple : j\'étudie de 9 h à 12 h, ne propose pas de limites à ce moment.';
+
+  @override
+  String get aiMemoryEmpty => 'Aucune note pour l\'instant.';
+
+  @override
+  String get aiMemoryRemove => 'Retirer';
+
+  @override
+  String get aiMemoryFull =>
+      'La mémoire est pleine. Retirez une note pour en ajouter une autre.';
+
+  @override
+  String get aiAutoCompactTitle => 'Résumer les longues discussions';
+
+  @override
+  String get aiAutoCompactDesc =>
+      'Quand une discussion s\'allonge, les anciens messages sont remplacés par un court résumé pour que la conversation continue. La discussion complète reste à l\'écran.';
+
+  @override
+  String get aiCompacting => 'Résumé de la conversation précédente…';
+
+  @override
+  String get aiRemember => 'Retenir ceci';
+
+  @override
+  String get aiRemembered => 'Enregistré dans la mémoire';
+
+  @override
+  String get aiConnectLink => 'Utiliser Claude, ChatGPT ou une autre appli';
+
+  @override
+  String get aiConnectTitle => 'Utilisez votre propre appli d\'IA avec Scolect';
+
+  @override
+  String get aiConnectIntro =>
+      'Vous utilisez déjà une appli d\'IA comme Claude, ChatGPT ou Cursor ? Vous pouvez lui laisser voir votre temps d\'écran pour l\'interroger là-bas plutôt qu\'ici. Cela prend environ une minute.';
+
+  @override
+  String get aiConnectStep1Title => 'Activer le partage';
+
+  @override
+  String get aiConnectStep1Body =>
+      'Cela permet aux applis de cet ordinateur de demander votre usage à Scolect. Rien ne quitte votre ordinateur sauf si cette appli l\'envoie.';
+
+  @override
+  String get aiConnectStep2Title =>
+      'Choisir votre appli et copier la configuration';
+
+  @override
+  String get aiConnectStep2Body =>
+      'Choisissez votre appli dans la liste. Scolect montre exactement quoi copier et où le coller.';
+
+  @override
+  String get aiConnectStep3Title => 'La coller et redémarrer votre appli';
+
+  @override
+  String get aiConnectStep3Body =>
+      'Posez-lui ensuite une question comme « Combien de temps ai-je passé sur YouTube cette semaine ? »';
+
+  @override
+  String get aiConnectStep4Title => 'Vous gardez le contrôle';
+
+  @override
+  String get aiConnectStep4Body =>
+      'Les applis ne lisent que ce que vous autorisez, et Scolect vous demande avant tout changement.';
+
+  @override
+  String get aiConnectOn => 'Le partage est activé';
+
+  @override
+  String get aiConnectOff => 'Le partage est désactivé';
+
+  @override
+  String get aiConnectOpenSetup =>
+      'Choisir mon appli et copier la configuration';
+
+  @override
+  String get aiConnectClose => 'Fermer';
+
+  @override
+  String get aiSetupConnectChip => 'Connecter un modèle';
+
+  @override
+  String get aiToolHelp => 'A consulté le guide d\'aide';
+
+  @override
+  String get aiToolRemember => 'A enregistré une note dans la mémoire';
+
+  @override
+  String get aiToolForget => 'A retiré une note de la mémoire';
+
+  @override
+  String get aiCodeCopy => 'Copier le code';
+
+  @override
+  String get aiPrivateChat => 'Discussion privée (non enregistrée)';
+
+  @override
+  String get aiPrivateBanner =>
+      'Discussion privée : cette conversation ne sera pas enregistrée.';
+
+  @override
+  String get aiMoreMenu => 'Plus';
+
+  @override
+  String get aiCopyChat => 'Copier la discussion en Markdown';
+
+  @override
+  String get aiChatCopied => 'Discussion copiée';
+
+  @override
+  String get aiWhatIsSent => 'Ce qui est envoyé';
+
+  @override
+  String get aiSentTitle => 'Ce que reçoit le modèle';
+
+  @override
+  String get aiSentBody =>
+      'À chaque message, le fournisseur choisi reçoit les instructions ci-dessous, la conversation jusqu\'ici et les résultats des outils utilisés. Rien d\'autre ne quitte votre ordinateur.';
+
+  @override
+  String get aiSentNothing =>
+      'Envoyez d\'abord un message pour voir ce qui est envoyé.';
+
+  @override
+  String aiSentTools(int count) {
+    return 'Outils proposés ($count)';
+  }
+
+  @override
+  String get aiSentSystem => 'Instructions';
+
+  @override
+  String aiTokensUsed(String amount) {
+    return '$amount jetons utilisés dans cette discussion';
+  }
+
+  @override
+  String get aiAutoDeleteTitle => 'Supprimer les anciennes discussions';
+
+  @override
+  String get aiAutoDeleteDesc =>
+      'Les discussions enregistrées plus anciennes sont supprimées automatiquement. Les épinglées restent.';
+
+  @override
+  String get aiAutoDeleteNever => 'Jamais';
+
+  @override
+  String aiAutoDeleteDays(int count) {
+    return 'Après $count jours';
+  }
+
+  @override
+  String get aiWizardStart => 'Configurer avec un guide';
+
+  @override
+  String aiWizardStep(int step, int total) {
+    return 'Étape $step sur $total';
+  }
+
+  @override
+  String get aiWizardPickTitle => 'Quel modèle voulez-vous utiliser ?';
+
+  @override
+  String get aiWizardPickBody =>
+      'L\'assistant a besoin d\'un modèle pour réfléchir. Choisissez-en un ; vous pourrez le changer à tout moment.';
+
+  @override
+  String get aiWizardLocalName => 'Sur cet ordinateur';
+
+  @override
+  String get aiWizardLocalDesc =>
+      'Fonctionne sur votre ordinateur avec Ollama. Privé, sans compte ni clé.';
+
+  @override
+  String get aiWizardCloudDesc =>
+      'Depuis le cloud de l\'entreprise. Nécessite un compte et une clé ; l\'usage peut être payant.';
+
+  @override
+  String get aiWizardOther => 'Autre…';
+
+  @override
+  String aiWizardKeyTitle(String name) {
+    return 'Ajoutez votre clé $name';
+  }
+
+  @override
+  String aiWizardKeyBody(String name) {
+    return 'Une clé est comme un mot de passe qui permet à Scolect de parler à $name pour vous. Créez-en une sur leur site, puis collez-la ici.';
+  }
+
+  @override
+  String aiWizardGetKey(String name) {
+    return 'Ouvrir la page des clés de $name';
+  }
+
+  @override
+  String get aiWizardKeyHint => 'Collez votre clé ici';
+
+  @override
+  String get aiWizardKeyStays =>
+      'Votre clé est stockée de façon sécurisée sur cet ordinateur et n\'est envoyée qu\'à cette entreprise.';
+
+  @override
+  String get aiWizardLocalBody =>
+      'Installez et lancez d\'abord Ollama, puis appuyez sur Suivant. Scolect le cherchera sur cet ordinateur.';
+
+  @override
+  String get aiWizardNext => 'Suivant';
+
+  @override
+  String get aiWizardBack => 'Retour';
+
+  @override
+  String get aiWizardModelsTitle => 'Choisissez vos modèles';
+
+  @override
+  String get aiWizardModelsBody =>
+      'Cochez-en un ou plusieurs. Vous pourrez passer de l\'un à l\'autre dans la discussion.';
+
+  @override
+  String aiWizardPrivacy(String name) {
+    return 'Quand vous posez une question, les données nécessaires (noms d\'apps, durées) sont envoyées à $name. Vous pouvez limiter ce qu\'il peut lire dans les réglages de l\'assistant.';
+  }
+
+  @override
+  String get aiWizardFinish => 'Commencer à discuter';
+
+  @override
+  String get aiWizardNoModels =>
+      'Connecté, mais aucun modèle n\'a été listé. Fermez et ajoutez-en un à la main dans les réglages.';
+
+  @override
+  String get aiWizardKeyMissing => 'Collez d\'abord votre clé.';
+
+  @override
+  String get aiHistoryPin => 'Épingler';
+
+  @override
+  String get aiHistoryUnpin => 'Désépingler';
+
+  @override
+  String get countBackgroundAudioTitle =>
+      'Compter les sites qui jouent du son dans d\'autres onglets';
+
+  @override
+  String get countBackgroundAudioDescription =>
+      'Compte aussi le temps d\'un site qui lit de l\'audio ou de la vidéo dans un onglet que vous ne regardez pas, comme de la musique ou une vidéo écoutée en travaillant. Désactivé par défaut.';
 }

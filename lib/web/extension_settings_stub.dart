@@ -55,6 +55,7 @@ class ExtensionSettings {
   bool get pauseOnTabUnfocus => false;
   bool get ignoreIdleOnMedia => true;
   bool get ignoreWindowBlurOnMedia => true;
+  bool get countBackgroundAudio => false;
   String get privacyPasswordHash => '';
   String get privacyPasswordSalt => '';
   bool get privacyIncludeInTotals => true;
@@ -69,7 +70,7 @@ class ExtensionSettings {
   Future<void> updateMetadata(String domain, {String? category, bool? isTracking, bool? isProductive, Duration? dailyLimit, String? siteName, bool? isPrivate}) async {}
   Future<void> setOverallLimit({required int seconds, required bool enabled}) async {}
   Future<void> setIdleDetection({required bool enabled, required int timeoutSeconds}) async {}
-  Future<void> setFocusDetectionOptions({bool? pauseOnWindowBlur, bool? pauseOnTabUnfocus, bool? ignoreIdleOnMedia, bool? ignoreWindowBlurOnMedia}) async {}
+  Future<void> setFocusDetectionOptions({bool? pauseOnWindowBlur, bool? pauseOnTabUnfocus, bool? ignoreIdleOnMedia, bool? ignoreWindowBlurOnMedia, bool? countBackgroundAudio}) async {}
   Future<void> setPrivacyPassword({required String passwordHash, required String passwordSalt}) async {}
   Future<void> setPrivacyOptions({bool? includeInTotals, int? sessionTimeoutMinutes}) async {}
   Future<void> clearAllData() async {}

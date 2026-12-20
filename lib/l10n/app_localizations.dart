@@ -10747,6 +10747,1374 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Placeholder (no token)'**
   String get mcpConnectPlaceholder;
+
+  /// No description provided for @aiButtonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant'**
+  String get aiButtonLabel;
+
+  /// No description provided for @aiButtonTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the AI assistant'**
+  String get aiButtonTooltip;
+
+  /// No description provided for @aiPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant'**
+  String get aiPageTitle;
+
+  /// No description provided for @aiNewChat.
+  ///
+  /// In en, this message translates to:
+  /// **'New chat'**
+  String get aiNewChat;
+
+  /// No description provided for @aiHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Chats'**
+  String get aiHistory;
+
+  /// No description provided for @aiSettingsButton.
+  ///
+  /// In en, this message translates to:
+  /// **'AI settings'**
+  String get aiSettingsButton;
+
+  /// No description provided for @aiChangeModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Change model'**
+  String get aiChangeModel;
+
+  /// No description provided for @aiGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you want to look at?'**
+  String get aiGreeting;
+
+  /// No description provided for @aiGreetingSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about your screen time. The assistant reads your usage and, only with your approval, changes limits and settings.'**
+  String get aiGreetingSub;
+
+  /// No description provided for @aiStarterWeekTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How was my week?'**
+  String get aiStarterWeekTitle;
+
+  /// No description provided for @aiStarterWeekArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get aiStarterWeekArea;
+
+  /// No description provided for @aiStarterWeekPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Give me a short review of my screen time this week: the total, my top apps and websites, and how it compares with last week.'**
+  String get aiStarterWeekPrompt;
+
+  /// No description provided for @aiStarterDistractTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What distracts me most?'**
+  String get aiStarterDistractTitle;
+
+  /// No description provided for @aiStarterDistractArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps and websites'**
+  String get aiStarterDistractArea;
+
+  /// No description provided for @aiStarterDistractPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Which apps and websites take most of my time without being productive? Show the numbers and point out patterns, such as the time of day.'**
+  String get aiStarterDistractPrompt;
+
+  /// No description provided for @aiStarterLimitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest healthy limits'**
+  String get aiStarterLimitsTitle;
+
+  /// No description provided for @aiStarterLimitsArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Limits'**
+  String get aiStarterLimitsArea;
+
+  /// No description provided for @aiStarterLimitsPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at my recent usage and suggest sensible daily limits for the apps and websites where I spend the most time. Explain each one, and ask me before setting anything.'**
+  String get aiStarterLimitsPrompt;
+
+  /// No description provided for @aiStarterFocusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan my focus time'**
+  String get aiStarterFocusTitle;
+
+  /// No description provided for @aiStarterFocusArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get aiStarterFocusArea;
+
+  /// No description provided for @aiStarterFocusPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on when I am usually most active and what distracts me, suggest a focus schedule for tomorrow.'**
+  String get aiStarterFocusPrompt;
+
+  /// No description provided for @aiComposerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about your screen time…'**
+  String get aiComposerHint;
+
+  /// No description provided for @aiSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get aiSend;
+
+  /// No description provided for @aiStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get aiStop;
+
+  /// No description provided for @aiPrivacyRemote.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers come from {provider}. The screen-time data the assistant reads is sent to it.'**
+  String aiPrivacyRemote(String provider);
+
+  /// No description provided for @aiPrivacyLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs on this computer. Nothing is sent over the internet.'**
+  String get aiPrivacyLocal;
+
+  /// No description provided for @aiSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect a model'**
+  String get aiSetupTitle;
+
+  /// No description provided for @aiSetupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your own API key, or use a model that runs on this computer. Nothing is sent anywhere until you do.'**
+  String get aiSetupBody;
+
+  /// No description provided for @aiSetupAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a provider'**
+  String get aiSetupAdd;
+
+  /// No description provided for @aiSetupLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a local model'**
+  String get aiSetupLocal;
+
+  /// No description provided for @aiSetupLocalMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'No local model server was found at localhost:11434. Start Ollama, or add a provider by hand.'**
+  String get aiSetupLocalMissing;
+
+  /// No description provided for @aiSetupLocalFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Found Ollama with {count} models.'**
+  String aiSetupLocalFound(int count);
+
+  /// No description provided for @aiNoModelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a model'**
+  String get aiNoModelTitle;
+
+  /// No description provided for @aiNoModelBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This provider has no model selected yet. Open AI settings and fetch or add a model.'**
+  String get aiNoModelBody;
+
+  /// No description provided for @aiConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send your data to {provider}?'**
+  String aiConsentTitle(String provider);
+
+  /// No description provided for @aiConsentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To answer, the assistant sends what it reads (such as app and website names and the time spent) to {provider}. Private and hidden items are never included. You decide what it can read in AI settings.'**
+  String aiConsentBody(String provider);
+
+  /// No description provided for @aiConsentAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get aiConsentAllow;
+
+  /// No description provided for @aiConsentReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review what it can read'**
+  String get aiConsentReview;
+
+  /// No description provided for @aiSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 step} other{{count} steps}}'**
+  String aiSteps(int count);
+
+  /// No description provided for @aiStepDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get aiStepDenied;
+
+  /// No description provided for @aiStepFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get aiStepFailed;
+
+  /// No description provided for @aiStepRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running {tool}…'**
+  String aiStepRunning(String tool);
+
+  /// No description provided for @aiThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking…'**
+  String get aiThinking;
+
+  /// No description provided for @aiCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get aiCopy;
+
+  /// No description provided for @aiCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get aiCopied;
+
+  /// No description provided for @aiRegenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get aiRegenerate;
+
+  /// No description provided for @aiEditMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get aiEditMessage;
+
+  /// No description provided for @aiEditSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get aiEditSend;
+
+  /// No description provided for @aiCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get aiCancel;
+
+  /// No description provided for @aiCutOff.
+  ///
+  /// In en, this message translates to:
+  /// **'This answer was cut off.'**
+  String get aiCutOff;
+
+  /// No description provided for @aiStoppedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped.'**
+  String get aiStoppedNote;
+
+  /// No description provided for @aiChangesNotUndone.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes the assistant already made are not undone. You can undo them in AI settings.'**
+  String get aiChangesNotUndone;
+
+  /// No description provided for @aiRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get aiRetry;
+
+  /// No description provided for @aiRetrying.
+  ///
+  /// In en, this message translates to:
+  /// **'Retrying in {seconds}s…'**
+  String aiRetrying(int seconds);
+
+  /// No description provided for @aiToolsUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This model cannot use tools, so it can chat but cannot read your data. Pick another model for that.'**
+  String get aiToolsUnsupported;
+
+  /// No description provided for @aiErrAuth.
+  ///
+  /// In en, this message translates to:
+  /// **'The key was rejected. Check the API key in AI settings.'**
+  String get aiErrAuth;
+
+  /// No description provided for @aiErrRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests, or no credit left. Try again later.'**
+  String get aiErrRate;
+
+  /// No description provided for @aiErrNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The address or the model was not found. Check them in AI settings.'**
+  String get aiErrNotFound;
+
+  /// No description provided for @aiErrContext.
+  ///
+  /// In en, this message translates to:
+  /// **'This conversation is too long for the model. Start a new chat.'**
+  String get aiErrContext;
+
+  /// No description provided for @aiErrBad.
+  ///
+  /// In en, this message translates to:
+  /// **'The provider rejected the request: {detail}'**
+  String aiErrBad(String detail);
+
+  /// No description provided for @aiErrServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The provider had a problem. Try again in a moment.'**
+  String get aiErrServer;
+
+  /// No description provided for @aiErrNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach the provider. Check your connection and the address.'**
+  String get aiErrNetwork;
+
+  /// No description provided for @aiErrMalformed.
+  ///
+  /// In en, this message translates to:
+  /// **'The provider sent an answer that could not be read.'**
+  String get aiErrMalformed;
+
+  /// No description provided for @aiErrFiltered.
+  ///
+  /// In en, this message translates to:
+  /// **'The model declined to answer this.'**
+  String get aiErrFiltered;
+
+  /// No description provided for @aiApprovalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant wants to make a change'**
+  String get aiApprovalTitle;
+
+  /// No description provided for @aiHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved chats yet.'**
+  String get aiHistoryEmpty;
+
+  /// No description provided for @aiHistoryOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Chats are not being saved. You can turn that on in AI settings.'**
+  String get aiHistoryOff;
+
+  /// No description provided for @aiHistorySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search chats'**
+  String get aiHistorySearch;
+
+  /// No description provided for @aiHistoryRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get aiHistoryRename;
+
+  /// No description provided for @aiHistoryDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get aiHistoryDelete;
+
+  /// No description provided for @aiDeleteChatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this chat?'**
+  String get aiDeleteChatTitle;
+
+  /// No description provided for @aiDeleteChatBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It is removed from this device and cannot be recovered.'**
+  String get aiDeleteChatBody;
+
+  /// No description provided for @aiUntitledChat.
+  ///
+  /// In en, this message translates to:
+  /// **'New chat'**
+  String get aiUntitledChat;
+
+  /// No description provided for @aiSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI settings'**
+  String get aiSettingsTitle;
+
+  /// No description provided for @aiSettingsBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to chat'**
+  String get aiSettingsBack;
+
+  /// No description provided for @aiTabProviders.
+  ///
+  /// In en, this message translates to:
+  /// **'Providers'**
+  String get aiTabProviders;
+
+  /// No description provided for @aiTabAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant'**
+  String get aiTabAssistant;
+
+  /// No description provided for @aiTabAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Data access'**
+  String get aiTabAccess;
+
+  /// No description provided for @aiTabTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get aiTabTools;
+
+  /// No description provided for @aiTabMcp.
+  ///
+  /// In en, this message translates to:
+  /// **'MCP server'**
+  String get aiTabMcp;
+
+  /// No description provided for @aiProvidersIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your own account with any provider. Keys stay on this device.'**
+  String get aiProvidersIntro;
+
+  /// No description provided for @aiProvidersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No providers yet.'**
+  String get aiProvidersEmpty;
+
+  /// No description provided for @aiAddProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a provider'**
+  String get aiAddProvider;
+
+  /// No description provided for @aiEditProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get aiEditProvider;
+
+  /// No description provided for @aiProviderPreset.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider'**
+  String get aiProviderPreset;
+
+  /// No description provided for @aiProviderName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get aiProviderName;
+
+  /// No description provided for @aiProviderType.
+  ///
+  /// In en, this message translates to:
+  /// **'API type'**
+  String get aiProviderType;
+
+  /// No description provided for @aiTypeOpenai.
+  ///
+  /// In en, this message translates to:
+  /// **'OpenAI-compatible'**
+  String get aiTypeOpenai;
+
+  /// No description provided for @aiTypeAnthropic.
+  ///
+  /// In en, this message translates to:
+  /// **'Anthropic'**
+  String get aiTypeAnthropic;
+
+  /// No description provided for @aiTypeGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Gemini'**
+  String get aiTypeGoogle;
+
+  /// No description provided for @aiProviderUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get aiProviderUrl;
+
+  /// No description provided for @aiProviderUrlInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a full address, such as https://api.example.com/v1'**
+  String get aiProviderUrlInvalid;
+
+  /// No description provided for @aiProviderFinalUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests go to: {url}'**
+  String aiProviderFinalUrl(String url);
+
+  /// No description provided for @aiProviderPlainHttp.
+  ///
+  /// In en, this message translates to:
+  /// **'This address is not encrypted. Only use it for a program on this computer or a network you trust.'**
+  String get aiProviderPlainHttp;
+
+  /// No description provided for @aiProviderKey.
+  ///
+  /// In en, this message translates to:
+  /// **'API key'**
+  String get aiProviderKey;
+
+  /// No description provided for @aiProviderKeySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'A key is saved. Type a new one to replace it.'**
+  String get aiProviderKeySaved;
+
+  /// No description provided for @aiProviderKeyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No key needed for this provider.'**
+  String get aiProviderKeyNone;
+
+  /// No description provided for @aiProviderGetKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a key'**
+  String get aiProviderGetKey;
+
+  /// No description provided for @aiProviderKeyChangedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing the address removes the saved key, so it is never sent to a different host.'**
+  String get aiProviderKeyChangedNote;
+
+  /// No description provided for @aiProviderKeyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This computer could not store the key safely, so nothing was saved.'**
+  String get aiProviderKeyFailed;
+
+  /// No description provided for @aiProviderTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Test connection'**
+  String get aiProviderTest;
+
+  /// No description provided for @aiProviderTestOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected.'**
+  String get aiProviderTestOk;
+
+  /// No description provided for @aiProviderFetchModels.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetch models'**
+  String get aiProviderFetchModels;
+
+  /// No description provided for @aiProviderFetched.
+  ///
+  /// In en, this message translates to:
+  /// **'Found {count} models.'**
+  String aiProviderFetched(int count);
+
+  /// No description provided for @aiProviderModels.
+  ///
+  /// In en, this message translates to:
+  /// **'Models in the chat'**
+  String get aiProviderModels;
+
+  /// No description provided for @aiProviderModelsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the models you want to choose from in the chat.'**
+  String get aiProviderModelsHint;
+
+  /// No description provided for @aiProviderNoModelList.
+  ///
+  /// In en, this message translates to:
+  /// **'This service did not list its models. Add one by name below.'**
+  String get aiProviderNoModelList;
+
+  /// No description provided for @aiProviderAddModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a model by name'**
+  String get aiProviderAddModel;
+
+  /// No description provided for @aiProviderAddModelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Model name'**
+  String get aiProviderAddModelHint;
+
+  /// No description provided for @aiProviderDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get aiProviderDefault;
+
+  /// No description provided for @aiProviderLocalBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'On this computer'**
+  String get aiProviderLocalBadge;
+
+  /// No description provided for @aiProviderSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get aiProviderSave;
+
+  /// No description provided for @aiProviderRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove provider'**
+  String get aiProviderRemove;
+
+  /// No description provided for @aiProviderRemoveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}? Its saved key is deleted.'**
+  String aiProviderRemoveConfirm(String name);
+
+  /// No description provided for @aiProviderNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the provider a name.'**
+  String get aiProviderNameRequired;
+
+  /// No description provided for @aiAllowWritesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow changes'**
+  String get aiAllowWritesTitle;
+
+  /// No description provided for @aiAllowWritesDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Let the assistant change limits and settings. Each change still needs your approval.'**
+  String get aiAllowWritesDesc;
+
+  /// No description provided for @aiSaveHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save chats on this device'**
+  String get aiSaveHistoryTitle;
+
+  /// No description provided for @aiSaveHistoryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep conversations so you can open them again. Turn off to keep nothing.'**
+  String get aiSaveHistoryDesc;
+
+  /// No description provided for @aiMaxStepsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps per answer'**
+  String get aiMaxStepsTitle;
+
+  /// No description provided for @aiMaxStepsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'How many tool calls the assistant may make for one question.'**
+  String get aiMaxStepsDesc;
+
+  /// No description provided for @aiInstructionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your instructions'**
+  String get aiInstructionsTitle;
+
+  /// No description provided for @aiInstructionsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to every chat, for example how you like answers written.'**
+  String get aiInstructionsDesc;
+
+  /// No description provided for @aiInstructionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: keep answers short and use minutes, not seconds.'**
+  String get aiInstructionsHint;
+
+  /// No description provided for @aiCompactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact tool list'**
+  String get aiCompactTitle;
+
+  /// No description provided for @aiCompactDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Sends a short list of tools and lets the assistant look up the rest. Uses far fewer tokens.'**
+  String get aiCompactDesc;
+
+  /// No description provided for @aiClearChats.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all chats'**
+  String get aiClearChats;
+
+  /// No description provided for @aiClearChatsConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete every saved chat? This cannot be undone.'**
+  String get aiClearChatsConfirm;
+
+  /// No description provided for @aiClearChatsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All chats were deleted.'**
+  String get aiClearChatsDone;
+
+  /// No description provided for @aiAccessIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'What the assistant can read. This is separate from what other apps can read through the MCP server.'**
+  String get aiAccessIntro;
+
+  /// No description provided for @aiConsentedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Providers you allowed to receive data'**
+  String get aiConsentedTitle;
+
+  /// No description provided for @aiConsentedNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None yet.'**
+  String get aiConsentedNone;
+
+  /// No description provided for @aiConsentRevoke.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask again'**
+  String get aiConsentRevoke;
+
+  /// No description provided for @aiToolsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch individual tools off, or make changes always ask. Careful tools start off.'**
+  String get aiToolsIntro;
+
+  /// No description provided for @aiToolsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No tools are available here.'**
+  String get aiToolsNone;
+
+  /// No description provided for @aiMcpNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Let apps like Claude, ChatGPT or Cursor read your screen time and, only if you approve, change limits. Turn sharing on, pick your app, and copy the setup. This is separate from the assistant built into Scolect.'**
+  String get aiMcpNote;
+
+  /// No description provided for @aiWebReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'In the browser extension the assistant can read website time but cannot change anything.'**
+  String get aiWebReadOnly;
+
+  /// No description provided for @aiCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI assistant'**
+  String get aiCardTitle;
+
+  /// No description provided for @aiCardDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with a model about your screen time using your own API key, and let other apps connect through MCP.'**
+  String get aiCardDescription;
+
+  /// No description provided for @aiCardOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open AI settings'**
+  String get aiCardOpen;
+
+  /// No description provided for @aiCardStatusProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 provider set up} other{{count} providers set up}}'**
+  String aiCardStatusProvider(int count);
+
+  /// No description provided for @aiCardStatusNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No provider set up yet'**
+  String get aiCardStatusNone;
+
+  /// No description provided for @aiEffortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reasoning'**
+  String get aiEffortLabel;
+
+  /// No description provided for @aiEffortAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get aiEffortAuto;
+
+  /// No description provided for @aiEffortOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get aiEffortOff;
+
+  /// No description provided for @aiEffortLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get aiEffortLow;
+
+  /// No description provided for @aiEffortMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get aiEffortMedium;
+
+  /// No description provided for @aiEffortHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get aiEffortHigh;
+
+  /// No description provided for @aiEffortHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How much the model thinks before answering. Higher is slower and uses more tokens. Not every model supports it.'**
+  String get aiEffortHint;
+
+  /// No description provided for @aiProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About you'**
+  String get aiProfileTitle;
+
+  /// No description provided for @aiProfileDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with the assistant in every chat so it can address you and answer your way.'**
+  String get aiProfileDesc;
+
+  /// No description provided for @aiProfileNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What should it call you?'**
+  String get aiProfileNameHint;
+
+  /// No description provided for @aiProfileAboutHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything it should know: your goals, schedule, what you want to cut down on.'**
+  String get aiProfileAboutHint;
+
+  /// No description provided for @aiMemoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory'**
+  String get aiMemoryTitle;
+
+  /// No description provided for @aiMemoryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Short notes the assistant keeps in mind in every chat. They stay on this device and go to your provider with each message.'**
+  String get aiMemoryDesc;
+
+  /// No description provided for @aiMemoryEnableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use memory'**
+  String get aiMemoryEnableTitle;
+
+  /// No description provided for @aiMemoryAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note'**
+  String get aiMemoryAdd;
+
+  /// No description provided for @aiMemoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: I study 9 to 12, don\'t suggest limits during that time.'**
+  String get aiMemoryHint;
+
+  /// No description provided for @aiMemoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No notes yet.'**
+  String get aiMemoryEmpty;
+
+  /// No description provided for @aiMemoryRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get aiMemoryRemove;
+
+  /// No description provided for @aiMemoryFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory is full. Remove a note to add another.'**
+  String get aiMemoryFull;
+
+  /// No description provided for @aiAutoCompactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Summarise long chats'**
+  String get aiAutoCompactTitle;
+
+  /// No description provided for @aiAutoCompactDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'When a chat gets long, older messages are replaced by a short summary so the conversation keeps going. The full chat stays on screen.'**
+  String get aiAutoCompactDesc;
+
+  /// No description provided for @aiCompacting.
+  ///
+  /// In en, this message translates to:
+  /// **'Summarising the earlier conversation…'**
+  String get aiCompacting;
+
+  /// No description provided for @aiRemember.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember this'**
+  String get aiRemember;
+
+  /// No description provided for @aiRemembered.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to memory'**
+  String get aiRemembered;
+
+  /// No description provided for @aiConnectLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Claude, ChatGPT or another app'**
+  String get aiConnectLink;
+
+  /// No description provided for @aiConnectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your own AI app with Scolect'**
+  String get aiConnectTitle;
+
+  /// No description provided for @aiConnectIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Already use an AI app like Claude, ChatGPT or Cursor? You can let it see your screen time, so you can ask it questions there instead of here. It takes about a minute.'**
+  String get aiConnectIntro;
+
+  /// No description provided for @aiConnectStep1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on sharing'**
+  String get aiConnectStep1Title;
+
+  /// No description provided for @aiConnectStep1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'This lets apps on this computer ask Scolect for your usage. Nothing leaves your computer unless that app sends it.'**
+  String get aiConnectStep1Body;
+
+  /// No description provided for @aiConnectStep2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your app and copy the setup'**
+  String get aiConnectStep2Title;
+
+  /// No description provided for @aiConnectStep2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your app from the list. Scolect shows exactly what to copy and where to paste it.'**
+  String get aiConnectStep2Body;
+
+  /// No description provided for @aiConnectStep3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste it and restart your app'**
+  String get aiConnectStep3Title;
+
+  /// No description provided for @aiConnectStep3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Then ask it something like \"How much time did I spend on YouTube this week?\"'**
+  String get aiConnectStep3Body;
+
+  /// No description provided for @aiConnectStep4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'You stay in control'**
+  String get aiConnectStep4Title;
+
+  /// No description provided for @aiConnectStep4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps can only read what you allow, and Scolect asks you before anything is changed.'**
+  String get aiConnectStep4Body;
+
+  /// No description provided for @aiConnectOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing is on'**
+  String get aiConnectOn;
+
+  /// No description provided for @aiConnectOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing is off'**
+  String get aiConnectOff;
+
+  /// No description provided for @aiConnectOpenSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick my app and copy the setup'**
+  String get aiConnectOpenSetup;
+
+  /// No description provided for @aiConnectClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get aiConnectClose;
+
+  /// No description provided for @aiSetupConnectChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect a model'**
+  String get aiSetupConnectChip;
+
+  /// No description provided for @aiToolHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Looked up the help guide'**
+  String get aiToolHelp;
+
+  /// No description provided for @aiToolRemember.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved a note to memory'**
+  String get aiToolRemember;
+
+  /// No description provided for @aiToolForget.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed a note from memory'**
+  String get aiToolForget;
+
+  /// No description provided for @aiCodeCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get aiCodeCopy;
+
+  /// No description provided for @aiPrivateChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Private chat (not saved)'**
+  String get aiPrivateChat;
+
+  /// No description provided for @aiPrivateBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Private chat: this conversation won\'t be saved.'**
+  String get aiPrivateBanner;
+
+  /// No description provided for @aiMoreMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get aiMoreMenu;
+
+  /// No description provided for @aiCopyChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy chat as Markdown'**
+  String get aiCopyChat;
+
+  /// No description provided for @aiChatCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat copied'**
+  String get aiChatCopied;
+
+  /// No description provided for @aiWhatIsSent.
+  ///
+  /// In en, this message translates to:
+  /// **'What gets sent'**
+  String get aiWhatIsSent;
+
+  /// No description provided for @aiSentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What the model receives'**
+  String get aiSentTitle;
+
+  /// No description provided for @aiSentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'With every message, the provider you chose receives the instructions below, your conversation so far and the results of the tools it used. Nothing else leaves your computer.'**
+  String get aiSentBody;
+
+  /// No description provided for @aiSentNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a message first to see what is sent.'**
+  String get aiSentNothing;
+
+  /// No description provided for @aiSentTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools offered ({count})'**
+  String aiSentTools(int count);
+
+  /// No description provided for @aiSentSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Instructions'**
+  String get aiSentSystem;
+
+  /// No description provided for @aiTokensUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} tokens used in this chat'**
+  String aiTokensUsed(String amount);
+
+  /// No description provided for @aiAutoDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete old chats'**
+  String get aiAutoDeleteTitle;
+
+  /// No description provided for @aiAutoDeleteDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved chats older than this are removed automatically. Pinned chats stay.'**
+  String get aiAutoDeleteDesc;
+
+  /// No description provided for @aiAutoDeleteNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get aiAutoDeleteNever;
+
+  /// No description provided for @aiAutoDeleteDays.
+  ///
+  /// In en, this message translates to:
+  /// **'After {count} days'**
+  String aiAutoDeleteDays(int count);
+
+  /// No description provided for @aiWizardStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up with a guide'**
+  String get aiWizardStart;
+
+  /// No description provided for @aiWizardStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String aiWizardStep(int step, int total);
+
+  /// No description provided for @aiWizardPickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which model do you want to use?'**
+  String get aiWizardPickTitle;
+
+  /// No description provided for @aiWizardPickBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant needs a model to think with. Pick one below; you can change it any time.'**
+  String get aiWizardPickBody;
+
+  /// No description provided for @aiWizardLocalName.
+  ///
+  /// In en, this message translates to:
+  /// **'On this computer'**
+  String get aiWizardLocalName;
+
+  /// No description provided for @aiWizardLocalDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs on your computer with Ollama. Private, no account, no key.'**
+  String get aiWizardLocalDesc;
+
+  /// No description provided for @aiWizardCloudDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'From the company\'s cloud. Needs an account and a key; they may charge for use.'**
+  String get aiWizardCloudDesc;
+
+  /// No description provided for @aiWizardOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else…'**
+  String get aiWizardOther;
+
+  /// No description provided for @aiWizardKeyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your {name} key'**
+  String aiWizardKeyTitle(String name);
+
+  /// No description provided for @aiWizardKeyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A key is like a password that lets Scolect talk to {name} for you. Create one on their website, then paste it here.'**
+  String aiWizardKeyBody(String name);
+
+  /// No description provided for @aiWizardGetKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {name}\'s key page'**
+  String aiWizardGetKey(String name);
+
+  /// No description provided for @aiWizardKeyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste your key here'**
+  String get aiWizardKeyHint;
+
+  /// No description provided for @aiWizardKeyStays.
+  ///
+  /// In en, this message translates to:
+  /// **'Your key is stored securely on this computer and is only sent to this company.'**
+  String get aiWizardKeyStays;
+
+  /// No description provided for @aiWizardLocalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Install and start Ollama first, then press Next. Scolect will look for it on this computer.'**
+  String get aiWizardLocalBody;
+
+  /// No description provided for @aiWizardNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get aiWizardNext;
+
+  /// No description provided for @aiWizardBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get aiWizardBack;
+
+  /// No description provided for @aiWizardModelsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your models'**
+  String get aiWizardModelsTitle;
+
+  /// No description provided for @aiWizardModelsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick one or more. You can switch between them in the chat.'**
+  String get aiWizardModelsBody;
+
+  /// No description provided for @aiWizardPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'When you ask a question, the data it needs (such as app names and times) is sent to {name}. You can limit what it can read in the assistant\'s settings.'**
+  String aiWizardPrivacy(String name);
+
+  /// No description provided for @aiWizardFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Start chatting'**
+  String get aiWizardFinish;
+
+  /// No description provided for @aiWizardNoModels.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected, but no models were listed. Close this and add one by hand in settings.'**
+  String get aiWizardNoModels;
+
+  /// No description provided for @aiWizardKeyMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste your key first.'**
+  String get aiWizardKeyMissing;
+
+  /// No description provided for @aiHistoryPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin'**
+  String get aiHistoryPin;
+
+  /// No description provided for @aiHistoryUnpin.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpin'**
+  String get aiHistoryUnpin;
+
+  /// No description provided for @countBackgroundAudioTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Count sites playing sound in other tabs'**
+  String get countBackgroundAudioTitle;
+
+  /// No description provided for @countBackgroundAudioDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Also count time for a site that is playing audio or video in a tab you are not looking at, such as music or a video you listen to while working. Off by default.'**
+  String get countBackgroundAudioDescription;
 }
 
 class _AppLocalizationsDelegate

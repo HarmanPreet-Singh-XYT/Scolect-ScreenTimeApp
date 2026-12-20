@@ -6125,4 +6125,805 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mcpConnectPlaceholder => 'عنصر نائب (بدون رمز)';
+
+  @override
+  String get aiButtonLabel => 'المساعد';
+
+  @override
+  String get aiButtonTooltip => 'فتح مساعد الذكاء الاصطناعي';
+
+  @override
+  String get aiPageTitle => 'المساعد';
+
+  @override
+  String get aiNewChat => 'محادثة جديدة';
+
+  @override
+  String get aiHistory => 'المحادثات';
+
+  @override
+  String get aiSettingsButton => 'إعدادات الذكاء الاصطناعي';
+
+  @override
+  String get aiChangeModel => 'تغيير النموذج';
+
+  @override
+  String get aiGreeting => 'ماذا تريد أن تستعرض؟';
+
+  @override
+  String get aiGreetingSub =>
+      'اسأل عن وقت الشاشة لديك. يقرأ المساعد استخدامك، ولا يغيّر الحدود والإعدادات إلا بموافقتك.';
+
+  @override
+  String get aiStarterWeekTitle => 'كيف كان أسبوعي؟';
+
+  @override
+  String get aiStarterWeekArea => 'نظرة عامة';
+
+  @override
+  String get aiStarterWeekPrompt =>
+      'أعطني مراجعة موجزة لوقت الشاشة لديّ هذا الأسبوع: الإجمالي وأكثر التطبيقات والمواقع استخدامًا ومقارنته بالأسبوع الماضي.';
+
+  @override
+  String get aiStarterDistractTitle => 'ما أكثر ما يشتتني؟';
+
+  @override
+  String get aiStarterDistractArea => 'التطبيقات والمواقع';
+
+  @override
+  String get aiStarterDistractPrompt =>
+      'ما التطبيقات والمواقع التي تستهلك معظم وقتي دون فائدة؟ اعرض الأرقام ونبّه إلى الأنماط، مثل وقت اليوم.';
+
+  @override
+  String get aiStarterLimitsTitle => 'اقتراح حدود صحية';
+
+  @override
+  String get aiStarterLimitsArea => 'الحدود';
+
+  @override
+  String get aiStarterLimitsPrompt =>
+      'انظر إلى استخدامي الأخير واقترح حدودًا يومية معقولة للتطبيقات والمواقع التي أقضي فيها أطول وقت. اشرح كل حد واسألني قبل ضبط أي شيء.';
+
+  @override
+  String get aiStarterFocusTitle => 'تخطيط وقت التركيز';
+
+  @override
+  String get aiStarterFocusArea => 'التركيز';
+
+  @override
+  String get aiStarterFocusPrompt =>
+      'بناءً على الأوقات التي أكون فيها الأكثر نشاطًا وما يشتتني، اقترح جدول تركيز لغد.';
+
+  @override
+  String get aiComposerHint => 'اسأل عن وقت الشاشة لديك…';
+
+  @override
+  String get aiSend => 'إرسال';
+
+  @override
+  String get aiStop => 'إيقاف';
+
+  @override
+  String aiPrivacyRemote(String provider) {
+    return 'تأتي الإجابات من $provider. تُرسل إليه بيانات وقت الشاشة التي يقرؤها المساعد.';
+  }
+
+  @override
+  String get aiPrivacyLocal =>
+      'يعمل على هذا الكمبيوتر. لا يُرسل شيء عبر الإنترنت.';
+
+  @override
+  String get aiSetupTitle => 'اربط نموذجًا';
+
+  @override
+  String get aiSetupBody =>
+      'أضف مفتاح API الخاص بك، أو استخدم نموذجًا يعمل على هذا الكمبيوتر. لا يُرسل شيء إلى أي مكان حتى تفعل ذلك.';
+
+  @override
+  String get aiSetupAdd => 'إضافة مزوّد';
+
+  @override
+  String get aiSetupLocal => 'استخدام نموذج محلي';
+
+  @override
+  String get aiSetupLocalMissing =>
+      'لم يُعثر على خادم نماذج محلي على localhost:11434. شغّل Ollama أو أضف مزوّدًا يدويًا.';
+
+  @override
+  String aiSetupLocalFound(int count) {
+    return 'تم العثور على Ollama وفيه $count نموذجًا.';
+  }
+
+  @override
+  String get aiNoModelTitle => 'اختر نموذجًا';
+
+  @override
+  String get aiNoModelBody =>
+      'لم يُحدَّد نموذج لهذا المزوّد بعد. افتح إعدادات الذكاء الاصطناعي واجلب نموذجًا أو أضفه.';
+
+  @override
+  String aiConsentTitle(String provider) {
+    return 'إرسال بياناتك إلى $provider؟';
+  }
+
+  @override
+  String aiConsentBody(String provider) {
+    return 'للإجابة، يرسل المساعد ما يقرؤه (مثل أسماء التطبيقات والمواقع والوقت المستغرق) إلى $provider. لا تُضمَّن العناصر الخاصة والمخفية أبدًا. أنت من يقرر ما يمكنه قراءته في إعدادات الذكاء الاصطناعي.';
+  }
+
+  @override
+  String get aiConsentAllow => 'سماح';
+
+  @override
+  String get aiConsentReview => 'مراجعة ما يمكنه قراءته';
+
+  @override
+  String aiSteps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count خطوة',
+      many: '$count خطوة',
+      few: '$count خطوات',
+      two: 'خطوتان',
+      one: 'خطوة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aiStepDenied => 'مرفوض';
+
+  @override
+  String get aiStepFailed => 'فشل';
+
+  @override
+  String aiStepRunning(String tool) {
+    return 'جارٍ تشغيل $tool…';
+  }
+
+  @override
+  String get aiThinking => 'يفكّر…';
+
+  @override
+  String get aiCopy => 'نسخ';
+
+  @override
+  String get aiCopied => 'تم النسخ';
+
+  @override
+  String get aiRegenerate => 'حاول مرة أخرى';
+
+  @override
+  String get aiEditMessage => 'تعديل';
+
+  @override
+  String get aiEditSend => 'إرسال مرة أخرى';
+
+  @override
+  String get aiCancel => 'إلغاء';
+
+  @override
+  String get aiCutOff => 'انقطعت هذه الإجابة.';
+
+  @override
+  String get aiStoppedNote => 'تم الإيقاف.';
+
+  @override
+  String get aiChangesNotUndone =>
+      'التغييرات التي أجراها المساعد بالفعل لا يتم التراجع عنها. يمكنك التراجع عنها من إعدادات الذكاء الاصطناعي.';
+
+  @override
+  String get aiRetry => 'إعادة المحاولة';
+
+  @override
+  String aiRetrying(int seconds) {
+    return 'إعادة المحاولة بعد $seconds ث…';
+  }
+
+  @override
+  String get aiToolsUnsupported =>
+      'هذا النموذج لا يستطيع استخدام الأدوات، لذا يمكنه الدردشة لكن لا يمكنه قراءة بياناتك. اختر نموذجًا آخر لذلك.';
+
+  @override
+  String get aiErrAuth =>
+      'تم رفض المفتاح. تحقق من مفتاح API في إعدادات الذكاء الاصطناعي.';
+
+  @override
+  String get aiErrRate => 'طلبات كثيرة جدًا أو لا يوجد رصيد. حاول لاحقًا.';
+
+  @override
+  String get aiErrNotFound =>
+      'لم يُعثر على العنوان أو النموذج. تحقق منهما في إعدادات الذكاء الاصطناعي.';
+
+  @override
+  String get aiErrContext =>
+      'هذه المحادثة أطول من أن يتحملها النموذج. ابدأ محادثة جديدة.';
+
+  @override
+  String aiErrBad(String detail) {
+    return 'رفض المزوّد الطلب: $detail';
+  }
+
+  @override
+  String get aiErrServer => 'واجه المزوّد مشكلة. حاول مرة أخرى بعد قليل.';
+
+  @override
+  String get aiErrNetwork =>
+      'تعذّر الوصول إلى المزوّد. تحقق من اتصالك والعنوان.';
+
+  @override
+  String get aiErrMalformed => 'أرسل المزوّد إجابة لا يمكن قراءتها.';
+
+  @override
+  String get aiErrFiltered => 'رفض النموذج الإجابة عن هذا.';
+
+  @override
+  String get aiApprovalTitle => 'يريد المساعد إجراء تغيير';
+
+  @override
+  String get aiHistoryEmpty => 'لا توجد محادثات محفوظة بعد.';
+
+  @override
+  String get aiHistoryOff =>
+      'لا يتم حفظ المحادثات. يمكنك تفعيل ذلك في إعدادات الذكاء الاصطناعي.';
+
+  @override
+  String get aiHistorySearch => 'بحث في المحادثات';
+
+  @override
+  String get aiHistoryRename => 'إعادة تسمية';
+
+  @override
+  String get aiHistoryDelete => 'حذف';
+
+  @override
+  String get aiDeleteChatTitle => 'حذف هذه المحادثة؟';
+
+  @override
+  String get aiDeleteChatBody => 'ستُزال من هذا الجهاز ولا يمكن استرجاعها.';
+
+  @override
+  String get aiUntitledChat => 'محادثة جديدة';
+
+  @override
+  String get aiSettingsTitle => 'إعدادات الذكاء الاصطناعي';
+
+  @override
+  String get aiSettingsBack => 'العودة إلى المحادثة';
+
+  @override
+  String get aiTabProviders => 'المزوّدون';
+
+  @override
+  String get aiTabAssistant => 'المساعد';
+
+  @override
+  String get aiTabAccess => 'الوصول إلى البيانات';
+
+  @override
+  String get aiTabTools => 'الأدوات';
+
+  @override
+  String get aiTabMcp => 'خادم MCP';
+
+  @override
+  String get aiProvidersIntro =>
+      'استخدم حسابك الخاص مع أي مزوّد. تبقى المفاتيح على هذا الجهاز.';
+
+  @override
+  String get aiProvidersEmpty => 'لا يوجد مزوّدون بعد.';
+
+  @override
+  String get aiAddProvider => 'إضافة مزوّد';
+
+  @override
+  String get aiEditProvider => 'تعديل';
+
+  @override
+  String get aiProviderPreset => 'المزوّد';
+
+  @override
+  String get aiProviderName => 'الاسم';
+
+  @override
+  String get aiProviderType => 'نوع واجهة API';
+
+  @override
+  String get aiTypeOpenai => 'متوافق مع OpenAI';
+
+  @override
+  String get aiTypeAnthropic => 'Anthropic';
+
+  @override
+  String get aiTypeGoogle => 'Google Gemini';
+
+  @override
+  String get aiProviderUrl => 'العنوان';
+
+  @override
+  String get aiProviderUrlInvalid =>
+      'أدخل عنوانًا كاملًا، مثل https://api.example.com/v1';
+
+  @override
+  String aiProviderFinalUrl(String url) {
+    return 'تُرسل الطلبات إلى: $url';
+  }
+
+  @override
+  String get aiProviderPlainHttp =>
+      'هذا العنوان غير مشفّر. استخدمه فقط لبرنامج على هذا الكمبيوتر أو شبكة تثق بها.';
+
+  @override
+  String get aiProviderKey => 'مفتاح API';
+
+  @override
+  String get aiProviderKeySaved =>
+      'يوجد مفتاح محفوظ. اكتب مفتاحًا جديدًا لاستبداله.';
+
+  @override
+  String get aiProviderKeyNone => 'لا يحتاج هذا المزوّد إلى مفتاح.';
+
+  @override
+  String get aiProviderGetKey => 'الحصول على مفتاح';
+
+  @override
+  String get aiProviderKeyChangedNote =>
+      'يؤدي تغيير العنوان إلى حذف المفتاح المحفوظ، حتى لا يُرسل أبدًا إلى مضيف آخر.';
+
+  @override
+  String get aiProviderKeyFailed =>
+      'تعذّر على هذا الكمبيوتر تخزين المفتاح بأمان، لذا لم يُحفظ شيء.';
+
+  @override
+  String get aiProviderTest => 'اختبار الاتصال';
+
+  @override
+  String get aiProviderTestOk => 'تم الاتصال.';
+
+  @override
+  String get aiProviderFetchModels => 'جلب النماذج';
+
+  @override
+  String aiProviderFetched(int count) {
+    return 'تم العثور على $count نموذجًا.';
+  }
+
+  @override
+  String get aiProviderModels => 'النماذج في المحادثة';
+
+  @override
+  String get aiProviderModelsHint =>
+      'حدّد النماذج التي تريد الاختيار بينها في المحادثة.';
+
+  @override
+  String get aiProviderNoModelList =>
+      'لم تعرض هذه الخدمة قائمة نماذجها. أضف نموذجًا بالاسم أدناه.';
+
+  @override
+  String get aiProviderAddModel => 'إضافة نموذج بالاسم';
+
+  @override
+  String get aiProviderAddModelHint => 'اسم النموذج';
+
+  @override
+  String get aiProviderDefault => 'افتراضي';
+
+  @override
+  String get aiProviderLocalBadge => 'على هذا الكمبيوتر';
+
+  @override
+  String get aiProviderSave => 'حفظ';
+
+  @override
+  String get aiProviderRemove => 'إزالة المزوّد';
+
+  @override
+  String aiProviderRemoveConfirm(String name) {
+    return 'إزالة $name؟ سيُحذف مفتاحه المحفوظ.';
+  }
+
+  @override
+  String get aiProviderNameRequired => 'أعطِ المزوّد اسمًا.';
+
+  @override
+  String get aiAllowWritesTitle => 'السماح بالتغييرات';
+
+  @override
+  String get aiAllowWritesDesc =>
+      'دع المساعد يغيّر الحدود والإعدادات. لا تزال كل تغيير يحتاج إلى موافقتك.';
+
+  @override
+  String get aiSaveHistoryTitle => 'حفظ المحادثات على هذا الجهاز';
+
+  @override
+  String get aiSaveHistoryDesc =>
+      'احتفظ بالمحادثات لتتمكن من فتحها مرة أخرى. أوقفه كي لا يُحفظ شيء.';
+
+  @override
+  String get aiMaxStepsTitle => 'الخطوات لكل إجابة';
+
+  @override
+  String get aiMaxStepsDesc =>
+      'عدد استدعاءات الأدوات التي يمكن للمساعد إجراؤها لسؤال واحد.';
+
+  @override
+  String get aiInstructionsTitle => 'تعليماتك';
+
+  @override
+  String get aiInstructionsDesc =>
+      'تُضاف إلى كل محادثة، مثل الطريقة التي تحب أن تُكتب بها الإجابات.';
+
+  @override
+  String get aiInstructionsHint =>
+      'مثال: اجعل الإجابات قصيرة واستخدم الدقائق بدلًا من الثواني.';
+
+  @override
+  String get aiCompactTitle => 'قائمة أدوات مختصرة';
+
+  @override
+  String get aiCompactDesc =>
+      'ترسل قائمة قصيرة من الأدوات وتترك للمساعد البحث عن الباقي. تستهلك رموزًا أقل بكثير.';
+
+  @override
+  String get aiClearChats => 'حذف كل المحادثات';
+
+  @override
+  String get aiClearChatsConfirm =>
+      'حذف كل المحادثات المحفوظة؟ لا يمكن التراجع عن ذلك.';
+
+  @override
+  String get aiClearChatsDone => 'تم حذف كل المحادثات.';
+
+  @override
+  String get aiAccessIntro =>
+      'ما يمكن للمساعد قراءته. وهو منفصل عمّا يمكن للتطبيقات الأخرى قراءته عبر خادم MCP.';
+
+  @override
+  String get aiConsentedTitle => 'المزوّدون الذين سمحت لهم باستلام البيانات';
+
+  @override
+  String get aiConsentedNone => 'لا أحد حتى الآن.';
+
+  @override
+  String get aiConsentRevoke => 'اسأل مجددًا';
+
+  @override
+  String get aiToolsIntro =>
+      'أوقف أدوات معينة، أو اجعل التغييرات تطلب الموافقة دائمًا. تبدأ الأدوات الحساسة متوقفة.';
+
+  @override
+  String get aiToolsNone => 'لا توجد أدوات متاحة هنا.';
+
+  @override
+  String get aiMcpNote =>
+      'دع تطبيقات مثل Claude أو ChatGPT أو Cursor تقرأ وقت الشاشة لديك، ولا تغيّر الحدود إلا إذا وافقت. فعّل المشاركة واختر تطبيقك وانسخ الإعداد. هذا منفصل عن المساعد المدمج في Scolect.';
+
+  @override
+  String get aiWebReadOnly =>
+      'في إضافة المتصفح، يمكن للمساعد قراءة وقت المواقع لكنه لا يستطيع تغيير أي شيء.';
+
+  @override
+  String get aiCardTitle => 'مساعد الذكاء الاصطناعي';
+
+  @override
+  String get aiCardDescription =>
+      'تحدّث مع نموذج عن وقت الشاشة لديك باستخدام مفتاح API الخاص بك، ودع التطبيقات الأخرى تتصل عبر MCP.';
+
+  @override
+  String get aiCardOpen => 'فتح إعدادات الذكاء الاصطناعي';
+
+  @override
+  String aiCardStatusProvider(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم إعداد $count مزوّد',
+      many: 'تم إعداد $count مزوّدًا',
+      few: 'تم إعداد $count مزوّدين',
+      two: 'تم إعداد مزوّدين',
+      one: 'تم إعداد مزوّد واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aiCardStatusNone => 'لم يتم إعداد أي مزوّد بعد';
+
+  @override
+  String get aiEffortLabel => 'الاستدلال';
+
+  @override
+  String get aiEffortAuto => 'تلقائي';
+
+  @override
+  String get aiEffortOff => 'إيقاف';
+
+  @override
+  String get aiEffortLow => 'منخفض';
+
+  @override
+  String get aiEffortMedium => 'متوسط';
+
+  @override
+  String get aiEffortHigh => 'مرتفع';
+
+  @override
+  String get aiEffortHint =>
+      'مقدار تفكير النموذج قبل الإجابة. كلما ارتفع كان أبطأ واستهلك رموزًا أكثر. لا تدعمه كل النماذج.';
+
+  @override
+  String get aiProfileTitle => 'عنك';
+
+  @override
+  String get aiProfileDesc =>
+      'تتم مشاركتها مع المساعد في كل محادثة ليخاطبك ويجيب بالطريقة التي تناسبك.';
+
+  @override
+  String get aiProfileNameHint => 'بماذا يجب أن ينادِيك؟';
+
+  @override
+  String get aiProfileAboutHint =>
+      'ما ينبغي أن يعرفه: أهدافك وجدولك وما تريد تقليله.';
+
+  @override
+  String get aiMemoryTitle => 'الذاكرة';
+
+  @override
+  String get aiMemoryDesc =>
+      'ملاحظات قصيرة يحتفظ بها المساعد في كل محادثة. تبقى على هذا الجهاز وتُرسل إلى مزوّدك مع كل رسالة.';
+
+  @override
+  String get aiMemoryEnableTitle => 'استخدام الذاكرة';
+
+  @override
+  String get aiMemoryAdd => 'إضافة ملاحظة';
+
+  @override
+  String get aiMemoryHint =>
+      'مثال: أدرس من 9 إلى 12، لا تقترح حدودًا في هذا الوقت.';
+
+  @override
+  String get aiMemoryEmpty => 'لا توجد ملاحظات بعد.';
+
+  @override
+  String get aiMemoryRemove => 'إزالة';
+
+  @override
+  String get aiMemoryFull => 'الذاكرة ممتلئة. أزل ملاحظة لإضافة أخرى.';
+
+  @override
+  String get aiAutoCompactTitle => 'تلخيص المحادثات الطويلة';
+
+  @override
+  String get aiAutoCompactDesc =>
+      'عندما تطول المحادثة تُستبدل الرسائل الأقدم بملخص قصير لتستمر المحادثة. تبقى المحادثة الكاملة على الشاشة.';
+
+  @override
+  String get aiCompacting => 'جارٍ تلخيص المحادثة السابقة…';
+
+  @override
+  String get aiRemember => 'تذكّر هذا';
+
+  @override
+  String get aiRemembered => 'تم الحفظ في الذاكرة';
+
+  @override
+  String get aiConnectLink => 'استخدام Claude أو ChatGPT أو تطبيق آخر';
+
+  @override
+  String get aiConnectTitle =>
+      'استخدم تطبيق الذكاء الاصطناعي الخاص بك مع Scolect';
+
+  @override
+  String get aiConnectIntro =>
+      'هل تستخدم بالفعل تطبيق ذكاء اصطناعي مثل Claude أو ChatGPT أو Cursor؟ يمكنك السماح له برؤية وقت الشاشة لديك لتسأله هناك بدلًا من هنا. يستغرق الأمر دقيقة تقريبًا.';
+
+  @override
+  String get aiConnectStep1Title => 'فعّل المشاركة';
+
+  @override
+  String get aiConnectStep1Body =>
+      'يتيح هذا للتطبيقات على هذا الكمبيوتر أن تطلب استخدامك من Scolect. لا يغادر شيء حاسوبك إلا إذا أرسله ذلك التطبيق.';
+
+  @override
+  String get aiConnectStep2Title => 'اختر تطبيقك وانسخ الإعداد';
+
+  @override
+  String get aiConnectStep2Body =>
+      'اختر تطبيقك من القائمة. يعرض Scolect بالضبط ما تنسخه وأين تلصقه.';
+
+  @override
+  String get aiConnectStep3Title => 'الصقه وأعد تشغيل تطبيقك';
+
+  @override
+  String get aiConnectStep3Body =>
+      'ثم اسأله شيئًا مثل «كم من الوقت قضيت على YouTube هذا الأسبوع؟»';
+
+  @override
+  String get aiConnectStep4Title => 'أنت المتحكم';
+
+  @override
+  String get aiConnectStep4Body =>
+      'لا تقرأ التطبيقات إلا ما تسمح به، ويسألك Scolect قبل تغيير أي شيء.';
+
+  @override
+  String get aiConnectOn => 'المشاركة مفعّلة';
+
+  @override
+  String get aiConnectOff => 'المشاركة متوقفة';
+
+  @override
+  String get aiConnectOpenSetup => 'اختيار تطبيقي ونسخ الإعداد';
+
+  @override
+  String get aiConnectClose => 'إغلاق';
+
+  @override
+  String get aiSetupConnectChip => 'ربط نموذج';
+
+  @override
+  String get aiToolHelp => 'اطّلع على دليل المساعدة';
+
+  @override
+  String get aiToolRemember => 'حفظ ملاحظة في الذاكرة';
+
+  @override
+  String get aiToolForget => 'أزال ملاحظة من الذاكرة';
+
+  @override
+  String get aiCodeCopy => 'نسخ الشيفرة';
+
+  @override
+  String get aiPrivateChat => 'محادثة خاصة (لا تُحفظ)';
+
+  @override
+  String get aiPrivateBanner => 'محادثة خاصة: لن يتم حفظ هذه المحادثة.';
+
+  @override
+  String get aiMoreMenu => 'المزيد';
+
+  @override
+  String get aiCopyChat => 'نسخ المحادثة بصيغة Markdown';
+
+  @override
+  String get aiChatCopied => 'تم نسخ المحادثة';
+
+  @override
+  String get aiWhatIsSent => 'ما يتم إرساله';
+
+  @override
+  String get aiSentTitle => 'ما يتلقاه النموذج';
+
+  @override
+  String get aiSentBody =>
+      'مع كل رسالة، يتلقى المزوّد الذي اخترته التعليمات أدناه والمحادثة حتى الآن ونتائج الأدوات التي استخدمها. لا يغادر جهازك أي شيء آخر.';
+
+  @override
+  String get aiSentNothing => 'أرسل رسالة أولاً لترى ما يتم إرساله.';
+
+  @override
+  String aiSentTools(int count) {
+    return 'الأدوات المتاحة ($count)';
+  }
+
+  @override
+  String get aiSentSystem => 'التعليمات';
+
+  @override
+  String aiTokensUsed(String amount) {
+    return 'تم استخدام $amount رمزاً في هذه المحادثة';
+  }
+
+  @override
+  String get aiAutoDeleteTitle => 'حذف المحادثات القديمة';
+
+  @override
+  String get aiAutoDeleteDesc =>
+      'تُحذف المحادثات المحفوظة الأقدم من هذه المدة تلقائياً. المحادثات المثبّتة تبقى.';
+
+  @override
+  String get aiAutoDeleteNever => 'أبداً';
+
+  @override
+  String aiAutoDeleteDays(int count) {
+    return 'بعد $count يوماً';
+  }
+
+  @override
+  String get aiWizardStart => 'الإعداد بمساعدة دليل';
+
+  @override
+  String aiWizardStep(int step, int total) {
+    return 'الخطوة $step من $total';
+  }
+
+  @override
+  String get aiWizardPickTitle => 'أي نموذج تريد استخدامه؟';
+
+  @override
+  String get aiWizardPickBody =>
+      'يحتاج المساعد إلى نموذج ليفكر به. اختر واحداً، ويمكنك تغييره في أي وقت.';
+
+  @override
+  String get aiWizardLocalName => 'على هذا الكمبيوتر';
+
+  @override
+  String get aiWizardLocalDesc =>
+      'يعمل على جهازك عبر Ollama. خاص، بلا حساب ولا مفتاح.';
+
+  @override
+  String get aiWizardCloudDesc =>
+      'من سحابة الشركة. يتطلب حساباً ومفتاحاً وقد يكون الاستخدام مدفوعاً.';
+
+  @override
+  String get aiWizardOther => 'شيء آخر…';
+
+  @override
+  String aiWizardKeyTitle(String name) {
+    return 'أضف مفتاح $name';
+  }
+
+  @override
+  String aiWizardKeyBody(String name) {
+    return 'المفتاح يشبه كلمة مرور تتيح لـ Scolect التحدث إلى $name نيابةً عنك. أنشئه على موقعهم ثم الصقه هنا.';
+  }
+
+  @override
+  String aiWizardGetKey(String name) {
+    return 'افتح صفحة مفاتيح $name';
+  }
+
+  @override
+  String get aiWizardKeyHint => 'الصق مفتاحك هنا';
+
+  @override
+  String get aiWizardKeyStays =>
+      'يُحفظ مفتاحك بأمان على هذا الكمبيوتر ولا يُرسل إلا إلى هذه الشركة.';
+
+  @override
+  String get aiWizardLocalBody =>
+      'ثبّت Ollama وشغّله أولاً ثم اضغط التالي. سيبحث Scolect عنه على هذا الكمبيوتر.';
+
+  @override
+  String get aiWizardNext => 'التالي';
+
+  @override
+  String get aiWizardBack => 'رجوع';
+
+  @override
+  String get aiWizardModelsTitle => 'اختر نماذجك';
+
+  @override
+  String get aiWizardModelsBody =>
+      'حدد نموذجاً أو أكثر. يمكنك التبديل بينها في المحادثة.';
+
+  @override
+  String aiWizardPrivacy(String name) {
+    return 'عند طرح سؤال، تُرسل البيانات اللازمة (مثل أسماء التطبيقات والأوقات) إلى $name. يمكنك تقييد ما يقرؤه من إعدادات المساعد.';
+  }
+
+  @override
+  String get aiWizardFinish => 'ابدأ المحادثة';
+
+  @override
+  String get aiWizardNoModels =>
+      'تم الاتصال ولكن لم تُعرض نماذج. أغلق هذه النافذة وأضف واحداً يدوياً من الإعدادات.';
+
+  @override
+  String get aiWizardKeyMissing => 'الصق مفتاحك أولاً.';
+
+  @override
+  String get aiHistoryPin => 'تثبيت';
+
+  @override
+  String get aiHistoryUnpin => 'إلغاء التثبيت';
+
+  @override
+  String get countBackgroundAudioTitle =>
+      'احتساب المواقع التي تشغّل صوتاً في علامات تبويب أخرى';
+
+  @override
+  String get countBackgroundAudioDescription =>
+      'احتسب أيضاً وقت الموقع الذي يشغّل صوتاً أو فيديو في علامة تبويب لا تنظر إليها، مثل الموسيقى أو فيديو تستمع إليه أثناء العمل. متوقف افتراضياً.';
 }

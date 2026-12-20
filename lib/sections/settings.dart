@@ -1,3 +1,5 @@
+import 'package:screentime/ai/ai_chat_controller.dart';
+import 'package:screentime/ai/ui/ai_settings_card.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:screentime/utils/platform_utils.dart';
 
@@ -24,7 +26,6 @@ import 'package:screentime/sections/widgets/Settings/category_limits_section.dar
 import 'package:screentime/sections/widgets/Settings/device_sync_section.dart';
 import 'package:screentime/sections/widgets/Settings/window_titles_section.dart';
 import 'package:screentime/sections/widgets/Settings/extension_access.dart';
-import 'package:screentime/sections/widgets/Settings/mcp_section.dart';
 import 'package:screentime/mcp/mcp_audit_log.dart';
 import 'package:screentime/mcp/mcp_approvals.dart';
 import 'package:screentime/mcp/mcp_server_stub.dart'
@@ -76,6 +77,7 @@ const _simpleSettingPaths = <String, String>{
   'pauseOnTabUnfocus': 'tracking.pauseOnTabUnfocus',
   'ignoreIdleOnMedia': 'tracking.ignoreIdleOnMedia',
   'ignoreWindowBlurOnMedia': 'tracking.ignoreWindowBlurOnMedia',
+  'countBackgroundAudio': 'tracking.countBackgroundAudio',
 };
 typedef _FieldSetter = void Function(SettingsProvider provider, dynamic value);
 
@@ -106,6 +108,7 @@ final Map<String, _FieldSetter> _fieldSetters = {
   'pauseOnTabUnfocus': (p, v) => p._pauseOnTabUnfocus = v,
   'ignoreIdleOnMedia': (p, v) => p._ignoreIdleOnMedia = v,
   'ignoreWindowBlurOnMedia': (p, v) => p._ignoreWindowBlurOnMedia = v,
+  'countBackgroundAudio': (p, v) => p._countBackgroundAudio = v,
 };
 
 class SettingsProvider extends ChangeNotifier {
@@ -132,6 +135,7 @@ class SettingsProvider extends ChangeNotifier {
   bool _pauseOnTabUnfocus = false;
   bool _ignoreIdleOnMedia = true;
   bool _ignoreWindowBlurOnMedia = true;
+  bool _countBackgroundAudio = false;
   bool _monitorAudio = true;
   bool _monitorControllers = true;
   bool _monitorHIDDevices = true;
@@ -163,6 +167,7 @@ class SettingsProvider extends ChangeNotifier {
   bool get pauseOnTabUnfocus => _pauseOnTabUnfocus;
   bool get ignoreIdleOnMedia => _ignoreIdleOnMedia;
   bool get ignoreWindowBlurOnMedia => _ignoreWindowBlurOnMedia;
+  bool get countBackgroundAudio => _countBackgroundAudio;
   bool get monitorAudio => _monitorAudio;
   bool get monitorControllers => _monitorControllers;
   bool get monitorHIDDevices => _monitorHIDDevices;
@@ -223,6 +228,8 @@ class SettingsProvider extends ChangeNotifier {
         _settingsManager.getSetting('tracking.ignoreIdleOnMedia') ?? true;
     _ignoreWindowBlurOnMedia =
         _settingsManager.getSetting('tracking.ignoreWindowBlurOnMedia') ?? true;
+    _countBackgroundAudio =
+        _settingsManager.getSetting('tracking.countBackgroundAudio') ?? false;
     _monitorAudio =
         _settingsManager.getSetting('tracking.monitorAudio') ?? true;
     _monitorControllers =
@@ -314,12 +321,14 @@ class SettingsProvider extends ChangeNotifier {
       case 'pauseOnTabUnfocus':
       case 'ignoreIdleOnMedia':
       case 'ignoreWindowBlurOnMedia':
+      case 'countBackgroundAudio':
         if (kIsWeb) {
           await ExtensionSettings().setFocusDetectionOptions(
             pauseOnWindowBlur: _pauseOnWindowBlur,
             pauseOnTabUnfocus: _pauseOnTabUnfocus,
             ignoreIdleOnMedia: _ignoreIdleOnMedia,
             ignoreWindowBlurOnMedia: _ignoreWindowBlurOnMedia,
+            countBackgroundAudio: _countBackgroundAudio,
           );
         }
       case 'monitorAudio':
@@ -354,6 +363,10 @@ class SettingsProvider extends ChangeNotifier {
   int getReminderFrequency() => _reminderFrequency;
 
   Future<void> clearData() async {
+    // Saved assistant chats hold app and site names too.
+    try {
+      await AiChatController.instance.clearAllChats();
+    } catch (_) {}
     if (kIsWeb) {
       await ExtensionSettings().clearAllData();
     } else {
@@ -588,10 +601,8 @@ class _SettingsContentState extends State<SettingsContent> {
                 ],
                 _kSectionSpacing,
                 const PrivacySection(),
-                if (mcpServerBuild && !kIsWeb) ...[
-                  _kSectionSpacing,
-                  const McpSection(),
-                ],
+                _kSectionSpacing,
+                const AiSettingsCard(),
               ],
             ),
           ),
@@ -646,10 +657,8 @@ class _SettingsContentState extends State<SettingsContent> {
           _kSectionSpacing,
           const ExtensionAccessSection(),
           _kSectionSpacing,
-          if (mcpServerBuild) ...[
-            const McpSection(),
-            _kSectionSpacing,
-          ],
+          const AiSettingsCard(),
+          _kSectionSpacing,
         ],
         notificationSection,
         if (!kIsWeb) ...[

@@ -250,6 +250,16 @@ class WebTrackingSection extends StatelessWidget {
               onChanged: (v) => settings.updateSetting('ignoreIdleOnMedia', v),
             ),
           ),
+          if (kIsWeb)
+            SettingRow(
+              title: l10n.countBackgroundAudioTitle,
+              description: l10n.countBackgroundAudioDescription,
+              isSubSetting: true,
+              control: ToggleSwitch(
+                checked: settings.countBackgroundAudio,
+                onChanged: (v) => settings.updateSetting('countBackgroundAudio', v),
+              ),
+            ),
           SettingRow(
             title: l10n.pauseOnWindowBlurTitle,
             description: l10n.pauseOnWindowBlurDescription,

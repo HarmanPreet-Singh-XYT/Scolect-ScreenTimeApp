@@ -1,5 +1,9 @@
 import 'dart:async';
 import 'dart:io';
+import 'package:screentime/ai/ui/ai_chat_page.dart';
+import 'package:screentime/ai/ui/ai_settings_page.dart';
+import 'package:screentime/ai/ui/ai_title_button.dart';
+import 'package:screentime/ai/ai_chat_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:screentime/utils/auto_updater_helper.dart';
 // import 'package:sentry_flutter/sentry_flutter.dart';
@@ -683,6 +687,16 @@ class _MyAppState extends State<MyApp>
     // An assistant asked to change something: bring the window forward so the
     // approval dialog is seen even when the app sits in the tray.
     if (mcpServerBuild) McpApprovals.instance.onRequest = _showApp;
+    AiNavigator.goTo = (i) => navigationState.changeIndex(i);
+    AiChatController.instance.onApprovalNeeded = () {
+      // A change the assistant wants to make: bring the chat forward.
+      if (navigationState.selectedIndex != kAiChatIndex &&
+          navigationState.selectedIndex != kAiSettingsIndex) {
+        AiNavigator.previousIndex = navigationState.selectedIndex;
+        navigationState.changeIndex(kAiChatIndex);
+      }
+      _showApp();
+    };
 
     if (autoUpdates) {
       UpdateService().addListener(_onUpdateStatusChanged);
@@ -1735,6 +1749,10 @@ class _ContentArea extends StatelessWidget {
         return Settings(key: const ValueKey('settings'), setLocale: setLocale);
       case 7:
         return const Help(key: ValueKey('help'));
+      case kAiChatIndex:
+        return const AiChatPage(key: ValueKey('ai-chat'));
+      case kAiSettingsIndex:
+        return const AiSettingsPage(key: ValueKey('ai-settings'));
       default:
         assert(false, 'Unhandled nav index: $index');
         return const Overview(key: ValueKey('overview'));
@@ -1765,6 +1783,8 @@ class EnhancedTitleBar extends StatelessWidget {
     final isMacOS = Platform.isMacOS;
     final isBrowserTab =
         context.select<NavigationState, bool>((s) => s.selectedIndex == 5);
+    final onAiPage = context.select<NavigationState, bool>(
+        (s) => s.selectedIndex == kAiChatIndex || s.selectedIndex == kAiSettingsIndex);
 
     return WindowTitleBarBox(
       child: Container(
@@ -1805,6 +1825,19 @@ class EnhancedTitleBar extends StatelessWidget {
               ),
             ),
             if (isBrowserTab) BrowserSourceFilterDropdown(isDark: isDark),
+            AiTitleButton(
+              isDark: isDark,
+              selected: onAiPage,
+              compact: MediaQuery.sizeOf(context).width < 900,
+              onPressed: () {
+                if (onAiPage) {
+                  navigationState.changeIndex(AiNavigator.previousIndex);
+                } else {
+                  AiNavigator.previousIndex = navigationState.selectedIndex;
+                  navigationState.changeIndex(kAiChatIndex);
+                }
+              },
+            ),
             PrivateModeToggleButton(isDark: isDark),
             if (isMacOS) const SizedBox(width: AppDesign.spacingSm),
             if (!isMacOS) EnhancedWindowButtons(isDark: isDark),

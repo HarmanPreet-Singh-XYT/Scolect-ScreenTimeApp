@@ -5990,4 +5990,767 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mcpConnectPlaceholder => 'プレースホルダー（トークンなし）';
+
+  @override
+  String get aiButtonLabel => 'アシスタント';
+
+  @override
+  String get aiButtonTooltip => 'AIアシスタントを開く';
+
+  @override
+  String get aiPageTitle => 'アシスタント';
+
+  @override
+  String get aiNewChat => '新しいチャット';
+
+  @override
+  String get aiHistory => 'チャット';
+
+  @override
+  String get aiSettingsButton => 'AI設定';
+
+  @override
+  String get aiChangeModel => 'モデルを変更';
+
+  @override
+  String get aiGreeting => '何を確認しますか？';
+
+  @override
+  String get aiGreetingSub =>
+      'スクリーンタイムについて質問できます。アシスタントは利用状況を読み取り、あなたの承認があるときだけ制限や設定を変更します。';
+
+  @override
+  String get aiStarterWeekTitle => '今週はどうだった？';
+
+  @override
+  String get aiStarterWeekArea => '概要';
+
+  @override
+  String get aiStarterWeekPrompt =>
+      '今週のスクリーンタイムを簡単にまとめてください。合計時間、よく使ったアプリとウェブサイト、先週との比較を教えてください。';
+
+  @override
+  String get aiStarterDistractTitle => '一番気が散るものは？';
+
+  @override
+  String get aiStarterDistractArea => 'アプリとウェブサイト';
+
+  @override
+  String get aiStarterDistractPrompt =>
+      '生産的でないのに時間を取られているアプリやウェブサイトはどれですか？数字を示し、時間帯などのパターンも指摘してください。';
+
+  @override
+  String get aiStarterLimitsTitle => '適切な制限を提案';
+
+  @override
+  String get aiStarterLimitsArea => '制限';
+
+  @override
+  String get aiStarterLimitsPrompt =>
+      '最近の利用状況を見て、最も時間を使っているアプリやウェブサイトに無理のない1日の制限を提案してください。それぞれ理由を説明し、設定する前に必ず私に確認してください。';
+
+  @override
+  String get aiStarterFocusTitle => '集中時間を計画';
+
+  @override
+  String get aiStarterFocusArea => '集中';
+
+  @override
+  String get aiStarterFocusPrompt =>
+      '私が普段最も活動的な時間帯と気が散る原因をもとに、明日の集中スケジュールを提案してください。';
+
+  @override
+  String get aiComposerHint => 'スクリーンタイムについて質問…';
+
+  @override
+  String get aiSend => '送信';
+
+  @override
+  String get aiStop => '停止';
+
+  @override
+  String aiPrivacyRemote(String provider) {
+    return '回答は $provider から届きます。アシスタントが読み取ったスクリーンタイムのデータは $provider に送信されます。';
+  }
+
+  @override
+  String get aiPrivacyLocal => 'このコンピュータ上で動作します。インターネットには何も送信されません。';
+
+  @override
+  String get aiSetupTitle => 'モデルを接続';
+
+  @override
+  String get aiSetupBody =>
+      'ご自身のAPIキーを追加するか、このコンピュータで動くモデルを使ってください。設定するまで何も送信されません。';
+
+  @override
+  String get aiSetupAdd => 'プロバイダを追加';
+
+  @override
+  String get aiSetupLocal => 'ローカルモデルを使う';
+
+  @override
+  String get aiSetupLocalMissing =>
+      'localhost:11434 にローカルモデルサーバーが見つかりません。Ollama を起動するか、プロバイダを手動で追加してください。';
+
+  @override
+  String aiSetupLocalFound(int count) {
+    return 'Ollama が見つかりました（モデル $count 個）。';
+  }
+
+  @override
+  String get aiNoModelTitle => 'モデルを選択';
+
+  @override
+  String get aiNoModelBody =>
+      'このプロバイダにはまだモデルが選択されていません。AI設定を開き、モデルを取得または追加してください。';
+
+  @override
+  String aiConsentTitle(String provider) {
+    return '$provider にデータを送信しますか？';
+  }
+
+  @override
+  String aiConsentBody(String provider) {
+    return '回答するために、アシスタントは読み取った内容（アプリやウェブサイトの名前、利用時間など）を $provider に送信します。非公開や非表示の項目は含まれません。読み取れる内容はAI設定で決められます。';
+  }
+
+  @override
+  String get aiConsentAllow => '許可';
+
+  @override
+  String get aiConsentReview => '読み取れる内容を確認';
+
+  @override
+  String aiSteps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ステップ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aiStepDenied => '拒否されました';
+
+  @override
+  String get aiStepFailed => '失敗';
+
+  @override
+  String aiStepRunning(String tool) {
+    return '$tool を実行中…';
+  }
+
+  @override
+  String get aiThinking => '考え中…';
+
+  @override
+  String get aiCopy => 'コピー';
+
+  @override
+  String get aiCopied => 'コピーしました';
+
+  @override
+  String get aiRegenerate => 'もう一度試す';
+
+  @override
+  String get aiEditMessage => '編集';
+
+  @override
+  String get aiEditSend => '再送信';
+
+  @override
+  String get aiCancel => 'キャンセル';
+
+  @override
+  String get aiCutOff => 'この回答は途中で中断されました。';
+
+  @override
+  String get aiStoppedNote => '停止しました。';
+
+  @override
+  String get aiChangesNotUndone => 'アシスタントがすでに行った変更は元に戻りません。AI設定から元に戻せます。';
+
+  @override
+  String get aiRetry => '再試行';
+
+  @override
+  String aiRetrying(int seconds) {
+    return '$seconds 秒後に再試行します…';
+  }
+
+  @override
+  String get aiToolsUnsupported =>
+      'このモデルはツールを使えないため、会話はできますがデータは読み取れません。読み取るには別のモデルを選んでください。';
+
+  @override
+  String get aiErrAuth => 'キーが拒否されました。AI設定でAPIキーを確認してください。';
+
+  @override
+  String get aiErrRate => 'リクエストが多すぎるか、残高がありません。後でもう一度お試しください。';
+
+  @override
+  String get aiErrNotFound => 'アドレスまたはモデルが見つかりません。AI設定で確認してください。';
+
+  @override
+  String get aiErrContext => 'この会話はモデルには長すぎます。新しいチャットを始めてください。';
+
+  @override
+  String aiErrBad(String detail) {
+    return 'プロバイダがリクエストを拒否しました：$detail';
+  }
+
+  @override
+  String get aiErrServer => 'プロバイダで問題が発生しました。しばらくしてからもう一度お試しください。';
+
+  @override
+  String get aiErrNetwork => 'プロバイダに接続できませんでした。接続とアドレスを確認してください。';
+
+  @override
+  String get aiErrMalformed => 'プロバイダから読み取れない応答が返されました。';
+
+  @override
+  String get aiErrFiltered => 'モデルがこの質問への回答を拒否しました。';
+
+  @override
+  String get aiApprovalTitle => 'アシスタントが変更を行おうとしています';
+
+  @override
+  String get aiHistoryEmpty => '保存されたチャットはまだありません。';
+
+  @override
+  String get aiHistoryOff => 'チャットは保存されていません。AI設定でオンにできます。';
+
+  @override
+  String get aiHistorySearch => 'チャットを検索';
+
+  @override
+  String get aiHistoryRename => '名前を変更';
+
+  @override
+  String get aiHistoryDelete => '削除';
+
+  @override
+  String get aiDeleteChatTitle => 'このチャットを削除しますか？';
+
+  @override
+  String get aiDeleteChatBody => 'このデバイスから削除され、復元できません。';
+
+  @override
+  String get aiUntitledChat => '新しいチャット';
+
+  @override
+  String get aiSettingsTitle => 'AI設定';
+
+  @override
+  String get aiSettingsBack => 'チャットに戻る';
+
+  @override
+  String get aiTabProviders => 'プロバイダ';
+
+  @override
+  String get aiTabAssistant => 'アシスタント';
+
+  @override
+  String get aiTabAccess => 'データアクセス';
+
+  @override
+  String get aiTabTools => 'ツール';
+
+  @override
+  String get aiTabMcp => 'MCPサーバー';
+
+  @override
+  String get aiProvidersIntro => 'お好みのプロバイダでご自身のアカウントを使えます。キーはこのデバイスに保存されます。';
+
+  @override
+  String get aiProvidersEmpty => 'プロバイダはまだありません。';
+
+  @override
+  String get aiAddProvider => 'プロバイダを追加';
+
+  @override
+  String get aiEditProvider => '編集';
+
+  @override
+  String get aiProviderPreset => 'プロバイダ';
+
+  @override
+  String get aiProviderName => '名前';
+
+  @override
+  String get aiProviderType => 'APIの種類';
+
+  @override
+  String get aiTypeOpenai => 'OpenAI互換';
+
+  @override
+  String get aiTypeAnthropic => 'Anthropic';
+
+  @override
+  String get aiTypeGoogle => 'Google Gemini';
+
+  @override
+  String get aiProviderUrl => 'アドレス';
+
+  @override
+  String get aiProviderUrlInvalid =>
+      'https://api.example.com/v1 のような完全なアドレスを入力してください';
+
+  @override
+  String aiProviderFinalUrl(String url) {
+    return 'リクエスト送信先：$url';
+  }
+
+  @override
+  String get aiProviderPlainHttp =>
+      'このアドレスは暗号化されていません。このコンピュータ上のプログラムか、信頼できるネットワークでのみ使ってください。';
+
+  @override
+  String get aiProviderKey => 'APIキー';
+
+  @override
+  String get aiProviderKeySaved => 'キーが保存されています。置き換えるには新しいキーを入力してください。';
+
+  @override
+  String get aiProviderKeyNone => 'このプロバイダにキーは不要です。';
+
+  @override
+  String get aiProviderGetKey => 'キーを取得';
+
+  @override
+  String get aiProviderKeyChangedNote =>
+      'アドレスを変更すると保存済みのキーが削除されるため、別のホストに送信されることはありません。';
+
+  @override
+  String get aiProviderKeyFailed => 'このコンピュータはキーを安全に保存できなかったため、何も保存されませんでした。';
+
+  @override
+  String get aiProviderTest => '接続をテスト';
+
+  @override
+  String get aiProviderTestOk => '接続できました。';
+
+  @override
+  String get aiProviderFetchModels => 'モデルを取得';
+
+  @override
+  String aiProviderFetched(int count) {
+    return '$count 個のモデルが見つかりました。';
+  }
+
+  @override
+  String get aiProviderModels => 'チャットで使うモデル';
+
+  @override
+  String get aiProviderModelsHint => 'チャットで選べるようにしたいモデルにチェックを入れてください。';
+
+  @override
+  String get aiProviderNoModelList =>
+      'このサービスはモデルの一覧を返しませんでした。下でモデル名を入力して追加してください。';
+
+  @override
+  String get aiProviderAddModel => 'モデル名で追加';
+
+  @override
+  String get aiProviderAddModelHint => 'モデル名';
+
+  @override
+  String get aiProviderDefault => '既定';
+
+  @override
+  String get aiProviderLocalBadge => 'このコンピュータ上';
+
+  @override
+  String get aiProviderSave => '保存';
+
+  @override
+  String get aiProviderRemove => 'プロバイダを削除';
+
+  @override
+  String aiProviderRemoveConfirm(String name) {
+    return '$name を削除しますか？保存されているキーも削除されます。';
+  }
+
+  @override
+  String get aiProviderNameRequired => 'プロバイダの名前を入力してください。';
+
+  @override
+  String get aiAllowWritesTitle => '変更を許可';
+
+  @override
+  String get aiAllowWritesDesc =>
+      'アシスタントが制限や設定を変更できるようにします。各変更には引き続きあなたの承認が必要です。';
+
+  @override
+  String get aiSaveHistoryTitle => 'このデバイスにチャットを保存';
+
+  @override
+  String get aiSaveHistoryDesc => '会話を保存して、後で開き直せるようにします。オフにすると何も保存されません。';
+
+  @override
+  String get aiMaxStepsTitle => '1回の回答あたりのステップ数';
+
+  @override
+  String get aiMaxStepsDesc => '1つの質問に対してアシスタントが呼び出せるツールの回数です。';
+
+  @override
+  String get aiInstructionsTitle => 'あなたの指示';
+
+  @override
+  String get aiInstructionsDesc => 'すべてのチャットに追加されます。たとえば回答の書き方の好みなどです。';
+
+  @override
+  String get aiInstructionsHint => '例：回答は短く、秒ではなく分で表示する。';
+
+  @override
+  String get aiCompactTitle => 'コンパクトなツール一覧';
+
+  @override
+  String get aiCompactDesc => '短いツール一覧だけを送り、残りはアシスタントが調べます。トークン使用量が大幅に減ります。';
+
+  @override
+  String get aiClearChats => 'すべてのチャットを削除';
+
+  @override
+  String get aiClearChatsConfirm => '保存されているすべてのチャットを削除しますか？元に戻せません。';
+
+  @override
+  String get aiClearChatsDone => 'すべてのチャットを削除しました。';
+
+  @override
+  String get aiAccessIntro => 'アシスタントが読み取れる内容です。MCPサーバー経由で他のアプリが読み取れる内容とは別です。';
+
+  @override
+  String get aiConsentedTitle => 'データの受信を許可したプロバイダ';
+
+  @override
+  String get aiConsentedNone => 'まだありません。';
+
+  @override
+  String get aiConsentRevoke => '再度確認する';
+
+  @override
+  String get aiToolsIntro =>
+      '個々のツールをオフにしたり、変更を常に確認するようにしたりできます。慎重に扱うべきツールは最初はオフです。';
+
+  @override
+  String get aiToolsNone => 'ここで使えるツールはありません。';
+
+  @override
+  String get aiMcpNote =>
+      'Claude、ChatGPT、Cursor などのアプリにスクリーンタイムを読み取らせ、あなたが承認したときだけ制限を変更させられます。共有をオンにし、アプリを選んで設定をコピーしてください。Scolect内蔵のアシスタントとは別です。';
+
+  @override
+  String get aiWebReadOnly =>
+      'ブラウザ拡張機能では、アシスタントはウェブサイトの利用時間を読み取れますが、何も変更できません。';
+
+  @override
+  String get aiCardTitle => 'AIアシスタント';
+
+  @override
+  String get aiCardDescription =>
+      'ご自身のAPIキーでスクリーンタイムについてモデルとチャットし、他のアプリをMCP経由で接続できます。';
+
+  @override
+  String get aiCardOpen => 'AI設定を開く';
+
+  @override
+  String aiCardStatusProvider(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件のプロバイダを設定済み',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aiCardStatusNone => 'プロバイダはまだ設定されていません';
+
+  @override
+  String get aiEffortLabel => '推論';
+
+  @override
+  String get aiEffortAuto => '自動';
+
+  @override
+  String get aiEffortOff => 'オフ';
+
+  @override
+  String get aiEffortLow => '低';
+
+  @override
+  String get aiEffortMedium => '中';
+
+  @override
+  String get aiEffortHigh => '高';
+
+  @override
+  String get aiEffortHint =>
+      '回答する前にモデルがどれだけ考えるか。高いほど遅く、トークンも多く使います。すべてのモデルが対応しているわけではありません。';
+
+  @override
+  String get aiProfileTitle => 'あなたについて';
+
+  @override
+  String get aiProfileDesc => 'すべてのチャットでアシスタントに共有され、あなたに合った呼びかけと答え方になります。';
+
+  @override
+  String get aiProfileNameHint => '何と呼べばいいですか？';
+
+  @override
+  String get aiProfileAboutHint => '知っておいてほしいこと：目標、スケジュール、減らしたいことなど。';
+
+  @override
+  String get aiMemoryTitle => 'メモリ';
+
+  @override
+  String get aiMemoryDesc =>
+      'アシスタントがすべてのチャットで覚えておく短いメモです。このデバイスに保存され、メッセージのたびにプロバイダに送信されます。';
+
+  @override
+  String get aiMemoryEnableTitle => 'メモリを使う';
+
+  @override
+  String get aiMemoryAdd => 'メモを追加';
+
+  @override
+  String get aiMemoryHint => '例：9時から12時は勉強中なので、その時間帯の制限は提案しないで。';
+
+  @override
+  String get aiMemoryEmpty => 'メモはまだありません。';
+
+  @override
+  String get aiMemoryRemove => '削除';
+
+  @override
+  String get aiMemoryFull => 'メモリがいっぱいです。新しく追加するにはメモを削除してください。';
+
+  @override
+  String get aiAutoCompactTitle => '長いチャットを要約';
+
+  @override
+  String get aiAutoCompactDesc =>
+      'チャットが長くなると、古いメッセージが短い要約に置き換えられ、会話を続けられます。画面には全文が残ります。';
+
+  @override
+  String get aiCompacting => 'これまでの会話を要約中…';
+
+  @override
+  String get aiRemember => 'これを覚えておく';
+
+  @override
+  String get aiRemembered => 'メモリに保存しました';
+
+  @override
+  String get aiConnectLink => 'Claude、ChatGPT などの別アプリを使う';
+
+  @override
+  String get aiConnectTitle => 'お使いのAIアプリをScolectで使う';
+
+  @override
+  String get aiConnectIntro =>
+      'Claude、ChatGPT、Cursor などのAIアプリをすでに使っていますか？スクリーンタイムを見せれば、ここではなくそちらで質問できます。約1分で設定できます。';
+
+  @override
+  String get aiConnectStep1Title => '共有をオンにする';
+
+  @override
+  String get aiConnectStep1Body =>
+      'このコンピュータ上のアプリがScolectに利用状況を問い合わせられるようになります。そのアプリが送らない限り、データはコンピュータの外に出ません。';
+
+  @override
+  String get aiConnectStep2Title => 'アプリを選んで設定をコピー';
+
+  @override
+  String get aiConnectStep2Body =>
+      '一覧からアプリを選んでください。何をコピーしてどこに貼るかをScolectが正確に表示します。';
+
+  @override
+  String get aiConnectStep3Title => '貼り付けてアプリを再起動';
+
+  @override
+  String get aiConnectStep3Body => 'その後「今週YouTubeにどれくらい時間を使った？」のように聞いてみてください。';
+
+  @override
+  String get aiConnectStep4Title => '主導権はあなたに';
+
+  @override
+  String get aiConnectStep4Body =>
+      'アプリはあなたが許可したものだけを読み取り、変更の前には必ずScolectが確認します。';
+
+  @override
+  String get aiConnectOn => '共有はオンです';
+
+  @override
+  String get aiConnectOff => '共有はオフです';
+
+  @override
+  String get aiConnectOpenSetup => 'アプリを選んで設定をコピー';
+
+  @override
+  String get aiConnectClose => '閉じる';
+
+  @override
+  String get aiSetupConnectChip => 'モデルを接続';
+
+  @override
+  String get aiToolHelp => 'ヘルプガイドを調べました';
+
+  @override
+  String get aiToolRemember => 'メモリにメモを保存しました';
+
+  @override
+  String get aiToolForget => 'メモリからメモを削除しました';
+
+  @override
+  String get aiCodeCopy => 'コードをコピー';
+
+  @override
+  String get aiPrivateChat => 'プライベートチャット（保存しない）';
+
+  @override
+  String get aiPrivateBanner => 'プライベートチャット：この会話は保存されません。';
+
+  @override
+  String get aiMoreMenu => 'その他';
+
+  @override
+  String get aiCopyChat => 'チャットをMarkdownでコピー';
+
+  @override
+  String get aiChatCopied => 'チャットをコピーしました';
+
+  @override
+  String get aiWhatIsSent => '送信される内容';
+
+  @override
+  String get aiSentTitle => 'モデルが受け取る内容';
+
+  @override
+  String get aiSentBody =>
+      'メッセージごとに、選択したプロバイダーが下の指示、ここまでの会話、使用したツールの結果を受け取ります。それ以外はコンピューターから出ません。';
+
+  @override
+  String get aiSentNothing => '送信内容を確認するには、まずメッセージを送ってください。';
+
+  @override
+  String aiSentTools(int count) {
+    return '提供ツール（$count）';
+  }
+
+  @override
+  String get aiSentSystem => '指示';
+
+  @override
+  String aiTokensUsed(String amount) {
+    return 'このチャットで使用したトークン：$amount';
+  }
+
+  @override
+  String get aiAutoDeleteTitle => '古いチャットを削除';
+
+  @override
+  String get aiAutoDeleteDesc => 'これより古い保存済みチャットは自動的に削除されます。固定したチャットは残ります。';
+
+  @override
+  String get aiAutoDeleteNever => 'しない';
+
+  @override
+  String aiAutoDeleteDays(int count) {
+    return '$count日後';
+  }
+
+  @override
+  String get aiWizardStart => 'ガイドに沿って設定';
+
+  @override
+  String aiWizardStep(int step, int total) {
+    return 'ステップ $step/$total';
+  }
+
+  @override
+  String get aiWizardPickTitle => 'どのモデルを使いますか？';
+
+  @override
+  String get aiWizardPickBody => 'アシスタントには考えるためのモデルが必要です。いつでも変更できます。';
+
+  @override
+  String get aiWizardLocalName => 'このコンピューター';
+
+  @override
+  String get aiWizardLocalDesc =>
+      'Ollama を使ってお使いのコンピューターで実行。プライベートで、アカウントもキーも不要です。';
+
+  @override
+  String get aiWizardCloudDesc => '各社のクラウドを利用。アカウントとキーが必要で、料金がかかる場合があります。';
+
+  @override
+  String get aiWizardOther => 'その他…';
+
+  @override
+  String aiWizardKeyTitle(String name) {
+    return '$name のキーを追加';
+  }
+
+  @override
+  String aiWizardKeyBody(String name) {
+    return 'キーは、Scolect があなたの代わりに $name と通信するためのパスワードのようなものです。先方のサイトで作成し、ここに貼り付けてください。';
+  }
+
+  @override
+  String aiWizardGetKey(String name) {
+    return '$name のキーのページを開く';
+  }
+
+  @override
+  String get aiWizardKeyHint => 'ここにキーを貼り付け';
+
+  @override
+  String get aiWizardKeyStays => 'キーはこのコンピューターに安全に保存され、この会社にのみ送信されます。';
+
+  @override
+  String get aiWizardLocalBody =>
+      '先に Ollama をインストールして起動し、「次へ」を押してください。Scolect がこのコンピューター上で探します。';
+
+  @override
+  String get aiWizardNext => '次へ';
+
+  @override
+  String get aiWizardBack => '戻る';
+
+  @override
+  String get aiWizardModelsTitle => 'モデルを選択';
+
+  @override
+  String get aiWizardModelsBody => '1つ以上選択してください。チャットで切り替えられます。';
+
+  @override
+  String aiWizardPrivacy(String name) {
+    return '質問すると、必要なデータ（アプリ名や時間など）が $name に送信されます。読み取れる範囲はアシスタントの設定で制限できます。';
+  }
+
+  @override
+  String get aiWizardFinish => 'チャットを始める';
+
+  @override
+  String get aiWizardNoModels => '接続しましたが、モデルが一覧にありません。閉じて、設定で手動追加してください。';
+
+  @override
+  String get aiWizardKeyMissing => '先にキーを貼り付けてください。';
+
+  @override
+  String get aiHistoryPin => '固定';
+
+  @override
+  String get aiHistoryUnpin => '固定を解除';
+
+  @override
+  String get countBackgroundAudioTitle => '他のタブで音を出しているサイトも計測';
+
+  @override
+  String get countBackgroundAudioDescription =>
+      '見ていないタブで音声や動画を再生しているサイト（作業中に聴く音楽や動画など）の時間も計測します。初期設定ではオフです。';
 }

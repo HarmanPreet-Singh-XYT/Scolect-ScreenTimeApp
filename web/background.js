@@ -739,6 +739,19 @@ let _lastPausedDomain = null;
 let _lastPausedAt = 0;
 const RESUME_DEBOUNCE_MS = 3000; // treat same-domain refocus within 3s as a resume
 
+// Seconds that passed since the last tick (or the start) for the tracked site.
+// tick() only runs about once a minute and zeroes pendingSeconds each time, so
+// without this the time between the last tick and a tab switch / pause was
+// silently dropped (up to ~60s each time). [skipSeconds] leaves out a trailing
+// stretch that must not count, e.g. the time before the system went idle.
+function _unflushedSeconds(current, skipSeconds = 0) {
+  if (!current) return 0;
+  const since = current.lastTickAt ?? current.startedAt;
+  if (!since) return 0;
+  const elapsed = Math.round((Date.now() - since) / 1000) - skipSeconds;
+  return Math.max(0, Math.min(elapsed, 120));
+}
+
 async function startTracking(url, title) {
   if (url && (url.startsWith('chrome-extension://') || url.startsWith('moz-extension://'))) {
     await setActive(null);
@@ -756,9 +769,11 @@ async function startTracking(url, title) {
     await updateSiteName(domain, title);
     return;
   }
-  // Flush pending seconds for the site we're leaving.
-  if (current && current.pendingSeconds > 0) {
-    await updateDomain(today, current.domain, current.pendingSeconds, 0);
+  // Flush pending seconds for the site we're leaving, including the time since
+  // the last tick (only for today's day key: a rolled-over day is handled by tick).
+  if (current) {
+    const secs = (current.pendingSeconds || 0) + (current.date === today ? _unflushedSeconds(current) : 0);
+    if (secs > 0) await updateDomain(current.date || today, current.domain, secs, 0);
   }
   const nowMs = Date.now();
   await setActive({ domain, startedAt: nowMs, lastTickAt: nowMs, pendingSeconds: 0, date: today });
@@ -773,16 +788,51 @@ async function startTracking(url, title) {
   await updateSiteName(domain, title);
 }
 
-async function pauseTracking() {
+async function pauseTracking({ skipSeconds = 0 } = {}) {
   const current = await getActive();
   if (!current) return;
-  if (current.pendingSeconds > 0) {
-    await updateDomain(getTodayKey(), current.domain, current.pendingSeconds, 0);
-  }
+  const today = getTodayKey();
+  const secs = (current.pendingSeconds || 0) +
+    (current.date === today ? _unflushedSeconds(current, skipSeconds) : 0);
+  if (secs > 0) await updateDomain(current.date || today, current.domain, secs, 0);
   // Remember which domain was paused so startTracking() can detect a quick resume.
   _lastPausedDomain = current.domain;
   _lastPausedAt = Date.now();
   await setActive(null);
+}
+
+let _lastBgCreditAt = 0;
+
+// Credits the time since the last tick to every site that is playing sound in
+// a background tab (not the one in front, which is counted normally). Off by
+// default: it is the "I listen to a video while working in another tab" case.
+async function _creditBackgroundAudio(settings, activeDomain) {
+  const now = Date.now();
+  const last = _lastBgCreditAt;
+  _lastBgCreditAt = now;
+  if (!settings.countBackgroundAudio) return;
+  try {
+    const tabs = await chrome.tabs.query({ audible: true });
+    if (!tabs.length) return;
+    const delta = last ? Math.max(1, Math.min(Math.round((now - last) / 1000), 120)) : 60;
+    const today = getTodayKey();
+    const seen = new Set();
+    for (const t of tabs) {
+      if (!t.url || t.mutedInfo?.muted || t.incognito) continue;
+      if (t.url.startsWith('chrome-extension://') || t.url.startsWith('moz-extension://')) continue;
+      const domain = extractDomain(t.url);
+      if (!domain || IGNORED_DOMAINS.has(domain) || domain === activeDomain || seen.has(domain)) continue;
+      if (_blockedDomains.has(domain)) continue;
+      seen.add(domain);
+      await updateDomain(today, domain, delta, 0);
+      await updateSiteName(domain, t.title);
+      const day = await getDayData(today);
+      const entry = day.domains.find(d => d.domain === domain);
+      if (entry) await checkLimitNotifications(domain, entry.seconds);
+    }
+  } catch (e) {
+    console.warn('Background audio credit failed:', e);
+  }
 }
 
 async function tick() {
@@ -823,13 +873,20 @@ async function tick() {
         _isIdle = false;
       } else {
         _isIdle = true;
-        await pauseTracking();
+        await pauseTracking({ skipSeconds: threshold });
         await refreshAppState();
         return;
       }
     }
   } else {
     _isIdle = false;
+  }
+
+  // Opt-in: sites playing sound in a tab you are not looking at.
+  if (!_isIdle) {
+    await _creditBackgroundAudio(settings, (await getActive())?.domain);
+  } else {
+    _lastBgCreditAt = 0;
   }
 
   let current = await getActive();
@@ -1361,40 +1418,43 @@ async function setupIdleDetection() {
   });
 }
 
-// Returns true if the active tab is producing media (audio output or playing video/audio element).
-// Used to skip idle-pause when the user is watching/listening hands-free (e.g. Netflix, Spotify, YouTube).
-// Checks tab.audible first (no message needed), then falls back to DOM query via content script.
+// Tabs waiting for a MEDIA_REPLY from one of their frames.
+const _mediaWaiters = new Map();
+
+// Asks every frame of a tab whether it is playing something. Resolves true on
+// the first positive reply, false after a short wait with none.
+function _probeTabMedia(tabId, waitMs = 250) {
+  return new Promise(resolve => {
+    const done = value => {
+      clearTimeout(timer);
+      _mediaWaiters.delete(tabId);
+      resolve(value);
+    };
+    const timer = setTimeout(() => done(false), waitMs);
+    _mediaWaiters.set(tabId, () => done(true));
+    Promise.resolve(chrome.tabs.sendMessage(tabId, { type: 'PROBE_MEDIA' })).catch(() => {});
+  });
+}
+
+// Returns true if the tab in front is playing media. Used to skip the idle
+// pause when the user is watching or listening hands-free (Netflix, YouTube,
+// Spotify). Only the tab in front counts: sound in some other tab says
+// nothing about the site being credited (that is the separate "count sites
+// playing sound in other tabs" setting).
+// 1. tab.audible (no message needed), 2. a probe of every frame of the tab,
+// which also catches muted video and players embedded in other pages.
 async function _isMediaPlayingInActiveTab() {
   try {
     let tabs = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
-    if (!tabs[0]) {
-      tabs = await chrome.tabs.query({ active: true, currentWindow: true });
-    }
-    if (!tabs[0]) {
-      tabs = await chrome.tabs.query({ active: true });
-    }
+    if (!tabs[0]) tabs = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (!tabs[0]) tabs = await chrome.tabs.query({ active: true });
     if (!tabs[0]) return false;
-
-    // 1. Check if any active tab is producing audio (e.g. YouTube video with audio)
-    const audibleTab = tabs.find(t => t.audible);
-    if (audibleTab) return true;
-
-    // 2. Also check if any tab across windows is audible
-    const allAudible = await chrome.tabs.query({ audible: true });
-    if (allAudible.length > 0) return true;
-
-    // 3. Fall back to DOM check for playing video/audio elements in active tab
+    if (tabs.some(t => t.audible)) return true;
     for (const tab of tabs) {
-      try {
-        const response = await chrome.tabs.sendMessage(tab.id, { type: 'CHECK_MEDIA_PLAYING' });
-        if (response?.playing) return true;
-      } catch {
-        // Tab not ready or restricted page
-      }
+      if (await _probeTabMedia(tab.id)) return true;
     }
     return false;
   } catch {
-    // Content script not injected (e.g. chrome:// page) or tab not ready.
     return false;
   }
 }
@@ -1414,7 +1474,11 @@ chrome.idle.onStateChanged.addListener(async state => {
       // Keep _isIdle false so tick() continues accumulating time.
       _isIdle = false;
     } else {
-      await pauseTracking();
+      // Chrome reports idle only after the threshold of no input, so that
+      // stretch was already idle: don't credit it.
+      await pauseTracking({
+        skipSeconds: Math.max(IDLE_THRESHOLD_MIN, settings.idleTimeoutSeconds ?? IDLE_THRESHOLD_DEFAULT),
+      });
     }
   } else if (!_isIdle && wasIdle) {
     // Returned from idle — resume tracking the current active tab.
@@ -1490,7 +1554,12 @@ chrome.windows.onFocusChanged.addListener(async windowId => {
 
 // ─── Messages ────────────────────────────────────────────────────────────────
 
-chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (msg.type === 'MEDIA_REPLY') {
+    const tabId = sender?.tab?.id;
+    if (msg.playing && tabId != null) _mediaWaiters.get(tabId)?.();
+    return false;
+  }
   if (msg.type === 'GET_STATE') {
     chrome.storage.local.get(`${STORAGE_PREFIX}app_state`).then(result => {
       sendResponse(result[`${STORAGE_PREFIX}app_state`] ?? null);

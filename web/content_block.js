@@ -539,12 +539,6 @@
     if (msg.type === 'HIDE_BLOCK_OVERLAY') {
       removeOverlay();
     }
-    if (msg.type === 'CHECK_MEDIA_PLAYING') {
-      const playing = [...document.querySelectorAll('video, audio')]
-        .some(el => !el.paused && !el.ended && (el.readyState >= 2 || el.currentTime > 0));
-      sendResponse({ playing });
-      return true;
-    }
   });
 
   // On script injection, check immediately if this tab's domain is blocked

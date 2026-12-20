@@ -5925,4 +5925,748 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mcpConnectPlaceholder => '占位符（无令牌）';
+
+  @override
+  String get aiButtonLabel => '助手';
+
+  @override
+  String get aiButtonTooltip => '打开 AI 助手';
+
+  @override
+  String get aiPageTitle => '助手';
+
+  @override
+  String get aiNewChat => '新对话';
+
+  @override
+  String get aiHistory => '对话';
+
+  @override
+  String get aiSettingsButton => 'AI 设置';
+
+  @override
+  String get aiChangeModel => '更换模型';
+
+  @override
+  String get aiGreeting => '想看看什么？';
+
+  @override
+  String get aiGreetingSub => '询问你的屏幕使用时间。助手会读取你的使用情况，只有在你批准后才会更改限额和设置。';
+
+  @override
+  String get aiStarterWeekTitle => '我这周过得怎么样？';
+
+  @override
+  String get aiStarterWeekArea => '概览';
+
+  @override
+  String get aiStarterWeekPrompt => '简要回顾一下我这周的屏幕使用时间：总时长、使用最多的应用和网站，以及与上周的对比。';
+
+  @override
+  String get aiStarterDistractTitle => '什么最让我分心？';
+
+  @override
+  String get aiStarterDistractArea => '应用和网站';
+
+  @override
+  String get aiStarterDistractPrompt =>
+      '哪些应用和网站占用了我最多的时间却没什么成效？请给出数据，并指出规律，比如一天中的时段。';
+
+  @override
+  String get aiStarterLimitsTitle => '建议合理的限额';
+
+  @override
+  String get aiStarterLimitsArea => '限额';
+
+  @override
+  String get aiStarterLimitsPrompt =>
+      '查看我最近的使用情况，为我花时间最多的应用和网站建议合理的每日限额。逐个说明理由，并在设置任何内容之前先问我。';
+
+  @override
+  String get aiStarterFocusTitle => '规划专注时间';
+
+  @override
+  String get aiStarterFocusArea => '专注';
+
+  @override
+  String get aiStarterFocusPrompt => '根据我通常最活跃的时间和让我分心的事情，为明天建议一个专注日程。';
+
+  @override
+  String get aiComposerHint => '询问你的屏幕使用时间…';
+
+  @override
+  String get aiSend => '发送';
+
+  @override
+  String get aiStop => '停止';
+
+  @override
+  String aiPrivacyRemote(String provider) {
+    return '回答来自 $provider。助手读取的屏幕使用数据会发送给它。';
+  }
+
+  @override
+  String get aiPrivacyLocal => '在这台电脑上运行。不会通过互联网发送任何内容。';
+
+  @override
+  String get aiSetupTitle => '连接模型';
+
+  @override
+  String get aiSetupBody => '添加你自己的 API 密钥，或使用在这台电脑上运行的模型。在你操作之前不会发送任何内容。';
+
+  @override
+  String get aiSetupAdd => '添加服务商';
+
+  @override
+  String get aiSetupLocal => '使用本地模型';
+
+  @override
+  String get aiSetupLocalMissing =>
+      '在 localhost:11434 未找到本地模型服务器。请启动 Ollama，或手动添加服务商。';
+
+  @override
+  String aiSetupLocalFound(int count) {
+    return '已找到 Ollama，共 $count 个模型。';
+  }
+
+  @override
+  String get aiNoModelTitle => '选择模型';
+
+  @override
+  String get aiNoModelBody => '此服务商尚未选择模型。请打开 AI 设置，获取或添加模型。';
+
+  @override
+  String aiConsentTitle(String provider) {
+    return '将你的数据发送给 $provider？';
+  }
+
+  @override
+  String aiConsentBody(String provider) {
+    return '为了回答，助手会把读取到的内容（例如应用和网站名称以及使用时长）发送给 $provider。私密和隐藏的项目绝不会包含在内。你可以在 AI 设置中决定它能读取什么。';
+  }
+
+  @override
+  String get aiConsentAllow => '允许';
+
+  @override
+  String get aiConsentReview => '查看它能读取的内容';
+
+  @override
+  String aiSteps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个步骤',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aiStepDenied => '已拒绝';
+
+  @override
+  String get aiStepFailed => '失败';
+
+  @override
+  String aiStepRunning(String tool) {
+    return '正在运行 $tool…';
+  }
+
+  @override
+  String get aiThinking => '思考中…';
+
+  @override
+  String get aiCopy => '复制';
+
+  @override
+  String get aiCopied => '已复制';
+
+  @override
+  String get aiRegenerate => '重试';
+
+  @override
+  String get aiEditMessage => '编辑';
+
+  @override
+  String get aiEditSend => '重新发送';
+
+  @override
+  String get aiCancel => '取消';
+
+  @override
+  String get aiCutOff => '此回答被中断。';
+
+  @override
+  String get aiStoppedNote => '已停止。';
+
+  @override
+  String get aiChangesNotUndone => '助手已经做出的更改不会被撤销。你可以在 AI 设置中撤销它们。';
+
+  @override
+  String get aiRetry => '重试';
+
+  @override
+  String aiRetrying(int seconds) {
+    return '$seconds 秒后重试…';
+  }
+
+  @override
+  String get aiToolsUnsupported => '此模型无法使用工具，所以只能聊天，无法读取你的数据。如需读取，请选择其他模型。';
+
+  @override
+  String get aiErrAuth => '密钥被拒绝。请在 AI 设置中检查 API 密钥。';
+
+  @override
+  String get aiErrRate => '请求过多或额度已用完。请稍后再试。';
+
+  @override
+  String get aiErrNotFound => '未找到该地址或模型。请在 AI 设置中检查。';
+
+  @override
+  String get aiErrContext => '此对话对模型来说太长了。请开始新的对话。';
+
+  @override
+  String aiErrBad(String detail) {
+    return '服务商拒绝了请求：$detail';
+  }
+
+  @override
+  String get aiErrServer => '服务商出现问题。请稍后再试。';
+
+  @override
+  String get aiErrNetwork => '无法连接到服务商。请检查网络连接和地址。';
+
+  @override
+  String get aiErrMalformed => '服务商返回了无法读取的回答。';
+
+  @override
+  String get aiErrFiltered => '模型拒绝回答此问题。';
+
+  @override
+  String get aiApprovalTitle => '助手想要做出更改';
+
+  @override
+  String get aiHistoryEmpty => '还没有保存的对话。';
+
+  @override
+  String get aiHistoryOff => '对话未被保存。你可以在 AI 设置中开启。';
+
+  @override
+  String get aiHistorySearch => '搜索对话';
+
+  @override
+  String get aiHistoryRename => '重命名';
+
+  @override
+  String get aiHistoryDelete => '删除';
+
+  @override
+  String get aiDeleteChatTitle => '删除此对话？';
+
+  @override
+  String get aiDeleteChatBody => '它将从此设备中移除，且无法恢复。';
+
+  @override
+  String get aiUntitledChat => '新对话';
+
+  @override
+  String get aiSettingsTitle => 'AI 设置';
+
+  @override
+  String get aiSettingsBack => '返回对话';
+
+  @override
+  String get aiTabProviders => '服务商';
+
+  @override
+  String get aiTabAssistant => '助手';
+
+  @override
+  String get aiTabAccess => '数据访问';
+
+  @override
+  String get aiTabTools => '工具';
+
+  @override
+  String get aiTabMcp => 'MCP 服务器';
+
+  @override
+  String get aiProvidersIntro => '在任何服务商使用你自己的账户。密钥保存在此设备上。';
+
+  @override
+  String get aiProvidersEmpty => '还没有服务商。';
+
+  @override
+  String get aiAddProvider => '添加服务商';
+
+  @override
+  String get aiEditProvider => '编辑';
+
+  @override
+  String get aiProviderPreset => '服务商';
+
+  @override
+  String get aiProviderName => '名称';
+
+  @override
+  String get aiProviderType => 'API 类型';
+
+  @override
+  String get aiTypeOpenai => '兼容 OpenAI';
+
+  @override
+  String get aiTypeAnthropic => 'Anthropic';
+
+  @override
+  String get aiTypeGoogle => 'Google Gemini';
+
+  @override
+  String get aiProviderUrl => '地址';
+
+  @override
+  String get aiProviderUrlInvalid => '请输入完整地址，例如 https://api.example.com/v1';
+
+  @override
+  String aiProviderFinalUrl(String url) {
+    return '请求将发送到：$url';
+  }
+
+  @override
+  String get aiProviderPlainHttp => '此地址未加密。仅用于这台电脑上的程序或你信任的网络。';
+
+  @override
+  String get aiProviderKey => 'API 密钥';
+
+  @override
+  String get aiProviderKeySaved => '已保存密钥。输入新密钥即可替换。';
+
+  @override
+  String get aiProviderKeyNone => '此服务商不需要密钥。';
+
+  @override
+  String get aiProviderGetKey => '获取密钥';
+
+  @override
+  String get aiProviderKeyChangedNote => '更改地址会删除已保存的密钥，因此它绝不会被发送到其他主机。';
+
+  @override
+  String get aiProviderKeyFailed => '这台电脑无法安全地保存密钥，因此没有保存任何内容。';
+
+  @override
+  String get aiProviderTest => '测试连接';
+
+  @override
+  String get aiProviderTestOk => '已连接。';
+
+  @override
+  String get aiProviderFetchModels => '获取模型';
+
+  @override
+  String aiProviderFetched(int count) {
+    return '找到 $count 个模型。';
+  }
+
+  @override
+  String get aiProviderModels => '对话中的模型';
+
+  @override
+  String get aiProviderModelsHint => '勾选你想在对话中选择的模型。';
+
+  @override
+  String get aiProviderNoModelList => '此服务没有列出其模型。请在下方按名称添加。';
+
+  @override
+  String get aiProviderAddModel => '按名称添加模型';
+
+  @override
+  String get aiProviderAddModelHint => '模型名称';
+
+  @override
+  String get aiProviderDefault => '默认';
+
+  @override
+  String get aiProviderLocalBadge => '在这台电脑上';
+
+  @override
+  String get aiProviderSave => '保存';
+
+  @override
+  String get aiProviderRemove => '移除服务商';
+
+  @override
+  String aiProviderRemoveConfirm(String name) {
+    return '移除 $name？其已保存的密钥将被删除。';
+  }
+
+  @override
+  String get aiProviderNameRequired => '请为服务商命名。';
+
+  @override
+  String get aiAllowWritesTitle => '允许更改';
+
+  @override
+  String get aiAllowWritesDesc => '允许助手更改限额和设置。每项更改仍需要你的批准。';
+
+  @override
+  String get aiSaveHistoryTitle => '在此设备上保存对话';
+
+  @override
+  String get aiSaveHistoryDesc => '保留对话以便再次打开。关闭后不会保存任何内容。';
+
+  @override
+  String get aiMaxStepsTitle => '每次回答的步骤数';
+
+  @override
+  String get aiMaxStepsDesc => '助手针对一个问题最多可以调用多少次工具。';
+
+  @override
+  String get aiInstructionsTitle => '你的指令';
+
+  @override
+  String get aiInstructionsDesc => '会添加到每个对话中，例如你希望回答的写法。';
+
+  @override
+  String get aiInstructionsHint => '例如：回答简短，用分钟而不是秒。';
+
+  @override
+  String get aiCompactTitle => '精简工具列表';
+
+  @override
+  String get aiCompactDesc => '只发送简短的工具列表，其余由助手自行查找。可大幅减少令牌用量。';
+
+  @override
+  String get aiClearChats => '删除所有对话';
+
+  @override
+  String get aiClearChatsConfirm => '删除所有已保存的对话？此操作无法撤销。';
+
+  @override
+  String get aiClearChatsDone => '已删除所有对话。';
+
+  @override
+  String get aiAccessIntro => '助手可以读取的内容。这与其他应用通过 MCP 服务器可以读取的内容是分开的。';
+
+  @override
+  String get aiConsentedTitle => '已允许接收数据的服务商';
+
+  @override
+  String get aiConsentedNone => '暂无。';
+
+  @override
+  String get aiConsentRevoke => '重新询问';
+
+  @override
+  String get aiToolsIntro => '可以关闭单个工具，或让更改始终先询问。需谨慎的工具默认关闭。';
+
+  @override
+  String get aiToolsNone => '这里没有可用的工具。';
+
+  @override
+  String get aiMcpNote =>
+      '让 Claude、ChatGPT、Cursor 等应用读取你的屏幕使用时间，并且只有在你批准后才能更改限额。开启共享，选择你的应用并复制设置。这与 Scolect 内置的助手是相互独立的。';
+
+  @override
+  String get aiWebReadOnly => '在浏览器扩展中，助手可以读取网站使用时间，但不能更改任何内容。';
+
+  @override
+  String get aiCardTitle => 'AI 助手';
+
+  @override
+  String get aiCardDescription => '使用你自己的 API 密钥与模型聊聊你的屏幕使用时间，并让其他应用通过 MCP 连接。';
+
+  @override
+  String get aiCardOpen => '打开 AI 设置';
+
+  @override
+  String aiCardStatusProvider(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已设置 $count 个服务商',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aiCardStatusNone => '尚未设置服务商';
+
+  @override
+  String get aiEffortLabel => '推理';
+
+  @override
+  String get aiEffortAuto => '自动';
+
+  @override
+  String get aiEffortOff => '关闭';
+
+  @override
+  String get aiEffortLow => '低';
+
+  @override
+  String get aiEffortMedium => '中';
+
+  @override
+  String get aiEffortHigh => '高';
+
+  @override
+  String get aiEffortHint => '模型在回答前思考的程度。越高越慢，也越耗费令牌。并非所有模型都支持。';
+
+  @override
+  String get aiProfileTitle => '关于你';
+
+  @override
+  String get aiProfileDesc => '会在每次对话中分享给助手，让它按你的习惯称呼和回答。';
+
+  @override
+  String get aiProfileNameHint => '它应该怎么称呼你？';
+
+  @override
+  String get aiProfileAboutHint => '它需要了解的内容：你的目标、日程、想减少的事情。';
+
+  @override
+  String get aiMemoryTitle => '记忆';
+
+  @override
+  String get aiMemoryDesc => '助手在每次对话中记住的简短笔记。它们保存在此设备上，并随每条消息发送给你的服务商。';
+
+  @override
+  String get aiMemoryEnableTitle => '使用记忆';
+
+  @override
+  String get aiMemoryAdd => '添加笔记';
+
+  @override
+  String get aiMemoryHint => '例如：我 9 点到 12 点学习，这段时间不要建议限额。';
+
+  @override
+  String get aiMemoryEmpty => '还没有笔记。';
+
+  @override
+  String get aiMemoryRemove => '移除';
+
+  @override
+  String get aiMemoryFull => '记忆已满。请移除一条笔记再添加。';
+
+  @override
+  String get aiAutoCompactTitle => '总结较长的对话';
+
+  @override
+  String get aiAutoCompactDesc => '对话变长时，较早的消息会被简短摘要取代，以便继续聊下去。完整对话仍显示在屏幕上。';
+
+  @override
+  String get aiCompacting => '正在总结之前的对话…';
+
+  @override
+  String get aiRemember => '记住这个';
+
+  @override
+  String get aiRemembered => '已保存到记忆';
+
+  @override
+  String get aiConnectLink => '使用 Claude、ChatGPT 或其他应用';
+
+  @override
+  String get aiConnectTitle => '在 Scolect 中使用你自己的 AI 应用';
+
+  @override
+  String get aiConnectIntro =>
+      '已经在用 Claude、ChatGPT 或 Cursor 这样的 AI 应用？你可以让它查看你的屏幕使用时间，在那边直接提问。大约只需一分钟。';
+
+  @override
+  String get aiConnectStep1Title => '开启共享';
+
+  @override
+  String get aiConnectStep1Body =>
+      '这样这台电脑上的应用就可以向 Scolect 请求你的使用数据。除非该应用自己发送，否则数据不会离开你的电脑。';
+
+  @override
+  String get aiConnectStep2Title => '选择你的应用并复制设置';
+
+  @override
+  String get aiConnectStep2Body => '从列表中选择你的应用。Scolect 会准确显示要复制什么、粘贴到哪里。';
+
+  @override
+  String get aiConnectStep3Title => '粘贴并重启你的应用';
+
+  @override
+  String get aiConnectStep3Body => '然后问它类似“我这周在 YouTube 上花了多少时间？”的问题。';
+
+  @override
+  String get aiConnectStep4Title => '一切由你掌控';
+
+  @override
+  String get aiConnectStep4Body =>
+      '应用只能读取你允许的内容，而且在做出任何更改之前 Scolect 都会先征求你的同意。';
+
+  @override
+  String get aiConnectOn => '共享已开启';
+
+  @override
+  String get aiConnectOff => '共享已关闭';
+
+  @override
+  String get aiConnectOpenSetup => '选择我的应用并复制设置';
+
+  @override
+  String get aiConnectClose => '关闭';
+
+  @override
+  String get aiSetupConnectChip => '连接模型';
+
+  @override
+  String get aiToolHelp => '查阅了帮助指南';
+
+  @override
+  String get aiToolRemember => '已将一条笔记保存到记忆';
+
+  @override
+  String get aiToolForget => '已从记忆中移除一条笔记';
+
+  @override
+  String get aiCodeCopy => '复制代码';
+
+  @override
+  String get aiPrivateChat => '私密聊天（不保存）';
+
+  @override
+  String get aiPrivateBanner => '私密聊天：此对话不会被保存。';
+
+  @override
+  String get aiMoreMenu => '更多';
+
+  @override
+  String get aiCopyChat => '将聊天复制为 Markdown';
+
+  @override
+  String get aiChatCopied => '聊天已复制';
+
+  @override
+  String get aiWhatIsSent => '发送的内容';
+
+  @override
+  String get aiSentTitle => '模型收到的内容';
+
+  @override
+  String get aiSentBody =>
+      '每发送一条消息，你选择的提供商会收到下面的指令、到目前为止的对话以及所用工具的结果。其他内容都不会离开你的电脑。';
+
+  @override
+  String get aiSentNothing => '先发送一条消息，即可查看发送的内容。';
+
+  @override
+  String aiSentTools(int count) {
+    return '提供的工具（$count）';
+  }
+
+  @override
+  String get aiSentSystem => '指令';
+
+  @override
+  String aiTokensUsed(String amount) {
+    return '此聊天已使用 $amount 个令牌';
+  }
+
+  @override
+  String get aiAutoDeleteTitle => '删除旧聊天';
+
+  @override
+  String get aiAutoDeleteDesc => '早于此时间的已保存聊天会被自动删除。已置顶的聊天会保留。';
+
+  @override
+  String get aiAutoDeleteNever => '从不';
+
+  @override
+  String aiAutoDeleteDays(int count) {
+    return '$count 天后';
+  }
+
+  @override
+  String get aiWizardStart => '按向导设置';
+
+  @override
+  String aiWizardStep(int step, int total) {
+    return '第 $step 步，共 $total 步';
+  }
+
+  @override
+  String get aiWizardPickTitle => '你想使用哪个模型？';
+
+  @override
+  String get aiWizardPickBody => '助手需要一个模型来思考。选择一个即可，之后可随时更改。';
+
+  @override
+  String get aiWizardLocalName => '在这台电脑上';
+
+  @override
+  String get aiWizardLocalDesc => '通过 Ollama 在你的电脑上运行。私密，无需账号和密钥。';
+
+  @override
+  String get aiWizardCloudDesc => '使用公司的云服务。需要账号和密钥，可能收费。';
+
+  @override
+  String get aiWizardOther => '其他…';
+
+  @override
+  String aiWizardKeyTitle(String name) {
+    return '添加你的 $name 密钥';
+  }
+
+  @override
+  String aiWizardKeyBody(String name) {
+    return '密钥就像一个密码，让 Scolect 代你与 $name 通信。请在其网站创建后粘贴到这里。';
+  }
+
+  @override
+  String aiWizardGetKey(String name) {
+    return '打开 $name 的密钥页面';
+  }
+
+  @override
+  String get aiWizardKeyHint => '在此粘贴密钥';
+
+  @override
+  String get aiWizardKeyStays => '密钥会安全保存在这台电脑上，只会发送给这家公司。';
+
+  @override
+  String get aiWizardLocalBody =>
+      '请先安装并启动 Ollama，然后点击“下一步”。Scolect 会在这台电脑上查找它。';
+
+  @override
+  String get aiWizardNext => '下一步';
+
+  @override
+  String get aiWizardBack => '返回';
+
+  @override
+  String get aiWizardModelsTitle => '选择模型';
+
+  @override
+  String get aiWizardModelsBody => '勾选一个或多个，可在聊天中切换。';
+
+  @override
+  String aiWizardPrivacy(String name) {
+    return '当你提问时，所需数据（如应用名称和时间）会发送给 $name。你可以在助手设置中限制它能读取的内容。';
+  }
+
+  @override
+  String get aiWizardFinish => '开始聊天';
+
+  @override
+  String get aiWizardNoModels => '已连接，但没有列出模型。请关闭此窗口，在设置中手动添加。';
+
+  @override
+  String get aiWizardKeyMissing => '请先粘贴密钥。';
+
+  @override
+  String get aiHistoryPin => '置顶';
+
+  @override
+  String get aiHistoryUnpin => '取消置顶';
+
+  @override
+  String get countBackgroundAudioTitle => '统计在其他标签页播放声音的网站';
+
+  @override
+  String get countBackgroundAudioDescription =>
+      '同时统计你没有查看的标签页中正在播放音频或视频的网站的时间，例如工作时听的音乐或视频。默认关闭。';
 }

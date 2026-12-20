@@ -79,6 +79,7 @@ dependencies:
   auto_updater_platform_interface: ^1.0.0
   just_audio: ^0.10.6
   just_audio_windows: ^0.2.3
+  flutter_secure_storage: ^10.3.4
   # sentry_flutter: ^9.16.1
 
 dev_dependencies:

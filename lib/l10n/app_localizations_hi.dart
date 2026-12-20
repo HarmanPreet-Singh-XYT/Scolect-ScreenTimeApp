@@ -6151,4 +6151,804 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mcpConnectPlaceholder => 'प्लेसहोल्डर (टोकन के बिना)';
+
+  @override
+  String get aiButtonLabel => 'सहायक';
+
+  @override
+  String get aiButtonTooltip => 'AI सहायक खोलें';
+
+  @override
+  String get aiPageTitle => 'सहायक';
+
+  @override
+  String get aiNewChat => 'नई चैट';
+
+  @override
+  String get aiHistory => 'चैट';
+
+  @override
+  String get aiSettingsButton => 'AI सेटिंग';
+
+  @override
+  String get aiChangeModel => 'मॉडल बदलें';
+
+  @override
+  String get aiGreeting => 'आप क्या देखना चाहते हैं?';
+
+  @override
+  String get aiGreetingSub =>
+      'अपने स्क्रीन टाइम के बारे में पूछें। सहायक आपका उपयोग पढ़ता है और केवल आपकी मंज़ूरी से सीमाएँ और सेटिंग बदलता है।';
+
+  @override
+  String get aiStarterWeekTitle => 'मेरा हफ़्ता कैसा रहा?';
+
+  @override
+  String get aiStarterWeekArea => 'सारांश';
+
+  @override
+  String get aiStarterWeekPrompt =>
+      'इस हफ़्ते के मेरे स्क्रीन टाइम की संक्षिप्त समीक्षा दें: कुल समय, मेरे शीर्ष ऐप और वेबसाइट, और पिछले हफ़्ते से तुलना।';
+
+  @override
+  String get aiStarterDistractTitle => 'मुझे सबसे ज़्यादा क्या भटकाता है?';
+
+  @override
+  String get aiStarterDistractArea => 'ऐप और वेबसाइट';
+
+  @override
+  String get aiStarterDistractPrompt =>
+      'कौन-से ऐप और वेबसाइट मेरा सबसे ज़्यादा समय लेते हैं जबकि वे उपयोगी नहीं हैं? आँकड़े दिखाएँ और पैटर्न बताएँ, जैसे दिन का समय।';
+
+  @override
+  String get aiStarterLimitsTitle => 'सही सीमाएँ सुझाएँ';
+
+  @override
+  String get aiStarterLimitsArea => 'सीमाएँ';
+
+  @override
+  String get aiStarterLimitsPrompt =>
+      'मेरे हाल के उपयोग को देखकर उन ऐप और वेबसाइट के लिए उचित दैनिक सीमाएँ सुझाएँ जिन पर मैं सबसे ज़्यादा समय बिताता हूँ। हर एक की वजह बताएँ और कुछ भी सेट करने से पहले मुझसे पूछें।';
+
+  @override
+  String get aiStarterFocusTitle => 'मेरा फ़ोकस समय योजनाबद्ध करें';
+
+  @override
+  String get aiStarterFocusArea => 'फ़ोकस';
+
+  @override
+  String get aiStarterFocusPrompt =>
+      'मैं आमतौर पर कब सबसे ज़्यादा सक्रिय रहता हूँ और क्या मुझे भटकाता है, इसके आधार पर कल के लिए फ़ोकस शेड्यूल सुझाएँ।';
+
+  @override
+  String get aiComposerHint => 'अपने स्क्रीन टाइम के बारे में पूछें…';
+
+  @override
+  String get aiSend => 'भेजें';
+
+  @override
+  String get aiStop => 'रोकें';
+
+  @override
+  String aiPrivacyRemote(String provider) {
+    return 'जवाब $provider से आते हैं। सहायक जो स्क्रीन टाइम डेटा पढ़ता है, वह उसे भेजा जाता है।';
+  }
+
+  @override
+  String get aiPrivacyLocal =>
+      'यह इस कंप्यूटर पर चलता है। इंटरनेट पर कुछ नहीं भेजा जाता।';
+
+  @override
+  String get aiSetupTitle => 'मॉडल कनेक्ट करें';
+
+  @override
+  String get aiSetupBody =>
+      'अपनी API कुंजी जोड़ें, या इस कंप्यूटर पर चलने वाला मॉडल उपयोग करें। जब तक आप ऐसा नहीं करते, कहीं कुछ नहीं भेजा जाता।';
+
+  @override
+  String get aiSetupAdd => 'प्रदाता जोड़ें';
+
+  @override
+  String get aiSetupLocal => 'लोकल मॉडल उपयोग करें';
+
+  @override
+  String get aiSetupLocalMissing =>
+      'localhost:11434 पर कोई लोकल मॉडल सर्वर नहीं मिला। Ollama शुरू करें या प्रदाता हाथ से जोड़ें।';
+
+  @override
+  String aiSetupLocalFound(int count) {
+    return 'Ollama मिला, $count मॉडल के साथ।';
+  }
+
+  @override
+  String get aiNoModelTitle => 'मॉडल चुनें';
+
+  @override
+  String get aiNoModelBody =>
+      'इस प्रदाता के लिए अभी कोई मॉडल चुना नहीं गया है। AI सेटिंग खोलें और मॉडल प्राप्त करें या जोड़ें।';
+
+  @override
+  String aiConsentTitle(String provider) {
+    return 'अपना डेटा $provider को भेजें?';
+  }
+
+  @override
+  String aiConsentBody(String provider) {
+    return 'जवाब देने के लिए, सहायक जो पढ़ता है (जैसे ऐप और वेबसाइट के नाम और बिताया गया समय) उसे $provider को भेजता है। निजी और छिपे हुए आइटम कभी शामिल नहीं किए जाते। वह क्या पढ़ सकता है, यह आप AI सेटिंग में तय करते हैं।';
+  }
+
+  @override
+  String get aiConsentAllow => 'अनुमति दें';
+
+  @override
+  String get aiConsentReview => 'देखें कि वह क्या पढ़ सकता है';
+
+  @override
+  String aiSteps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count चरण',
+      one: '1 चरण',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aiStepDenied => 'अस्वीकृत';
+
+  @override
+  String get aiStepFailed => 'विफल';
+
+  @override
+  String aiStepRunning(String tool) {
+    return '$tool चल रहा है…';
+  }
+
+  @override
+  String get aiThinking => 'सोच रहा है…';
+
+  @override
+  String get aiCopy => 'कॉपी करें';
+
+  @override
+  String get aiCopied => 'कॉपी हो गया';
+
+  @override
+  String get aiRegenerate => 'फिर से कोशिश करें';
+
+  @override
+  String get aiEditMessage => 'संपादित करें';
+
+  @override
+  String get aiEditSend => 'फिर से भेजें';
+
+  @override
+  String get aiCancel => 'रद्द करें';
+
+  @override
+  String get aiCutOff => 'यह जवाब बीच में कट गया।';
+
+  @override
+  String get aiStoppedNote => 'रोक दिया गया।';
+
+  @override
+  String get aiChangesNotUndone =>
+      'सहायक द्वारा किए जा चुके बदलाव वापस नहीं होते। आप उन्हें AI सेटिंग में पूर्ववत कर सकते हैं।';
+
+  @override
+  String get aiRetry => 'फिर कोशिश करें';
+
+  @override
+  String aiRetrying(int seconds) {
+    return '$seconds सेकंड में फिर कोशिश होगी…';
+  }
+
+  @override
+  String get aiToolsUnsupported =>
+      'यह मॉडल टूल का उपयोग नहीं कर सकता, इसलिए वह चैट कर सकता है लेकिन आपका डेटा नहीं पढ़ सकता। इसके लिए कोई दूसरा मॉडल चुनें।';
+
+  @override
+  String get aiErrAuth =>
+      'कुंजी अस्वीकार कर दी गई। AI सेटिंग में API कुंजी जाँचें।';
+
+  @override
+  String get aiErrRate =>
+      'बहुत ज़्यादा अनुरोध या क्रेडिट खत्म। बाद में कोशिश करें।';
+
+  @override
+  String get aiErrNotFound =>
+      'पता या मॉडल नहीं मिला। AI सेटिंग में उन्हें जाँचें।';
+
+  @override
+  String get aiErrContext =>
+      'यह बातचीत मॉडल के लिए बहुत लंबी है। नई चैट शुरू करें।';
+
+  @override
+  String aiErrBad(String detail) {
+    return 'प्रदाता ने अनुरोध अस्वीकार कर दिया: $detail';
+  }
+
+  @override
+  String get aiErrServer =>
+      'प्रदाता में कोई समस्या आई। थोड़ी देर में फिर कोशिश करें।';
+
+  @override
+  String get aiErrNetwork =>
+      'प्रदाता तक नहीं पहुँचा जा सका। अपना कनेक्शन और पता जाँचें।';
+
+  @override
+  String get aiErrMalformed =>
+      'प्रदाता ने ऐसा जवाब भेजा जिसे पढ़ा नहीं जा सका।';
+
+  @override
+  String get aiErrFiltered => 'मॉडल ने इसका जवाब देने से मना कर दिया।';
+
+  @override
+  String get aiApprovalTitle => 'सहायक एक बदलाव करना चाहता है';
+
+  @override
+  String get aiHistoryEmpty => 'अभी कोई सहेजी हुई चैट नहीं है।';
+
+  @override
+  String get aiHistoryOff =>
+      'चैट सहेजी नहीं जा रहीं। इसे AI सेटिंग में चालू कर सकते हैं।';
+
+  @override
+  String get aiHistorySearch => 'चैट खोजें';
+
+  @override
+  String get aiHistoryRename => 'नाम बदलें';
+
+  @override
+  String get aiHistoryDelete => 'हटाएँ';
+
+  @override
+  String get aiDeleteChatTitle => 'यह चैट हटाएँ?';
+
+  @override
+  String get aiDeleteChatBody =>
+      'यह इस डिवाइस से हटा दी जाएगी और वापस नहीं लाई जा सकती।';
+
+  @override
+  String get aiUntitledChat => 'नई चैट';
+
+  @override
+  String get aiSettingsTitle => 'AI सेटिंग';
+
+  @override
+  String get aiSettingsBack => 'चैट पर वापस जाएँ';
+
+  @override
+  String get aiTabProviders => 'प्रदाता';
+
+  @override
+  String get aiTabAssistant => 'सहायक';
+
+  @override
+  String get aiTabAccess => 'डेटा पहुँच';
+
+  @override
+  String get aiTabTools => 'टूल';
+
+  @override
+  String get aiTabMcp => 'MCP सर्वर';
+
+  @override
+  String get aiProvidersIntro =>
+      'किसी भी प्रदाता के साथ अपना खाता उपयोग करें। कुंजियाँ इस डिवाइस पर ही रहती हैं।';
+
+  @override
+  String get aiProvidersEmpty => 'अभी कोई प्रदाता नहीं है।';
+
+  @override
+  String get aiAddProvider => 'प्रदाता जोड़ें';
+
+  @override
+  String get aiEditProvider => 'संपादित करें';
+
+  @override
+  String get aiProviderPreset => 'प्रदाता';
+
+  @override
+  String get aiProviderName => 'नाम';
+
+  @override
+  String get aiProviderType => 'API प्रकार';
+
+  @override
+  String get aiTypeOpenai => 'OpenAI-संगत';
+
+  @override
+  String get aiTypeAnthropic => 'Anthropic';
+
+  @override
+  String get aiTypeGoogle => 'Google Gemini';
+
+  @override
+  String get aiProviderUrl => 'पता';
+
+  @override
+  String get aiProviderUrlInvalid =>
+      'पूरा पता दर्ज करें, जैसे https://api.example.com/v1';
+
+  @override
+  String aiProviderFinalUrl(String url) {
+    return 'अनुरोध यहाँ जाते हैं: $url';
+  }
+
+  @override
+  String get aiProviderPlainHttp =>
+      'यह पता एन्क्रिप्टेड नहीं है। इसे केवल इस कंप्यूटर के किसी प्रोग्राम या भरोसेमंद नेटवर्क के लिए उपयोग करें।';
+
+  @override
+  String get aiProviderKey => 'API कुंजी';
+
+  @override
+  String get aiProviderKeySaved =>
+      'एक कुंजी सहेजी हुई है। बदलने के लिए नई कुंजी लिखें।';
+
+  @override
+  String get aiProviderKeyNone => 'इस प्रदाता के लिए कुंजी की ज़रूरत नहीं है।';
+
+  @override
+  String get aiProviderGetKey => 'कुंजी प्राप्त करें';
+
+  @override
+  String get aiProviderKeyChangedNote =>
+      'पता बदलने पर सहेजी हुई कुंजी हट जाती है, ताकि वह कभी किसी दूसरे होस्ट को न भेजी जाए।';
+
+  @override
+  String get aiProviderKeyFailed =>
+      'यह कंप्यूटर कुंजी को सुरक्षित रूप से संग्रहीत नहीं कर सका, इसलिए कुछ भी सहेजा नहीं गया।';
+
+  @override
+  String get aiProviderTest => 'कनेक्शन जाँचें';
+
+  @override
+  String get aiProviderTestOk => 'कनेक्ट हो गया।';
+
+  @override
+  String get aiProviderFetchModels => 'मॉडल प्राप्त करें';
+
+  @override
+  String aiProviderFetched(int count) {
+    return '$count मॉडल मिले।';
+  }
+
+  @override
+  String get aiProviderModels => 'चैट में मॉडल';
+
+  @override
+  String get aiProviderModelsHint =>
+      'जिन मॉडल को आप चैट में चुनना चाहते हैं उन पर निशान लगाएँ।';
+
+  @override
+  String get aiProviderNoModelList =>
+      'इस सेवा ने अपने मॉडल की सूची नहीं दी। नीचे नाम से एक जोड़ें।';
+
+  @override
+  String get aiProviderAddModel => 'नाम से मॉडल जोड़ें';
+
+  @override
+  String get aiProviderAddModelHint => 'मॉडल का नाम';
+
+  @override
+  String get aiProviderDefault => 'डिफ़ॉल्ट';
+
+  @override
+  String get aiProviderLocalBadge => 'इस कंप्यूटर पर';
+
+  @override
+  String get aiProviderSave => 'सहेजें';
+
+  @override
+  String get aiProviderRemove => 'प्रदाता हटाएँ';
+
+  @override
+  String aiProviderRemoveConfirm(String name) {
+    return '$name हटाएँ? उसकी सहेजी हुई कुंजी मिटा दी जाएगी।';
+  }
+
+  @override
+  String get aiProviderNameRequired => 'प्रदाता को एक नाम दें।';
+
+  @override
+  String get aiAllowWritesTitle => 'बदलाव की अनुमति दें';
+
+  @override
+  String get aiAllowWritesDesc =>
+      'सहायक को सीमाएँ और सेटिंग बदलने दें। हर बदलाव के लिए फिर भी आपकी मंज़ूरी चाहिए।';
+
+  @override
+  String get aiSaveHistoryTitle => 'इस डिवाइस पर चैट सहेजें';
+
+  @override
+  String get aiSaveHistoryDesc =>
+      'बातचीत रखें ताकि आप उन्हें फिर खोल सकें। बंद करने पर कुछ नहीं सहेजा जाएगा।';
+
+  @override
+  String get aiMaxStepsTitle => 'प्रति जवाब चरण';
+
+  @override
+  String get aiMaxStepsDesc =>
+      'एक सवाल के लिए सहायक कितनी बार टूल कॉल कर सकता है।';
+
+  @override
+  String get aiInstructionsTitle => 'आपके निर्देश';
+
+  @override
+  String get aiInstructionsDesc =>
+      'हर चैट में जोड़े जाते हैं, जैसे आप जवाब किस तरह लिखे जाना पसंद करते हैं।';
+
+  @override
+  String get aiInstructionsHint =>
+      'उदाहरण: जवाब छोटे रखें और सेकंड के बजाय मिनट में बताएँ।';
+
+  @override
+  String get aiCompactTitle => 'संक्षिप्त टूल सूची';
+
+  @override
+  String get aiCompactDesc =>
+      'टूल की छोटी सूची भेजता है और बाकी सहायक खुद खोजता है। बहुत कम टोकन लगते हैं।';
+
+  @override
+  String get aiClearChats => 'सभी चैट हटाएँ';
+
+  @override
+  String get aiClearChatsConfirm =>
+      'सभी सहेजी हुई चैट हटाएँ? यह पूर्ववत नहीं हो सकता।';
+
+  @override
+  String get aiClearChatsDone => 'सभी चैट हटा दी गईं।';
+
+  @override
+  String get aiAccessIntro =>
+      'सहायक क्या पढ़ सकता है। यह इससे अलग है कि अन्य ऐप MCP सर्वर के ज़रिए क्या पढ़ सकते हैं।';
+
+  @override
+  String get aiConsentedTitle =>
+      'वे प्रदाता जिन्हें आपने डेटा पाने की अनुमति दी';
+
+  @override
+  String get aiConsentedNone => 'अभी कोई नहीं।';
+
+  @override
+  String get aiConsentRevoke => 'फिर से पूछें';
+
+  @override
+  String get aiToolsIntro =>
+      'अलग-अलग टूल बंद करें, या बदलावों के लिए हमेशा पूछना तय करें। संवेदनशील टूल शुरू में बंद रहते हैं।';
+
+  @override
+  String get aiToolsNone => 'यहाँ कोई टूल उपलब्ध नहीं है।';
+
+  @override
+  String get aiMcpNote =>
+      'Claude, ChatGPT या Cursor जैसे ऐप को अपना स्क्रीन टाइम पढ़ने दें और केवल आपकी मंज़ूरी से सीमाएँ बदलने दें। साझा करना चालू करें, अपना ऐप चुनें और सेटअप कॉपी करें। यह Scolect के अंतर्निहित सहायक से अलग है।';
+
+  @override
+  String get aiWebReadOnly =>
+      'ब्राउज़र एक्सटेंशन में सहायक वेबसाइट का समय पढ़ सकता है लेकिन कुछ बदल नहीं सकता।';
+
+  @override
+  String get aiCardTitle => 'AI सहायक';
+
+  @override
+  String get aiCardDescription =>
+      'अपनी API कुंजी से अपने स्क्रीन टाइम के बारे में मॉडल से चैट करें, और अन्य ऐप को MCP के ज़रिए कनेक्ट होने दें।';
+
+  @override
+  String get aiCardOpen => 'AI सेटिंग खोलें';
+
+  @override
+  String aiCardStatusProvider(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count प्रदाता सेट हैं',
+      one: '1 प्रदाता सेट है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aiCardStatusNone => 'अभी कोई प्रदाता सेट नहीं है';
+
+  @override
+  String get aiEffortLabel => 'तर्क';
+
+  @override
+  String get aiEffortAuto => 'ऑटो';
+
+  @override
+  String get aiEffortOff => 'बंद';
+
+  @override
+  String get aiEffortLow => 'कम';
+
+  @override
+  String get aiEffortMedium => 'मध्यम';
+
+  @override
+  String get aiEffortHigh => 'अधिक';
+
+  @override
+  String get aiEffortHint =>
+      'जवाब देने से पहले मॉडल कितना सोचता है। जितना ज़्यादा, उतना धीमा और ज़्यादा टोकन लगते हैं। हर मॉडल इसे सपोर्ट नहीं करता।';
+
+  @override
+  String get aiProfileTitle => 'आपके बारे में';
+
+  @override
+  String get aiProfileDesc =>
+      'हर चैट में सहायक के साथ साझा किया जाता है ताकि वह आपको संबोधित कर सके और आपके तरीके से जवाब दे।';
+
+  @override
+  String get aiProfileNameHint => 'वह आपको क्या कहकर बुलाए?';
+
+  @override
+  String get aiProfileAboutHint =>
+      'उसे क्या पता होना चाहिए: आपके लक्ष्य, दिनचर्या, आप क्या कम करना चाहते हैं।';
+
+  @override
+  String get aiMemoryTitle => 'मेमोरी';
+
+  @override
+  String get aiMemoryDesc =>
+      'छोटे नोट जो सहायक हर चैट में याद रखता है। वे इसी डिवाइस पर रहते हैं और हर संदेश के साथ आपके प्रदाता को जाते हैं।';
+
+  @override
+  String get aiMemoryEnableTitle => 'मेमोरी इस्तेमाल करें';
+
+  @override
+  String get aiMemoryAdd => 'नोट जोड़ें';
+
+  @override
+  String get aiMemoryHint =>
+      'उदाहरण: मैं 9 से 12 पढ़ाई करता हूँ, उस समय सीमाएँ न सुझाएँ।';
+
+  @override
+  String get aiMemoryEmpty => 'अभी कोई नोट नहीं।';
+
+  @override
+  String get aiMemoryRemove => 'हटाएँ';
+
+  @override
+  String get aiMemoryFull => 'मेमोरी भरी है। नया जोड़ने के लिए कोई नोट हटाएँ।';
+
+  @override
+  String get aiAutoCompactTitle => 'लंबी चैट का सारांश बनाएँ';
+
+  @override
+  String get aiAutoCompactDesc =>
+      'चैट लंबी होने पर पुराने संदेश एक छोटे सारांश से बदल दिए जाते हैं ताकि बातचीत चलती रहे। पूरी चैट स्क्रीन पर बनी रहती है।';
+
+  @override
+  String get aiCompacting => 'पिछली बातचीत का सारांश बन रहा है…';
+
+  @override
+  String get aiRemember => 'यह याद रखें';
+
+  @override
+  String get aiRemembered => 'मेमोरी में सहेजा गया';
+
+  @override
+  String get aiConnectLink => 'Claude, ChatGPT या कोई और ऐप इस्तेमाल करें';
+
+  @override
+  String get aiConnectTitle => 'अपना AI ऐप Scolect के साथ इस्तेमाल करें';
+
+  @override
+  String get aiConnectIntro =>
+      'क्या आप पहले से Claude, ChatGPT या Cursor जैसा AI ऐप इस्तेमाल करते हैं? आप उसे अपना स्क्रीन टाइम देखने दे सकते हैं, ताकि यहाँ की बजाय वहीं सवाल पूछ सकें। इसमें करीब एक मिनट लगता है।';
+
+  @override
+  String get aiConnectStep1Title => 'साझा करना चालू करें';
+
+  @override
+  String get aiConnectStep1Body =>
+      'इससे इस कंप्यूटर के ऐप Scolect से आपका उपयोग माँग सकते हैं। जब तक वह ऐप खुद न भेजे, कुछ भी आपके कंप्यूटर से बाहर नहीं जाता।';
+
+  @override
+  String get aiConnectStep2Title => 'अपना ऐप चुनें और सेटअप कॉपी करें';
+
+  @override
+  String get aiConnectStep2Body =>
+      'सूची से अपना ऐप चुनें। Scolect ठीक-ठीक बताता है कि क्या कॉपी करना है और कहाँ चिपकाना है।';
+
+  @override
+  String get aiConnectStep3Title => 'इसे चिपकाएँ और अपना ऐप दोबारा शुरू करें';
+
+  @override
+  String get aiConnectStep3Body =>
+      'फिर उससे कुछ ऐसा पूछें: \"इस हफ़्ते मैंने YouTube पर कितना समय बिताया?\"';
+
+  @override
+  String get aiConnectStep4Title => 'नियंत्रण आपके पास है';
+
+  @override
+  String get aiConnectStep4Body =>
+      'ऐप सिर्फ़ वही पढ़ सकते हैं जो आप अनुमति दें, और कुछ भी बदलने से पहले Scolect आपसे पूछता है।';
+
+  @override
+  String get aiConnectOn => 'साझा करना चालू है';
+
+  @override
+  String get aiConnectOff => 'साझा करना बंद है';
+
+  @override
+  String get aiConnectOpenSetup => 'मेरा ऐप चुनें और सेटअप कॉपी करें';
+
+  @override
+  String get aiConnectClose => 'बंद करें';
+
+  @override
+  String get aiSetupConnectChip => 'मॉडल कनेक्ट करें';
+
+  @override
+  String get aiToolHelp => 'मदद गाइड देखी';
+
+  @override
+  String get aiToolRemember => 'मेमोरी में एक नोट सहेजा';
+
+  @override
+  String get aiToolForget => 'मेमोरी से एक नोट हटाया';
+
+  @override
+  String get aiCodeCopy => 'कोड कॉपी करें';
+
+  @override
+  String get aiPrivateChat => 'निजी चैट (सहेजी नहीं जाएगी)';
+
+  @override
+  String get aiPrivateBanner => 'निजी चैट: यह बातचीत सहेजी नहीं जाएगी।';
+
+  @override
+  String get aiMoreMenu => 'और';
+
+  @override
+  String get aiCopyChat => 'चैट को Markdown के रूप में कॉपी करें';
+
+  @override
+  String get aiChatCopied => 'चैट कॉपी हो गई';
+
+  @override
+  String get aiWhatIsSent => 'क्या भेजा जाता है';
+
+  @override
+  String get aiSentTitle => 'मॉडल को क्या मिलता है';
+
+  @override
+  String get aiSentBody =>
+      'हर संदेश के साथ, आपके चुने प्रदाता को नीचे के निर्देश, अब तक की बातचीत और उपयोग किए गए टूल के परिणाम मिलते हैं। इसके अलावा कुछ भी आपके कंप्यूटर से बाहर नहीं जाता।';
+
+  @override
+  String get aiSentNothing =>
+      'क्या भेजा जाता है यह देखने के लिए पहले एक संदेश भेजें।';
+
+  @override
+  String aiSentTools(int count) {
+    return 'उपलब्ध टूल ($count)';
+  }
+
+  @override
+  String get aiSentSystem => 'निर्देश';
+
+  @override
+  String aiTokensUsed(String amount) {
+    return 'इस चैट में $amount टोकन इस्तेमाल हुए';
+  }
+
+  @override
+  String get aiAutoDeleteTitle => 'पुरानी चैट हटाएँ';
+
+  @override
+  String get aiAutoDeleteDesc =>
+      'इससे पुरानी सहेजी गई चैट अपने आप हट जाती हैं। पिन की गई चैट बनी रहती हैं।';
+
+  @override
+  String get aiAutoDeleteNever => 'कभी नहीं';
+
+  @override
+  String aiAutoDeleteDays(int count) {
+    return '$count दिन बाद';
+  }
+
+  @override
+  String get aiWizardStart => 'गाइड के साथ सेट अप करें';
+
+  @override
+  String aiWizardStep(int step, int total) {
+    return 'चरण $step/$total';
+  }
+
+  @override
+  String get aiWizardPickTitle => 'आप कौन सा मॉडल इस्तेमाल करना चाहते हैं?';
+
+  @override
+  String get aiWizardPickBody =>
+      'असिस्टेंट को सोचने के लिए एक मॉडल चाहिए। एक चुनें; आप इसे कभी भी बदल सकते हैं।';
+
+  @override
+  String get aiWizardLocalName => 'इस कंप्यूटर पर';
+
+  @override
+  String get aiWizardLocalDesc =>
+      'Ollama के साथ आपके कंप्यूटर पर चलता है। निजी, बिना खाते या कुंजी के।';
+
+  @override
+  String get aiWizardCloudDesc =>
+      'कंपनी के क्लाउड से। खाता और कुंजी चाहिए; इस्तेमाल का शुल्क लग सकता है।';
+
+  @override
+  String get aiWizardOther => 'कुछ और…';
+
+  @override
+  String aiWizardKeyTitle(String name) {
+    return 'अपनी $name कुंजी जोड़ें';
+  }
+
+  @override
+  String aiWizardKeyBody(String name) {
+    return 'कुंजी एक पासवर्ड जैसी है जिससे Scolect आपकी ओर से $name से बात कर सके। उनकी वेबसाइट पर बनाएँ और यहाँ पेस्ट करें।';
+  }
+
+  @override
+  String aiWizardGetKey(String name) {
+    return '$name का कुंजी पेज खोलें';
+  }
+
+  @override
+  String get aiWizardKeyHint => 'अपनी कुंजी यहाँ पेस्ट करें';
+
+  @override
+  String get aiWizardKeyStays =>
+      'आपकी कुंजी इस कंप्यूटर पर सुरक्षित रखी जाती है और सिर्फ़ इसी कंपनी को भेजी जाती है।';
+
+  @override
+  String get aiWizardLocalBody =>
+      'पहले Ollama इंस्टॉल करके चालू करें, फिर आगे दबाएँ। Scolect इसे इसी कंप्यूटर पर खोजेगा।';
+
+  @override
+  String get aiWizardNext => 'आगे';
+
+  @override
+  String get aiWizardBack => 'पीछे';
+
+  @override
+  String get aiWizardModelsTitle => 'अपने मॉडल चुनें';
+
+  @override
+  String get aiWizardModelsBody =>
+      'एक या अधिक चुनें। चैट में इनके बीच बदल सकते हैं।';
+
+  @override
+  String aiWizardPrivacy(String name) {
+    return 'जब आप सवाल पूछते हैं, तो ज़रूरी डेटा (जैसे ऐप के नाम और समय) $name को भेजा जाता है। असिस्टेंट की सेटिंग में आप सीमित कर सकते हैं कि वह क्या पढ़े।';
+  }
+
+  @override
+  String get aiWizardFinish => 'चैट शुरू करें';
+
+  @override
+  String get aiWizardNoModels =>
+      'कनेक्ट हो गया, पर कोई मॉडल सूचीबद्ध नहीं हुआ। इसे बंद करके सेटिंग में हाथ से जोड़ें।';
+
+  @override
+  String get aiWizardKeyMissing => 'पहले अपनी कुंजी पेस्ट करें।';
+
+  @override
+  String get aiHistoryPin => 'पिन करें';
+
+  @override
+  String get aiHistoryUnpin => 'पिन हटाएँ';
+
+  @override
+  String get countBackgroundAudioTitle =>
+      'दूसरे टैब में आवाज़ चला रही साइटें गिनें';
+
+  @override
+  String get countBackgroundAudioDescription =>
+      'उस साइट का समय भी गिनें जो किसी ऐसे टैब में ऑडियो या वीडियो चला रही है जिसे आप देख नहीं रहे, जैसे काम करते हुए सुना जाने वाला संगीत या वीडियो। डिफ़ॉल्ट रूप से बंद।';
 }
