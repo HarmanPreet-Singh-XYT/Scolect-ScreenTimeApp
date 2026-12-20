@@ -2318,8 +2318,12 @@
   "browserShowMoreSites": "Show {count} more ({remaining} remaining)",
   "@browserShowMoreSites": {
     "placeholders": {
-      "count": {"type": "int"},
-      "remaining": {"type": "int"}
+      "count": {
+        "type": "int"
+      },
+      "remaining": {
+        "type": "int"
+      }
     }
   },
   "browserNoWebsitesTrackedTitle": "No websites tracked yet",
@@ -2884,7 +2888,9 @@
   "updatePromptVersion": "Scolect {version} is ready to install.",
   "@updatePromptVersion": {
     "placeholders": {
-      "version": {"type": "String"}
+      "version": {
+        "type": "String"
+      }
     }
   },
   "updatePromptWhatsNew": "What's new",
@@ -3389,6 +3395,221 @@
   "@insTimelineUnplaced": {
     "placeholders": {
       "time": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpSectionTitle": "AI Assistants (MCP)",
+  "mcpEnableTitle": "Let AI assistants connect",
+  "mcpEnableDescription": "Runs a local server on this computer so assistants such as Claude or Codex can read your screen-time data. Off by default and never reachable from other devices.",
+  "mcpStatusRunning": "Running on 127.0.0.1:{port}",
+  "@mcpStatusRunning": {
+    "placeholders": {
+      "port": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpStatusStopped": "Not running",
+  "mcpStatusError": "Could not start: {error}",
+  "@mcpStatusError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpPortTitle": "Port",
+  "mcpPortDescription": "Assistants connect to this port. Change it if another program already uses it.",
+  "mcpPickFreePort": "Pick a free port",
+  "mcpAutoOffTitle": "Turn off automatically",
+  "mcpAutoOffDescription": "Switch the server off after a while so it is not left on by accident.",
+  "mcpAutoOffNever": "Never",
+  "mcpAutoOff30m": "After 30 minutes",
+  "mcpAutoOff1h": "After 1 hour",
+  "mcpAutoOff8h": "After 8 hours",
+  "mcpClientsTitle": "Assistants",
+  "mcpClientsEmpty": "No assistants yet. Add one to get a connection token.",
+  "mcpAddClient": "Add assistant",
+  "mcpClientNameHint": "Name, for example Claude Code",
+  "mcpClientLastUsed": "Last used {when}",
+  "@mcpClientLastUsed": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpClientNeverUsed": "Never used",
+  "mcpClientLimitReached": "You can add up to 10 assistants.",
+  "mcpRevoke": "Revoke",
+  "mcpNewToken": "New token",
+  "mcpCreate": "Create",
+  "mcpCancel": "Cancel",
+  "mcpDone": "Done",
+  "mcpCopy": "Copy",
+  "mcpCopied": "Copied",
+  "mcpTokenTitle": "Copy your token now",
+  "mcpTokenBody": "This token is shown only once. Anyone who has it can read the screen-time data you allow below, so keep it private.",
+  "mcpScopeTitle": "What assistants can see",
+  "mcpScopeRangeTitle": "History",
+  "mcpScopeRangeDescription": "How far back assistants can look.",
+  "mcpRange7": "Last 7 days",
+  "mcpRange30": "Last 30 days",
+  "mcpRange90": "Last 90 days",
+  "mcpRange365": "Last year",
+  "mcpRangeAll": "All history",
+  "mcpScopeApps": "App usage",
+  "mcpScopeWebsites": "Website usage",
+  "mcpScopeFocus": "Focus sessions",
+  "mcpScopeLimits": "Limits",
+  "mcpScopeTitles": "Window titles",
+  "mcpScopeTitlesDescription": "Titles can contain private text. Needs window-title tracking to be turned on.",
+  "mcpScopeHidden": "Hidden items",
+  "mcpScopeHiddenDescription": "Include apps and sites you hid from your lists.",
+  "mcpPrivateNote": "Items you marked private are never shared with assistants.",
+  "mcpToolsTitle": "Tools",
+  "mcpToolsDescription": "Turn off tools you do not want assistants to use. Disabled tools are hidden from them.",
+  "mcpActivityTitle": "Recent activity",
+  "mcpActivityEmpty": "No requests yet.",
+  "mcpActivityClear": "Clear",
+  "mcpActivityKeep": "Keep an activity log",
+  "mcpConnectTitle": "Connect an assistant",
+  "mcpConnectDescription": "Create an assistant above, then paste its token into one of these.",
+  "mcpConnectCodex": "Codex (config.toml)",
+  "mcpConnectClaudeCode": "Claude Code (terminal)",
+  "mcpConnectGeneric": "Other clients (JSON)",
+  "mcpConnectDesktopNote": "Claude Desktop cannot reach local servers by URL, so it uses a small extension. Save it, open the file to install it, and paste a token when asked.",
+  "mcpAllowWritesTitle": "Allow assistants to make changes",
+  "mcpAllowWritesDescription": "Lets assistants change limits, categories and the focus timer. Each change asks for your approval in Scolect unless you set a tool to Allow.",
+  "mcpToolStateOff": "Off",
+  "mcpToolStateAsk": "Ask me",
+  "mcpToolStateOn": "Allow",
+  "mcpToolsWriteTitle": "Tools that make changes",
+  "mcpChangesTitle": "Changes made by assistants",
+  "mcpChangesEmpty": "No changes yet.",
+  "mcpUndo": "Undo",
+  "mcpUndone": "Undone",
+  "mcpApprovalTitle": "An assistant wants to make a change",
+  "mcpApprovalFrom": "From {client}",
+  "@mcpApprovalFrom": {
+    "placeholders": {
+      "client": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpApprovalAllowOnce": "Allow once",
+  "mcpApprovalAllowSession": "Allow for 30 minutes",
+  "mcpApprovalDeny": "Deny",
+  "mcpOriginsTitle": "Allowed web origins",
+  "mcpOriginsDescription": "Advanced. Web pages are blocked by default. Add an origin such as https://example.com only if a browser-based tool must connect.",
+  "mcpOriginsInvalid": "Use origins like https://example.com, separated by commas.",
+  "mcpBundleSave": "Save Claude Desktop extension",
+  "mcpBundleSaved": "Saved to {path}",
+  "@mcpBundleSaved": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpBundleFailed": "Could not save the extension: {error}",
+  "@mcpBundleFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpChangeLimit": "Set the daily limit for \"{name}\" to {limit} (now: {previous})",
+  "@mcpChangeLimit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpChangeOverall": "Set the overall daily limit to {limit} (now: {previous})",
+  "@mcpChangeOverall": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      },
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpChangeCategory": "Move \"{name}\" from \"{from}\" to \"{to}\"",
+  "@mcpChangeCategory": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpChangeRule": "Add a rule: apps containing \"{text}\" go to \"{category}\"",
+  "@mcpChangeRule": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpChangeFocusStart": "Start a focus session",
+  "mcpChangeFocusPause": "Pause the focus timer",
+  "mcpChangeFocusResume": "Resume the focus timer",
+  "mcpChangeFocusStop": "Stop the focus session (progress will be reset)",
+  "mcpUndoStaleLimit": "The limit was changed again since, so it was left as is.",
+  "mcpUndoStaleCategory": "The category was changed again since, so it was left as is.",
+  "mcpUndoRuleGone": "The rule was already removed.",
+  "mcpUndoFailed": "Could not undo this change.",
+  "mcpToolGetServerInfo": "Access info",
+  "mcpToolGetScreenTimeSummary": "Screen time summary",
+  "mcpToolGetDailyTotals": "Daily totals",
+  "mcpToolGetTopApps": "Top apps",
+  "mcpToolGetAppDetails": "App details",
+  "mcpToolGetTopWebsites": "Top websites",
+  "mcpToolGetWebsiteDetails": "Website details",
+  "mcpToolGetCategoryBreakdown": "Category breakdown",
+  "mcpToolComparePeriods": "Compare with previous period",
+  "mcpToolGetLimitsStatus": "Limits status",
+  "mcpToolGetFocusStats": "Focus statistics",
+  "mcpToolListCategories": "Categories",
+  "mcpToolGetWindowTitles": "Window titles",
+  "mcpToolSetAppLimit": "Set an app limit",
+  "mcpToolSetSiteLimit": "Set a website limit",
+  "mcpToolSetOverallLimit": "Set the overall daily limit",
+  "mcpToolSetCategory": "Change a category",
+  "mcpToolAddCategoryRule": "Add a category rule",
+  "mcpToolControlFocus": "Control the focus timer",
+  "mcpToolListBrowsers": "Browsers",
+  "mcpToolGetUsagePatterns": "Usage patterns",
+  "mcpToolGetFocusStatus": "Focus timer status",
+  "mcpToolListCategoryRules": "Category rules",
+  "mcpChangeHide": "Hide \"{name}\" from your lists",
+  "mcpUndoStaleVisibility": "It is no longer hidden, so nothing was changed.",
+  "mcpToolGetStreaks": "Streaks",
+  "mcpToolHideItem": "Hide an app or website",
+  "@mcpChangeHide": {
+    "placeholders": {
+      "name": {
         "type": "String"
       }
     }

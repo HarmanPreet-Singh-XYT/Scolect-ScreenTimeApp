@@ -87,8 +87,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -96,9 +95,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
     delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
   ];
 
   /// A list of this localizations delegate's supported locales.
@@ -9358,6 +9355,726 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{time} of this day isn\'t shown above because no time of day was recorded for it.'**
   String insTimelineUnplaced(String time);
+
+  /// No description provided for @mcpSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Assistants (MCP)'**
+  String get mcpSectionTitle;
+
+  /// No description provided for @mcpEnableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let AI assistants connect'**
+  String get mcpEnableTitle;
+
+  /// No description provided for @mcpEnableDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs a local server on this computer so assistants such as Claude or Codex can read your screen-time data. Off by default and never reachable from other devices.'**
+  String get mcpEnableDescription;
+
+  /// No description provided for @mcpStatusRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running on 127.0.0.1:{port}'**
+  String mcpStatusRunning(String port);
+
+  /// No description provided for @mcpStatusStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Not running'**
+  String get mcpStatusStopped;
+
+  /// No description provided for @mcpStatusError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start: {error}'**
+  String mcpStatusError(String error);
+
+  /// No description provided for @mcpPortTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Port'**
+  String get mcpPortTitle;
+
+  /// No description provided for @mcpPortDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistants connect to this port. Change it if another program already uses it.'**
+  String get mcpPortDescription;
+
+  /// No description provided for @mcpPickFreePort.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a free port'**
+  String get mcpPickFreePort;
+
+  /// No description provided for @mcpAutoOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off automatically'**
+  String get mcpAutoOffTitle;
+
+  /// No description provided for @mcpAutoOffDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch the server off after a while so it is not left on by accident.'**
+  String get mcpAutoOffDescription;
+
+  /// No description provided for @mcpAutoOffNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get mcpAutoOffNever;
+
+  /// No description provided for @mcpAutoOff30m.
+  ///
+  /// In en, this message translates to:
+  /// **'After 30 minutes'**
+  String get mcpAutoOff30m;
+
+  /// No description provided for @mcpAutoOff1h.
+  ///
+  /// In en, this message translates to:
+  /// **'After 1 hour'**
+  String get mcpAutoOff1h;
+
+  /// No description provided for @mcpAutoOff8h.
+  ///
+  /// In en, this message translates to:
+  /// **'After 8 hours'**
+  String get mcpAutoOff8h;
+
+  /// No description provided for @mcpClientsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistants'**
+  String get mcpClientsTitle;
+
+  /// No description provided for @mcpClientsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No assistants yet. Add one to get a connection token.'**
+  String get mcpClientsEmpty;
+
+  /// No description provided for @mcpAddClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Add assistant'**
+  String get mcpAddClient;
+
+  /// No description provided for @mcpClientNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, for example Claude Code'**
+  String get mcpClientNameHint;
+
+  /// No description provided for @mcpClientLastUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Last used {when}'**
+  String mcpClientLastUsed(String when);
+
+  /// No description provided for @mcpClientNeverUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Never used'**
+  String get mcpClientNeverUsed;
+
+  /// No description provided for @mcpClientLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add up to 10 assistants.'**
+  String get mcpClientLimitReached;
+
+  /// No description provided for @mcpRevoke.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke'**
+  String get mcpRevoke;
+
+  /// No description provided for @mcpNewToken.
+  ///
+  /// In en, this message translates to:
+  /// **'New token'**
+  String get mcpNewToken;
+
+  /// No description provided for @mcpCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get mcpCreate;
+
+  /// No description provided for @mcpCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get mcpCancel;
+
+  /// No description provided for @mcpDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get mcpDone;
+
+  /// No description provided for @mcpCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get mcpCopy;
+
+  /// No description provided for @mcpCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get mcpCopied;
+
+  /// No description provided for @mcpTokenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy your token now'**
+  String get mcpTokenTitle;
+
+  /// No description provided for @mcpTokenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This token is shown only once. Anyone who has it can read the screen-time data you allow below, so keep it private.'**
+  String get mcpTokenBody;
+
+  /// No description provided for @mcpScopeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What assistants can see'**
+  String get mcpScopeTitle;
+
+  /// No description provided for @mcpScopeRangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get mcpScopeRangeTitle;
+
+  /// No description provided for @mcpScopeRangeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'How far back assistants can look.'**
+  String get mcpScopeRangeDescription;
+
+  /// No description provided for @mcpRange7.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get mcpRange7;
+
+  /// No description provided for @mcpRange30.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get mcpRange30;
+
+  /// No description provided for @mcpRange90.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 90 days'**
+  String get mcpRange90;
+
+  /// No description provided for @mcpRange365.
+  ///
+  /// In en, this message translates to:
+  /// **'Last year'**
+  String get mcpRange365;
+
+  /// No description provided for @mcpRangeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All history'**
+  String get mcpRangeAll;
+
+  /// No description provided for @mcpScopeApps.
+  ///
+  /// In en, this message translates to:
+  /// **'App usage'**
+  String get mcpScopeApps;
+
+  /// No description provided for @mcpScopeWebsites.
+  ///
+  /// In en, this message translates to:
+  /// **'Website usage'**
+  String get mcpScopeWebsites;
+
+  /// No description provided for @mcpScopeFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus sessions'**
+  String get mcpScopeFocus;
+
+  /// No description provided for @mcpScopeLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'Limits'**
+  String get mcpScopeLimits;
+
+  /// No description provided for @mcpScopeTitles.
+  ///
+  /// In en, this message translates to:
+  /// **'Window titles'**
+  String get mcpScopeTitles;
+
+  /// No description provided for @mcpScopeTitlesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Titles can contain private text. Needs window-title tracking to be turned on.'**
+  String get mcpScopeTitlesDescription;
+
+  /// No description provided for @mcpScopeHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden items'**
+  String get mcpScopeHidden;
+
+  /// No description provided for @mcpScopeHiddenDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Include apps and sites you hid from your lists.'**
+  String get mcpScopeHiddenDescription;
+
+  /// No description provided for @mcpPrivateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Items you marked private are never shared with assistants.'**
+  String get mcpPrivateNote;
+
+  /// No description provided for @mcpToolsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get mcpToolsTitle;
+
+  /// No description provided for @mcpToolsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off tools you do not want assistants to use. Disabled tools are hidden from them.'**
+  String get mcpToolsDescription;
+
+  /// No description provided for @mcpActivityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent activity'**
+  String get mcpActivityTitle;
+
+  /// No description provided for @mcpActivityEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests yet.'**
+  String get mcpActivityEmpty;
+
+  /// No description provided for @mcpActivityClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get mcpActivityClear;
+
+  /// No description provided for @mcpActivityKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep an activity log'**
+  String get mcpActivityKeep;
+
+  /// No description provided for @mcpConnectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect an assistant'**
+  String get mcpConnectTitle;
+
+  /// No description provided for @mcpConnectDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an assistant above, then paste its token into one of these.'**
+  String get mcpConnectDescription;
+
+  /// No description provided for @mcpConnectCodex.
+  ///
+  /// In en, this message translates to:
+  /// **'Codex (config.toml)'**
+  String get mcpConnectCodex;
+
+  /// No description provided for @mcpConnectClaudeCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Claude Code (terminal)'**
+  String get mcpConnectClaudeCode;
+
+  /// No description provided for @mcpConnectGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Other clients (JSON)'**
+  String get mcpConnectGeneric;
+
+  /// No description provided for @mcpConnectDesktopNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Claude Desktop cannot reach local servers by URL, so it uses a small extension. Save it, open the file to install it, and paste a token when asked.'**
+  String get mcpConnectDesktopNote;
+
+  /// No description provided for @mcpAllowWritesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow assistants to make changes'**
+  String get mcpAllowWritesTitle;
+
+  /// No description provided for @mcpAllowWritesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Lets assistants change limits, categories and the focus timer. Each change asks for your approval in Scolect unless you set a tool to Allow.'**
+  String get mcpAllowWritesDescription;
+
+  /// No description provided for @mcpToolStateOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get mcpToolStateOff;
+
+  /// No description provided for @mcpToolStateAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask me'**
+  String get mcpToolStateAsk;
+
+  /// No description provided for @mcpToolStateOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get mcpToolStateOn;
+
+  /// No description provided for @mcpToolsWriteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools that make changes'**
+  String get mcpToolsWriteTitle;
+
+  /// No description provided for @mcpChangesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes made by assistants'**
+  String get mcpChangesTitle;
+
+  /// No description provided for @mcpChangesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No changes yet.'**
+  String get mcpChangesEmpty;
+
+  /// No description provided for @mcpUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get mcpUndo;
+
+  /// No description provided for @mcpUndone.
+  ///
+  /// In en, this message translates to:
+  /// **'Undone'**
+  String get mcpUndone;
+
+  /// No description provided for @mcpApprovalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'An assistant wants to make a change'**
+  String get mcpApprovalTitle;
+
+  /// No description provided for @mcpApprovalFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {client}'**
+  String mcpApprovalFrom(String client);
+
+  /// No description provided for @mcpApprovalAllowOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow once'**
+  String get mcpApprovalAllowOnce;
+
+  /// No description provided for @mcpApprovalAllowSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow for 30 minutes'**
+  String get mcpApprovalAllowSession;
+
+  /// No description provided for @mcpApprovalDeny.
+  ///
+  /// In en, this message translates to:
+  /// **'Deny'**
+  String get mcpApprovalDeny;
+
+  /// No description provided for @mcpOriginsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed web origins'**
+  String get mcpOriginsTitle;
+
+  /// No description provided for @mcpOriginsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced. Web pages are blocked by default. Add an origin such as https://example.com only if a browser-based tool must connect.'**
+  String get mcpOriginsDescription;
+
+  /// No description provided for @mcpOriginsInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Use origins like https://example.com, separated by commas.'**
+  String get mcpOriginsInvalid;
+
+  /// No description provided for @mcpBundleSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Claude Desktop extension'**
+  String get mcpBundleSave;
+
+  /// No description provided for @mcpBundleSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to {path}'**
+  String mcpBundleSaved(String path);
+
+  /// No description provided for @mcpBundleFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the extension: {error}'**
+  String mcpBundleFailed(String error);
+
+  /// No description provided for @mcpChangeLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the daily limit for \"{name}\" to {limit} (now: {previous})'**
+  String mcpChangeLimit(String name, String limit, String previous);
+
+  /// No description provided for @mcpChangeOverall.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the overall daily limit to {limit} (now: {previous})'**
+  String mcpChangeOverall(String limit, String previous);
+
+  /// No description provided for @mcpChangeCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Move \"{name}\" from \"{from}\" to \"{to}\"'**
+  String mcpChangeCategory(String name, String from, String to);
+
+  /// No description provided for @mcpChangeRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a rule: apps containing \"{text}\" go to \"{category}\"'**
+  String mcpChangeRule(String text, String category);
+
+  /// No description provided for @mcpChangeFocusStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a focus session'**
+  String get mcpChangeFocusStart;
+
+  /// No description provided for @mcpChangeFocusPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause the focus timer'**
+  String get mcpChangeFocusPause;
+
+  /// No description provided for @mcpChangeFocusResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume the focus timer'**
+  String get mcpChangeFocusResume;
+
+  /// No description provided for @mcpChangeFocusStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the focus session (progress will be reset)'**
+  String get mcpChangeFocusStop;
+
+  /// No description provided for @mcpUndoStaleLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'The limit was changed again since, so it was left as is.'**
+  String get mcpUndoStaleLimit;
+
+  /// No description provided for @mcpUndoStaleCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'The category was changed again since, so it was left as is.'**
+  String get mcpUndoStaleCategory;
+
+  /// No description provided for @mcpUndoRuleGone.
+  ///
+  /// In en, this message translates to:
+  /// **'The rule was already removed.'**
+  String get mcpUndoRuleGone;
+
+  /// No description provided for @mcpUndoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not undo this change.'**
+  String get mcpUndoFailed;
+
+  /// No description provided for @mcpToolGetServerInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Access info'**
+  String get mcpToolGetServerInfo;
+
+  /// No description provided for @mcpToolGetScreenTimeSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen time summary'**
+  String get mcpToolGetScreenTimeSummary;
+
+  /// No description provided for @mcpToolGetDailyTotals.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily totals'**
+  String get mcpToolGetDailyTotals;
+
+  /// No description provided for @mcpToolGetTopApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Top apps'**
+  String get mcpToolGetTopApps;
+
+  /// No description provided for @mcpToolGetAppDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'App details'**
+  String get mcpToolGetAppDetails;
+
+  /// No description provided for @mcpToolGetTopWebsites.
+  ///
+  /// In en, this message translates to:
+  /// **'Top websites'**
+  String get mcpToolGetTopWebsites;
+
+  /// No description provided for @mcpToolGetWebsiteDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Website details'**
+  String get mcpToolGetWebsiteDetails;
+
+  /// No description provided for @mcpToolGetCategoryBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Category breakdown'**
+  String get mcpToolGetCategoryBreakdown;
+
+  /// No description provided for @mcpToolComparePeriods.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare with previous period'**
+  String get mcpToolComparePeriods;
+
+  /// No description provided for @mcpToolGetLimitsStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Limits status'**
+  String get mcpToolGetLimitsStatus;
+
+  /// No description provided for @mcpToolGetFocusStats.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus statistics'**
+  String get mcpToolGetFocusStats;
+
+  /// No description provided for @mcpToolListCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get mcpToolListCategories;
+
+  /// No description provided for @mcpToolGetWindowTitles.
+  ///
+  /// In en, this message translates to:
+  /// **'Window titles'**
+  String get mcpToolGetWindowTitles;
+
+  /// No description provided for @mcpToolSetAppLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Set an app limit'**
+  String get mcpToolSetAppLimit;
+
+  /// No description provided for @mcpToolSetSiteLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a website limit'**
+  String get mcpToolSetSiteLimit;
+
+  /// No description provided for @mcpToolSetOverallLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the overall daily limit'**
+  String get mcpToolSetOverallLimit;
+
+  /// No description provided for @mcpToolSetCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Change a category'**
+  String get mcpToolSetCategory;
+
+  /// No description provided for @mcpToolAddCategoryRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a category rule'**
+  String get mcpToolAddCategoryRule;
+
+  /// No description provided for @mcpToolControlFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Control the focus timer'**
+  String get mcpToolControlFocus;
+
+  /// No description provided for @mcpToolListBrowsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Browsers'**
+  String get mcpToolListBrowsers;
+
+  /// No description provided for @mcpToolGetUsagePatterns.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage patterns'**
+  String get mcpToolGetUsagePatterns;
+
+  /// No description provided for @mcpToolGetFocusStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus timer status'**
+  String get mcpToolGetFocusStatus;
+
+  /// No description provided for @mcpToolListCategoryRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Category rules'**
+  String get mcpToolListCategoryRules;
+
+  /// No description provided for @mcpChangeHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide \"{name}\" from your lists'**
+  String mcpChangeHide(String name);
+
+  /// No description provided for @mcpUndoStaleVisibility.
+  ///
+  /// In en, this message translates to:
+  /// **'It is no longer hidden, so nothing was changed.'**
+  String get mcpUndoStaleVisibility;
+
+  /// No description provided for @mcpToolGetStreaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Streaks'**
+  String get mcpToolGetStreaks;
+
+  /// No description provided for @mcpToolHideItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide an app or website'**
+  String get mcpToolHideItem;
 }
 
 class _AppLocalizationsDelegate

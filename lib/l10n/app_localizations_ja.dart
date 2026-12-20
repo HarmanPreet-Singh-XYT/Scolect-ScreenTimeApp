@@ -5196,4 +5196,394 @@ class AppLocalizationsJa extends AppLocalizations {
   String insTimelineUnplaced(String time) {
     return '時間帯が記録されていないため、この日の $time は上に表示されていません。';
   }
+
+  @override
+  String get mcpSectionTitle => 'AIアシスタント (MCP)';
+
+  @override
+  String get mcpEnableTitle => 'AIアシスタントの接続を許可';
+
+  @override
+  String get mcpEnableDescription =>
+      'このコンピュータ上でローカルサーバーを実行し、ClaudeやCodexなどのアシスタントがスクリーンタイムのデータを読み取れるようにします。既定ではオフで、他のデバイスからは接続できません。';
+
+  @override
+  String mcpStatusRunning(String port) {
+    return '127.0.0.1:$port で実行中';
+  }
+
+  @override
+  String get mcpStatusStopped => '停止中';
+
+  @override
+  String mcpStatusError(String error) {
+    return '開始できませんでした: $error';
+  }
+
+  @override
+  String get mcpPortTitle => 'ポート';
+
+  @override
+  String get mcpPortDescription =>
+      'アシスタントはこのポートに接続します。他のプログラムが使用中の場合は変更してください。';
+
+  @override
+  String get mcpPickFreePort => '空きポートを選ぶ';
+
+  @override
+  String get mcpAutoOffTitle => '自動でオフにする';
+
+  @override
+  String get mcpAutoOffDescription => '一定時間後にサーバーを停止し、つけっぱなしを防ぎます。';
+
+  @override
+  String get mcpAutoOffNever => 'しない';
+
+  @override
+  String get mcpAutoOff30m => '30分後';
+
+  @override
+  String get mcpAutoOff1h => '1時間後';
+
+  @override
+  String get mcpAutoOff8h => '8時間後';
+
+  @override
+  String get mcpClientsTitle => 'アシスタント';
+
+  @override
+  String get mcpClientsEmpty => 'アシスタントはまだありません。追加して接続トークンを取得してください。';
+
+  @override
+  String get mcpAddClient => 'アシスタントを追加';
+
+  @override
+  String get mcpClientNameHint => '名前 (例: Claude Code)';
+
+  @override
+  String mcpClientLastUsed(String when) {
+    return '最終使用: $when';
+  }
+
+  @override
+  String get mcpClientNeverUsed => '未使用';
+
+  @override
+  String get mcpClientLimitReached => 'アシスタントは最大10件まで追加できます。';
+
+  @override
+  String get mcpRevoke => '取り消し';
+
+  @override
+  String get mcpNewToken => '新しいトークン';
+
+  @override
+  String get mcpCreate => '作成';
+
+  @override
+  String get mcpCancel => 'キャンセル';
+
+  @override
+  String get mcpDone => '完了';
+
+  @override
+  String get mcpCopy => 'コピー';
+
+  @override
+  String get mcpCopied => 'コピーしました';
+
+  @override
+  String get mcpTokenTitle => '今すぐトークンをコピー';
+
+  @override
+  String get mcpTokenBody =>
+      'このトークンは一度だけ表示されます。持っている人は下で許可したスクリーンタイムのデータを読み取れるため、他人に見せないでください。';
+
+  @override
+  String get mcpScopeTitle => 'アシスタントが見られる内容';
+
+  @override
+  String get mcpScopeRangeTitle => '履歴';
+
+  @override
+  String get mcpScopeRangeDescription => 'アシスタントがさかのぼれる期間。';
+
+  @override
+  String get mcpRange7 => '過去7日間';
+
+  @override
+  String get mcpRange30 => '過去30日間';
+
+  @override
+  String get mcpRange90 => '過去90日間';
+
+  @override
+  String get mcpRange365 => '過去1年';
+
+  @override
+  String get mcpRangeAll => 'すべての履歴';
+
+  @override
+  String get mcpScopeApps => 'アプリの使用状況';
+
+  @override
+  String get mcpScopeWebsites => 'ウェブサイトの使用状況';
+
+  @override
+  String get mcpScopeFocus => '集中セッション';
+
+  @override
+  String get mcpScopeLimits => '制限';
+
+  @override
+  String get mcpScopeTitles => 'ウィンドウタイトル';
+
+  @override
+  String get mcpScopeTitlesDescription =>
+      'タイトルには個人的な文字列が含まれることがあります。ウィンドウタイトルの記録をオンにする必要があります。';
+
+  @override
+  String get mcpScopeHidden => '非表示の項目';
+
+  @override
+  String get mcpScopeHiddenDescription => 'リストで非表示にしたアプリやサイトを含めます。';
+
+  @override
+  String get mcpPrivateNote => '非公開に設定した項目はアシスタントと共有されません。';
+
+  @override
+  String get mcpToolsTitle => 'ツール';
+
+  @override
+  String get mcpToolsDescription => 'アシスタントに使わせたくないツールをオフにします。オフのツールは非表示になります。';
+
+  @override
+  String get mcpActivityTitle => '最近のアクティビティ';
+
+  @override
+  String get mcpActivityEmpty => 'リクエストはまだありません。';
+
+  @override
+  String get mcpActivityClear => '消去';
+
+  @override
+  String get mcpActivityKeep => 'アクティビティログを保存';
+
+  @override
+  String get mcpConnectTitle => 'アシスタントを接続';
+
+  @override
+  String get mcpConnectDescription => '上でアシスタントを作成し、そのトークンを次のいずれかに貼り付けます。';
+
+  @override
+  String get mcpConnectCodex => 'Codex (config.toml)';
+
+  @override
+  String get mcpConnectClaudeCode => 'Claude Code（ターミナル）';
+
+  @override
+  String get mcpConnectGeneric => 'その他のクライアント (JSON)';
+
+  @override
+  String get mcpConnectDesktopNote =>
+      'Claude DesktopはURLでローカルサーバーに接続できないため、小さな拡張機能を使います。保存してファイルを開いてインストールし、求められたらトークンを貼り付けてください。';
+
+  @override
+  String get mcpAllowWritesTitle => 'アシスタントによる変更を許可';
+
+  @override
+  String get mcpAllowWritesDescription =>
+      'アシスタントが制限、カテゴリ、集中タイマーを変更できるようにします。ツールを「許可」にしない限り、変更のたびにScolectで承認が求められます。';
+
+  @override
+  String get mcpToolStateOff => 'オフ';
+
+  @override
+  String get mcpToolStateAsk => '確認する';
+
+  @override
+  String get mcpToolStateOn => '許可';
+
+  @override
+  String get mcpToolsWriteTitle => '変更を行うツール';
+
+  @override
+  String get mcpChangesTitle => 'アシスタントによる変更';
+
+  @override
+  String get mcpChangesEmpty => '変更はまだありません。';
+
+  @override
+  String get mcpUndo => '元に戻す';
+
+  @override
+  String get mcpUndone => '元に戻しました';
+
+  @override
+  String get mcpApprovalTitle => 'アシスタントが変更を行おうとしています';
+
+  @override
+  String mcpApprovalFrom(String client) {
+    return '送信元: $client';
+  }
+
+  @override
+  String get mcpApprovalAllowOnce => '今回のみ許可';
+
+  @override
+  String get mcpApprovalAllowSession => '30分間許可';
+
+  @override
+  String get mcpApprovalDeny => '拒否';
+
+  @override
+  String get mcpOriginsTitle => '許可するWebオリジン';
+
+  @override
+  String get mcpOriginsDescription =>
+      '上級者向け。Webページは既定でブロックされます。ブラウザベースのツールを接続する必要がある場合のみ、https://example.com のようなオリジンを追加してください。';
+
+  @override
+  String get mcpOriginsInvalid =>
+      'https://example.com のようなオリジンをカンマ区切りで入力してください。';
+
+  @override
+  String get mcpBundleSave => 'Claude Desktop拡張機能を保存';
+
+  @override
+  String mcpBundleSaved(String path) {
+    return '$path に保存しました';
+  }
+
+  @override
+  String mcpBundleFailed(String error) {
+    return '拡張機能を保存できませんでした: $error';
+  }
+
+  @override
+  String mcpChangeLimit(String name, String limit, String previous) {
+    return '「$name」の1日の制限を $limit に設定 (現在: $previous)';
+  }
+
+  @override
+  String mcpChangeOverall(String limit, String previous) {
+    return '1日の合計制限を $limit に設定 (現在: $previous)';
+  }
+
+  @override
+  String mcpChangeCategory(String name, String from, String to) {
+    return '「$name」を「$from」から「$to」へ移動';
+  }
+
+  @override
+  String mcpChangeRule(String text, String category) {
+    return 'ルールを追加: 「$text」を含むアプリは「$category」に分類';
+  }
+
+  @override
+  String get mcpChangeFocusStart => '集中セッションを開始';
+
+  @override
+  String get mcpChangeFocusPause => '集中タイマーを一時停止';
+
+  @override
+  String get mcpChangeFocusResume => '集中タイマーを再開';
+
+  @override
+  String get mcpChangeFocusStop => '集中セッションを停止 (進行状況はリセットされます)';
+
+  @override
+  String get mcpUndoStaleLimit => 'その後、制限が再度変更されたため、そのままにしました。';
+
+  @override
+  String get mcpUndoStaleCategory => 'その後、カテゴリが再度変更されたため、そのままにしました。';
+
+  @override
+  String get mcpUndoRuleGone => 'このルールはすでに削除されています。';
+
+  @override
+  String get mcpUndoFailed => 'この変更を元に戻せませんでした。';
+
+  @override
+  String get mcpToolGetServerInfo => 'アクセス情報';
+
+  @override
+  String get mcpToolGetScreenTimeSummary => 'スクリーンタイムの概要';
+
+  @override
+  String get mcpToolGetDailyTotals => '日別の合計';
+
+  @override
+  String get mcpToolGetTopApps => 'よく使うアプリ';
+
+  @override
+  String get mcpToolGetAppDetails => 'アプリの詳細';
+
+  @override
+  String get mcpToolGetTopWebsites => 'よく見るサイト';
+
+  @override
+  String get mcpToolGetWebsiteDetails => 'サイトの詳細';
+
+  @override
+  String get mcpToolGetCategoryBreakdown => 'カテゴリ別の内訳';
+
+  @override
+  String get mcpToolComparePeriods => '前の期間との比較';
+
+  @override
+  String get mcpToolGetLimitsStatus => '制限の状況';
+
+  @override
+  String get mcpToolGetFocusStats => '集中の統計';
+
+  @override
+  String get mcpToolListCategories => 'カテゴリ';
+
+  @override
+  String get mcpToolGetWindowTitles => 'ウィンドウタイトル';
+
+  @override
+  String get mcpToolSetAppLimit => 'アプリの制限を設定';
+
+  @override
+  String get mcpToolSetSiteLimit => 'サイトの制限を設定';
+
+  @override
+  String get mcpToolSetOverallLimit => '1日の合計制限を設定';
+
+  @override
+  String get mcpToolSetCategory => 'カテゴリを変更';
+
+  @override
+  String get mcpToolAddCategoryRule => 'カテゴリルールを追加';
+
+  @override
+  String get mcpToolControlFocus => '集中タイマーを操作';
+
+  @override
+  String get mcpToolListBrowsers => 'ブラウザ';
+
+  @override
+  String get mcpToolGetUsagePatterns => '使用パターン';
+
+  @override
+  String get mcpToolGetFocusStatus => '集中タイマーの状態';
+
+  @override
+  String get mcpToolListCategoryRules => 'カテゴリルール';
+
+  @override
+  String mcpChangeHide(String name) {
+    return '「$name」をリストから非表示にする';
+  }
+
+  @override
+  String get mcpUndoStaleVisibility => 'すでに非表示ではないため、何も変更されませんでした。';
+
+  @override
+  String get mcpToolGetStreaks => '連続記録';
+
+  @override
+  String get mcpToolHideItem => 'アプリやサイトを非表示にする';
 }

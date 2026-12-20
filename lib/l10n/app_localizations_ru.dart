@@ -5434,4 +5434,405 @@ class AppLocalizationsRu extends AppLocalizations {
   String insTimelineUnplaced(String time) {
     return '$time этого дня не показано выше, так как точное время суток не было записано.';
   }
+
+  @override
+  String get mcpSectionTitle => 'ИИ-ассистенты (MCP)';
+
+  @override
+  String get mcpEnableTitle => 'Разрешить подключение ИИ-ассистентов';
+
+  @override
+  String get mcpEnableDescription =>
+      'Запускает локальный сервер на этом компьютере, чтобы ассистенты вроде Claude или Codex могли читать данные о времени экрана. По умолчанию выключено и недоступно с других устройств.';
+
+  @override
+  String mcpStatusRunning(String port) {
+    return 'Работает на 127.0.0.1:$port';
+  }
+
+  @override
+  String get mcpStatusStopped => 'Не запущен';
+
+  @override
+  String mcpStatusError(String error) {
+    return 'Не удалось запустить: $error';
+  }
+
+  @override
+  String get mcpPortTitle => 'Порт';
+
+  @override
+  String get mcpPortDescription =>
+      'Ассистенты подключаются к этому порту. Измените его, если он занят другой программой.';
+
+  @override
+  String get mcpPickFreePort => 'Выбрать свободный порт';
+
+  @override
+  String get mcpAutoOffTitle => 'Выключать автоматически';
+
+  @override
+  String get mcpAutoOffDescription =>
+      'Выключает сервер через некоторое время, чтобы он не остался включённым случайно.';
+
+  @override
+  String get mcpAutoOffNever => 'Никогда';
+
+  @override
+  String get mcpAutoOff30m => 'Через 30 минут';
+
+  @override
+  String get mcpAutoOff1h => 'Через 1 час';
+
+  @override
+  String get mcpAutoOff8h => 'Через 8 часов';
+
+  @override
+  String get mcpClientsTitle => 'Ассистенты';
+
+  @override
+  String get mcpClientsEmpty =>
+      'Ассистентов пока нет. Добавьте одного, чтобы получить токен подключения.';
+
+  @override
+  String get mcpAddClient => 'Добавить ассистента';
+
+  @override
+  String get mcpClientNameHint => 'Имя, например Claude Code';
+
+  @override
+  String mcpClientLastUsed(String when) {
+    return 'Последнее использование: $when';
+  }
+
+  @override
+  String get mcpClientNeverUsed => 'Не использовался';
+
+  @override
+  String get mcpClientLimitReached => 'Можно добавить до 10 ассистентов.';
+
+  @override
+  String get mcpRevoke => 'Отозвать';
+
+  @override
+  String get mcpNewToken => 'Новый токен';
+
+  @override
+  String get mcpCreate => 'Создать';
+
+  @override
+  String get mcpCancel => 'Отмена';
+
+  @override
+  String get mcpDone => 'Готово';
+
+  @override
+  String get mcpCopy => 'Копировать';
+
+  @override
+  String get mcpCopied => 'Скопировано';
+
+  @override
+  String get mcpTokenTitle => 'Скопируйте токен сейчас';
+
+  @override
+  String get mcpTokenBody =>
+      'Этот токен показывается только один раз. Любой, у кого он есть, сможет читать разрешённые ниже данные о времени экрана, поэтому храните его в секрете.';
+
+  @override
+  String get mcpScopeTitle => 'Что видят ассистенты';
+
+  @override
+  String get mcpScopeRangeTitle => 'История';
+
+  @override
+  String get mcpScopeRangeDescription =>
+      'Насколько далеко назад могут смотреть ассистенты.';
+
+  @override
+  String get mcpRange7 => 'Последние 7 дней';
+
+  @override
+  String get mcpRange30 => 'Последние 30 дней';
+
+  @override
+  String get mcpRange90 => 'Последние 90 дней';
+
+  @override
+  String get mcpRange365 => 'Последний год';
+
+  @override
+  String get mcpRangeAll => 'Вся история';
+
+  @override
+  String get mcpScopeApps => 'Использование приложений';
+
+  @override
+  String get mcpScopeWebsites => 'Использование сайтов';
+
+  @override
+  String get mcpScopeFocus => 'Сессии фокусировки';
+
+  @override
+  String get mcpScopeLimits => 'Лимиты';
+
+  @override
+  String get mcpScopeTitles => 'Заголовки окон';
+
+  @override
+  String get mcpScopeTitlesDescription =>
+      'Заголовки могут содержать личный текст. Требуется включённое отслеживание заголовков окон.';
+
+  @override
+  String get mcpScopeHidden => 'Скрытые элементы';
+
+  @override
+  String get mcpScopeHiddenDescription =>
+      'Включать приложения и сайты, скрытые из ваших списков.';
+
+  @override
+  String get mcpPrivateNote =>
+      'Элементы, отмеченные как личные, никогда не передаются ассистентам.';
+
+  @override
+  String get mcpToolsTitle => 'Инструменты';
+
+  @override
+  String get mcpToolsDescription =>
+      'Отключите инструменты, которые ассистентам не нужны. Отключённые для них скрыты.';
+
+  @override
+  String get mcpActivityTitle => 'Недавняя активность';
+
+  @override
+  String get mcpActivityEmpty => 'Запросов пока нет.';
+
+  @override
+  String get mcpActivityClear => 'Очистить';
+
+  @override
+  String get mcpActivityKeep => 'Вести журнал активности';
+
+  @override
+  String get mcpConnectTitle => 'Подключить ассистента';
+
+  @override
+  String get mcpConnectDescription =>
+      'Создайте ассистента выше и вставьте его токен в один из вариантов.';
+
+  @override
+  String get mcpConnectCodex => 'Codex (config.toml)';
+
+  @override
+  String get mcpConnectClaudeCode => 'Claude Code (терминал)';
+
+  @override
+  String get mcpConnectGeneric => 'Другие клиенты (JSON)';
+
+  @override
+  String get mcpConnectDesktopNote =>
+      'Claude Desktop не может подключиться к локальным серверам по URL, поэтому использует небольшое расширение. Сохраните его, откройте файл для установки и вставьте токен, когда попросят.';
+
+  @override
+  String get mcpAllowWritesTitle => 'Разрешить ассистентам вносить изменения';
+
+  @override
+  String get mcpAllowWritesDescription =>
+      'Позволяет ассистентам менять лимиты, категории и таймер фокусировки. Каждое изменение требует вашего подтверждения в Scolect, если инструмент не установлен в «Разрешить».';
+
+  @override
+  String get mcpToolStateOff => 'Выкл.';
+
+  @override
+  String get mcpToolStateAsk => 'Спрашивать';
+
+  @override
+  String get mcpToolStateOn => 'Разрешить';
+
+  @override
+  String get mcpToolsWriteTitle => 'Инструменты, вносящие изменения';
+
+  @override
+  String get mcpChangesTitle => 'Изменения, сделанные ассистентами';
+
+  @override
+  String get mcpChangesEmpty => 'Изменений пока нет.';
+
+  @override
+  String get mcpUndo => 'Отменить';
+
+  @override
+  String get mcpUndone => 'Отменено';
+
+  @override
+  String get mcpApprovalTitle => 'Ассистент хочет внести изменение';
+
+  @override
+  String mcpApprovalFrom(String client) {
+    return 'От: $client';
+  }
+
+  @override
+  String get mcpApprovalAllowOnce => 'Разрешить один раз';
+
+  @override
+  String get mcpApprovalAllowSession => 'Разрешить на 30 минут';
+
+  @override
+  String get mcpApprovalDeny => 'Запретить';
+
+  @override
+  String get mcpOriginsTitle => 'Разрешённые веб-источники';
+
+  @override
+  String get mcpOriginsDescription =>
+      'Для опытных. Веб-страницы по умолчанию заблокированы. Добавляйте источник вроде https://example.com, только если должен подключаться инструмент в браузере.';
+
+  @override
+  String get mcpOriginsInvalid =>
+      'Используйте источники вида https://example.com через запятую.';
+
+  @override
+  String get mcpBundleSave => 'Сохранить расширение для Claude Desktop';
+
+  @override
+  String mcpBundleSaved(String path) {
+    return 'Сохранено в $path';
+  }
+
+  @override
+  String mcpBundleFailed(String error) {
+    return 'Не удалось сохранить расширение: $error';
+  }
+
+  @override
+  String mcpChangeLimit(String name, String limit, String previous) {
+    return 'Установить дневной лимит для «$name»: $limit (сейчас: $previous)';
+  }
+
+  @override
+  String mcpChangeOverall(String limit, String previous) {
+    return 'Установить общий дневной лимит: $limit (сейчас: $previous)';
+  }
+
+  @override
+  String mcpChangeCategory(String name, String from, String to) {
+    return 'Переместить «$name» из «$from» в «$to»';
+  }
+
+  @override
+  String mcpChangeRule(String text, String category) {
+    return 'Добавить правило: приложения, содержащие «$text», попадают в «$category»';
+  }
+
+  @override
+  String get mcpChangeFocusStart => 'Начать сессию фокусировки';
+
+  @override
+  String get mcpChangeFocusPause => 'Приостановить таймер фокусировки';
+
+  @override
+  String get mcpChangeFocusResume => 'Возобновить таймер фокусировки';
+
+  @override
+  String get mcpChangeFocusStop =>
+      'Остановить сессию фокусировки (прогресс будет сброшен)';
+
+  @override
+  String get mcpUndoStaleLimit =>
+      'С тех пор лимит снова изменили, поэтому он оставлен как есть.';
+
+  @override
+  String get mcpUndoStaleCategory =>
+      'С тех пор категорию снова изменили, поэтому она оставлена как есть.';
+
+  @override
+  String get mcpUndoRuleGone => 'Правило уже удалено.';
+
+  @override
+  String get mcpUndoFailed => 'Не удалось отменить это изменение.';
+
+  @override
+  String get mcpToolGetServerInfo => 'Сведения о доступе';
+
+  @override
+  String get mcpToolGetScreenTimeSummary => 'Сводка по времени экрана';
+
+  @override
+  String get mcpToolGetDailyTotals => 'Итоги по дням';
+
+  @override
+  String get mcpToolGetTopApps => 'Самые используемые приложения';
+
+  @override
+  String get mcpToolGetAppDetails => 'Сведения о приложении';
+
+  @override
+  String get mcpToolGetTopWebsites => 'Самые посещаемые сайты';
+
+  @override
+  String get mcpToolGetWebsiteDetails => 'Сведения о сайте';
+
+  @override
+  String get mcpToolGetCategoryBreakdown => 'Разбивка по категориям';
+
+  @override
+  String get mcpToolComparePeriods => 'Сравнение с предыдущим периодом';
+
+  @override
+  String get mcpToolGetLimitsStatus => 'Состояние лимитов';
+
+  @override
+  String get mcpToolGetFocusStats => 'Статистика фокусировки';
+
+  @override
+  String get mcpToolListCategories => 'Категории';
+
+  @override
+  String get mcpToolGetWindowTitles => 'Заголовки окон';
+
+  @override
+  String get mcpToolSetAppLimit => 'Установить лимит приложения';
+
+  @override
+  String get mcpToolSetSiteLimit => 'Установить лимит сайта';
+
+  @override
+  String get mcpToolSetOverallLimit => 'Установить общий дневной лимит';
+
+  @override
+  String get mcpToolSetCategory => 'Изменить категорию';
+
+  @override
+  String get mcpToolAddCategoryRule => 'Добавить правило категории';
+
+  @override
+  String get mcpToolControlFocus => 'Управление таймером фокусировки';
+
+  @override
+  String get mcpToolListBrowsers => 'Браузеры';
+
+  @override
+  String get mcpToolGetUsagePatterns => 'Шаблоны использования';
+
+  @override
+  String get mcpToolGetFocusStatus => 'Состояние таймера фокусировки';
+
+  @override
+  String get mcpToolListCategoryRules => 'Правила категорий';
+
+  @override
+  String mcpChangeHide(String name) {
+    return 'Скрыть «$name» из ваших списков';
+  }
+
+  @override
+  String get mcpUndoStaleVisibility =>
+      'Элемент больше не скрыт, поэтому ничего не изменено.';
+
+  @override
+  String get mcpToolGetStreaks => 'Серии дней';
+
+  @override
+  String get mcpToolHideItem => 'Скрыть приложение или сайт';
 }

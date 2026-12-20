@@ -99,6 +99,8 @@ flutter:
     - assets/icons/
     - assets/sounds/
     - assets/data/
+    - assets/mcp/
+    - assets/mcp/server/
   # plugin:
   #   platforms:
   #     macos:

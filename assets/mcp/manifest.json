@@ -1,0 +1,154 @@
+{
+  "manifest_version": "0.3",
+  "name": "scolect",
+  "display_name": "Scolect",
+  "version": "1.0.0",
+  "description": "Ask Claude about your screen time. Connects to the Scolect desktop app running on this computer.",
+  "author": {
+    "name": "Scolect"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ],
+      "env": {
+        "SCOLECT_MCP_TOKEN": "${user_config.token}",
+        "SCOLECT_MCP_PORT": "${user_config.port}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "get_server_info",
+      "description": "Server info"
+    },
+    {
+      "name": "get_screen_time_summary",
+      "description": "Screen time summary"
+    },
+    {
+      "name": "get_daily_totals",
+      "description": "Daily totals"
+    },
+    {
+      "name": "get_top_apps",
+      "description": "Top apps"
+    },
+    {
+      "name": "get_app_details",
+      "description": "App details"
+    },
+    {
+      "name": "get_top_websites",
+      "description": "Top websites"
+    },
+    {
+      "name": "get_website_details",
+      "description": "Website details"
+    },
+    {
+      "name": "get_category_breakdown",
+      "description": "Category breakdown"
+    },
+    {
+      "name": "compare_periods",
+      "description": "Compare periods"
+    },
+    {
+      "name": "get_limits_status",
+      "description": "Limits status"
+    },
+    {
+      "name": "get_focus_stats",
+      "description": "Focus stats"
+    },
+    {
+      "name": "list_categories",
+      "description": "List categories"
+    },
+    {
+      "name": "get_window_titles",
+      "description": "Window titles (off by default)"
+    },
+    {
+      "name": "set_app_limit",
+      "description": "Set an app limit (needs approval)"
+    },
+    {
+      "name": "set_site_limit",
+      "description": "Set a website limit (needs approval)"
+    },
+    {
+      "name": "set_overall_limit",
+      "description": "Set the overall limit (needs approval)"
+    },
+    {
+      "name": "set_category",
+      "description": "Change a category (needs approval)"
+    },
+    {
+      "name": "add_category_rule",
+      "description": "Add a category rule (needs approval)"
+    },
+    {
+      "name": "control_focus",
+      "description": "Control the focus timer (needs approval)"
+    },
+    {
+      "name": "list_browsers",
+      "description": "Browsers"
+    },
+    {
+      "name": "get_usage_patterns",
+      "description": "Usage patterns"
+    },
+    {
+      "name": "get_focus_status",
+      "description": "Focus timer status"
+    },
+    {
+      "name": "list_category_rules",
+      "description": "Category rules"
+    },
+    {
+      "name": "get_streaks",
+      "description": "Streaks"
+    },
+    {
+      "name": "hide_item",
+      "description": "Hide an app or website (needs approval)"
+    }
+  ],
+  "tools_generated": true,
+  "user_config": {
+    "token": {
+      "type": "string",
+      "title": "Scolect token",
+      "description": "Create one in Scolect under Settings, AI Assistants, Add assistant.",
+      "sensitive": true,
+      "required": true
+    },
+    "port": {
+      "type": "number",
+      "title": "Scolect port",
+      "description": "The port shown in Scolect under Settings, AI Assistants.",
+      "default": 46100,
+      "min": 1024,
+      "max": 65535
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  },
+  "prompts_generated": true
+}

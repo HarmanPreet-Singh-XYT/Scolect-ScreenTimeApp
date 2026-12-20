@@ -5320,4 +5320,405 @@ class AppLocalizationsId extends AppLocalizations {
   String insTimelineUnplaced(String time) {
     return '$time hari ini tidak ditampilkan di atas karena tidak ada waktu harian yang dicatat untuknya.';
   }
+
+  @override
+  String get mcpSectionTitle => 'Asisten AI (MCP)';
+
+  @override
+  String get mcpEnableTitle => 'Izinkan asisten AI terhubung';
+
+  @override
+  String get mcpEnableDescription =>
+      'Menjalankan server lokal di komputer ini agar asisten seperti Claude atau Codex dapat membaca data waktu layar Anda. Nonaktif secara default dan tidak pernah dapat diakses dari perangkat lain.';
+
+  @override
+  String mcpStatusRunning(String port) {
+    return 'Berjalan di 127.0.0.1:$port';
+  }
+
+  @override
+  String get mcpStatusStopped => 'Tidak berjalan';
+
+  @override
+  String mcpStatusError(String error) {
+    return 'Tidak dapat memulai: $error';
+  }
+
+  @override
+  String get mcpPortTitle => 'Port';
+
+  @override
+  String get mcpPortDescription =>
+      'Asisten terhubung ke port ini. Ubah jika program lain sudah memakainya.';
+
+  @override
+  String get mcpPickFreePort => 'Pilih port kosong';
+
+  @override
+  String get mcpAutoOffTitle => 'Matikan otomatis';
+
+  @override
+  String get mcpAutoOffDescription =>
+      'Mematikan server setelah beberapa waktu agar tidak tertinggal menyala.';
+
+  @override
+  String get mcpAutoOffNever => 'Tidak pernah';
+
+  @override
+  String get mcpAutoOff30m => 'Setelah 30 menit';
+
+  @override
+  String get mcpAutoOff1h => 'Setelah 1 jam';
+
+  @override
+  String get mcpAutoOff8h => 'Setelah 8 jam';
+
+  @override
+  String get mcpClientsTitle => 'Asisten';
+
+  @override
+  String get mcpClientsEmpty =>
+      'Belum ada asisten. Tambahkan satu untuk mendapatkan token koneksi.';
+
+  @override
+  String get mcpAddClient => 'Tambah asisten';
+
+  @override
+  String get mcpClientNameHint => 'Nama, misalnya Claude Code';
+
+  @override
+  String mcpClientLastUsed(String when) {
+    return 'Terakhir digunakan $when';
+  }
+
+  @override
+  String get mcpClientNeverUsed => 'Belum pernah digunakan';
+
+  @override
+  String get mcpClientLimitReached =>
+      'Anda dapat menambahkan hingga 10 asisten.';
+
+  @override
+  String get mcpRevoke => 'Cabut';
+
+  @override
+  String get mcpNewToken => 'Token baru';
+
+  @override
+  String get mcpCreate => 'Buat';
+
+  @override
+  String get mcpCancel => 'Batal';
+
+  @override
+  String get mcpDone => 'Selesai';
+
+  @override
+  String get mcpCopy => 'Salin';
+
+  @override
+  String get mcpCopied => 'Disalin';
+
+  @override
+  String get mcpTokenTitle => 'Salin token Anda sekarang';
+
+  @override
+  String get mcpTokenBody =>
+      'Token ini hanya ditampilkan sekali. Siapa pun yang memilikinya dapat membaca data waktu layar yang Anda izinkan di bawah, jadi jaga kerahasiaannya.';
+
+  @override
+  String get mcpScopeTitle => 'Yang dapat dilihat asisten';
+
+  @override
+  String get mcpScopeRangeTitle => 'Riwayat';
+
+  @override
+  String get mcpScopeRangeDescription =>
+      'Seberapa jauh asisten dapat melihat ke belakang.';
+
+  @override
+  String get mcpRange7 => '7 hari terakhir';
+
+  @override
+  String get mcpRange30 => '30 hari terakhir';
+
+  @override
+  String get mcpRange90 => '90 hari terakhir';
+
+  @override
+  String get mcpRange365 => 'Setahun terakhir';
+
+  @override
+  String get mcpRangeAll => 'Semua riwayat';
+
+  @override
+  String get mcpScopeApps => 'Penggunaan aplikasi';
+
+  @override
+  String get mcpScopeWebsites => 'Penggunaan situs web';
+
+  @override
+  String get mcpScopeFocus => 'Sesi fokus';
+
+  @override
+  String get mcpScopeLimits => 'Batas';
+
+  @override
+  String get mcpScopeTitles => 'Judul jendela';
+
+  @override
+  String get mcpScopeTitlesDescription =>
+      'Judul dapat berisi teks pribadi. Memerlukan pelacakan judul jendela diaktifkan.';
+
+  @override
+  String get mcpScopeHidden => 'Item tersembunyi';
+
+  @override
+  String get mcpScopeHiddenDescription =>
+      'Sertakan aplikasi dan situs yang Anda sembunyikan dari daftar.';
+
+  @override
+  String get mcpPrivateNote =>
+      'Item yang Anda tandai pribadi tidak pernah dibagikan kepada asisten.';
+
+  @override
+  String get mcpToolsTitle => 'Alat';
+
+  @override
+  String get mcpToolsDescription =>
+      'Matikan alat yang tidak ingin digunakan asisten. Alat yang dimatikan disembunyikan dari mereka.';
+
+  @override
+  String get mcpActivityTitle => 'Aktivitas terbaru';
+
+  @override
+  String get mcpActivityEmpty => 'Belum ada permintaan.';
+
+  @override
+  String get mcpActivityClear => 'Hapus';
+
+  @override
+  String get mcpActivityKeep => 'Simpan log aktivitas';
+
+  @override
+  String get mcpConnectTitle => 'Hubungkan asisten';
+
+  @override
+  String get mcpConnectDescription =>
+      'Buat asisten di atas, lalu tempel tokennya ke salah satu opsi ini.';
+
+  @override
+  String get mcpConnectCodex => 'Codex (config.toml)';
+
+  @override
+  String get mcpConnectClaudeCode => 'Claude Code (terminal)';
+
+  @override
+  String get mcpConnectGeneric => 'Klien lain (JSON)';
+
+  @override
+  String get mcpConnectDesktopNote =>
+      'Claude Desktop tidak dapat menjangkau server lokal lewat URL, jadi memakai ekstensi kecil. Simpan, buka file untuk memasangnya, dan tempel token saat diminta.';
+
+  @override
+  String get mcpAllowWritesTitle => 'Izinkan asisten membuat perubahan';
+
+  @override
+  String get mcpAllowWritesDescription =>
+      'Memungkinkan asisten mengubah batas, kategori, dan timer fokus. Setiap perubahan meminta persetujuan Anda di Scolect kecuali Anda mengatur alat ke Izinkan.';
+
+  @override
+  String get mcpToolStateOff => 'Mati';
+
+  @override
+  String get mcpToolStateAsk => 'Tanya saya';
+
+  @override
+  String get mcpToolStateOn => 'Izinkan';
+
+  @override
+  String get mcpToolsWriteTitle => 'Alat yang membuat perubahan';
+
+  @override
+  String get mcpChangesTitle => 'Perubahan oleh asisten';
+
+  @override
+  String get mcpChangesEmpty => 'Belum ada perubahan.';
+
+  @override
+  String get mcpUndo => 'Urungkan';
+
+  @override
+  String get mcpUndone => 'Diurungkan';
+
+  @override
+  String get mcpApprovalTitle => 'Asisten ingin membuat perubahan';
+
+  @override
+  String mcpApprovalFrom(String client) {
+    return 'Dari $client';
+  }
+
+  @override
+  String get mcpApprovalAllowOnce => 'Izinkan sekali';
+
+  @override
+  String get mcpApprovalAllowSession => 'Izinkan 30 menit';
+
+  @override
+  String get mcpApprovalDeny => 'Tolak';
+
+  @override
+  String get mcpOriginsTitle => 'Origin web yang diizinkan';
+
+  @override
+  String get mcpOriginsDescription =>
+      'Lanjutan. Halaman web diblokir secara default. Tambahkan origin seperti https://example.com hanya jika alat berbasis browser perlu terhubung.';
+
+  @override
+  String get mcpOriginsInvalid =>
+      'Gunakan origin seperti https://example.com, dipisahkan koma.';
+
+  @override
+  String get mcpBundleSave => 'Simpan ekstensi Claude Desktop';
+
+  @override
+  String mcpBundleSaved(String path) {
+    return 'Disimpan di $path';
+  }
+
+  @override
+  String mcpBundleFailed(String error) {
+    return 'Tidak dapat menyimpan ekstensi: $error';
+  }
+
+  @override
+  String mcpChangeLimit(String name, String limit, String previous) {
+    return 'Atur batas harian “$name” menjadi $limit (sekarang: $previous)';
+  }
+
+  @override
+  String mcpChangeOverall(String limit, String previous) {
+    return 'Atur batas harian keseluruhan menjadi $limit (sekarang: $previous)';
+  }
+
+  @override
+  String mcpChangeCategory(String name, String from, String to) {
+    return 'Pindahkan “$name” dari “$from” ke “$to”';
+  }
+
+  @override
+  String mcpChangeRule(String text, String category) {
+    return 'Tambah aturan: aplikasi yang mengandung “$text” masuk ke “$category”';
+  }
+
+  @override
+  String get mcpChangeFocusStart => 'Mulai sesi fokus';
+
+  @override
+  String get mcpChangeFocusPause => 'Jeda timer fokus';
+
+  @override
+  String get mcpChangeFocusResume => 'Lanjutkan timer fokus';
+
+  @override
+  String get mcpChangeFocusStop => 'Hentikan sesi fokus (progres akan direset)';
+
+  @override
+  String get mcpUndoStaleLimit =>
+      'Batas telah diubah lagi sejak itu, jadi dibiarkan apa adanya.';
+
+  @override
+  String get mcpUndoStaleCategory =>
+      'Kategori telah diubah lagi sejak itu, jadi dibiarkan apa adanya.';
+
+  @override
+  String get mcpUndoRuleGone => 'Aturan sudah dihapus.';
+
+  @override
+  String get mcpUndoFailed => 'Tidak dapat mengurungkan perubahan ini.';
+
+  @override
+  String get mcpToolGetServerInfo => 'Info akses';
+
+  @override
+  String get mcpToolGetScreenTimeSummary => 'Ringkasan waktu layar';
+
+  @override
+  String get mcpToolGetDailyTotals => 'Total harian';
+
+  @override
+  String get mcpToolGetTopApps => 'Aplikasi teratas';
+
+  @override
+  String get mcpToolGetAppDetails => 'Detail aplikasi';
+
+  @override
+  String get mcpToolGetTopWebsites => 'Situs teratas';
+
+  @override
+  String get mcpToolGetWebsiteDetails => 'Detail situs';
+
+  @override
+  String get mcpToolGetCategoryBreakdown => 'Rincian kategori';
+
+  @override
+  String get mcpToolComparePeriods => 'Bandingkan dengan periode sebelumnya';
+
+  @override
+  String get mcpToolGetLimitsStatus => 'Status batas';
+
+  @override
+  String get mcpToolGetFocusStats => 'Statistik fokus';
+
+  @override
+  String get mcpToolListCategories => 'Kategori';
+
+  @override
+  String get mcpToolGetWindowTitles => 'Judul jendela';
+
+  @override
+  String get mcpToolSetAppLimit => 'Atur batas aplikasi';
+
+  @override
+  String get mcpToolSetSiteLimit => 'Atur batas situs web';
+
+  @override
+  String get mcpToolSetOverallLimit => 'Atur batas harian keseluruhan';
+
+  @override
+  String get mcpToolSetCategory => 'Ubah kategori';
+
+  @override
+  String get mcpToolAddCategoryRule => 'Tambah aturan kategori';
+
+  @override
+  String get mcpToolControlFocus => 'Kontrol timer fokus';
+
+  @override
+  String get mcpToolListBrowsers => 'Browser';
+
+  @override
+  String get mcpToolGetUsagePatterns => 'Pola penggunaan';
+
+  @override
+  String get mcpToolGetFocusStatus => 'Status timer fokus';
+
+  @override
+  String get mcpToolListCategoryRules => 'Aturan kategori';
+
+  @override
+  String mcpChangeHide(String name) {
+    return 'Sembunyikan “$name” dari daftar Anda';
+  }
+
+  @override
+  String get mcpUndoStaleVisibility =>
+      'Sudah tidak disembunyikan, jadi tidak ada yang diubah.';
+
+  @override
+  String get mcpToolGetStreaks => 'Rentetan hari';
+
+  @override
+  String get mcpToolHideItem => 'Sembunyikan aplikasi atau situs';
 }

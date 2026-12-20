@@ -5329,4 +5329,404 @@ class AppLocalizationsBn extends AppLocalizations {
   String insTimelineUnplaced(String time) {
     return 'এই দিনের $time উপরে দেখানো হয়নি কারণ এর জন্য দিনের কোনো নির্দিষ্ট সময় রেকর্ড করা হয়নি।';
   }
+
+  @override
+  String get mcpSectionTitle => 'AI সহকারী (MCP)';
+
+  @override
+  String get mcpEnableTitle => 'AI সহকারীদের সংযুক্ত হতে দিন';
+
+  @override
+  String get mcpEnableDescription =>
+      'এই কম্পিউটারে একটি স্থানীয় সার্ভার চালায়, যাতে Claude বা Codex-এর মতো সহকারীরা আপনার স্ক্রিন টাইম ডেটা পড়তে পারে। ডিফল্টভাবে বন্ধ এবং অন্য ডিভাইস থেকে কখনও পাওয়া যায় না।';
+
+  @override
+  String mcpStatusRunning(String port) {
+    return '127.0.0.1:$port-এ চলছে';
+  }
+
+  @override
+  String get mcpStatusStopped => 'চলছে না';
+
+  @override
+  String mcpStatusError(String error) {
+    return 'শুরু করা যায়নি: $error';
+  }
+
+  @override
+  String get mcpPortTitle => 'পোর্ট';
+
+  @override
+  String get mcpPortDescription =>
+      'সহকারীরা এই পোর্টে সংযুক্ত হয়। অন্য কোনো প্রোগ্রাম ব্যবহার করলে এটি বদলান।';
+
+  @override
+  String get mcpPickFreePort => 'একটি ফাঁকা পোর্ট বেছে নিন';
+
+  @override
+  String get mcpAutoOffTitle => 'স্বয়ংক্রিয়ভাবে বন্ধ করুন';
+
+  @override
+  String get mcpAutoOffDescription =>
+      'কিছুক্ষণ পর সার্ভার বন্ধ করে, যাতে ভুলে চালু না থাকে।';
+
+  @override
+  String get mcpAutoOffNever => 'কখনও না';
+
+  @override
+  String get mcpAutoOff30m => '৩০ মিনিট পর';
+
+  @override
+  String get mcpAutoOff1h => '১ ঘণ্টা পর';
+
+  @override
+  String get mcpAutoOff8h => '৮ ঘণ্টা পর';
+
+  @override
+  String get mcpClientsTitle => 'সহকারী';
+
+  @override
+  String get mcpClientsEmpty =>
+      'এখনও কোনো সহকারী নেই। সংযোগ টোকেন পেতে একটি যোগ করুন।';
+
+  @override
+  String get mcpAddClient => 'সহকারী যোগ করুন';
+
+  @override
+  String get mcpClientNameHint => 'নাম, যেমন Claude Code';
+
+  @override
+  String mcpClientLastUsed(String when) {
+    return 'সর্বশেষ ব্যবহার: $when';
+  }
+
+  @override
+  String get mcpClientNeverUsed => 'কখনও ব্যবহৃত হয়নি';
+
+  @override
+  String get mcpClientLimitReached =>
+      'আপনি সর্বোচ্চ ১০টি সহকারী যোগ করতে পারেন।';
+
+  @override
+  String get mcpRevoke => 'প্রত্যাহার';
+
+  @override
+  String get mcpNewToken => 'নতুন টোকেন';
+
+  @override
+  String get mcpCreate => 'তৈরি করুন';
+
+  @override
+  String get mcpCancel => 'বাতিল';
+
+  @override
+  String get mcpDone => 'সম্পন্ন';
+
+  @override
+  String get mcpCopy => 'কপি';
+
+  @override
+  String get mcpCopied => 'কপি হয়েছে';
+
+  @override
+  String get mcpTokenTitle => 'এখনই আপনার টোকেন কপি করুন';
+
+  @override
+  String get mcpTokenBody =>
+      'এই টোকেন শুধু একবার দেখানো হয়। যার কাছে এটি থাকবে সে নিচে অনুমোদিত স্ক্রিন টাইম ডেটা পড়তে পারবে, তাই এটি গোপন রাখুন।';
+
+  @override
+  String get mcpScopeTitle => 'সহকারীরা কী দেখতে পারে';
+
+  @override
+  String get mcpScopeRangeTitle => 'ইতিহাস';
+
+  @override
+  String get mcpScopeRangeDescription => 'সহকারীরা কতদিন পিছনে দেখতে পারে।';
+
+  @override
+  String get mcpRange7 => 'গত ৭ দিন';
+
+  @override
+  String get mcpRange30 => 'গত ৩০ দিন';
+
+  @override
+  String get mcpRange90 => 'গত ৯০ দিন';
+
+  @override
+  String get mcpRange365 => 'গত এক বছর';
+
+  @override
+  String get mcpRangeAll => 'সম্পূর্ণ ইতিহাস';
+
+  @override
+  String get mcpScopeApps => 'অ্যাপ ব্যবহার';
+
+  @override
+  String get mcpScopeWebsites => 'ওয়েবসাইট ব্যবহার';
+
+  @override
+  String get mcpScopeFocus => 'ফোকাস সেশন';
+
+  @override
+  String get mcpScopeLimits => 'সীমা';
+
+  @override
+  String get mcpScopeTitles => 'উইন্ডো শিরোনাম';
+
+  @override
+  String get mcpScopeTitlesDescription =>
+      'শিরোনামে ব্যক্তিগত লেখা থাকতে পারে। উইন্ডো শিরোনাম ট্র্যাকিং চালু থাকতে হবে।';
+
+  @override
+  String get mcpScopeHidden => 'লুকানো আইটেম';
+
+  @override
+  String get mcpScopeHiddenDescription =>
+      'তালিকা থেকে আপনার লুকানো অ্যাপ ও সাইট অন্তর্ভুক্ত করুন।';
+
+  @override
+  String get mcpPrivateNote =>
+      'আপনি যেসব আইটেম ব্যক্তিগত হিসেবে চিহ্নিত করেছেন তা কখনও সহকারীদের সাথে শেয়ার করা হয় না।';
+
+  @override
+  String get mcpToolsTitle => 'টুল';
+
+  @override
+  String get mcpToolsDescription =>
+      'সহকারীদের যেসব টুল ব্যবহার করতে দিতে চান না সেগুলো বন্ধ করুন। বন্ধ টুল তাদের কাছে লুকানো থাকে।';
+
+  @override
+  String get mcpActivityTitle => 'সাম্প্রতিক কার্যকলাপ';
+
+  @override
+  String get mcpActivityEmpty => 'এখনও কোনো অনুরোধ নেই।';
+
+  @override
+  String get mcpActivityClear => 'মুছুন';
+
+  @override
+  String get mcpActivityKeep => 'কার্যকলাপ লগ রাখুন';
+
+  @override
+  String get mcpConnectTitle => 'একটি সহকারী সংযুক্ত করুন';
+
+  @override
+  String get mcpConnectDescription =>
+      'উপরে একটি সহকারী তৈরি করুন, তারপর এর টোকেন এগুলোর একটিতে পেস্ট করুন।';
+
+  @override
+  String get mcpConnectCodex => 'Codex (config.toml)';
+
+  @override
+  String get mcpConnectClaudeCode => 'Claude Code (টার্মিনাল)';
+
+  @override
+  String get mcpConnectGeneric => 'অন্যান্য ক্লায়েন্ট (JSON)';
+
+  @override
+  String get mcpConnectDesktopNote =>
+      'Claude Desktop URL দিয়ে স্থানীয় সার্ভারে পৌঁছাতে পারে না, তাই এটি একটি ছোট এক্সটেনশন ব্যবহার করে। এটি সংরক্ষণ করুন, ইনস্টল করতে ফাইলটি খুলুন এবং চাইলে টোকেন পেস্ট করুন।';
+
+  @override
+  String get mcpAllowWritesTitle => 'সহকারীদের পরিবর্তন করতে দিন';
+
+  @override
+  String get mcpAllowWritesDescription =>
+      'সহকারীদের সীমা, বিভাগ ও ফোকাস টাইমার পরিবর্তন করতে দেয়। কোনো টুলকে অনুমতিতে না রাখলে প্রতিটি পরিবর্তনে Scolect-এ আপনার অনুমোদন চাওয়া হয়।';
+
+  @override
+  String get mcpToolStateOff => 'বন্ধ';
+
+  @override
+  String get mcpToolStateAsk => 'আমাকে জিজ্ঞাসা করুন';
+
+  @override
+  String get mcpToolStateOn => 'অনুমতি দিন';
+
+  @override
+  String get mcpToolsWriteTitle => 'পরিবর্তন করে এমন টুল';
+
+  @override
+  String get mcpChangesTitle => 'সহকারীদের করা পরিবর্তন';
+
+  @override
+  String get mcpChangesEmpty => 'এখনও কোনো পরিবর্তন নেই।';
+
+  @override
+  String get mcpUndo => 'পূর্বাবস্থায় ফেরান';
+
+  @override
+  String get mcpUndone => 'ফেরানো হয়েছে';
+
+  @override
+  String get mcpApprovalTitle => 'একটি সহকারী পরিবর্তন করতে চায়';
+
+  @override
+  String mcpApprovalFrom(String client) {
+    return '$client-এর কাছ থেকে';
+  }
+
+  @override
+  String get mcpApprovalAllowOnce => 'একবার অনুমতি দিন';
+
+  @override
+  String get mcpApprovalAllowSession => '৩০ মিনিটের জন্য অনুমতি দিন';
+
+  @override
+  String get mcpApprovalDeny => 'প্রত্যাখ্যান';
+
+  @override
+  String get mcpOriginsTitle => 'অনুমোদিত ওয়েব অরিজিন';
+
+  @override
+  String get mcpOriginsDescription =>
+      'উন্নত। ওয়েব পেজ ডিফল্টভাবে অবরুদ্ধ। ব্রাউজার-ভিত্তিক টুলকে সংযুক্ত হতে হলেই কেবল https://example.com-এর মতো অরিজিন যোগ করুন।';
+
+  @override
+  String get mcpOriginsInvalid =>
+      'https://example.com-এর মতো অরিজিন কমা দিয়ে আলাদা করে লিখুন।';
+
+  @override
+  String get mcpBundleSave => 'Claude Desktop এক্সটেনশন সংরক্ষণ করুন';
+
+  @override
+  String mcpBundleSaved(String path) {
+    return '$path-এ সংরক্ষিত হয়েছে';
+  }
+
+  @override
+  String mcpBundleFailed(String error) {
+    return 'এক্সটেনশন সংরক্ষণ করা যায়নি: $error';
+  }
+
+  @override
+  String mcpChangeLimit(String name, String limit, String previous) {
+    return '“$name”-এর দৈনিক সীমা $limit করুন (এখন: $previous)';
+  }
+
+  @override
+  String mcpChangeOverall(String limit, String previous) {
+    return 'মোট দৈনিক সীমা $limit করুন (এখন: $previous)';
+  }
+
+  @override
+  String mcpChangeCategory(String name, String from, String to) {
+    return '“$name” কে “$from” থেকে “$to”-তে সরান';
+  }
+
+  @override
+  String mcpChangeRule(String text, String category) {
+    return 'নিয়ম যোগ করুন: যে অ্যাপের নামে “$text” আছে সেগুলো “$category”-তে যাবে';
+  }
+
+  @override
+  String get mcpChangeFocusStart => 'ফোকাস সেশন শুরু করুন';
+
+  @override
+  String get mcpChangeFocusPause => 'ফোকাস টাইমার বিরতি দিন';
+
+  @override
+  String get mcpChangeFocusResume => 'ফোকাস টাইমার আবার চালু করুন';
+
+  @override
+  String get mcpChangeFocusStop => 'ফোকাস সেশন বন্ধ করুন (অগ্রগতি রিসেট হবে)';
+
+  @override
+  String get mcpUndoStaleLimit =>
+      'এরপর সীমাটি আবার বদলানো হয়েছে, তাই যেমন আছে তেমনই রাখা হয়েছে।';
+
+  @override
+  String get mcpUndoStaleCategory =>
+      'এরপর বিভাগটি আবার বদলানো হয়েছে, তাই যেমন আছে তেমনই রাখা হয়েছে।';
+
+  @override
+  String get mcpUndoRuleGone => 'নিয়মটি আগেই সরানো হয়েছে।';
+
+  @override
+  String get mcpUndoFailed => 'এই পরিবর্তন পূর্বাবস্থায় ফেরানো যায়নি।';
+
+  @override
+  String get mcpToolGetServerInfo => 'অ্যাক্সেস তথ্য';
+
+  @override
+  String get mcpToolGetScreenTimeSummary => 'স্ক্রিন টাইম সারসংক্ষেপ';
+
+  @override
+  String get mcpToolGetDailyTotals => 'দৈনিক মোট';
+
+  @override
+  String get mcpToolGetTopApps => 'সর্বাধিক ব্যবহৃত অ্যাপ';
+
+  @override
+  String get mcpToolGetAppDetails => 'অ্যাপের বিবরণ';
+
+  @override
+  String get mcpToolGetTopWebsites => 'সর্বাধিক দেখা সাইট';
+
+  @override
+  String get mcpToolGetWebsiteDetails => 'সাইটের বিবরণ';
+
+  @override
+  String get mcpToolGetCategoryBreakdown => 'বিভাগ অনুযায়ী বিশ্লেষণ';
+
+  @override
+  String get mcpToolComparePeriods => 'আগের সময়ের সাথে তুলনা';
+
+  @override
+  String get mcpToolGetLimitsStatus => 'সীমার অবস্থা';
+
+  @override
+  String get mcpToolGetFocusStats => 'ফোকাস পরিসংখ্যান';
+
+  @override
+  String get mcpToolListCategories => 'বিভাগ';
+
+  @override
+  String get mcpToolGetWindowTitles => 'উইন্ডো শিরোনাম';
+
+  @override
+  String get mcpToolSetAppLimit => 'অ্যাপের সীমা নির্ধারণ করুন';
+
+  @override
+  String get mcpToolSetSiteLimit => 'সাইটের সীমা নির্ধারণ করুন';
+
+  @override
+  String get mcpToolSetOverallLimit => 'মোট দৈনিক সীমা নির্ধারণ করুন';
+
+  @override
+  String get mcpToolSetCategory => 'বিভাগ পরিবর্তন করুন';
+
+  @override
+  String get mcpToolAddCategoryRule => 'বিভাগের নিয়ম যোগ করুন';
+
+  @override
+  String get mcpToolControlFocus => 'ফোকাস টাইমার নিয়ন্ত্রণ করুন';
+
+  @override
+  String get mcpToolListBrowsers => 'ব্রাউজার';
+
+  @override
+  String get mcpToolGetUsagePatterns => 'ব্যবহারের ধরন';
+
+  @override
+  String get mcpToolGetFocusStatus => 'ফোকাস টাইমারের অবস্থা';
+
+  @override
+  String get mcpToolListCategoryRules => 'বিভাগের নিয়ম';
+
+  @override
+  String mcpChangeHide(String name) {
+    return '“$name” আপনার তালিকা থেকে লুকান';
+  }
+
+  @override
+  String get mcpUndoStaleVisibility =>
+      'এটি আর লুকানো নেই, তাই কিছু পরিবর্তন করা হয়নি।';
+
+  @override
+  String get mcpToolGetStreaks => 'টানা দিন';
+
+  @override
+  String get mcpToolHideItem => 'অ্যাপ বা সাইট লুকান';
 }

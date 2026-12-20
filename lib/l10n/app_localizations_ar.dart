@@ -5313,4 +5313,403 @@ class AppLocalizationsAr extends AppLocalizations {
   String insTimelineUnplaced(String time) {
     return '$time من هذا اليوم غير معروضة أعلاه لأنه لم يتم تسجيل وقت محدد لها.';
   }
+
+  @override
+  String get mcpSectionTitle => 'مساعدو الذكاء الاصطناعي (MCP)';
+
+  @override
+  String get mcpEnableTitle => 'السماح لمساعدي الذكاء الاصطناعي بالاتصال';
+
+  @override
+  String get mcpEnableDescription =>
+      'يشغّل خادمًا محليًا على هذا الكمبيوتر حتى يتمكن مساعدون مثل Claude أو Codex من قراءة بيانات وقت الشاشة. متوقف افتراضيًا ولا يمكن الوصول إليه من أجهزة أخرى.';
+
+  @override
+  String mcpStatusRunning(String port) {
+    return 'يعمل على 127.0.0.1:$port';
+  }
+
+  @override
+  String get mcpStatusStopped => 'متوقف';
+
+  @override
+  String mcpStatusError(String error) {
+    return 'تعذر البدء: $error';
+  }
+
+  @override
+  String get mcpPortTitle => 'المنفذ';
+
+  @override
+  String get mcpPortDescription =>
+      'يتصل المساعدون بهذا المنفذ. غيّره إذا كان برنامج آخر يستخدمه.';
+
+  @override
+  String get mcpPickFreePort => 'اختيار منفذ متاح';
+
+  @override
+  String get mcpAutoOffTitle => 'إيقاف تلقائي';
+
+  @override
+  String get mcpAutoOffDescription =>
+      'يوقف الخادم بعد فترة حتى لا يبقى يعمل عن غير قصد.';
+
+  @override
+  String get mcpAutoOffNever => 'أبدًا';
+
+  @override
+  String get mcpAutoOff30m => 'بعد 30 دقيقة';
+
+  @override
+  String get mcpAutoOff1h => 'بعد ساعة واحدة';
+
+  @override
+  String get mcpAutoOff8h => 'بعد 8 ساعات';
+
+  @override
+  String get mcpClientsTitle => 'المساعدون';
+
+  @override
+  String get mcpClientsEmpty =>
+      'لا يوجد مساعدون بعد. أضف واحدًا للحصول على رمز اتصال.';
+
+  @override
+  String get mcpAddClient => 'إضافة مساعد';
+
+  @override
+  String get mcpClientNameHint => 'الاسم، مثل Claude Code';
+
+  @override
+  String mcpClientLastUsed(String when) {
+    return 'آخر استخدام: $when';
+  }
+
+  @override
+  String get mcpClientNeverUsed => 'لم يُستخدم أبدًا';
+
+  @override
+  String get mcpClientLimitReached => 'يمكنك إضافة ما يصل إلى 10 مساعدين.';
+
+  @override
+  String get mcpRevoke => 'إلغاء الوصول';
+
+  @override
+  String get mcpNewToken => 'رمز جديد';
+
+  @override
+  String get mcpCreate => 'إنشاء';
+
+  @override
+  String get mcpCancel => 'إلغاء';
+
+  @override
+  String get mcpDone => 'تم';
+
+  @override
+  String get mcpCopy => 'نسخ';
+
+  @override
+  String get mcpCopied => 'تم النسخ';
+
+  @override
+  String get mcpTokenTitle => 'انسخ الرمز الآن';
+
+  @override
+  String get mcpTokenBody =>
+      'يُعرض هذا الرمز مرة واحدة فقط. أي شخص يملكه يمكنه قراءة بيانات وقت الشاشة التي تسمح بها أدناه، لذا احتفظ به سرًا.';
+
+  @override
+  String get mcpScopeTitle => 'ما يمكن للمساعدين رؤيته';
+
+  @override
+  String get mcpScopeRangeTitle => 'السجل';
+
+  @override
+  String get mcpScopeRangeDescription =>
+      'إلى أي مدى يمكن للمساعدين الرجوع إلى الوراء.';
+
+  @override
+  String get mcpRange7 => 'آخر 7 أيام';
+
+  @override
+  String get mcpRange30 => 'آخر 30 يومًا';
+
+  @override
+  String get mcpRange90 => 'آخر 90 يومًا';
+
+  @override
+  String get mcpRange365 => 'آخر سنة';
+
+  @override
+  String get mcpRangeAll => 'كل السجل';
+
+  @override
+  String get mcpScopeApps => 'استخدام التطبيقات';
+
+  @override
+  String get mcpScopeWebsites => 'استخدام المواقع';
+
+  @override
+  String get mcpScopeFocus => 'جلسات التركيز';
+
+  @override
+  String get mcpScopeLimits => 'الحدود';
+
+  @override
+  String get mcpScopeTitles => 'عناوين النوافذ';
+
+  @override
+  String get mcpScopeTitlesDescription =>
+      'قد تحتوي العناوين على نص خاص. يتطلب تفعيل تتبع عناوين النوافذ.';
+
+  @override
+  String get mcpScopeHidden => 'العناصر المخفية';
+
+  @override
+  String get mcpScopeHiddenDescription =>
+      'تضمين التطبيقات والمواقع التي أخفيتها من القوائم.';
+
+  @override
+  String get mcpPrivateNote =>
+      'العناصر التي وضعت عليها علامة خاصة لا تتم مشاركتها مع المساعدين أبدًا.';
+
+  @override
+  String get mcpToolsTitle => 'الأدوات';
+
+  @override
+  String get mcpToolsDescription =>
+      'أوقف الأدوات التي لا تريد أن يستخدمها المساعدون. الأدوات الموقوفة مخفية عنهم.';
+
+  @override
+  String get mcpActivityTitle => 'النشاط الأخير';
+
+  @override
+  String get mcpActivityEmpty => 'لا توجد طلبات بعد.';
+
+  @override
+  String get mcpActivityClear => 'مسح';
+
+  @override
+  String get mcpActivityKeep => 'الاحتفاظ بسجل النشاط';
+
+  @override
+  String get mcpConnectTitle => 'ربط مساعد';
+
+  @override
+  String get mcpConnectDescription =>
+      'أنشئ مساعدًا أعلاه، ثم الصق رمزه في أحد الخيارات التالية.';
+
+  @override
+  String get mcpConnectCodex => 'Codex (config.toml)';
+
+  @override
+  String get mcpConnectClaudeCode => 'Claude Code (الطرفية)';
+
+  @override
+  String get mcpConnectGeneric => 'عملاء آخرون (JSON)';
+
+  @override
+  String get mcpConnectDesktopNote =>
+      'لا يستطيع Claude Desktop الوصول إلى الخوادم المحلية عبر عنوان URL، لذا يستخدم امتدادًا صغيرًا. احفظه، وافتح الملف لتثبيته، والصق الرمز عند الطلب.';
+
+  @override
+  String get mcpAllowWritesTitle => 'السماح للمساعدين بإجراء تغييرات';
+
+  @override
+  String get mcpAllowWritesDescription =>
+      'يتيح للمساعدين تغيير الحدود والفئات ومؤقت التركيز. يطلب كل تغيير موافقتك في Scolect ما لم تضبط الأداة على السماح.';
+
+  @override
+  String get mcpToolStateOff => 'متوقف';
+
+  @override
+  String get mcpToolStateAsk => 'اسألني';
+
+  @override
+  String get mcpToolStateOn => 'سماح';
+
+  @override
+  String get mcpToolsWriteTitle => 'أدوات تُجري تغييرات';
+
+  @override
+  String get mcpChangesTitle => 'تغييرات أجراها المساعدون';
+
+  @override
+  String get mcpChangesEmpty => 'لا توجد تغييرات بعد.';
+
+  @override
+  String get mcpUndo => 'تراجع';
+
+  @override
+  String get mcpUndone => 'تم التراجع';
+
+  @override
+  String get mcpApprovalTitle => 'يريد مساعد إجراء تغيير';
+
+  @override
+  String mcpApprovalFrom(String client) {
+    return 'من $client';
+  }
+
+  @override
+  String get mcpApprovalAllowOnce => 'السماح مرة واحدة';
+
+  @override
+  String get mcpApprovalAllowSession => 'السماح لمدة 30 دقيقة';
+
+  @override
+  String get mcpApprovalDeny => 'رفض';
+
+  @override
+  String get mcpOriginsTitle => 'أصول الويب المسموح بها';
+
+  @override
+  String get mcpOriginsDescription =>
+      'متقدم. صفحات الويب محظورة افتراضيًا. أضف أصلًا مثل https://example.com فقط إذا كانت أداة قائمة على المتصفح تحتاج إلى الاتصال.';
+
+  @override
+  String get mcpOriginsInvalid =>
+      'استخدم أصولًا مثل https://example.com مفصولة بفواصل.';
+
+  @override
+  String get mcpBundleSave => 'حفظ امتداد Claude Desktop';
+
+  @override
+  String mcpBundleSaved(String path) {
+    return 'تم الحفظ في $path';
+  }
+
+  @override
+  String mcpBundleFailed(String error) {
+    return 'تعذر حفظ الامتداد: $error';
+  }
+
+  @override
+  String mcpChangeLimit(String name, String limit, String previous) {
+    return 'ضبط الحد اليومي لـ «$name» على $limit (الآن: $previous)';
+  }
+
+  @override
+  String mcpChangeOverall(String limit, String previous) {
+    return 'ضبط الحد اليومي الإجمالي على $limit (الآن: $previous)';
+  }
+
+  @override
+  String mcpChangeCategory(String name, String from, String to) {
+    return 'نقل «$name» من «$from» إلى «$to»';
+  }
+
+  @override
+  String mcpChangeRule(String text, String category) {
+    return 'إضافة قاعدة: التطبيقات التي تحتوي على «$text» تذهب إلى «$category»';
+  }
+
+  @override
+  String get mcpChangeFocusStart => 'بدء جلسة تركيز';
+
+  @override
+  String get mcpChangeFocusPause => 'إيقاف مؤقت لمؤقت التركيز';
+
+  @override
+  String get mcpChangeFocusResume => 'استئناف مؤقت التركيز';
+
+  @override
+  String get mcpChangeFocusStop => 'إيقاف جلسة التركيز (سيُعاد ضبط التقدم)';
+
+  @override
+  String get mcpUndoStaleLimit =>
+      'تم تغيير الحد مرة أخرى منذ ذلك الحين، لذا تُرك كما هو.';
+
+  @override
+  String get mcpUndoStaleCategory =>
+      'تم تغيير الفئة مرة أخرى منذ ذلك الحين، لذا تُركت كما هي.';
+
+  @override
+  String get mcpUndoRuleGone => 'تمت إزالة القاعدة بالفعل.';
+
+  @override
+  String get mcpUndoFailed => 'تعذر التراجع عن هذا التغيير.';
+
+  @override
+  String get mcpToolGetServerInfo => 'معلومات الوصول';
+
+  @override
+  String get mcpToolGetScreenTimeSummary => 'ملخص وقت الشاشة';
+
+  @override
+  String get mcpToolGetDailyTotals => 'الإجماليات اليومية';
+
+  @override
+  String get mcpToolGetTopApps => 'أكثر التطبيقات استخدامًا';
+
+  @override
+  String get mcpToolGetAppDetails => 'تفاصيل التطبيق';
+
+  @override
+  String get mcpToolGetTopWebsites => 'أكثر المواقع زيارة';
+
+  @override
+  String get mcpToolGetWebsiteDetails => 'تفاصيل الموقع';
+
+  @override
+  String get mcpToolGetCategoryBreakdown => 'التوزيع حسب الفئة';
+
+  @override
+  String get mcpToolComparePeriods => 'المقارنة بالفترة السابقة';
+
+  @override
+  String get mcpToolGetLimitsStatus => 'حالة الحدود';
+
+  @override
+  String get mcpToolGetFocusStats => 'إحصاءات التركيز';
+
+  @override
+  String get mcpToolListCategories => 'الفئات';
+
+  @override
+  String get mcpToolGetWindowTitles => 'عناوين النوافذ';
+
+  @override
+  String get mcpToolSetAppLimit => 'ضبط حد تطبيق';
+
+  @override
+  String get mcpToolSetSiteLimit => 'ضبط حد موقع';
+
+  @override
+  String get mcpToolSetOverallLimit => 'ضبط الحد اليومي الإجمالي';
+
+  @override
+  String get mcpToolSetCategory => 'تغيير فئة';
+
+  @override
+  String get mcpToolAddCategoryRule => 'إضافة قاعدة فئة';
+
+  @override
+  String get mcpToolControlFocus => 'التحكم في مؤقت التركيز';
+
+  @override
+  String get mcpToolListBrowsers => 'المتصفحات';
+
+  @override
+  String get mcpToolGetUsagePatterns => 'أنماط الاستخدام';
+
+  @override
+  String get mcpToolGetFocusStatus => 'حالة مؤقت التركيز';
+
+  @override
+  String get mcpToolListCategoryRules => 'قواعد الفئات';
+
+  @override
+  String mcpChangeHide(String name) {
+    return 'إخفاء «$name» من قوائمك';
+  }
+
+  @override
+  String get mcpUndoStaleVisibility => 'لم يعد مخفيًا، لذلك لم يتغير شيء.';
+
+  @override
+  String get mcpToolGetStreaks => 'سلاسل الأيام';
+
+  @override
+  String get mcpToolHideItem => 'إخفاء تطبيق أو موقع';
 }

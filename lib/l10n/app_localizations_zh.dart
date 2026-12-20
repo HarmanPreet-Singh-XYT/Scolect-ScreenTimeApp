@@ -5134,4 +5134,390 @@ class AppLocalizationsZh extends AppLocalizations {
   String insTimelineUnplaced(String time) {
     return '当天的 $time 未在上方显示，因为未记录其具体时段。';
   }
+
+  @override
+  String get mcpSectionTitle => 'AI 助手 (MCP)';
+
+  @override
+  String get mcpEnableTitle => '允许 AI 助手连接';
+
+  @override
+  String get mcpEnableDescription =>
+      '在此电脑上运行本地服务器，让 Claude 或 Codex 等助手读取您的屏幕使用时间数据。默认关闭，其他设备无法访问。';
+
+  @override
+  String mcpStatusRunning(String port) {
+    return '正在 127.0.0.1:$port 上运行';
+  }
+
+  @override
+  String get mcpStatusStopped => '未运行';
+
+  @override
+  String mcpStatusError(String error) {
+    return '无法启动：$error';
+  }
+
+  @override
+  String get mcpPortTitle => '端口';
+
+  @override
+  String get mcpPortDescription => '助手会连接到此端口。如果其他程序已占用，请更改。';
+
+  @override
+  String get mcpPickFreePort => '选择空闲端口';
+
+  @override
+  String get mcpAutoOffTitle => '自动关闭';
+
+  @override
+  String get mcpAutoOffDescription => '一段时间后关闭服务器，避免忘记关闭。';
+
+  @override
+  String get mcpAutoOffNever => '从不';
+
+  @override
+  String get mcpAutoOff30m => '30 分钟后';
+
+  @override
+  String get mcpAutoOff1h => '1 小时后';
+
+  @override
+  String get mcpAutoOff8h => '8 小时后';
+
+  @override
+  String get mcpClientsTitle => '助手';
+
+  @override
+  String get mcpClientsEmpty => '还没有助手。添加一个以获取连接令牌。';
+
+  @override
+  String get mcpAddClient => '添加助手';
+
+  @override
+  String get mcpClientNameHint => '名称，例如 Claude Code';
+
+  @override
+  String mcpClientLastUsed(String when) {
+    return '上次使用：$when';
+  }
+
+  @override
+  String get mcpClientNeverUsed => '从未使用';
+
+  @override
+  String get mcpClientLimitReached => '最多可添加 10 个助手。';
+
+  @override
+  String get mcpRevoke => '撤销';
+
+  @override
+  String get mcpNewToken => '新令牌';
+
+  @override
+  String get mcpCreate => '创建';
+
+  @override
+  String get mcpCancel => '取消';
+
+  @override
+  String get mcpDone => '完成';
+
+  @override
+  String get mcpCopy => '复制';
+
+  @override
+  String get mcpCopied => '已复制';
+
+  @override
+  String get mcpTokenTitle => '请立即复制您的令牌';
+
+  @override
+  String get mcpTokenBody => '此令牌只显示一次。拥有它的人可以读取您在下方允许的屏幕使用时间数据，请妥善保管。';
+
+  @override
+  String get mcpScopeTitle => '助手可以查看的内容';
+
+  @override
+  String get mcpScopeRangeTitle => '历史记录';
+
+  @override
+  String get mcpScopeRangeDescription => '助手可以回溯多久。';
+
+  @override
+  String get mcpRange7 => '最近 7 天';
+
+  @override
+  String get mcpRange30 => '最近 30 天';
+
+  @override
+  String get mcpRange90 => '最近 90 天';
+
+  @override
+  String get mcpRange365 => '最近一年';
+
+  @override
+  String get mcpRangeAll => '全部历史';
+
+  @override
+  String get mcpScopeApps => '应用使用情况';
+
+  @override
+  String get mcpScopeWebsites => '网站使用情况';
+
+  @override
+  String get mcpScopeFocus => '专注时段';
+
+  @override
+  String get mcpScopeLimits => '限额';
+
+  @override
+  String get mcpScopeTitles => '窗口标题';
+
+  @override
+  String get mcpScopeTitlesDescription => '标题可能包含私人文字。需要开启窗口标题跟踪。';
+
+  @override
+  String get mcpScopeHidden => '隐藏项目';
+
+  @override
+  String get mcpScopeHiddenDescription => '包含您在列表中隐藏的应用和网站。';
+
+  @override
+  String get mcpPrivateNote => '您标记为私密的项目永远不会与助手共享。';
+
+  @override
+  String get mcpToolsTitle => '工具';
+
+  @override
+  String get mcpToolsDescription => '关闭您不希望助手使用的工具。已关闭的工具对助手不可见。';
+
+  @override
+  String get mcpActivityTitle => '最近活动';
+
+  @override
+  String get mcpActivityEmpty => '还没有请求。';
+
+  @override
+  String get mcpActivityClear => '清除';
+
+  @override
+  String get mcpActivityKeep => '保留活动日志';
+
+  @override
+  String get mcpConnectTitle => '连接助手';
+
+  @override
+  String get mcpConnectDescription => '先在上方创建助手，然后将其令牌粘贴到下列方式之一。';
+
+  @override
+  String get mcpConnectCodex => 'Codex (config.toml)';
+
+  @override
+  String get mcpConnectClaudeCode => 'Claude Code（终端）';
+
+  @override
+  String get mcpConnectGeneric => '其他客户端 (JSON)';
+
+  @override
+  String get mcpConnectDesktopNote =>
+      'Claude Desktop 无法通过 URL 访问本地服务器，因此使用一个小型扩展。保存后打开文件进行安装，并在提示时粘贴令牌。';
+
+  @override
+  String get mcpAllowWritesTitle => '允许助手进行更改';
+
+  @override
+  String get mcpAllowWritesDescription =>
+      '允许助手更改限额、类别和专注计时器。除非您将某个工具设为“允许”，否则每次更改都会在 Scolect 中请求您批准。';
+
+  @override
+  String get mcpToolStateOff => '关闭';
+
+  @override
+  String get mcpToolStateAsk => '询问我';
+
+  @override
+  String get mcpToolStateOn => '允许';
+
+  @override
+  String get mcpToolsWriteTitle => '会进行更改的工具';
+
+  @override
+  String get mcpChangesTitle => '助手所做的更改';
+
+  @override
+  String get mcpChangesEmpty => '还没有更改。';
+
+  @override
+  String get mcpUndo => '撤销';
+
+  @override
+  String get mcpUndone => '已撤销';
+
+  @override
+  String get mcpApprovalTitle => '助手想要进行更改';
+
+  @override
+  String mcpApprovalFrom(String client) {
+    return '来自 $client';
+  }
+
+  @override
+  String get mcpApprovalAllowOnce => '允许一次';
+
+  @override
+  String get mcpApprovalAllowSession => '允许 30 分钟';
+
+  @override
+  String get mcpApprovalDeny => '拒绝';
+
+  @override
+  String get mcpOriginsTitle => '允许的网页来源';
+
+  @override
+  String get mcpOriginsDescription =>
+      '高级。网页默认被阻止。仅当基于浏览器的工具必须连接时，才添加如 https://example.com 的来源。';
+
+  @override
+  String get mcpOriginsInvalid => '请使用 https://example.com 这样的来源，并用逗号分隔。';
+
+  @override
+  String get mcpBundleSave => '保存 Claude Desktop 扩展';
+
+  @override
+  String mcpBundleSaved(String path) {
+    return '已保存到 $path';
+  }
+
+  @override
+  String mcpBundleFailed(String error) {
+    return '无法保存扩展：$error';
+  }
+
+  @override
+  String mcpChangeLimit(String name, String limit, String previous) {
+    return '将“$name”的每日限额设为 $limit（当前：$previous）';
+  }
+
+  @override
+  String mcpChangeOverall(String limit, String previous) {
+    return '将总每日限额设为 $limit（当前：$previous）';
+  }
+
+  @override
+  String mcpChangeCategory(String name, String from, String to) {
+    return '将“$name”从“$from”移到“$to”';
+  }
+
+  @override
+  String mcpChangeRule(String text, String category) {
+    return '添加规则：名称包含“$text”的应用归入“$category”';
+  }
+
+  @override
+  String get mcpChangeFocusStart => '开始专注时段';
+
+  @override
+  String get mcpChangeFocusPause => '暂停专注计时器';
+
+  @override
+  String get mcpChangeFocusResume => '继续专注计时器';
+
+  @override
+  String get mcpChangeFocusStop => '停止专注时段（进度将重置）';
+
+  @override
+  String get mcpUndoStaleLimit => '此后限额又被修改过，因此保持原样。';
+
+  @override
+  String get mcpUndoStaleCategory => '此后类别又被修改过，因此保持原样。';
+
+  @override
+  String get mcpUndoRuleGone => '该规则已被移除。';
+
+  @override
+  String get mcpUndoFailed => '无法撤销此更改。';
+
+  @override
+  String get mcpToolGetServerInfo => '访问信息';
+
+  @override
+  String get mcpToolGetScreenTimeSummary => '屏幕使用时间摘要';
+
+  @override
+  String get mcpToolGetDailyTotals => '每日总计';
+
+  @override
+  String get mcpToolGetTopApps => '最常用的应用';
+
+  @override
+  String get mcpToolGetAppDetails => '应用详情';
+
+  @override
+  String get mcpToolGetTopWebsites => '最常访问的网站';
+
+  @override
+  String get mcpToolGetWebsiteDetails => '网站详情';
+
+  @override
+  String get mcpToolGetCategoryBreakdown => '类别明细';
+
+  @override
+  String get mcpToolComparePeriods => '与上一周期比较';
+
+  @override
+  String get mcpToolGetLimitsStatus => '限额状态';
+
+  @override
+  String get mcpToolGetFocusStats => '专注统计';
+
+  @override
+  String get mcpToolListCategories => '类别';
+
+  @override
+  String get mcpToolGetWindowTitles => '窗口标题';
+
+  @override
+  String get mcpToolSetAppLimit => '设置应用限额';
+
+  @override
+  String get mcpToolSetSiteLimit => '设置网站限额';
+
+  @override
+  String get mcpToolSetOverallLimit => '设置总每日限额';
+
+  @override
+  String get mcpToolSetCategory => '更改类别';
+
+  @override
+  String get mcpToolAddCategoryRule => '添加类别规则';
+
+  @override
+  String get mcpToolControlFocus => '控制专注计时器';
+
+  @override
+  String get mcpToolListBrowsers => '浏览器';
+
+  @override
+  String get mcpToolGetUsagePatterns => '使用规律';
+
+  @override
+  String get mcpToolGetFocusStatus => '专注计时器状态';
+
+  @override
+  String get mcpToolListCategoryRules => '类别规则';
+
+  @override
+  String mcpChangeHide(String name) {
+    return '将“$name”从您的列表中隐藏';
+  }
+
+  @override
+  String get mcpUndoStaleVisibility => '它已不再是隐藏状态，因此未作任何更改。';
+
+  @override
+  String get mcpToolGetStreaks => '连续天数';
+
+  @override
+  String get mcpToolHideItem => '隐藏应用或网站';
 }

@@ -5368,4 +5368,404 @@ class AppLocalizationsEn extends AppLocalizations {
   String insTimelineUnplaced(String time) {
     return '$time of this day isn\'t shown above because no time of day was recorded for it.';
   }
+
+  @override
+  String get mcpSectionTitle => 'AI Assistants (MCP)';
+
+  @override
+  String get mcpEnableTitle => 'Let AI assistants connect';
+
+  @override
+  String get mcpEnableDescription =>
+      'Runs a local server on this computer so assistants such as Claude or Codex can read your screen-time data. Off by default and never reachable from other devices.';
+
+  @override
+  String mcpStatusRunning(String port) {
+    return 'Running on 127.0.0.1:$port';
+  }
+
+  @override
+  String get mcpStatusStopped => 'Not running';
+
+  @override
+  String mcpStatusError(String error) {
+    return 'Could not start: $error';
+  }
+
+  @override
+  String get mcpPortTitle => 'Port';
+
+  @override
+  String get mcpPortDescription =>
+      'Assistants connect to this port. Change it if another program already uses it.';
+
+  @override
+  String get mcpPickFreePort => 'Pick a free port';
+
+  @override
+  String get mcpAutoOffTitle => 'Turn off automatically';
+
+  @override
+  String get mcpAutoOffDescription =>
+      'Switch the server off after a while so it is not left on by accident.';
+
+  @override
+  String get mcpAutoOffNever => 'Never';
+
+  @override
+  String get mcpAutoOff30m => 'After 30 minutes';
+
+  @override
+  String get mcpAutoOff1h => 'After 1 hour';
+
+  @override
+  String get mcpAutoOff8h => 'After 8 hours';
+
+  @override
+  String get mcpClientsTitle => 'Assistants';
+
+  @override
+  String get mcpClientsEmpty =>
+      'No assistants yet. Add one to get a connection token.';
+
+  @override
+  String get mcpAddClient => 'Add assistant';
+
+  @override
+  String get mcpClientNameHint => 'Name, for example Claude Code';
+
+  @override
+  String mcpClientLastUsed(String when) {
+    return 'Last used $when';
+  }
+
+  @override
+  String get mcpClientNeverUsed => 'Never used';
+
+  @override
+  String get mcpClientLimitReached => 'You can add up to 10 assistants.';
+
+  @override
+  String get mcpRevoke => 'Revoke';
+
+  @override
+  String get mcpNewToken => 'New token';
+
+  @override
+  String get mcpCreate => 'Create';
+
+  @override
+  String get mcpCancel => 'Cancel';
+
+  @override
+  String get mcpDone => 'Done';
+
+  @override
+  String get mcpCopy => 'Copy';
+
+  @override
+  String get mcpCopied => 'Copied';
+
+  @override
+  String get mcpTokenTitle => 'Copy your token now';
+
+  @override
+  String get mcpTokenBody =>
+      'This token is shown only once. Anyone who has it can read the screen-time data you allow below, so keep it private.';
+
+  @override
+  String get mcpScopeTitle => 'What assistants can see';
+
+  @override
+  String get mcpScopeRangeTitle => 'History';
+
+  @override
+  String get mcpScopeRangeDescription => 'How far back assistants can look.';
+
+  @override
+  String get mcpRange7 => 'Last 7 days';
+
+  @override
+  String get mcpRange30 => 'Last 30 days';
+
+  @override
+  String get mcpRange90 => 'Last 90 days';
+
+  @override
+  String get mcpRange365 => 'Last year';
+
+  @override
+  String get mcpRangeAll => 'All history';
+
+  @override
+  String get mcpScopeApps => 'App usage';
+
+  @override
+  String get mcpScopeWebsites => 'Website usage';
+
+  @override
+  String get mcpScopeFocus => 'Focus sessions';
+
+  @override
+  String get mcpScopeLimits => 'Limits';
+
+  @override
+  String get mcpScopeTitles => 'Window titles';
+
+  @override
+  String get mcpScopeTitlesDescription =>
+      'Titles can contain private text. Needs window-title tracking to be turned on.';
+
+  @override
+  String get mcpScopeHidden => 'Hidden items';
+
+  @override
+  String get mcpScopeHiddenDescription =>
+      'Include apps and sites you hid from your lists.';
+
+  @override
+  String get mcpPrivateNote =>
+      'Items you marked private are never shared with assistants.';
+
+  @override
+  String get mcpToolsTitle => 'Tools';
+
+  @override
+  String get mcpToolsDescription =>
+      'Turn off tools you do not want assistants to use. Disabled tools are hidden from them.';
+
+  @override
+  String get mcpActivityTitle => 'Recent activity';
+
+  @override
+  String get mcpActivityEmpty => 'No requests yet.';
+
+  @override
+  String get mcpActivityClear => 'Clear';
+
+  @override
+  String get mcpActivityKeep => 'Keep an activity log';
+
+  @override
+  String get mcpConnectTitle => 'Connect an assistant';
+
+  @override
+  String get mcpConnectDescription =>
+      'Create an assistant above, then paste its token into one of these.';
+
+  @override
+  String get mcpConnectCodex => 'Codex (config.toml)';
+
+  @override
+  String get mcpConnectClaudeCode => 'Claude Code (terminal)';
+
+  @override
+  String get mcpConnectGeneric => 'Other clients (JSON)';
+
+  @override
+  String get mcpConnectDesktopNote =>
+      'Claude Desktop cannot reach local servers by URL, so it uses a small extension. Save it, open the file to install it, and paste a token when asked.';
+
+  @override
+  String get mcpAllowWritesTitle => 'Allow assistants to make changes';
+
+  @override
+  String get mcpAllowWritesDescription =>
+      'Lets assistants change limits, categories and the focus timer. Each change asks for your approval in Scolect unless you set a tool to Allow.';
+
+  @override
+  String get mcpToolStateOff => 'Off';
+
+  @override
+  String get mcpToolStateAsk => 'Ask me';
+
+  @override
+  String get mcpToolStateOn => 'Allow';
+
+  @override
+  String get mcpToolsWriteTitle => 'Tools that make changes';
+
+  @override
+  String get mcpChangesTitle => 'Changes made by assistants';
+
+  @override
+  String get mcpChangesEmpty => 'No changes yet.';
+
+  @override
+  String get mcpUndo => 'Undo';
+
+  @override
+  String get mcpUndone => 'Undone';
+
+  @override
+  String get mcpApprovalTitle => 'An assistant wants to make a change';
+
+  @override
+  String mcpApprovalFrom(String client) {
+    return 'From $client';
+  }
+
+  @override
+  String get mcpApprovalAllowOnce => 'Allow once';
+
+  @override
+  String get mcpApprovalAllowSession => 'Allow for 30 minutes';
+
+  @override
+  String get mcpApprovalDeny => 'Deny';
+
+  @override
+  String get mcpOriginsTitle => 'Allowed web origins';
+
+  @override
+  String get mcpOriginsDescription =>
+      'Advanced. Web pages are blocked by default. Add an origin such as https://example.com only if a browser-based tool must connect.';
+
+  @override
+  String get mcpOriginsInvalid =>
+      'Use origins like https://example.com, separated by commas.';
+
+  @override
+  String get mcpBundleSave => 'Save Claude Desktop extension';
+
+  @override
+  String mcpBundleSaved(String path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String mcpBundleFailed(String error) {
+    return 'Could not save the extension: $error';
+  }
+
+  @override
+  String mcpChangeLimit(String name, String limit, String previous) {
+    return 'Set the daily limit for \"$name\" to $limit (now: $previous)';
+  }
+
+  @override
+  String mcpChangeOverall(String limit, String previous) {
+    return 'Set the overall daily limit to $limit (now: $previous)';
+  }
+
+  @override
+  String mcpChangeCategory(String name, String from, String to) {
+    return 'Move \"$name\" from \"$from\" to \"$to\"';
+  }
+
+  @override
+  String mcpChangeRule(String text, String category) {
+    return 'Add a rule: apps containing \"$text\" go to \"$category\"';
+  }
+
+  @override
+  String get mcpChangeFocusStart => 'Start a focus session';
+
+  @override
+  String get mcpChangeFocusPause => 'Pause the focus timer';
+
+  @override
+  String get mcpChangeFocusResume => 'Resume the focus timer';
+
+  @override
+  String get mcpChangeFocusStop =>
+      'Stop the focus session (progress will be reset)';
+
+  @override
+  String get mcpUndoStaleLimit =>
+      'The limit was changed again since, so it was left as is.';
+
+  @override
+  String get mcpUndoStaleCategory =>
+      'The category was changed again since, so it was left as is.';
+
+  @override
+  String get mcpUndoRuleGone => 'The rule was already removed.';
+
+  @override
+  String get mcpUndoFailed => 'Could not undo this change.';
+
+  @override
+  String get mcpToolGetServerInfo => 'Access info';
+
+  @override
+  String get mcpToolGetScreenTimeSummary => 'Screen time summary';
+
+  @override
+  String get mcpToolGetDailyTotals => 'Daily totals';
+
+  @override
+  String get mcpToolGetTopApps => 'Top apps';
+
+  @override
+  String get mcpToolGetAppDetails => 'App details';
+
+  @override
+  String get mcpToolGetTopWebsites => 'Top websites';
+
+  @override
+  String get mcpToolGetWebsiteDetails => 'Website details';
+
+  @override
+  String get mcpToolGetCategoryBreakdown => 'Category breakdown';
+
+  @override
+  String get mcpToolComparePeriods => 'Compare with previous period';
+
+  @override
+  String get mcpToolGetLimitsStatus => 'Limits status';
+
+  @override
+  String get mcpToolGetFocusStats => 'Focus statistics';
+
+  @override
+  String get mcpToolListCategories => 'Categories';
+
+  @override
+  String get mcpToolGetWindowTitles => 'Window titles';
+
+  @override
+  String get mcpToolSetAppLimit => 'Set an app limit';
+
+  @override
+  String get mcpToolSetSiteLimit => 'Set a website limit';
+
+  @override
+  String get mcpToolSetOverallLimit => 'Set the overall daily limit';
+
+  @override
+  String get mcpToolSetCategory => 'Change a category';
+
+  @override
+  String get mcpToolAddCategoryRule => 'Add a category rule';
+
+  @override
+  String get mcpToolControlFocus => 'Control the focus timer';
+
+  @override
+  String get mcpToolListBrowsers => 'Browsers';
+
+  @override
+  String get mcpToolGetUsagePatterns => 'Usage patterns';
+
+  @override
+  String get mcpToolGetFocusStatus => 'Focus timer status';
+
+  @override
+  String get mcpToolListCategoryRules => 'Category rules';
+
+  @override
+  String mcpChangeHide(String name) {
+    return 'Hide \"$name\" from your lists';
+  }
+
+  @override
+  String get mcpUndoStaleVisibility =>
+      'It is no longer hidden, so nothing was changed.';
+
+  @override
+  String get mcpToolGetStreaks => 'Streaks';
+
+  @override
+  String get mcpToolHideItem => 'Hide an app or website';
 }

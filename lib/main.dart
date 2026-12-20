@@ -34,6 +34,10 @@ import 'package:tray_manager/tray_manager.dart';
 import './sections/controller/application_controller.dart';
 import 'utils/single_instance_ipc.dart';
 import 'utils/browser_extension_server.dart';
+import 'package:screentime/mcp/mcp_approvals.dart';
+import 'package:screentime/sections/widgets/Settings/mcp_approval_dialog.dart';
+import 'package:screentime/mcp/mcp_server_stub.dart'
+    if (dart.library.io) 'package:screentime/mcp/mcp_server.dart';
 import 'dart:ui' show lerpDouble;
 import 'package:provider/provider.dart';
 import 'package:screentime/sections/widgets/Settings/theme_provider.dart';
@@ -52,6 +56,11 @@ import 'package:screentime/sections/widgets/Overview/update_prompt_dialog.dart';
 //    false → store build, no update logic at all
 // ============================================================================
 const bool autoUpdates = false;
+
+/// false → leave the local MCP server out of this build (e.g. a store build
+/// whose review rejects listening sockets). When true it is still off until
+/// the user turns it on in Settings.
+const bool mcpServerBuild = true;
 
 const String _macFeedURL = 'https://api.scolect.com/update/macos';
 const String _winFeedURL = 'https://api.scolect.com/update/windows';
@@ -337,8 +346,11 @@ Future<void> _appMain(List<String> args) async {
   }
 
   await SingleInstanceIPC.startServer();
+  // The catalog doesn't depend on settings, so load it while settings init.
+  final catalogLoad =
+      _guardedStep('categoryCatalog', () => CategoryCatalog.load());
   await _guardedStep('settings', () => SettingsManager().init());
-  await _guardedStep('categoryCatalog', () => CategoryCatalog.load());
+  await catalogLoad;
 
   if (Platform.isMacOS) {
     final bool shouldLaunchAtStartup =
@@ -401,6 +413,11 @@ Future<void> _appMain(List<String> args) async {
   final tracker = BackgroundAppTracker();
   await _guardedStep(
       'tracking', () => tracker.initializeTracking(locale: savedLocale));
+
+  // After tracking: the MCP server reads from the data store it initializes.
+  if (mcpServerBuild) {
+    await _guardedStep('mcpServer', () => McpServer.instance.startIfEnabled());
+  }
 
   if (autoUpdates) {
     final version = SettingsManager().versionInfo['version'] ?? '0.0.0';
@@ -662,6 +679,10 @@ class _MyAppState extends State<MyApp>
     trayManager.addListener(this);
     if (Platform.isWindows) windowManager.addListener(this);
     if (widget.savedLocale != null) _locale = Locale(widget.savedLocale!);
+
+    // An assistant asked to change something: bring the window forward so the
+    // approval dialog is seen even when the app sits in the tray.
+    if (mcpServerBuild) McpApprovals.instance.onRequest = _showApp;
 
     if (autoUpdates) {
       UpdateService().addListener(_onUpdateStatusChanged);
@@ -946,6 +967,14 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
       WidgetsBinding.instance
           .addPostFrameCallback((_) => _maybePromptForUpdate());
     }
+    if (mcpServerBuild) McpApprovals.instance.addListener(_onMcpApproval);
+  }
+
+  void _onMcpApproval() {
+    if (!mounted || McpApprovals.instance.pending.isEmpty) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) McpApprovalDialog.showPending(context);
+    });
   }
 
   // The check may finish after the first frame, so this runs on every update
@@ -958,6 +987,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   @override
   void dispose() {
     if (autoUpdates) UpdateService().removeListener(_maybePromptForUpdate);
+    if (mcpServerBuild) McpApprovals.instance.removeListener(_onMcpApproval);
     _sidebarAnimController.dispose();
     super.dispose();
   }

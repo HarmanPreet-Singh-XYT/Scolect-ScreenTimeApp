@@ -46,18 +46,33 @@ class CategoryCatalog {
 
   static CatalogCategory? category(String name) => _categories[name];
 
-  static Future<void> load() async {
+  static Future<void>? _loading;
+
+  /// Safe to call more than once or concurrently; all callers share one load.
+  static Future<void> load() => _loading ??= _load();
+
+  static Future<void> _load() async {
     if (_loaded) return;
     try {
-      final apps =
-          jsonDecode(await rootBundle.loadString(_appsAsset)) as Map<String, dynamic>;
-      final sites =
-          jsonDecode(await rootBundle.loadString(_sitesAsset)) as Map<String, dynamic>;
-      loadFromJson(apps, sites);
+      // Read both assets in parallel and decode them off the UI isolate:
+      // together they are ~500 KB of JSON.
+      final raw = await Future.wait([
+        rootBundle.loadString(_appsAsset),
+        rootBundle.loadString(_sitesAsset),
+      ]);
+      final decoded = await Future.wait([
+        compute(_decodeJsonMap, raw[0]),
+        compute(_decodeJsonMap, raw[1]),
+      ]);
+      loadFromJson(decoded[0], decoded[1]);
     } catch (e) {
       debugPrint('⚠️ CategoryCatalog failed to load: $e');
+      _loading = null; // allow a retry
     }
   }
+
+  static Map<String, dynamic> _decodeJsonMap(String source) =>
+      jsonDecode(source) as Map<String, dynamic>;
 
   /// Populates the catalog from already-decoded JSON (also used by tests).
   @visibleForTesting

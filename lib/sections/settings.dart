@@ -24,6 +24,11 @@ import 'package:screentime/sections/widgets/Settings/category_limits_section.dar
 import 'package:screentime/sections/widgets/Settings/device_sync_section.dart';
 import 'package:screentime/sections/widgets/Settings/window_titles_section.dart';
 import 'package:screentime/sections/widgets/Settings/extension_access.dart';
+import 'package:screentime/sections/widgets/Settings/mcp_section.dart';
+import 'package:screentime/mcp/mcp_audit_log.dart';
+import 'package:screentime/mcp/mcp_approvals.dart';
+import 'package:screentime/mcp/mcp_server_stub.dart'
+    if (dart.library.io) 'package:screentime/mcp/mcp_server.dart';
 import 'package:screentime/sections/widgets/Settings/privacy_filters_section.dart';
 import 'package:screentime/sections/widgets/Settings/about.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -356,11 +361,16 @@ class SettingsProvider extends ChangeNotifier {
       await dataStore.init();
       await dataStore.clearAllData();
       await _tracker.reanchorTracking();
+      // These hold app and site names, so "clear data" clears them too.
+      McpAuditLog.instance.clear();
+      McpChangeLog.instance.clear();
     }
   }
 
   Future<void> resetSettings() async {
     await _settingsManager.resetSettings();
+    // Defaults turn the assistant server off; make the running one match.
+    if (!kIsWeb) await McpServer.instance.stop();
     if (!kIsWeb && PlatformUtils.isMacOS) {
       await launchAtStartup.enable();
     }
@@ -599,6 +609,10 @@ class _SettingsContentState extends State<SettingsContent> {
                   _kSectionSpacing,
                   const ExtensionAccessSection(),
                   _kSectionSpacing,
+                  if (mcpServerBuild) ...[
+                    const McpSection(),
+                    _kSectionSpacing,
+                  ],
                   const DataSection(),
                   _kSectionSpacing,
                   const ied.BackupRestoreSection(),
@@ -632,6 +646,10 @@ class _SettingsContentState extends State<SettingsContent> {
           _kSectionSpacing,
           const ExtensionAccessSection(),
           _kSectionSpacing,
+          if (mcpServerBuild) ...[
+            const McpSection(),
+            _kSectionSpacing,
+          ],
         ],
         notificationSection,
         if (!kIsWeb) ...[
