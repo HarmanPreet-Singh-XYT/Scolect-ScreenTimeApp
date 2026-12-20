@@ -5293,11 +5293,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mcpCopied => 'コピーしました';
 
   @override
-  String get mcpTokenTitle => '今すぐトークンをコピー';
+  String get mcpTokenTitle => 'アシスタントのトークン';
 
   @override
   String get mcpTokenBody =>
-      'このトークンは一度だけ表示されます。持っている人は下で許可したスクリーンタイムのデータを読み取れるため、他人に見せないでください。';
+      'このトークンを持つ人は、下で許可したスクリーンタイムのデータを読み取れるため、非公開にしてください。後で「トークンを表示」から再表示できます。';
 
   @override
   String get mcpScopeTitle => 'アシスタントが見られる内容';
@@ -5373,7 +5373,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mcpConnectTitle => 'アシスタントを接続';
 
   @override
-  String get mcpConnectDescription => '上でアシスタントを作成し、そのトークンを次のいずれかに貼り付けます。';
+  String get mcpConnectDescription => 'アシスタントを選び、お使いのツール用の設定をコピーしてください。';
 
   @override
   String get mcpConnectCodex => 'Codex (config.toml)';
@@ -5870,4 +5870,124 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get mcpCompactToolsDescription =>
       'すべてのツールの代わりに、ツールグループの短い一覧をアシスタントに表示し、コンテキストを大きく節約します。必要なツールはアシスタントが自分で検索します。ツールを見つけられない場合はオフにしてください。';
+
+  @override
+  String get mcpTokenKeepWarning => 'アシスタントの設定にコピーしてください。下のボタンで設定をそのままコピーできます。';
+
+  @override
+  String mcpRevokeConfirmTitle(String client) {
+    return '$client を削除しますか？';
+  }
+
+  @override
+  String mcpRevokeConfirmBody(String client) {
+    return '$client は直ちにアクセスできなくなり、トークンも使えなくなります。';
+  }
+
+  @override
+  String mcpNewTokenConfirmTitle(String client) {
+    return '$client の新しいトークンを作成しますか？';
+  }
+
+  @override
+  String mcpNewTokenConfirmBody(String client) {
+    return '現在のトークンは直ちに使えなくなります。新しいトークンを $client に設定してください。';
+  }
+
+  @override
+  String mcpApprovalCountdown(int seconds) {
+    return 'あと $seconds 秒で期限切れ';
+  }
+
+  @override
+  String mcpApprovalQueue(int current, int total) {
+    return 'リクエスト $current/$total';
+  }
+
+  @override
+  String get mcpApprovalSessionNote => '「30分間許可」は、このアシスタントによるこの種の変更にのみ適用されます。';
+
+  @override
+  String get mcpApprovalCareful => '制限、ブロック、トラッキング、プライバシーの動作が変わります。よく確認してください。';
+
+  @override
+  String get mcpToolOffByDefault => '制限・トラッキング・プライバシーの動作を変えるため、初期状態ではオフです。';
+
+  @override
+  String get mcpToolNeedsScope => '上のデータアクセスがオフの間は利用できません。';
+
+  @override
+  String get mcpToolsSearch => 'ツールを検索';
+
+  @override
+  String get mcpToolsNoMatch => '一致するツールはありません。';
+
+  @override
+  String get mcpPortInvalid => '1024〜65535 のポートを入力してください。';
+
+  @override
+  String get mcpPortChangeNote => 'ポートを変更するとアシスタントの接続が切れます。その後、接続設定を更新してください。';
+
+  @override
+  String get mcpShowMore => 'もっと見る';
+
+  @override
+  String get mcpShowFewer => '表示を減らす';
+
+  @override
+  String get mcpChangesDescription => '変更は7日間ここで元に戻せます。';
+
+  @override
+  String get mcpCatOverview => '概要とレポート';
+
+  @override
+  String get mcpCatApps => 'アプリ';
+
+  @override
+  String get mcpCatWebsites => 'ウェブサイトとブラウザ';
+
+  @override
+  String get mcpCatLimits => '制限とアラート';
+
+  @override
+  String get mcpCatFocus => '集中タイマー';
+
+  @override
+  String get mcpCatOrganize => 'カテゴリと名前';
+
+  @override
+  String get mcpCatPrivacy => 'プライバシー';
+
+  @override
+  String get mcpCatInsights => 'インサイト';
+
+  @override
+  String get mcpCatTimeLog => '手動の時間記録';
+
+  @override
+  String get mcpCatDevices => '他のデバイス';
+
+  @override
+  String get mcpCatTracking => 'トラッキング';
+
+  @override
+  String mcpCopyFor(String app) {
+    return '$app 用にコピー';
+  }
+
+  @override
+  String get mcpCopyJson => 'JSON としてコピー';
+
+  @override
+  String get mcpConnectTokenHint =>
+      'アシスタントを選ぶと、下にそのトークンが入力され、そのままコピーできます。この更新より前に作成したアシスタントは、先に新しいトークンが必要です。';
+
+  @override
+  String get mcpShowToken => 'トークンを表示';
+
+  @override
+  String get mcpConnectChoose => '入力するアシスタント';
+
+  @override
+  String get mcpConnectPlaceholder => 'プレースホルダー（トークンなし）';
 }

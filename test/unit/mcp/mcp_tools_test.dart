@@ -303,12 +303,17 @@ void main() {
       final created = (await a.create('Codex', rangeDays: 7))!;
       final prefs = await SharedPreferences.getInstance();
       final raw = prefs.getString('mcp_clients_v1')!;
-      expect(raw.contains(created.token), false);
+      expect(raw.contains(created.token), false); // the list the server checks holds hashes only
+      expect(a.tokenFor(created.record.id), created.token); // kept apart so it can be copied again
 
       final b = McpClients();
       await b.load();
       expect(b.clients, hasLength(1));
       expect(b.authenticate(created.token)?.rangeDays, 7);
+      expect(b.tokenFor(created.record.id), created.token);
+      await b.revoke(created.record.id);
+      expect(b.tokenFor(created.record.id), isNull);
+      expect((await SharedPreferences.getInstance()).getString('mcp_client_tokens_v1')!.contains(created.token), false);
     });
 
     test('number of clients is capped', () async {

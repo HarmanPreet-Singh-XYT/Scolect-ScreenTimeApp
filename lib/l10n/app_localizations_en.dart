@@ -5467,11 +5467,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mcpCopied => 'Copied';
 
   @override
-  String get mcpTokenTitle => 'Copy your token now';
+  String get mcpTokenTitle => 'Assistant token';
 
   @override
   String get mcpTokenBody =>
-      'This token is shown only once. Anyone who has it can read the screen-time data you allow below, so keep it private.';
+      'Anyone who has this token can read the screen-time data you allow below, so keep it private. You can show it again later with Show token.';
 
   @override
   String get mcpScopeTitle => 'What assistants can see';
@@ -5551,7 +5551,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mcpConnectDescription =>
-      'Create an assistant above, then paste its token into one of these.';
+      'Choose an assistant, then copy the settings for your tool.';
 
   @override
   String get mcpConnectCodex => 'Codex (config.toml)';
@@ -6058,4 +6058,130 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mcpCompactToolsDescription =>
       'Shows assistants a short list of tool groups instead of every tool, which saves them a lot of context. They look up the tools they need. Turn off if your assistant has trouble finding tools.';
+
+  @override
+  String get mcpTokenKeepWarning =>
+      'Copy it into your assistant\'s settings. Use the buttons below to copy ready-made settings.';
+
+  @override
+  String mcpRevokeConfirmTitle(String client) {
+    return 'Remove $client?';
+  }
+
+  @override
+  String mcpRevokeConfirmBody(String client) {
+    return '$client loses access immediately and its token stops working.';
+  }
+
+  @override
+  String mcpNewTokenConfirmTitle(String client) {
+    return 'Create a new token for $client?';
+  }
+
+  @override
+  String mcpNewTokenConfirmBody(String client) {
+    return 'The current token stops working right away. You will need to give $client the new one.';
+  }
+
+  @override
+  String mcpApprovalCountdown(int seconds) {
+    return 'Expires in ${seconds}s';
+  }
+
+  @override
+  String mcpApprovalQueue(int current, int total) {
+    return 'Request $current of $total';
+  }
+
+  @override
+  String get mcpApprovalSessionNote =>
+      '\"Allow for 30 minutes\" covers only this kind of change from this assistant.';
+
+  @override
+  String get mcpApprovalCareful =>
+      'This changes how limits, blocking, tracking or privacy work. Check it carefully.';
+
+  @override
+  String get mcpToolOffByDefault =>
+      'Starts off because it changes how limits, tracking or privacy work.';
+
+  @override
+  String get mcpToolNeedsScope =>
+      'Not available while its data access above is turned off.';
+
+  @override
+  String get mcpToolsSearch => 'Search tools';
+
+  @override
+  String get mcpToolsNoMatch => 'No tools match.';
+
+  @override
+  String get mcpPortInvalid => 'Enter a port between 1024 and 65535.';
+
+  @override
+  String get mcpPortChangeNote =>
+      'Changing the port disconnects assistants. Update their connection settings afterwards.';
+
+  @override
+  String get mcpShowMore => 'Show more';
+
+  @override
+  String get mcpShowFewer => 'Show fewer';
+
+  @override
+  String get mcpChangesDescription => 'Changes can be undone here for 7 days.';
+
+  @override
+  String get mcpCatOverview => 'Overview and reports';
+
+  @override
+  String get mcpCatApps => 'Apps';
+
+  @override
+  String get mcpCatWebsites => 'Websites and browsers';
+
+  @override
+  String get mcpCatLimits => 'Limits and alerts';
+
+  @override
+  String get mcpCatFocus => 'Focus timer';
+
+  @override
+  String get mcpCatOrganize => 'Categories and names';
+
+  @override
+  String get mcpCatPrivacy => 'Privacy';
+
+  @override
+  String get mcpCatInsights => 'Insights';
+
+  @override
+  String get mcpCatTimeLog => 'Manual time log';
+
+  @override
+  String get mcpCatDevices => 'Other devices';
+
+  @override
+  String get mcpCatTracking => 'Tracking';
+
+  @override
+  String mcpCopyFor(String app) {
+    return 'Copy for $app';
+  }
+
+  @override
+  String get mcpCopyJson => 'Copy as JSON';
+
+  @override
+  String get mcpConnectTokenHint =>
+      'Pick an assistant and its token is filled in below, ready to copy. Assistants created before this update need a New token first.';
+
+  @override
+  String get mcpShowToken => 'Show token';
+
+  @override
+  String get mcpConnectChoose => 'Assistant to fill in';
+
+  @override
+  String get mcpConnectPlaceholder => 'Placeholder (no token)';
 }

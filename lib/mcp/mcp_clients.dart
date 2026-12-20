@@ -80,7 +80,7 @@ class McpClientRecord {
   }
 }
 
-/// Result of creating a client. [token] is the only time the plaintext exists.
+/// Result of creating a client or issuing it a new token.
 class NewMcpClient {
   final McpClientRecord record;
   final String token;
@@ -89,14 +89,25 @@ class NewMcpClient {
 
 /// Stores assistant clients and checks their bearer tokens.
 ///
-/// Tokens are 256 random bits, shown once, and only a SHA-256 hash is kept
-/// (same approach as [ExtensionAuth]); comparison is constant time.
+/// Tokens are 256 random bits. The server checks only a SHA-256 hash
+/// (constant-time comparison); the token itself is also kept separately so the
+/// user can copy it again from Settings.
 class McpClients extends ChangeNotifier {
   McpClients({Random? random}) : _random = random ?? Random.secure();
 
   static final McpClients instance = McpClients();
 
   static const String _prefsKey = 'mcp_clients_v1';
+
+  /// Tokens kept so the user can copy one again later. The server itself only
+  /// ever compares hashes; this copy lives in the app's own settings, next to
+  /// the usage data it protects.
+  static const String _tokensKey = 'mcp_client_tokens_v1';
+  final Map<String, String> _tokens = {};
+
+  /// The token to hand to the assistant, or null for assistants created before
+  /// tokens were kept (they need a new token).
+  String? tokenFor(String id) => _tokens[id];
   static const String tokenPrefix = 'scmcp_';
   static const int maxClients = 10;
 
@@ -114,6 +125,16 @@ class McpClients extends ChangeNotifier {
     _loaded = true;
     try {
       final prefs = await SharedPreferences.getInstance();
+      final rawTokens = prefs.getString(_tokensKey);
+      _tokens.clear();
+      if (rawTokens != null) {
+        final m = jsonDecode(rawTokens);
+        if (m is Map) {
+          m.forEach((k, v) {
+            if (k is String && v is String) _tokens[k] = v;
+          });
+        }
+      }
       final raw = prefs.getString(_prefsKey);
       _clients.clear();
       if (raw == null) return;
@@ -135,6 +156,8 @@ class McpClients extends ChangeNotifier {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(
           _prefsKey, jsonEncode(_clients.map((c) => c.toJson()).toList()));
+      _tokens.removeWhere((id, _) => !_clients.any((c) => c.id == id));
+      await prefs.setString(_tokensKey, jsonEncode(_tokens));
     } catch (e) {
       debugPrint('⚠️ McpClients save failed: $e');
     }
@@ -163,6 +186,7 @@ class McpClients extends ChangeNotifier {
       rangeDays: rangeDays,
     );
     _clients.add(record);
+    _tokens[record.id] = token;
     await _save();
     notifyListeners();
     return NewMcpClient(record, token);
@@ -189,6 +213,7 @@ class McpClients extends ChangeNotifier {
       rangeDays: old.rangeDays,
     );
     _clients[i] = record;
+    _tokens[record.id] = token;
     await _save();
     notifyListeners();
     return NewMcpClient(record, token);

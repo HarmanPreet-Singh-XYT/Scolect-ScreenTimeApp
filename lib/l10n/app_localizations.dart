@@ -9533,13 +9533,13 @@ abstract class AppLocalizations {
   /// No description provided for @mcpTokenTitle.
   ///
   /// In en, this message translates to:
-  /// **'Copy your token now'**
+  /// **'Assistant token'**
   String get mcpTokenTitle;
 
   /// No description provided for @mcpTokenBody.
   ///
   /// In en, this message translates to:
-  /// **'This token is shown only once. Anyone who has it can read the screen-time data you allow below, so keep it private.'**
+  /// **'Anyone who has this token can read the screen-time data you allow below, so keep it private. You can show it again later with Show token.'**
   String get mcpTokenBody;
 
   /// No description provided for @mcpScopeTitle.
@@ -9689,7 +9689,7 @@ abstract class AppLocalizations {
   /// No description provided for @mcpConnectDescription.
   ///
   /// In en, this message translates to:
-  /// **'Create an assistant above, then paste its token into one of these.'**
+  /// **'Choose an assistant, then copy the settings for your tool.'**
   String get mcpConnectDescription;
 
   /// No description provided for @mcpConnectCodex.
@@ -10537,6 +10537,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shows assistants a short list of tool groups instead of every tool, which saves them a lot of context. They look up the tools they need. Turn off if your assistant has trouble finding tools.'**
   String get mcpCompactToolsDescription;
+
+  /// No description provided for @mcpTokenKeepWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy it into your assistant\'s settings. Use the buttons below to copy ready-made settings.'**
+  String get mcpTokenKeepWarning;
+
+  /// No description provided for @mcpRevokeConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {client}?'**
+  String mcpRevokeConfirmTitle(String client);
+
+  /// No description provided for @mcpRevokeConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{client} loses access immediately and its token stops working.'**
+  String mcpRevokeConfirmBody(String client);
+
+  /// No description provided for @mcpNewTokenConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new token for {client}?'**
+  String mcpNewTokenConfirmTitle(String client);
+
+  /// No description provided for @mcpNewTokenConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The current token stops working right away. You will need to give {client} the new one.'**
+  String mcpNewTokenConfirmBody(String client);
+
+  /// No description provided for @mcpApprovalCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires in {seconds}s'**
+  String mcpApprovalCountdown(int seconds);
+
+  /// No description provided for @mcpApprovalQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Request {current} of {total}'**
+  String mcpApprovalQueue(int current, int total);
+
+  /// No description provided for @mcpApprovalSessionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Allow for 30 minutes\" covers only this kind of change from this assistant.'**
+  String get mcpApprovalSessionNote;
+
+  /// No description provided for @mcpApprovalCareful.
+  ///
+  /// In en, this message translates to:
+  /// **'This changes how limits, blocking, tracking or privacy work. Check it carefully.'**
+  String get mcpApprovalCareful;
+
+  /// No description provided for @mcpToolOffByDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts off because it changes how limits, tracking or privacy work.'**
+  String get mcpToolOffByDefault;
+
+  /// No description provided for @mcpToolNeedsScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available while its data access above is turned off.'**
+  String get mcpToolNeedsScope;
+
+  /// No description provided for @mcpToolsSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tools'**
+  String get mcpToolsSearch;
+
+  /// No description provided for @mcpToolsNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No tools match.'**
+  String get mcpToolsNoMatch;
+
+  /// No description provided for @mcpPortInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a port between 1024 and 65535.'**
+  String get mcpPortInvalid;
+
+  /// No description provided for @mcpPortChangeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing the port disconnects assistants. Update their connection settings afterwards.'**
+  String get mcpPortChangeNote;
+
+  /// No description provided for @mcpShowMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get mcpShowMore;
+
+  /// No description provided for @mcpShowFewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Show fewer'**
+  String get mcpShowFewer;
+
+  /// No description provided for @mcpChangesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes can be undone here for 7 days.'**
+  String get mcpChangesDescription;
+
+  /// No description provided for @mcpCatOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview and reports'**
+  String get mcpCatOverview;
+
+  /// No description provided for @mcpCatApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps'**
+  String get mcpCatApps;
+
+  /// No description provided for @mcpCatWebsites.
+  ///
+  /// In en, this message translates to:
+  /// **'Websites and browsers'**
+  String get mcpCatWebsites;
+
+  /// No description provided for @mcpCatLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'Limits and alerts'**
+  String get mcpCatLimits;
+
+  /// No description provided for @mcpCatFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus timer'**
+  String get mcpCatFocus;
+
+  /// No description provided for @mcpCatOrganize.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories and names'**
+  String get mcpCatOrganize;
+
+  /// No description provided for @mcpCatPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get mcpCatPrivacy;
+
+  /// No description provided for @mcpCatInsights.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights'**
+  String get mcpCatInsights;
+
+  /// No description provided for @mcpCatTimeLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual time log'**
+  String get mcpCatTimeLog;
+
+  /// No description provided for @mcpCatDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Other devices'**
+  String get mcpCatDevices;
+
+  /// No description provided for @mcpCatTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking'**
+  String get mcpCatTracking;
+
+  /// No description provided for @mcpCopyFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy for {app}'**
+  String mcpCopyFor(String app);
+
+  /// No description provided for @mcpCopyJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy as JSON'**
+  String get mcpCopyJson;
+
+  /// No description provided for @mcpConnectTokenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an assistant and its token is filled in below, ready to copy. Assistants created before this update need a New token first.'**
+  String get mcpConnectTokenHint;
+
+  /// No description provided for @mcpShowToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Show token'**
+  String get mcpShowToken;
+
+  /// No description provided for @mcpConnectChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant to fill in'**
+  String get mcpConnectChoose;
+
+  /// No description provided for @mcpConnectPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Placeholder (no token)'**
+  String get mcpConnectPlaceholder;
 }
 
 class _AppLocalizationsDelegate

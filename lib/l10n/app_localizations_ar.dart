@@ -5412,11 +5412,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mcpCopied => 'تم النسخ';
 
   @override
-  String get mcpTokenTitle => 'انسخ الرمز الآن';
+  String get mcpTokenTitle => 'رمز المساعد';
 
   @override
   String get mcpTokenBody =>
-      'يُعرض هذا الرمز مرة واحدة فقط. أي شخص يملكه يمكنه قراءة بيانات وقت الشاشة التي تسمح بها أدناه، لذا احتفظ به سرًا.';
+      'أي شخص يملك هذا الرمز يمكنه قراءة بيانات وقت الشاشة التي تسمح بها أدناه، فاحتفظ به سرًا. يمكنك عرضه مجددًا لاحقًا عبر «إظهار الرمز».';
 
   @override
   String get mcpScopeTitle => 'ما يمكن للمساعدين رؤيته';
@@ -5496,8 +5496,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mcpConnectTitle => 'ربط مساعد';
 
   @override
-  String get mcpConnectDescription =>
-      'أنشئ مساعدًا أعلاه، ثم الصق رمزه في أحد الخيارات التالية.';
+  String get mcpConnectDescription => 'اختر مساعدًا ثم انسخ إعدادات أداتك.';
 
   @override
   String get mcpConnectCodex => 'Codex (config.toml)';
@@ -5999,4 +5998,131 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get mcpCompactToolsDescription =>
       'تعرض للمساعدين قائمة قصيرة بمجموعات الأدوات بدل كل الأدوات، مما يوفر الكثير من السياق. يبحثون عن الأدوات التي يحتاجونها. أوقفها إذا واجه مساعدك صعوبة في العثور على الأدوات.';
+
+  @override
+  String get mcpTokenKeepWarning =>
+      'انسخه إلى إعدادات مساعدك. استخدم الأزرار أدناه لنسخ إعدادات جاهزة.';
+
+  @override
+  String mcpRevokeConfirmTitle(String client) {
+    return 'إزالة $client؟';
+  }
+
+  @override
+  String mcpRevokeConfirmBody(String client) {
+    return 'يفقد $client الوصول فورًا ويتوقف رمزه عن العمل.';
+  }
+
+  @override
+  String mcpNewTokenConfirmTitle(String client) {
+    return 'إنشاء رمز جديد لـ $client؟';
+  }
+
+  @override
+  String mcpNewTokenConfirmBody(String client) {
+    return 'يتوقف الرمز الحالي عن العمل فورًا. ستحتاج إلى إعطاء $client الرمز الجديد.';
+  }
+
+  @override
+  String mcpApprovalCountdown(int seconds) {
+    return 'تنتهي خلال $seconds ث';
+  }
+
+  @override
+  String mcpApprovalQueue(int current, int total) {
+    return 'الطلب $current من $total';
+  }
+
+  @override
+  String get mcpApprovalSessionNote =>
+      '«السماح لمدة 30 دقيقة» يشمل هذا النوع من التغييرات من هذا المساعد فقط.';
+
+  @override
+  String get mcpApprovalCareful =>
+      'يغيّر هذا طريقة عمل الحدود أو الحظر أو التتبع أو الخصوصية. راجعه بعناية.';
+
+  @override
+  String get mcpToolOffByDefault =>
+      'يبدأ متوقفًا لأنه يغيّر طريقة عمل الحدود أو التتبع أو الخصوصية.';
+
+  @override
+  String get mcpToolNeedsScope =>
+      'غير متاح بينما إذن البيانات الخاص به أعلاه متوقف.';
+
+  @override
+  String get mcpToolsSearch => 'ابحث في الأدوات';
+
+  @override
+  String get mcpToolsNoMatch => 'لا توجد أدوات مطابقة.';
+
+  @override
+  String get mcpPortInvalid => 'أدخل منفذًا بين 1024 و65535.';
+
+  @override
+  String get mcpPortChangeNote =>
+      'تغيير المنفذ يقطع اتصال المساعدين. حدّث إعدادات الاتصال لديهم بعد ذلك.';
+
+  @override
+  String get mcpShowMore => 'عرض المزيد';
+
+  @override
+  String get mcpShowFewer => 'عرض أقل';
+
+  @override
+  String get mcpChangesDescription =>
+      'يمكن التراجع عن التغييرات هنا لمدة 7 أيام.';
+
+  @override
+  String get mcpCatOverview => 'نظرة عامة وتقارير';
+
+  @override
+  String get mcpCatApps => 'التطبيقات';
+
+  @override
+  String get mcpCatWebsites => 'المواقع والمتصفحات';
+
+  @override
+  String get mcpCatLimits => 'الحدود والتنبيهات';
+
+  @override
+  String get mcpCatFocus => 'مؤقت التركيز';
+
+  @override
+  String get mcpCatOrganize => 'الفئات والأسماء';
+
+  @override
+  String get mcpCatPrivacy => 'الخصوصية';
+
+  @override
+  String get mcpCatInsights => 'الرؤى';
+
+  @override
+  String get mcpCatTimeLog => 'سجل الوقت اليدوي';
+
+  @override
+  String get mcpCatDevices => 'الأجهزة الأخرى';
+
+  @override
+  String get mcpCatTracking => 'التتبع';
+
+  @override
+  String mcpCopyFor(String app) {
+    return 'نسخ لـ $app';
+  }
+
+  @override
+  String get mcpCopyJson => 'نسخ بصيغة JSON';
+
+  @override
+  String get mcpConnectTokenHint =>
+      'اختر مساعدًا ليُملأ رمزه أدناه جاهزًا للنسخ. المساعدون الذين أُنشئوا قبل هذا التحديث يحتاجون أولًا إلى رمز جديد.';
+
+  @override
+  String get mcpShowToken => 'إظهار الرمز';
+
+  @override
+  String get mcpConnectChoose => 'المساعد المراد ملؤه';
+
+  @override
+  String get mcpConnectPlaceholder => 'عنصر نائب (بدون رمز)';
 }

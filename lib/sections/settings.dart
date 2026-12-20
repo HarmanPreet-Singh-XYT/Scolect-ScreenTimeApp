@@ -588,6 +588,10 @@ class _SettingsContentState extends State<SettingsContent> {
                 ],
                 _kSectionSpacing,
                 const PrivacySection(),
+                if (mcpServerBuild && !kIsWeb) ...[
+                  _kSectionSpacing,
+                  const McpSection(),
+                ],
               ],
             ),
           ),
@@ -609,10 +613,6 @@ class _SettingsContentState extends State<SettingsContent> {
                   _kSectionSpacing,
                   const ExtensionAccessSection(),
                   _kSectionSpacing,
-                  if (mcpServerBuild) ...[
-                    const McpSection(),
-                    _kSectionSpacing,
-                  ],
                   const DataSection(),
                   _kSectionSpacing,
                   const ied.BackupRestoreSection(),

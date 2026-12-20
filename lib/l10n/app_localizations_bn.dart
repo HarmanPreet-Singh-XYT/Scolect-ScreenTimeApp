@@ -5429,11 +5429,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get mcpCopied => 'কপি হয়েছে';
 
   @override
-  String get mcpTokenTitle => 'এখনই আপনার টোকেন কপি করুন';
+  String get mcpTokenTitle => 'সহকারীর টোকেন';
 
   @override
   String get mcpTokenBody =>
-      'এই টোকেন শুধু একবার দেখানো হয়। যার কাছে এটি থাকবে সে নিচে অনুমোদিত স্ক্রিন টাইম ডেটা পড়তে পারবে, তাই এটি গোপন রাখুন।';
+      'এই টোকেন যার কাছে থাকবে সে নিচে আপনার অনুমোদিত স্ক্রিন-টাইম ডেটা পড়তে পারবে, তাই এটি গোপন রাখুন। পরে \"টোকেন দেখান\" দিয়ে আবার দেখতে পারবেন।';
 
   @override
   String get mcpScopeTitle => 'সহকারীরা কী দেখতে পারে';
@@ -5513,7 +5513,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get mcpConnectDescription =>
-      'উপরে একটি সহকারী তৈরি করুন, তারপর এর টোকেন এগুলোর একটিতে পেস্ট করুন।';
+      'একটি সহকারী বেছে নিন, তারপর আপনার টুলের সেটিংস কপি করুন।';
 
   @override
   String get mcpConnectCodex => 'Codex (config.toml)';
@@ -6018,4 +6018,131 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get mcpCompactToolsDescription =>
       'সব টুলের বদলে সহকারীদের টুল গ্রুপের একটি ছোট তালিকা দেখায়, ফলে অনেক কনটেক্সট বাঁচে। তারা প্রয়োজনীয় টুল খুঁজে নেয়। সহকারী টুল খুঁজে না পেলে বন্ধ করুন।';
+
+  @override
+  String get mcpTokenKeepWarning =>
+      'এটি আপনার সহকারীর সেটিংসে কপি করুন। তৈরি সেটিংস কপি করতে নিচের বোতাম ব্যবহার করুন।';
+
+  @override
+  String mcpRevokeConfirmTitle(String client) {
+    return '$client সরাবেন?';
+  }
+
+  @override
+  String mcpRevokeConfirmBody(String client) {
+    return '$client সঙ্গে সঙ্গে অ্যাক্সেস হারাবে এবং এর টোকেন কাজ করবে না।';
+  }
+
+  @override
+  String mcpNewTokenConfirmTitle(String client) {
+    return '$client এর জন্য নতুন টোকেন তৈরি করবেন?';
+  }
+
+  @override
+  String mcpNewTokenConfirmBody(String client) {
+    return 'বর্তমান টোকেন সঙ্গে সঙ্গে কাজ করা বন্ধ করবে। $client কে নতুনটি দিতে হবে।';
+  }
+
+  @override
+  String mcpApprovalCountdown(int seconds) {
+    return '$seconds সেকেন্ডে মেয়াদ শেষ';
+  }
+
+  @override
+  String mcpApprovalQueue(int current, int total) {
+    return 'অনুরোধ $current/$total';
+  }
+
+  @override
+  String get mcpApprovalSessionNote =>
+      '\"৩০ মিনিটের জন্য অনুমতি\" শুধু এই সহকারীর এই ধরনের পরিবর্তনের জন্য প্রযোজ্য।';
+
+  @override
+  String get mcpApprovalCareful =>
+      'এটি সীমা, ব্লকিং, ট্র্যাকিং বা গোপনীয়তার কাজের ধরন বদলায়। সতর্কভাবে দেখুন।';
+
+  @override
+  String get mcpToolOffByDefault =>
+      'এটি শুরুতে বন্ধ থাকে কারণ এটি সীমা, ট্র্যাকিং বা গোপনীয়তার কাজের ধরন বদলায়।';
+
+  @override
+  String get mcpToolNeedsScope =>
+      'উপরে এর ডেটা অ্যাক্সেস বন্ধ থাকলে এটি পাওয়া যাবে না।';
+
+  @override
+  String get mcpToolsSearch => 'টুল খুঁজুন';
+
+  @override
+  String get mcpToolsNoMatch => 'কোনো টুল মেলেনি।';
+
+  @override
+  String get mcpPortInvalid => '১০২৪ থেকে ৬৫৫৩৫ এর মধ্যে একটি পোর্ট লিখুন।';
+
+  @override
+  String get mcpPortChangeNote =>
+      'পোর্ট বদলালে সহকারীদের সংযোগ বিচ্ছিন্ন হবে। পরে তাদের সংযোগ সেটিংস হালনাগাদ করুন।';
+
+  @override
+  String get mcpShowMore => 'আরও দেখুন';
+
+  @override
+  String get mcpShowFewer => 'কম দেখুন';
+
+  @override
+  String get mcpChangesDescription =>
+      '৭ দিন পর্যন্ত এখানে পরিবর্তন পূর্বাবস্থায় ফেরানো যায়।';
+
+  @override
+  String get mcpCatOverview => 'সারসংক্ষেপ ও রিপোর্ট';
+
+  @override
+  String get mcpCatApps => 'অ্যাপ';
+
+  @override
+  String get mcpCatWebsites => 'ওয়েবসাইট ও ব্রাউজার';
+
+  @override
+  String get mcpCatLimits => 'সীমা ও সতর্কতা';
+
+  @override
+  String get mcpCatFocus => 'ফোকাস টাইমার';
+
+  @override
+  String get mcpCatOrganize => 'বিভাগ ও নাম';
+
+  @override
+  String get mcpCatPrivacy => 'গোপনীয়তা';
+
+  @override
+  String get mcpCatInsights => 'অন্তর্দৃষ্টি';
+
+  @override
+  String get mcpCatTimeLog => 'ম্যানুয়াল সময় লগ';
+
+  @override
+  String get mcpCatDevices => 'অন্যান্য ডিভাইস';
+
+  @override
+  String get mcpCatTracking => 'ট্র্যাকিং';
+
+  @override
+  String mcpCopyFor(String app) {
+    return '$app এর জন্য কপি';
+  }
+
+  @override
+  String get mcpCopyJson => 'JSON হিসেবে কপি';
+
+  @override
+  String get mcpConnectTokenHint =>
+      'একটি সহকারী বেছে নিলে নিচে তার টোকেন বসে যাবে, কপির জন্য প্রস্তুত। এই আপডেটের আগে তৈরি সহকারীদের জন্য আগে নতুন টোকেন লাগবে।';
+
+  @override
+  String get mcpShowToken => 'টোকেন দেখান';
+
+  @override
+  String get mcpConnectChoose => 'যে সহকারীর টোকেন বসবে';
+
+  @override
+  String get mcpConnectPlaceholder => 'প্লেসহোল্ডার (টোকেন ছাড়া)';
 }

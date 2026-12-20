@@ -5420,11 +5420,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get mcpCopied => 'Disalin';
 
   @override
-  String get mcpTokenTitle => 'Salin token Anda sekarang';
+  String get mcpTokenTitle => 'Token asisten';
 
   @override
   String get mcpTokenBody =>
-      'Token ini hanya ditampilkan sekali. Siapa pun yang memilikinya dapat membaca data waktu layar yang Anda izinkan di bawah, jadi jaga kerahasiaannya.';
+      'Siapa pun yang memiliki token ini dapat membaca data waktu layar yang Anda izinkan di bawah, jadi rahasiakan. Anda dapat menampilkannya lagi nanti dengan Tampilkan token.';
 
   @override
   String get mcpScopeTitle => 'Yang dapat dilihat asisten';
@@ -5505,7 +5505,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get mcpConnectDescription =>
-      'Buat asisten di atas, lalu tempel tokennya ke salah satu opsi ini.';
+      'Pilih asisten, lalu salin pengaturan untuk alat Anda.';
 
   @override
   String get mcpConnectCodex => 'Codex (config.toml)';
@@ -6014,4 +6014,131 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get mcpCompactToolsDescription =>
       'Menampilkan daftar singkat grup alat kepada asisten, bukan semua alat, sehingga menghemat banyak konteks. Mereka mencari alat yang dibutuhkan. Matikan jika asisten Anda kesulitan menemukan alat.';
+
+  @override
+  String get mcpTokenKeepWarning =>
+      'Salin ke pengaturan asisten Anda. Gunakan tombol di bawah untuk menyalin pengaturan siap pakai.';
+
+  @override
+  String mcpRevokeConfirmTitle(String client) {
+    return 'Hapus $client?';
+  }
+
+  @override
+  String mcpRevokeConfirmBody(String client) {
+    return '$client langsung kehilangan akses dan tokennya berhenti berfungsi.';
+  }
+
+  @override
+  String mcpNewTokenConfirmTitle(String client) {
+    return 'Buat token baru untuk $client?';
+  }
+
+  @override
+  String mcpNewTokenConfirmBody(String client) {
+    return 'Token saat ini langsung berhenti berfungsi. Anda perlu memberikan yang baru kepada $client.';
+  }
+
+  @override
+  String mcpApprovalCountdown(int seconds) {
+    return 'Kedaluwarsa dalam $seconds dtk';
+  }
+
+  @override
+  String mcpApprovalQueue(int current, int total) {
+    return 'Permintaan $current dari $total';
+  }
+
+  @override
+  String get mcpApprovalSessionNote =>
+      '\"Izinkan selama 30 menit\" hanya mencakup jenis perubahan ini dari asisten ini.';
+
+  @override
+  String get mcpApprovalCareful =>
+      'Ini mengubah cara kerja batas, pemblokiran, pelacakan, atau privasi. Periksa dengan saksama.';
+
+  @override
+  String get mcpToolOffByDefault =>
+      'Awalnya nonaktif karena mengubah cara kerja batas, pelacakan, atau privasi.';
+
+  @override
+  String get mcpToolNeedsScope =>
+      'Tidak tersedia selama akses datanya di atas dimatikan.';
+
+  @override
+  String get mcpToolsSearch => 'Cari alat';
+
+  @override
+  String get mcpToolsNoMatch => 'Tidak ada alat yang cocok.';
+
+  @override
+  String get mcpPortInvalid => 'Masukkan port antara 1024 dan 65535.';
+
+  @override
+  String get mcpPortChangeNote =>
+      'Mengubah port akan memutus asisten. Perbarui pengaturan koneksi mereka setelahnya.';
+
+  @override
+  String get mcpShowMore => 'Tampilkan lebih banyak';
+
+  @override
+  String get mcpShowFewer => 'Tampilkan lebih sedikit';
+
+  @override
+  String get mcpChangesDescription =>
+      'Perubahan dapat dibatalkan di sini selama 7 hari.';
+
+  @override
+  String get mcpCatOverview => 'Ringkasan dan laporan';
+
+  @override
+  String get mcpCatApps => 'Aplikasi';
+
+  @override
+  String get mcpCatWebsites => 'Situs web dan peramban';
+
+  @override
+  String get mcpCatLimits => 'Batas dan peringatan';
+
+  @override
+  String get mcpCatFocus => 'Timer fokus';
+
+  @override
+  String get mcpCatOrganize => 'Kategori dan nama';
+
+  @override
+  String get mcpCatPrivacy => 'Privasi';
+
+  @override
+  String get mcpCatInsights => 'Wawasan';
+
+  @override
+  String get mcpCatTimeLog => 'Log waktu manual';
+
+  @override
+  String get mcpCatDevices => 'Perangkat lain';
+
+  @override
+  String get mcpCatTracking => 'Pelacakan';
+
+  @override
+  String mcpCopyFor(String app) {
+    return 'Salin untuk $app';
+  }
+
+  @override
+  String get mcpCopyJson => 'Salin sebagai JSON';
+
+  @override
+  String get mcpConnectTokenHint =>
+      'Pilih asisten dan tokennya terisi di bawah, siap disalin. Asisten yang dibuat sebelum pembaruan ini perlu token baru terlebih dahulu.';
+
+  @override
+  String get mcpShowToken => 'Tampilkan token';
+
+  @override
+  String get mcpConnectChoose => 'Asisten yang diisi';
+
+  @override
+  String get mcpConnectPlaceholder => 'Placeholder (tanpa token)';
 }

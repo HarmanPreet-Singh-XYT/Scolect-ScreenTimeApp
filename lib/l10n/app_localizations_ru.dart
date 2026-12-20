@@ -5533,11 +5533,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mcpCopied => 'Скопировано';
 
   @override
-  String get mcpTokenTitle => 'Скопируйте токен сейчас';
+  String get mcpTokenTitle => 'Токен ассистента';
 
   @override
   String get mcpTokenBody =>
-      'Этот токен показывается только один раз. Любой, у кого он есть, сможет читать разрешённые ниже данные о времени экрана, поэтому храните его в секрете.';
+      'Любой, у кого есть этот токен, может читать разрешённые ниже данные экранного времени, поэтому храните его в секрете. Позже его можно снова показать кнопкой «Показать токен».';
 
   @override
   String get mcpScopeTitle => 'Что видят ассистенты';
@@ -5618,7 +5618,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mcpConnectDescription =>
-      'Создайте ассистента выше и вставьте его токен в один из вариантов.';
+      'Выберите ассистента и скопируйте настройки для вашего инструмента.';
 
   @override
   String get mcpConnectCodex => 'Codex (config.toml)';
@@ -6126,4 +6126,131 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get mcpCompactToolsDescription =>
       'Показывает ассистентам короткий список групп инструментов вместо всех инструментов, что сильно экономит контекст. Нужные инструменты они находят сами. Отключите, если ассистент не может найти инструменты.';
+
+  @override
+  String get mcpTokenKeepWarning =>
+      'Скопируйте его в настройки ассистента. Кнопки ниже копируют готовые настройки.';
+
+  @override
+  String mcpRevokeConfirmTitle(String client) {
+    return 'Удалить $client?';
+  }
+
+  @override
+  String mcpRevokeConfirmBody(String client) {
+    return '$client сразу теряет доступ, а его токен перестаёт работать.';
+  }
+
+  @override
+  String mcpNewTokenConfirmTitle(String client) {
+    return 'Создать новый токен для $client?';
+  }
+
+  @override
+  String mcpNewTokenConfirmBody(String client) {
+    return 'Текущий токен перестанет работать сразу. Новый нужно передать $client.';
+  }
+
+  @override
+  String mcpApprovalCountdown(int seconds) {
+    return 'Истекает через $seconds с';
+  }
+
+  @override
+  String mcpApprovalQueue(int current, int total) {
+    return 'Запрос $current из $total';
+  }
+
+  @override
+  String get mcpApprovalSessionNote =>
+      '«Разрешить на 30 минут» действует только для этого типа изменений от этого ассистента.';
+
+  @override
+  String get mcpApprovalCareful =>
+      'Это меняет работу лимитов, блокировки, отслеживания или приватности. Проверьте внимательно.';
+
+  @override
+  String get mcpToolOffByDefault =>
+      'По умолчанию выключено, так как меняет работу лимитов, отслеживания или приватности.';
+
+  @override
+  String get mcpToolNeedsScope =>
+      'Недоступно, пока выключен соответствующий доступ к данным выше.';
+
+  @override
+  String get mcpToolsSearch => 'Поиск инструментов';
+
+  @override
+  String get mcpToolsNoMatch => 'Ничего не найдено.';
+
+  @override
+  String get mcpPortInvalid => 'Введите порт от 1024 до 65535.';
+
+  @override
+  String get mcpPortChangeNote =>
+      'Смена порта отключает ассистентов. После этого обновите их настройки подключения.';
+
+  @override
+  String get mcpShowMore => 'Показать ещё';
+
+  @override
+  String get mcpShowFewer => 'Показать меньше';
+
+  @override
+  String get mcpChangesDescription =>
+      'Изменения можно отменить здесь в течение 7 дней.';
+
+  @override
+  String get mcpCatOverview => 'Обзор и отчёты';
+
+  @override
+  String get mcpCatApps => 'Приложения';
+
+  @override
+  String get mcpCatWebsites => 'Сайты и браузеры';
+
+  @override
+  String get mcpCatLimits => 'Лимиты и оповещения';
+
+  @override
+  String get mcpCatFocus => 'Таймер фокуса';
+
+  @override
+  String get mcpCatOrganize => 'Категории и названия';
+
+  @override
+  String get mcpCatPrivacy => 'Приватность';
+
+  @override
+  String get mcpCatInsights => 'Аналитика';
+
+  @override
+  String get mcpCatTimeLog => 'Ручной учёт времени';
+
+  @override
+  String get mcpCatDevices => 'Другие устройства';
+
+  @override
+  String get mcpCatTracking => 'Отслеживание';
+
+  @override
+  String mcpCopyFor(String app) {
+    return 'Скопировать для $app';
+  }
+
+  @override
+  String get mcpCopyJson => 'Скопировать как JSON';
+
+  @override
+  String get mcpConnectTokenHint =>
+      'Выберите ассистента, и его токен подставится ниже, готовый к копированию. Ассистентам, созданным до этого обновления, сначала нужен новый токен.';
+
+  @override
+  String get mcpShowToken => 'Показать токен';
+
+  @override
+  String get mcpConnectChoose => 'Ассистент для подстановки';
+
+  @override
+  String get mcpConnectPlaceholder => 'Заполнитель (без токена)';
 }

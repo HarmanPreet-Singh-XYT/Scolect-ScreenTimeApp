@@ -5230,10 +5230,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mcpCopied => '已复制';
 
   @override
-  String get mcpTokenTitle => '请立即复制您的令牌';
+  String get mcpTokenTitle => '助手令牌';
 
   @override
-  String get mcpTokenBody => '此令牌只显示一次。拥有它的人可以读取您在下方允许的屏幕使用时间数据，请妥善保管。';
+  String get mcpTokenBody =>
+      '任何拥有此令牌的人都可以读取您在下方允许的屏幕使用时间数据，请妥善保密。之后可通过“显示令牌”再次查看。';
 
   @override
   String get mcpScopeTitle => '助手可以查看的内容';
@@ -5308,7 +5309,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mcpConnectTitle => '连接助手';
 
   @override
-  String get mcpConnectDescription => '先在上方创建助手，然后将其令牌粘贴到下列方式之一。';
+  String get mcpConnectDescription => '选择一个助手，然后复制适用于您工具的设置。';
 
   @override
   String get mcpConnectCodex => 'Codex (config.toml)';
@@ -5804,4 +5805,124 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get mcpCompactToolsDescription =>
       '向助手显示简短的工具分组列表，而不是全部工具，可大幅节省上下文。助手会自行查找所需工具。如果助手找不到工具，请关闭此项。';
+
+  @override
+  String get mcpTokenKeepWarning => '请将其复制到助手的设置中。可使用下方按钮复制现成的设置。';
+
+  @override
+  String mcpRevokeConfirmTitle(String client) {
+    return '移除 $client？';
+  }
+
+  @override
+  String mcpRevokeConfirmBody(String client) {
+    return '$client 将立即失去访问权限，其令牌也将失效。';
+  }
+
+  @override
+  String mcpNewTokenConfirmTitle(String client) {
+    return '为 $client 创建新令牌？';
+  }
+
+  @override
+  String mcpNewTokenConfirmBody(String client) {
+    return '当前令牌将立即失效，您需要把新令牌提供给 $client。';
+  }
+
+  @override
+  String mcpApprovalCountdown(int seconds) {
+    return '$seconds 秒后过期';
+  }
+
+  @override
+  String mcpApprovalQueue(int current, int total) {
+    return '请求 $current/$total';
+  }
+
+  @override
+  String get mcpApprovalSessionNote => '“允许 30 分钟”仅适用于该助手的此类更改。';
+
+  @override
+  String get mcpApprovalCareful => '这会改变限额、拦截、追踪或隐私的工作方式，请仔细检查。';
+
+  @override
+  String get mcpToolOffByDefault => '默认关闭，因为它会改变限额、追踪或隐私的工作方式。';
+
+  @override
+  String get mcpToolNeedsScope => '上方对应的数据访问关闭时不可用。';
+
+  @override
+  String get mcpToolsSearch => '搜索工具';
+
+  @override
+  String get mcpToolsNoMatch => '没有匹配的工具。';
+
+  @override
+  String get mcpPortInvalid => '请输入 1024 到 65535 之间的端口。';
+
+  @override
+  String get mcpPortChangeNote => '更改端口会使助手断开连接，之后请更新它们的连接设置。';
+
+  @override
+  String get mcpShowMore => '显示更多';
+
+  @override
+  String get mcpShowFewer => '显示更少';
+
+  @override
+  String get mcpChangesDescription => '更改可在此处撤销，有效期 7 天。';
+
+  @override
+  String get mcpCatOverview => '概览与报告';
+
+  @override
+  String get mcpCatApps => '应用';
+
+  @override
+  String get mcpCatWebsites => '网站与浏览器';
+
+  @override
+  String get mcpCatLimits => '限额与提醒';
+
+  @override
+  String get mcpCatFocus => '专注计时器';
+
+  @override
+  String get mcpCatOrganize => '类别与名称';
+
+  @override
+  String get mcpCatPrivacy => '隐私';
+
+  @override
+  String get mcpCatInsights => '洞察';
+
+  @override
+  String get mcpCatTimeLog => '手动时间记录';
+
+  @override
+  String get mcpCatDevices => '其他设备';
+
+  @override
+  String get mcpCatTracking => '追踪';
+
+  @override
+  String mcpCopyFor(String app) {
+    return '复制给 $app';
+  }
+
+  @override
+  String get mcpCopyJson => '复制为 JSON';
+
+  @override
+  String get mcpConnectTokenHint =>
+      '选择一个助手，其令牌会填入下方，可直接复制。在此更新之前创建的助手需要先生成新令牌。';
+
+  @override
+  String get mcpShowToken => '显示令牌';
+
+  @override
+  String get mcpConnectChoose => '要填入的助手';
+
+  @override
+  String get mcpConnectPlaceholder => '占位符（无令牌）';
 }

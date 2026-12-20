@@ -190,6 +190,7 @@ class SettingsManager {
           "frequent": true,
           "sound": !_isMacOS,
           "system": !_isMacOS,
+          "blockingBehavior": "none",
           "overallLimit": {"enabled": false, "hours": 2, "minutes": 0},
         },
         "applications": {

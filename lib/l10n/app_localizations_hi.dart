@@ -5434,11 +5434,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mcpCopied => 'कॉपी हो गया';
 
   @override
-  String get mcpTokenTitle => 'अभी अपना टोकन कॉपी करें';
+  String get mcpTokenTitle => 'सहायक का टोकन';
 
   @override
   String get mcpTokenBody =>
-      'यह टोकन केवल एक बार दिखाया जाता है। जिसके पास यह होगा वह नीचे अनुमति दिया गया स्क्रीन टाइम डेटा पढ़ सकता है, इसलिए इसे निजी रखें।';
+      'जिसके पास यह टोकन होगा वह नीचे आपके अनुमति दिए गए स्क्रीन-टाइम डेटा को पढ़ सकता है, इसलिए इसे निजी रखें। आप इसे बाद में \"टोकन दिखाएँ\" से फिर देख सकते हैं।';
 
   @override
   String get mcpScopeTitle => 'सहायक क्या देख सकते हैं';
@@ -5518,7 +5518,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mcpConnectDescription =>
-      'ऊपर एक सहायक बनाएँ, फिर उसका टोकन इनमें से किसी एक में चिपकाएँ।';
+      'एक सहायक चुनें, फिर अपने टूल की सेटिंग कॉपी करें।';
 
   @override
   String get mcpConnectCodex => 'Codex (config.toml)';
@@ -6024,4 +6024,131 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get mcpCompactToolsDescription =>
       'सहायकों को सभी टूल की जगह टूल समूहों की छोटी सूची दिखाता है, जिससे बहुत सारा संदर्भ बचता है। वे अपने लिए ज़रूरी टूल खुद खोजते हैं। यदि आपका सहायक टूल नहीं ढूँढ पाता तो इसे बंद करें।';
+
+  @override
+  String get mcpTokenKeepWarning =>
+      'इसे अपने सहायक की सेटिंग में कॉपी करें। तैयार सेटिंग कॉपी करने के लिए नीचे के बटन इस्तेमाल करें।';
+
+  @override
+  String mcpRevokeConfirmTitle(String client) {
+    return '$client को हटाएँ?';
+  }
+
+  @override
+  String mcpRevokeConfirmBody(String client) {
+    return '$client की पहुँच तुरंत समाप्त हो जाएगी और उसका टोकन काम करना बंद कर देगा।';
+  }
+
+  @override
+  String mcpNewTokenConfirmTitle(String client) {
+    return '$client के लिए नया टोकन बनाएँ?';
+  }
+
+  @override
+  String mcpNewTokenConfirmBody(String client) {
+    return 'वर्तमान टोकन तुरंत काम करना बंद कर देगा। आपको $client को नया टोकन देना होगा।';
+  }
+
+  @override
+  String mcpApprovalCountdown(int seconds) {
+    return '$seconds सेकंड में समाप्त';
+  }
+
+  @override
+  String mcpApprovalQueue(int current, int total) {
+    return 'अनुरोध $current/$total';
+  }
+
+  @override
+  String get mcpApprovalSessionNote =>
+      '\"30 मिनट के लिए अनुमति\" केवल इस सहायक के इसी प्रकार के बदलाव पर लागू होती है।';
+
+  @override
+  String get mcpApprovalCareful =>
+      'यह सीमाओं, ब्लॉकिंग, ट्रैकिंग या गोपनीयता के काम करने का तरीका बदलता है। ध्यान से जाँचें।';
+
+  @override
+  String get mcpToolOffByDefault =>
+      'यह शुरू में बंद रहता है क्योंकि यह सीमाओं, ट्रैकिंग या गोपनीयता के काम करने का तरीका बदलता है।';
+
+  @override
+  String get mcpToolNeedsScope =>
+      'ऊपर इसका डेटा एक्सेस बंद होने पर उपलब्ध नहीं है।';
+
+  @override
+  String get mcpToolsSearch => 'टूल खोजें';
+
+  @override
+  String get mcpToolsNoMatch => 'कोई टूल नहीं मिला।';
+
+  @override
+  String get mcpPortInvalid => '1024 से 65535 के बीच का पोर्ट दर्ज करें।';
+
+  @override
+  String get mcpPortChangeNote =>
+      'पोर्ट बदलने से सहायक डिस्कनेक्ट हो जाते हैं। बाद में उनकी कनेक्शन सेटिंग अपडेट करें।';
+
+  @override
+  String get mcpShowMore => 'और दिखाएँ';
+
+  @override
+  String get mcpShowFewer => 'कम दिखाएँ';
+
+  @override
+  String get mcpChangesDescription =>
+      'बदलावों को यहाँ 7 दिनों तक पूर्ववत किया जा सकता है।';
+
+  @override
+  String get mcpCatOverview => 'अवलोकन और रिपोर्ट';
+
+  @override
+  String get mcpCatApps => 'ऐप्स';
+
+  @override
+  String get mcpCatWebsites => 'वेबसाइट और ब्राउज़र';
+
+  @override
+  String get mcpCatLimits => 'सीमाएँ और अलर्ट';
+
+  @override
+  String get mcpCatFocus => 'फ़ोकस टाइमर';
+
+  @override
+  String get mcpCatOrganize => 'श्रेणियाँ और नाम';
+
+  @override
+  String get mcpCatPrivacy => 'गोपनीयता';
+
+  @override
+  String get mcpCatInsights => 'अंतर्दृष्टि';
+
+  @override
+  String get mcpCatTimeLog => 'मैन्युअल समय लॉग';
+
+  @override
+  String get mcpCatDevices => 'अन्य डिवाइस';
+
+  @override
+  String get mcpCatTracking => 'ट्रैकिंग';
+
+  @override
+  String mcpCopyFor(String app) {
+    return '$app के लिए कॉपी करें';
+  }
+
+  @override
+  String get mcpCopyJson => 'JSON के रूप में कॉपी करें';
+
+  @override
+  String get mcpConnectTokenHint =>
+      'एक सहायक चुनें और उसका टोकन नीचे भर जाएगा, कॉपी के लिए तैयार। इस अपडेट से पहले बने सहायकों को पहले नया टोकन चाहिए।';
+
+  @override
+  String get mcpShowToken => 'टोकन दिखाएँ';
+
+  @override
+  String get mcpConnectChoose => 'भरने के लिए सहायक';
+
+  @override
+  String get mcpConnectPlaceholder => 'प्लेसहोल्डर (टोकन के बिना)';
 }
