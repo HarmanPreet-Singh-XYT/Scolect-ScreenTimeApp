@@ -1,7 +1,7 @@
 // line_chart_widget.dart
 import 'package:fl_chart/fl_chart.dart';
 import 'package:screentime/sections/controller/data_controllers/reports_controller.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:screentime/l10n/app_localizations.dart';
 import 'package:screentime/utils/date_formats.dart';
 

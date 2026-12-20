@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart' hide LoadingIndicator;
 import 'package:screentime/l10n/app_localizations.dart';
 import 'loading_indicator.dart';
 import 'error_display.dart';

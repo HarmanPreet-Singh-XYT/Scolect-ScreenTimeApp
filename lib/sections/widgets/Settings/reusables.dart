@@ -1,5 +1,5 @@
 import 'package:fluent_ui/fluent_ui.dart';
-import 'package:flutter/material.dart' as mt;
+import 'package:material_ui/material_ui.dart' as mt;
 import 'package:screentime/app_design.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────

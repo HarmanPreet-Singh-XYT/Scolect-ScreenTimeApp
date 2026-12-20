@@ -5,7 +5,7 @@ import 'dart:math' show max;
 
 import 'package:adaptive_theme/adaptive_theme.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:screentime/web/chrome_storage_interop.dart'
     if (dart.library.io) 'package:screentime/web/chrome_storage_interop_stub.dart';

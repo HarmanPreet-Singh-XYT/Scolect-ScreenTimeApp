@@ -1,5 +1,5 @@
 import 'package:screentime/utils/date_extensions.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../app_data_controller.dart';
 import '../settings_data_controller.dart';
 import '../../../utils/date_formats.dart';

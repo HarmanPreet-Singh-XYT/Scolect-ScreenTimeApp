@@ -1,5 +1,5 @@
 import 'package:fluent_ui/fluent_ui.dart';
-import 'package:flutter/material.dart' as mt;
+import 'package:material_ui/material_ui.dart' as mt;
 import 'package:screentime/l10n/app_localizations.dart';
 import 'package:screentime/utils/date_formats.dart';
 import 'package:screentime/sections/controller/data_controllers/applications_data_controller.dart';

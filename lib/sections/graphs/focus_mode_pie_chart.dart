@@ -1,7 +1,7 @@
 // focus_mode_pie_chart.dart
 import 'package:fl_chart/fl_chart.dart';
 import 'package:fluent_ui/fluent_ui.dart' hide Colors;
-import 'package:flutter/material.dart' show Colors;
+import 'package:material_ui/material_ui.dart' show Colors;
 import 'package:screentime/l10n/app_localizations.dart';
 
 class FocusModePieChart extends StatefulWidget {

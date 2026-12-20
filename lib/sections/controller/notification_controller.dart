@@ -4,7 +4,7 @@ import 'package:screentime/utils/category_limits.dart';
 import 'package:screentime/utils/daily_digest.dart';
 import 'package:screentime/utils/platform_utils.dart';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:local_notifier/local_notifier.dart';
 import 'package:screentime/sections/controller/settings_data_controller.dart';
 

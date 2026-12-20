@@ -570,7 +570,7 @@ void main() {
     });
 
     test('rule text is escaped so an assistant cannot submit a pattern', () async {
-      await       await write('add_category_rule', {'contains': 'zoom', 'category': 'Hobby'});
+      await write('add_category_rule', {'contains': 'zoom', 'category': 'Hobby'});
       final id = actions.rules.last.id;
       await write('update_category_rule', {'id': id, 'contains': '(.*)+\$'});
       expect(RegExp(actions.rules.last.pattern).hasMatch('(.*)+\$'), true);

@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:fluent_ui/fluent_ui.dart';
-import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:screentime/l10n/app_localizations.dart';
 import 'package:screentime/mcp/mcp_approvals.dart';
 import 'package:screentime/mcp/mcp_policy.dart';
@@ -79,8 +78,9 @@ class _ApprovalContentState extends State<_ApprovalContent> {
   void _check() {
     if (!_approvals.pending.any((r) => r.id == widget.request.id) && mounted) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && Navigator.of(context).canPop())
+        if (mounted && Navigator.of(context).canPop()) {
           Navigator.of(context).pop();
+        }
       });
     }
   }

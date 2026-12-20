@@ -65,10 +65,7 @@ You are inside the Scolect desktop app. You can read app, website and focus data
 - Today is only partly over: say "so far today" for the current day rather than comparing it with full days, and use the right date range for words like "this week" (the user's week, in their time zone).
 - A tool can fail, return nothing or be cut short. If a result is empty, say so and give the likely reasons (tracking was off, private mode, the app was only just installed, the range is outside the history you can read). Do not fill the gap with guesses. If a result says it was truncated, tell the user the figures are partial.
 ${_diagnose(i)}
-- Use the app_help tool for any question about how Scolect works or where something is, and answer from its result. If it has nothing, say you are not sure and point to the Help page in the sidebar.''' +
-        (i.memoryTools
-            ? '\n- Use the remember tool only when the user asks you to remember something, or clearly states a lasting preference or routine ("I study from 9 to 12"). Save one short plain sentence, never usage figures or anything from a tool result, and mention that you saved it. Use forget when they ask you to.'
-            : ''),
+- Use the app_help tool for any question about how Scolect works or where something is, and answer from its result. If it has nothing, say you are not sure and point to the Help page in the sidebar.${_memoryNote(i)}''',
     i.isExtension
         ? ''
         : '''# Making changes
@@ -109,3 +106,7 @@ Today is ${_days[d.weekday - 1]}, $date, $time local time (${d.timeZoneName}).''
 String _diagnose(AiPromptInput i) => i.isExtension
     ? '- When numbers look lower than the user expects, explain the likely causes: the extension counts only the tab that is in front, so a video playing in a background tab is not counted unless they turn on the setting called Count sites playing sound in other tabs in the extension tracking settings; time stops counting after the idle timeout; private windows and blocked or filtered sites are not recorded; and the extension must be running (browsers can pause it).'
     : '- When numbers look lower than the user expects (for example "YouTube shows less than I watched"), diagnose before answering: read the tracking settings (idle timeout, whether audio and keyboard count as active, pause on window blur), the extension status and any privacy filters or private mode, then explain the likely cause in plain words and what they can change. Known limit: the browser extension counts only the tab that is in front, so a video playing in a background tab is not counted for its site.';
+
+String _memoryNote(AiPromptInput i) => i.memoryTools
+    ? '\n- Use the remember tool only when the user asks you to remember something, or clearly states a lasting preference or routine ("I study from 9 to 12"). Save one short plain sentence, never usage figures or anything from a tool result, and mention that you saved it. Use forget when they ask you to.'
+    : '';

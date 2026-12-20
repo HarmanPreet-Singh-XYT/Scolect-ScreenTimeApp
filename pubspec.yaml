@@ -20,6 +20,9 @@ dependencies:
   # UI and Theming
   fluent_ui: ">=4.16.1 <4.17.0" # 4.17 ScaffoldPage paints mica, not scaffoldBackgroundColor
   adaptive_theme: ^3.8.0
+  # Replace the Material/Cupertino parts of the Flutter SDK, which newer Flutter deprecates.
+  material_ui: ^1.14.0
+  cupertino_ui: ^1.1.8
   flutter_svg: ^2.3.0
 
   # Windows-specific Utilities
