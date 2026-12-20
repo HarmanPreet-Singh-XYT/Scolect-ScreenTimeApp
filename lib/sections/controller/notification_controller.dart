@@ -578,7 +578,11 @@ class NotificationController with ChangeNotifier {
     final store = AppDataStore();
     if (!store.isInitialized) return;
     final day = _settingsManager.getLogicalDate(DateTime.now());
-    final statuses = limits.evaluate(CategoryLimits.usageByCategory(store, day));
+    final perApp = CategoryLimits.usageByCategoryApp(store, day);
+    final statuses = limits.evaluate({
+      for (final e in perApp.entries)
+        e.key: e.value.values.fold(Duration.zero, (a, b) => a + b),
+    }, perApp: perApp);
 
     for (final s in statuses) {
       final category = s.limit.category.trim();

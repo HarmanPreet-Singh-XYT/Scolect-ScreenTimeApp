@@ -1406,6 +1406,78 @@ class AppLocalizationsAr extends AppLocalizations {
   String get categoryUncategorized => 'غير مصنف';
 
   @override
+  String get categoryNews => 'الأخبار';
+
+  @override
+  String get categoryShopping => 'التسوق';
+
+  @override
+  String get categoryFinance => 'المالية';
+
+  @override
+  String get categoryHealthFitness => 'الصحة واللياقة';
+
+  @override
+  String get categoryTravel => 'السفر';
+
+  @override
+  String get categoryMusic => 'الموسيقى';
+
+  @override
+  String get categorySports => 'الرياضة';
+
+  @override
+  String get categoryFoodDrink => 'الطعام والشراب';
+
+  @override
+  String get categoryReference => 'المراجع';
+
+  @override
+  String get categorySearch => 'البحث';
+
+  @override
+  String get categorySecurity => 'الأمان';
+
+  @override
+  String get categoryAITools => 'أدوات الذكاء الاصطناعي';
+
+  @override
+  String get categoryBusiness => 'الأعمال';
+
+  @override
+  String get categoryAdult => 'للبالغين';
+
+  @override
+  String get categoryDating => 'المواعدة';
+
+  @override
+  String get categoryGambling => 'المقامرة';
+
+  @override
+  String get categoryBlogsPublishing => 'المدونات والنشر';
+
+  @override
+  String get categoryJobsCareers => 'الوظائف والمسارات المهنية';
+
+  @override
+  String get categoryGovernment => 'الحكومة';
+
+  @override
+  String get categoryBooksReading => 'الكتب والقراءة';
+
+  @override
+  String get categorySystem => 'النظام';
+
+  @override
+  String get categoryLifestyle => 'نمط الحياة';
+
+  @override
+  String get categoryRealEstate => 'العقارات';
+
+  @override
+  String get categoryPhotography => 'التصوير';
+
+  @override
   String get appMicrosoftWord => 'مايكروسوفت وورد';
 
   @override
@@ -5126,6 +5198,47 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get clErrorCategory => 'اختر فئة.';
+
+  @override
+  String get clActionLabel => 'عند الوصول إلى الحد';
+
+  @override
+  String get clActionAlert => 'تنبيه فقط';
+
+  @override
+  String get clActionSoft => 'حظر مرن (يمكن تجاهله)';
+
+  @override
+  String get clActionHard => 'حظر صارم';
+
+  @override
+  String get clExcludedLabel => 'التطبيقات المستثناة';
+
+  @override
+  String get clExcludedAdd => 'استثناء تطبيق من هذا الحد';
+
+  @override
+  String get clExcludedHint =>
+      'لا تُحتسب هذه التطبيقات ضمن هذا الحد ولا يتم حظرها بسببه أبدًا.';
+
+  @override
+  String get cvTitle => 'ظهور الفئات';
+
+  @override
+  String get cvDescription =>
+      'اجعل كل التطبيقات والمواقع في فئة ما خاصة أو مخفية. العناصر الخاصة تظهر فقط عند فتح الوضع الخاص. العناصر المخفية لا تُعرض ولا تُتتبع. تُحفظ إعدادات كل عنصر، لذا فإن إعادة الفئة إلى عادي تستعيد كل شيء.';
+
+  @override
+  String get cvNormal => 'عادي';
+
+  @override
+  String get cvPrivate => 'خاص';
+
+  @override
+  String get cvHidden => 'مخفي';
+
+  @override
+  String get cvAdd => 'إضافة فئة';
 
   @override
   String get ddTitle => 'الموجز اليومي';

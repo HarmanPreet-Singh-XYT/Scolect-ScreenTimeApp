@@ -56,8 +56,10 @@ class AppBlockingService {
     required int pid,
     required Duration usedTime,
     required Duration limitTime,
+    BlockingBehavior? behaviorOverride,
   }) {
-    if (behavior == BlockingBehavior.none) return;
+    final effective = behaviorOverride ?? behavior;
+    if (effective == BlockingBehavior.none) return;
     if (usedTime < limitTime) return;
     if (_isUnblockedToday(appId)) return;
     if (_isInGracePeriod(appId)) return;
@@ -76,6 +78,7 @@ class AppBlockingService {
       appName: displayName,
       usedSeconds: usedTime.inSeconds,
       limitSeconds: limitTime.inSeconds,
+      hard: effective == BlockingBehavior.hard,
     );
 
   }
@@ -87,6 +90,7 @@ class AppBlockingService {
     required String appName,
     required int usedSeconds,
     required int limitSeconds,
+    required bool hard,
   }) async {
     try {
       // Register callback handler before showing so we never miss an action
@@ -96,7 +100,7 @@ class AppBlockingService {
         'appName': appName,
         'usedSeconds': usedSeconds,
         'limitSeconds': limitSeconds,
-        'hardBlock': behavior == BlockingBehavior.hard,
+        'hardBlock': hard,
       });
     } catch (e) {
       debugPrint('⚠️ showNativeOverlay failed: $e');
@@ -159,7 +163,7 @@ class AppBlockingService {
   }
 
   void unblockForToday(String appId) {
-    final today = DateTime.now();
+    final today = SettingsManager().getLogicalDate(DateTime.now());
     _unblockedToday[appId] =
         '${today.year}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}';
   }
@@ -167,7 +171,7 @@ class AppBlockingService {
   bool _isUnblockedToday(String appId) {
     final stored = _unblockedToday[appId];
     if (stored == null) return false;
-    final today = DateTime.now();
+    final today = SettingsManager().getLogicalDate(DateTime.now());
     final todayStr =
         '${today.year}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}';
     return stored == todayStr;

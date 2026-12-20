@@ -98,6 +98,7 @@ flutter:
   assets:
     - assets/icons/
     - assets/sounds/
+    - assets/data/
   # plugin:
   #   platforms:
   #     macos:

@@ -2,6 +2,7 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:screentime/utils/category_limits.dart';
+import 'package:screentime/utils/category_visibility.dart';
 import 'package:screentime/utils/daily_digest.dart';
 
 CategoryLimits _limits(List<CategoryLimit> l) => CategoryLimits(source: () => l);
@@ -100,6 +101,68 @@ void main() {
       expect(body(const Duration(hours: 1), const Duration(hours: 1)), 'About the same as yesterday.');
       expect(body(const Duration(hours: 1), Duration.zero), '');
       expect(body(const Duration(hours: 1), null), '');
+    });
+  });
+
+  group('blocking action and exclusions', () {
+    test('action and excluded apps survive a JSON round trip', () {
+      const l = CategoryLimit(
+        id: '1',
+        category: 'Gaming',
+        minutes: 30,
+        action: CategoryLimitAction.hard,
+        excluded: ['steam.exe'],
+      );
+      final back = CategoryLimit.fromJson(l.toJson())!;
+      expect(back.action, CategoryLimitAction.hard);
+      expect(back.excluded, ['steam.exe']);
+    });
+
+    test('old stored limits default to alert with nothing excluded', () {
+      final l = CategoryLimit.fromJson(
+          {'id': '1', 'category': 'Gaming', 'minutes': 30})!;
+      expect(l.action, CategoryLimitAction.alert);
+      expect(l.excluded, isEmpty);
+      expect(_limits([l]).hasBlockingLimits, isFalse);
+    });
+
+    test('excluded apps are left out of the category total', () {
+      final limits = _limits([
+        const CategoryLimit(
+            id: '1',
+            category: 'Gaming',
+            minutes: 60,
+            action: CategoryLimitAction.soft,
+            excluded: ['launcher']),
+      ]);
+      expect(limits.hasBlockingLimits, isTrue);
+      final perApp = {
+        'gaming': {
+          'game': const Duration(minutes: 40),
+          'launcher': const Duration(minutes: 30),
+        }
+      };
+      final s = limits
+          .evaluate({'gaming': const Duration(minutes: 70)}, perApp: perApp)
+          .single;
+      expect(s.used, const Duration(minutes: 40));
+      expect(s.state, LimitState.under);
+    });
+  });
+
+  group('CategoryVisibilities', () {
+    test('defaults to normal and matches case-insensitively', () {
+      final store = {'Adult': 'hidden', 'gambling': 'private'};
+      final v = CategoryVisibilities(source: () => store);
+      expect(v.of('adult'), CategoryVisibility.hidden);
+      expect(v.of(' Gambling '), CategoryVisibility.private);
+      expect(v.of('Gaming'), CategoryVisibility.normal);
+    });
+
+    test('ignores unknown values', () {
+      final v = CategoryVisibilities(source: () => {'Adult': 'bogus'});
+      expect(v.of('Adult'), CategoryVisibility.normal);
+      expect(v.configured, isEmpty);
     });
   });
 }

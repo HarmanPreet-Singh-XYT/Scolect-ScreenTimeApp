@@ -1,4 +1,5 @@
 import 'package:screentime/utils/date_extensions.dart';
+import 'package:screentime/sections/controller/category_catalog.dart';
 import 'package:flutter/foundation.dart';
 import 'package:screentime/sections/controller/app_data_controller.dart';
 import 'package:screentime/sections/controller/settings_data_controller.dart';
@@ -111,10 +112,7 @@ class CategoryRules extends ChangeNotifier {
 
   /// Mirrors the tracker's rule for what counts as productive by default.
   static bool isProductiveCategory(String category) =>
-      !(category == 'Social Media' ||
-          category == 'Entertainment' ||
-          category == 'Gaming' ||
-          category == uncategorized);
+      CategoryCatalog.isProductive(category);
 
   List<({CategoryRule rule, RegExp regex})> _rules() => _compiled ??= [
         for (final r in _source())

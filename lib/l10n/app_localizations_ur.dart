@@ -1422,6 +1422,78 @@ class AppLocalizationsUr extends AppLocalizations {
   String get categoryUncategorized => 'غیر درجہ بند';
 
   @override
+  String get categoryNews => 'خبریں';
+
+  @override
+  String get categoryShopping => 'خریداری';
+
+  @override
+  String get categoryFinance => 'مالیات';
+
+  @override
+  String get categoryHealthFitness => 'صحت اور فٹنس';
+
+  @override
+  String get categoryTravel => 'سفر';
+
+  @override
+  String get categoryMusic => 'موسیقی';
+
+  @override
+  String get categorySports => 'کھیل';
+
+  @override
+  String get categoryFoodDrink => 'کھانا اور مشروبات';
+
+  @override
+  String get categoryReference => 'حوالہ';
+
+  @override
+  String get categorySearch => 'تلاش';
+
+  @override
+  String get categorySecurity => 'سیکیورٹی';
+
+  @override
+  String get categoryAITools => 'اے آئی ٹولز';
+
+  @override
+  String get categoryBusiness => 'کاروبار';
+
+  @override
+  String get categoryAdult => 'بالغوں کے لیے';
+
+  @override
+  String get categoryDating => 'ڈیٹنگ';
+
+  @override
+  String get categoryGambling => 'جوا';
+
+  @override
+  String get categoryBlogsPublishing => 'بلاگز اور اشاعت';
+
+  @override
+  String get categoryJobsCareers => 'ملازمتیں اور کیریئر';
+
+  @override
+  String get categoryGovernment => 'حکومت';
+
+  @override
+  String get categoryBooksReading => 'کتابیں اور مطالعہ';
+
+  @override
+  String get categorySystem => 'سسٹم';
+
+  @override
+  String get categoryLifestyle => 'طرزِ زندگی';
+
+  @override
+  String get categoryRealEstate => 'املاک';
+
+  @override
+  String get categoryPhotography => 'فوٹوگرافی';
+
+  @override
   String get appMicrosoftWord => 'مائیکروسافٹ ورڈ';
 
   @override
@@ -5137,6 +5209,47 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get clErrorCategory => 'ایک زمرہ منتخب کریں۔';
+
+  @override
+  String get clActionLabel => 'حد پوری ہونے پر';
+
+  @override
+  String get clActionAlert => 'صرف الرٹ';
+
+  @override
+  String get clActionSoft => 'نرم بلاک (بند کیا جا سکتا ہے)';
+
+  @override
+  String get clActionHard => 'سخت بلاک';
+
+  @override
+  String get clExcludedLabel => 'خارج کردہ ایپس';
+
+  @override
+  String get clExcludedAdd => 'اس حد سے کوئی ایپ خارج کریں';
+
+  @override
+  String get clExcludedHint =>
+      'یہ ایپس اس حد میں شمار نہیں ہوتیں اور اس کی وجہ سے کبھی بلاک نہیں ہوتیں۔';
+
+  @override
+  String get cvTitle => 'زمرے کی نمائش';
+
+  @override
+  String get cvDescription =>
+      'کسی زمرے کی تمام ایپس اور سائٹس کو نجی یا چھپا ہوا بنائیں۔ نجی آئٹمز صرف پرائیویٹ موڈ ان لاک ہونے پر دکھائی دیتے ہیں۔ چھپے ہوئے آئٹمز نہ دکھائے جاتے ہیں نہ ٹریک ہوتے ہیں۔ ہر آئٹم کی اپنی ترتیبات محفوظ رہتی ہیں، اس لیے عام پر واپس جانے سے سب بحال ہو جاتا ہے۔';
+
+  @override
+  String get cvNormal => 'عام';
+
+  @override
+  String get cvPrivate => 'نجی';
+
+  @override
+  String get cvHidden => 'چھپا ہوا';
+
+  @override
+  String get cvAdd => 'زمرہ شامل کریں';
 
   @override
   String get ddTitle => 'روزانہ کا خلاصہ';

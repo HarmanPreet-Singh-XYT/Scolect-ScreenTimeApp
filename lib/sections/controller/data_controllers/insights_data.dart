@@ -1,6 +1,7 @@
 import 'package:screentime/utils/date_extensions.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:screentime/sections/controller/app_data_controller.dart';
+import 'package:screentime/sections/controller/settings_data_controller.dart';
 import 'package:screentime/utils/device_snapshot.dart';
 import 'package:screentime/utils/private_mode_access.dart';
 
@@ -232,11 +233,16 @@ class InsightsData {
     List<DeviceSnapshot> Function()? peers,
   })  : _include = include ?? defaultInsightsFilter,
         _now = now ?? DateTime.now,
+        _useLogicalDay = now == null,
         _peers = peers ?? (() => const []);
 
   final AppDataStore store;
   final InsightsFilter _include;
   final DateTime Function() _now;
+
+  /// Only the real clock follows the daily-reset hour; an injected [now] (tests)
+  /// is taken as the literal calendar day.
+  final bool _useLogicalDay;
   final List<DeviceSnapshot> Function() _peers;
 
   /// When true, usage from synced devices is added to this device's. Apps are
@@ -248,7 +254,14 @@ class InsightsData {
 
   static DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
 
-  DateTime get today => _day(_now());
+  DateTime get today => _useLogicalDay
+      ? SettingsManager().getLogicalDate(_now())
+      : _day(_now());
+
+  /// Hours before the reset hour belong to the previous logical day but happen
+  /// on the following calendar day, so their weekday is one later.
+  int get _resetHour =>
+      _useLogicalDay ? (SettingsManager().getSetting('tracking.resetHour') ?? 0) as int : 0;
 
   static DateTime _addDays(DateTime d, int n) => d.addDays(n);
 
@@ -451,9 +464,10 @@ class InsightsData {
       if (bucket < weekTotals.length) weekTotals[bucket] += r.seconds;
 
       final wd = r.day.weekday - 1;
+      final resetHour = _resetHour;
       r.hourly.forEach((h, secs) {
         if (h < 0 || h > 23) return;
-        grid[wd][h] += secs;
+        grid[h < resetHour ? (wd + 1) % 7 : wd][h] += secs;
         if (bucket < 2 && _isLateNight(h)) late[bucket] += secs;
       });
 

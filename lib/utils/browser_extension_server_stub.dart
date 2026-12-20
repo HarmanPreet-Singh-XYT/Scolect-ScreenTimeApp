@@ -9,6 +9,8 @@ class BrowserExtensionServer {
   static const int defaultPort = 46000;
 
   static DateTime? get lastUsageSyncAt => null;
+  static bool get isRunning => false;
+  static String? lastBindError;
   static void pingBrowser(String browserId) {}
   static void broadcastBrowserRenamed(
     String browserId,

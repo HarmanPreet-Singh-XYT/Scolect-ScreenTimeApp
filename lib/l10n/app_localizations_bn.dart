@@ -1427,6 +1427,78 @@ class AppLocalizationsBn extends AppLocalizations {
   String get categoryUncategorized => 'শ্রেণীবিহীন';
 
   @override
+  String get categoryNews => 'সংবাদ';
+
+  @override
+  String get categoryShopping => 'কেনাকাটা';
+
+  @override
+  String get categoryFinance => 'অর্থ';
+
+  @override
+  String get categoryHealthFitness => 'স্বাস্থ্য ও ফিটনেস';
+
+  @override
+  String get categoryTravel => 'ভ্রমণ';
+
+  @override
+  String get categoryMusic => 'সঙ্গীত';
+
+  @override
+  String get categorySports => 'খেলাধুলা';
+
+  @override
+  String get categoryFoodDrink => 'খাদ্য ও পানীয়';
+
+  @override
+  String get categoryReference => 'রেফারেন্স';
+
+  @override
+  String get categorySearch => 'অনুসন্ধান';
+
+  @override
+  String get categorySecurity => 'নিরাপত্তা';
+
+  @override
+  String get categoryAITools => 'এআই টুল';
+
+  @override
+  String get categoryBusiness => 'ব্যবসা';
+
+  @override
+  String get categoryAdult => 'প্রাপ্তবয়স্ক';
+
+  @override
+  String get categoryDating => 'ডেটিং';
+
+  @override
+  String get categoryGambling => 'জুয়া';
+
+  @override
+  String get categoryBlogsPublishing => 'ব্লগ ও প্রকাশনা';
+
+  @override
+  String get categoryJobsCareers => 'চাকরি ও ক্যারিয়ার';
+
+  @override
+  String get categoryGovernment => 'সরকার';
+
+  @override
+  String get categoryBooksReading => 'বই ও পড়া';
+
+  @override
+  String get categorySystem => 'সিস্টেম';
+
+  @override
+  String get categoryLifestyle => 'জীবনধারা';
+
+  @override
+  String get categoryRealEstate => 'রিয়েল এস্টেট';
+
+  @override
+  String get categoryPhotography => 'ফটোগ্রাফি';
+
+  @override
   String get appMicrosoftWord => 'মাইক্রোসফট ওয়ার্ড';
 
   @override
@@ -5142,6 +5214,47 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get clErrorCategory => 'একটি বিভাগ চয়ন করুন।';
+
+  @override
+  String get clActionLabel => 'সীমা পূর্ণ হলে';
+
+  @override
+  String get clActionAlert => 'শুধু সতর্কতা';
+
+  @override
+  String get clActionSoft => 'নরম ব্লক (বন্ধ করা যাবে)';
+
+  @override
+  String get clActionHard => 'কঠোর ব্লক';
+
+  @override
+  String get clExcludedLabel => 'বাদ দেওয়া অ্যাপ';
+
+  @override
+  String get clExcludedAdd => 'এই সীমা থেকে একটি অ্যাপ বাদ দিন';
+
+  @override
+  String get clExcludedHint =>
+      'এই অ্যাপগুলো এই সীমায় গণনা হয় না এবং এর দ্বারা কখনও ব্লক হয় না।';
+
+  @override
+  String get cvTitle => 'বিভাগের দৃশ্যমানতা';
+
+  @override
+  String get cvDescription =>
+      'একটি বিভাগের সব অ্যাপ ও সাইট ব্যক্তিগত বা লুকানো করুন। ব্যক্তিগত আইটেম শুধু প্রাইভেট মোড আনলক থাকলে দেখা যায়। লুকানো আইটেম দেখানো বা ট্র্যাক করা হয় না। প্রতিটি আইটেমের নিজস্ব সেটিংস থাকে, তাই স্বাভাবিকে ফিরলে সব আগের মতো হয়।';
+
+  @override
+  String get cvNormal => 'স্বাভাবিক';
+
+  @override
+  String get cvPrivate => 'ব্যক্তিগত';
+
+  @override
+  String get cvHidden => 'লুকানো';
+
+  @override
+  String get cvAdd => 'বিভাগ যোগ করুন';
 
   @override
   String get ddTitle => 'দৈনিক ডাইজেস্ট';

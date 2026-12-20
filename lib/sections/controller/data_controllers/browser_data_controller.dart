@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../app_data_controller.dart';
 import '../browser_source_filter.dart';
 import '../categories_controller.dart';
+import '../category_catalog.dart';
 import '../settings_data_controller.dart';
 import 'applications_data_controller.dart';
 import '../../../web/web_browser_data_provider.dart'
@@ -176,12 +177,19 @@ class BrowserDataProvider extends ChangeNotifier {
 
       // Auto-categorize on read if the stored category is still a placeholder
       String category = metadata.category;
+      bool isProductive = metadata.isProductive;
       if (WebsiteCategories.isDefaultCategory(category)) {
         final detected = WebsiteCategories.categorizeWebsite(domain);
         if (!WebsiteCategories.isDefaultCategory(detected)) {
           category = detected;
+          // Placeholder categories are stored unproductive by default; only
+          // move to productive, never override a site already marked so.
+          final becomesProductive =
+              !isProductive && CategoryCatalog.isProductive(detected);
+          if (becomesProductive) isProductive = true;
           // Persist the correction asynchronously (fire-and-forget)
-          _dataStore.updateAppMetadata(appName, category: detected);
+          _dataStore.updateAppMetadata(appName,
+              category: detected, isProductive: becomesProductive ? true : null);
         }
       }
 
@@ -192,7 +200,7 @@ class BrowserDataProvider extends ChangeNotifier {
         timeSpent: record?.timeSpent ?? Duration.zero,
         isTracking: metadata.isTracking,
         isHidden: !metadata.isVisible,
-        isProductive: metadata.isProductive,
+        isProductive: isProductive,
         dailyLimit: metadata.dailyLimit,
         limitStatus: metadata.limitStatus,
         visits: record?.openCount ?? 0,
@@ -324,7 +332,7 @@ class BrowserDataProvider extends ChangeNotifier {
     await _ensureInitialized();
 
     final result = <({String date, Duration timeSpent, int visits})>[];
-    final now = DateTime.now();
+    final now = SettingsManager().getLogicalDate(DateTime.now());
 
     for (int i = days - 1; i >= 0; i--) {
       final date = now.addDays(-i);
@@ -349,7 +357,7 @@ class BrowserDataProvider extends ChangeNotifier {
     await _ensureInitialized();
 
     final result = <({String date, Duration totalTime, int siteCount})>[];
-    final now = endDate ?? DateTime.now();
+    final now = endDate ?? SettingsManager().getLogicalDate(DateTime.now());
 
     for (int i = 0; i < days; i++) {
       final date = now.addDays(-i);

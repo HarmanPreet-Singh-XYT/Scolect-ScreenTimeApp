@@ -8,6 +8,7 @@ import 'package:fluent_ui/fluent_ui.dart';
 import 'package:screentime/l10n/app_localizations.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:screentime/sections/controller/app_data_controller.dart';
+import 'package:screentime/sections/controller/category_catalog.dart';
 import 'package:screentime/sections/controller/browser_source_filter.dart';
 import 'package:screentime/sections/controller/notification_controller.dart';
 import 'package:screentime/utils/mac_launch.dart';
@@ -189,6 +190,7 @@ Future<void> _appMainWeb() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
   await SettingsManager().init();
+  await CategoryCatalog.load();
 
   final String savedTheme =
       SettingsManager().getSetting("theme.selected") ?? "System";
@@ -336,6 +338,7 @@ Future<void> _appMain(List<String> args) async {
 
   await SingleInstanceIPC.startServer();
   await _guardedStep('settings', () => SettingsManager().init());
+  await _guardedStep('categoryCatalog', () => CategoryCatalog.load());
 
   if (Platform.isMacOS) {
     final bool shouldLaunchAtStartup =

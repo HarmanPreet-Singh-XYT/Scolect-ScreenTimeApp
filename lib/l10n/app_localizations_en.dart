@@ -1419,6 +1419,78 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categoryUncategorized => 'Uncategorized';
 
   @override
+  String get categoryNews => 'News';
+
+  @override
+  String get categoryShopping => 'Shopping';
+
+  @override
+  String get categoryFinance => 'Finance';
+
+  @override
+  String get categoryHealthFitness => 'Health & Fitness';
+
+  @override
+  String get categoryTravel => 'Travel';
+
+  @override
+  String get categoryMusic => 'Music';
+
+  @override
+  String get categorySports => 'Sports';
+
+  @override
+  String get categoryFoodDrink => 'Food & Drink';
+
+  @override
+  String get categoryReference => 'Reference';
+
+  @override
+  String get categorySearch => 'Search';
+
+  @override
+  String get categorySecurity => 'Security';
+
+  @override
+  String get categoryAITools => 'AI Tools';
+
+  @override
+  String get categoryBusiness => 'Business';
+
+  @override
+  String get categoryAdult => 'Adult';
+
+  @override
+  String get categoryDating => 'Dating';
+
+  @override
+  String get categoryGambling => 'Gambling';
+
+  @override
+  String get categoryBlogsPublishing => 'Blogs & Publishing';
+
+  @override
+  String get categoryJobsCareers => 'Jobs & Careers';
+
+  @override
+  String get categoryGovernment => 'Government';
+
+  @override
+  String get categoryBooksReading => 'Books & Reading';
+
+  @override
+  String get categorySystem => 'System';
+
+  @override
+  String get categoryLifestyle => 'Lifestyle';
+
+  @override
+  String get categoryRealEstate => 'Real Estate';
+
+  @override
+  String get categoryPhotography => 'Photography';
+
+  @override
   String get appMicrosoftWord => 'Microsoft Word';
 
   @override
@@ -5181,6 +5253,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clErrorCategory => 'Choose a category.';
+
+  @override
+  String get clActionLabel => 'When the limit is reached';
+
+  @override
+  String get clActionAlert => 'Alert only';
+
+  @override
+  String get clActionSoft => 'Soft block (can be dismissed)';
+
+  @override
+  String get clActionHard => 'Hard block';
+
+  @override
+  String get clExcludedLabel => 'Excluded apps';
+
+  @override
+  String get clExcludedAdd => 'Exclude an app from this limit';
+
+  @override
+  String get clExcludedHint =>
+      'These apps don\'t count toward this limit and are never blocked by it.';
+
+  @override
+  String get cvTitle => 'Category Visibility';
+
+  @override
+  String get cvDescription =>
+      'Make every app and site in a category private or hidden. Private items only show when private mode is unlocked. Hidden items are not shown or tracked. Your per-item settings are kept, so setting a category back to Normal restores everything.';
+
+  @override
+  String get cvNormal => 'Normal';
+
+  @override
+  String get cvPrivate => 'Private';
+
+  @override
+  String get cvHidden => 'Hidden';
+
+  @override
+  String get cvAdd => 'Add category';
 
   @override
   String get ddTitle => 'Daily Digest';

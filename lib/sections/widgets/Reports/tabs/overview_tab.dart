@@ -5,6 +5,7 @@ import 'package:screentime/utils/date_formats.dart';
 import 'package:screentime/sections/controller/data_controllers/applications_data_controller.dart';
 import 'package:screentime/utils/responsive.dart';
 import '../../../controller/data_controllers/reports_controller.dart';
+import '../../../controller/settings_data_controller.dart';
 import '../../../controller/data_controllers/alerts_limits_data_controller.dart'
     as app_summary_data;
 import '../widgets/shared_widgets.dart';
@@ -664,7 +665,7 @@ class OverviewTab extends StatelessWidget {
   bool _isToday(String dateString) {
     try {
       final d = AppDateFormat.parseShortDate(dateString);
-      final now = DateTime.now();
+      final now = SettingsManager().getLogicalDate(DateTime.now());
       return d.month == now.month && d.day == now.day;
     } catch (_) {
       return false;

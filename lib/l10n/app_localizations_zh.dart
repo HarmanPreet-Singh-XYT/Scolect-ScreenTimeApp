@@ -1380,6 +1380,78 @@ class AppLocalizationsZh extends AppLocalizations {
   String get categoryUncategorized => '未分类';
 
   @override
+  String get categoryNews => '新闻';
+
+  @override
+  String get categoryShopping => '购物';
+
+  @override
+  String get categoryFinance => '金融';
+
+  @override
+  String get categoryHealthFitness => '健康与健身';
+
+  @override
+  String get categoryTravel => '旅行';
+
+  @override
+  String get categoryMusic => '音乐';
+
+  @override
+  String get categorySports => '体育';
+
+  @override
+  String get categoryFoodDrink => '美食与饮品';
+
+  @override
+  String get categoryReference => '参考资料';
+
+  @override
+  String get categorySearch => '搜索';
+
+  @override
+  String get categorySecurity => '安全';
+
+  @override
+  String get categoryAITools => 'AI 工具';
+
+  @override
+  String get categoryBusiness => '商务';
+
+  @override
+  String get categoryAdult => '成人';
+
+  @override
+  String get categoryDating => '交友';
+
+  @override
+  String get categoryGambling => '博彩';
+
+  @override
+  String get categoryBlogsPublishing => '博客与出版';
+
+  @override
+  String get categoryJobsCareers => '求职与职业';
+
+  @override
+  String get categoryGovernment => '政务';
+
+  @override
+  String get categoryBooksReading => '图书与阅读';
+
+  @override
+  String get categorySystem => '系统';
+
+  @override
+  String get categoryLifestyle => '生活方式';
+
+  @override
+  String get categoryRealEstate => '房地产';
+
+  @override
+  String get categoryPhotography => '摄影';
+
+  @override
   String get appMicrosoftWord => 'Microsoft Word';
 
   @override
@@ -4950,6 +5022,46 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get clErrorCategory => '请选择一个类别。';
+
+  @override
+  String get clActionLabel => '达到限额时';
+
+  @override
+  String get clActionAlert => '仅提醒';
+
+  @override
+  String get clActionSoft => '软拦截（可关闭）';
+
+  @override
+  String get clActionHard => '硬拦截';
+
+  @override
+  String get clExcludedLabel => '已排除的应用';
+
+  @override
+  String get clExcludedAdd => '从此限额中排除应用';
+
+  @override
+  String get clExcludedHint => '这些应用不计入此限额，也不会被它拦截。';
+
+  @override
+  String get cvTitle => '分类可见性';
+
+  @override
+  String get cvDescription =>
+      '将某个分类下的所有应用和网站设为私密或隐藏。私密项目仅在私密模式解锁时显示。隐藏项目不显示也不记录。各项自身的设置会保留，因此改回“正常”即可恢复全部。';
+
+  @override
+  String get cvNormal => '正常';
+
+  @override
+  String get cvPrivate => '私密';
+
+  @override
+  String get cvHidden => '隐藏';
+
+  @override
+  String get cvAdd => '添加分类';
 
   @override
   String get ddTitle => '每日摘要';

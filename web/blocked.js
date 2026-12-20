@@ -10,8 +10,16 @@
     return `${s}s`;
   }
 
-  function getTodayKey() {
+  let resetHour = 0;
+
+  function logicalNow() {
     const d = new Date();
+    if (d.getHours() < resetHour) d.setDate(d.getDate() - 1);
+    return d;
+  }
+
+  function getTodayKey() {
+    const d = logicalNow();
     const y = d.getFullYear();
     const mo = String(d.getMonth() + 1).padStart(2, '0');
     const da = String(d.getDate()).padStart(2, '0');
@@ -20,9 +28,10 @@
 
   function secondsUntilMidnight() {
     const now = new Date();
-    const midnight = new Date(now);
-    midnight.setHours(24, 0, 0, 0);
-    return Math.floor((midnight - now) / 1000);
+    const next = new Date(now);
+    next.setHours(resetHour, 0, 0, 0);
+    if (next <= now) next.setDate(next.getDate() + 1);
+    return Math.floor((next - now) / 1000);
   }
 
   function fmtCountdown(s) {
@@ -103,7 +112,7 @@
       const unblockKey = 'scolect_unblocked_today';
       const unblockResult = await chrome.storage.local.get([unblockKey]);
       const unblockedToday = unblockResult[unblockKey] || {};
-      unblockedToday[domain] = new Date().toDateString();
+      unblockedToday[domain] = logicalNow().toDateString();
       await chrome.storage.local.set({ [unblockKey]: unblockedToday });
 
       chrome.runtime.sendMessage({ type: 'UNBLOCK_DOMAIN', domain }, () => {
@@ -134,6 +143,7 @@
     try {
       // Fetch ALL items in storage for 100% reliable matching
       const all = await chrome.storage.local.get(null);
+      resetHour = Number(all['scolect_reset_hour']) || 0;
 
       // 1. Sync Theme
       if (all?.scolect_theme_colors) {

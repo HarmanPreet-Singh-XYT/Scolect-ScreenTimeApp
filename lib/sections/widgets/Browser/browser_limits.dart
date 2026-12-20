@@ -301,12 +301,15 @@ class _BrowserLimitsState extends State<BrowserLimits> {
               const categoryLimits = CategoryLimitsSection();
               const categoryRules = CategoryRulesSection();
               const customCategories = CustomCategoriesSection();
+              const categoryVisibility = CategoryVisibilitySection();
               const gap = SizedBox(height: 16);
 
               if (constraints.maxWidth < 720) {
                 return Column(
                   children: [
                     categoryLimits,
+                    gap,
+                    categoryVisibility,
                     gap,
                     categoryRules,
                     gap,
@@ -328,7 +331,13 @@ class _BrowserLimitsState extends State<BrowserLimits> {
                   const SizedBox(width: 16),
                   Expanded(
                     child: Column(
-                      children: [categoryLimits, gap, customCategories],
+                      children: [
+                        categoryLimits,
+                        gap,
+                        categoryVisibility,
+                        gap,
+                        customCategories
+                      ],
                     ),
                   ),
                 ],

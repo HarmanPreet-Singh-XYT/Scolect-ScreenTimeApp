@@ -2661,6 +2661,150 @@ abstract class AppLocalizations {
   /// **'Uncategorized'**
   String get categoryUncategorized;
 
+  /// No description provided for @categoryNews.
+  ///
+  /// In en, this message translates to:
+  /// **'News'**
+  String get categoryNews;
+
+  /// No description provided for @categoryShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping'**
+  String get categoryShopping;
+
+  /// No description provided for @categoryFinance.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance'**
+  String get categoryFinance;
+
+  /// No description provided for @categoryHealthFitness.
+  ///
+  /// In en, this message translates to:
+  /// **'Health & Fitness'**
+  String get categoryHealthFitness;
+
+  /// No description provided for @categoryTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get categoryTravel;
+
+  /// No description provided for @categoryMusic.
+  ///
+  /// In en, this message translates to:
+  /// **'Music'**
+  String get categoryMusic;
+
+  /// No description provided for @categorySports.
+  ///
+  /// In en, this message translates to:
+  /// **'Sports'**
+  String get categorySports;
+
+  /// No description provided for @categoryFoodDrink.
+  ///
+  /// In en, this message translates to:
+  /// **'Food & Drink'**
+  String get categoryFoodDrink;
+
+  /// No description provided for @categoryReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get categoryReference;
+
+  /// No description provided for @categorySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get categorySearch;
+
+  /// No description provided for @categorySecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get categorySecurity;
+
+  /// No description provided for @categoryAITools.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Tools'**
+  String get categoryAITools;
+
+  /// No description provided for @categoryBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get categoryBusiness;
+
+  /// No description provided for @categoryAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'Adult'**
+  String get categoryAdult;
+
+  /// No description provided for @categoryDating.
+  ///
+  /// In en, this message translates to:
+  /// **'Dating'**
+  String get categoryDating;
+
+  /// No description provided for @categoryGambling.
+  ///
+  /// In en, this message translates to:
+  /// **'Gambling'**
+  String get categoryGambling;
+
+  /// No description provided for @categoryBlogsPublishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Blogs & Publishing'**
+  String get categoryBlogsPublishing;
+
+  /// No description provided for @categoryJobsCareers.
+  ///
+  /// In en, this message translates to:
+  /// **'Jobs & Careers'**
+  String get categoryJobsCareers;
+
+  /// No description provided for @categoryGovernment.
+  ///
+  /// In en, this message translates to:
+  /// **'Government'**
+  String get categoryGovernment;
+
+  /// No description provided for @categoryBooksReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Books & Reading'**
+  String get categoryBooksReading;
+
+  /// No description provided for @categorySystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get categorySystem;
+
+  /// No description provided for @categoryLifestyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifestyle'**
+  String get categoryLifestyle;
+
+  /// No description provided for @categoryRealEstate.
+  ///
+  /// In en, this message translates to:
+  /// **'Real Estate'**
+  String get categoryRealEstate;
+
+  /// No description provided for @categoryPhotography.
+  ///
+  /// In en, this message translates to:
+  /// **'Photography'**
+  String get categoryPhotography;
+
   /// No description provided for @appMicrosoftWord.
   ///
   /// In en, this message translates to:
@@ -9010,6 +9154,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a category.'**
   String get clErrorCategory;
+
+  /// No description provided for @clActionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'When the limit is reached'**
+  String get clActionLabel;
+
+  /// No description provided for @clActionAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert only'**
+  String get clActionAlert;
+
+  /// No description provided for @clActionSoft.
+  ///
+  /// In en, this message translates to:
+  /// **'Soft block (can be dismissed)'**
+  String get clActionSoft;
+
+  /// No description provided for @clActionHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard block'**
+  String get clActionHard;
+
+  /// No description provided for @clExcludedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Excluded apps'**
+  String get clExcludedLabel;
+
+  /// No description provided for @clExcludedAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Exclude an app from this limit'**
+  String get clExcludedAdd;
+
+  /// No description provided for @clExcludedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'These apps don\'t count toward this limit and are never blocked by it.'**
+  String get clExcludedHint;
+
+  /// No description provided for @cvTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Category Visibility'**
+  String get cvTitle;
+
+  /// No description provided for @cvDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Make every app and site in a category private or hidden. Private items only show when private mode is unlocked. Hidden items are not shown or tracked. Your per-item settings are kept, so setting a category back to Normal restores everything.'**
+  String get cvDescription;
+
+  /// No description provided for @cvNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get cvNormal;
+
+  /// No description provided for @cvPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Private'**
+  String get cvPrivate;
+
+  /// No description provided for @cvHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get cvHidden;
+
+  /// No description provided for @cvAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add category'**
+  String get cvAdd;
 
   /// No description provided for @ddTitle.
   ///

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:screentime/sections/controller/category_catalog.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -48,11 +49,18 @@ class BrowserExtensionServer {
 
   static int get currentPort => _currentPort;
 
+  /// Whether the server is currently listening.
+  static bool get isRunning => _server != null;
+
+  /// Why the last [startServer] failed, or null if it didn't.
+  static String? lastBindError;
+
   /// Returns `true` if the server bound successfully, `false` if the port
   /// could not be bound (e.g. already in use) — callers should surface this
   /// to the user rather than letting the UI silently claim "enabled".
   static Future<bool> startServer({int port = defaultPort}) async {
     _currentPort = port;
+    lastBindError = null;
     await ExtensionAuth.instance.load();
     try {
       _server = await HttpServer.bind(InternetAddress.loopbackIPv4, _currentPort);
@@ -76,6 +84,8 @@ class BrowserExtensionServer {
       return true;
     } catch (e) {
       debugPrint('⚠️ Extension server bind failed (port $_currentPort in use?): $e');
+      lastBindError = '$e';
+      _server = null;
       return false;
     }
   }
@@ -522,9 +532,7 @@ class BrowserExtensionServer {
           category: category,
           isProductive: extIsProductive ??
               (!WebsiteCategories.isDefaultCategory(category) &&
-               category != 'Entertainment' &&
-               category != 'Gaming' &&
-               category != 'Social Media'),
+                  CategoryCatalog.isProductive(category)),
           isTracking: extIsTracking ?? true,
           isVisible: true,
           siteName: siteName,
@@ -660,6 +668,7 @@ class BrowserExtensionServer {
       'endTimeEpochMs': endTimeEpochMs,
       'sessionLabel': sessionLabel,
       'domainLimits': domainLimits,
+      'resetHour': (SettingsManager().getSetting('tracking.resetHour') as num?)?.toInt() ?? 0,
     };
   }
 

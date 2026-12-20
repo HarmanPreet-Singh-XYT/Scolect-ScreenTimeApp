@@ -242,7 +242,7 @@ class ApplicationsDataProvider {
       applications = webSites.map((site) {
         final category = site.category.isNotEmpty
             ? site.category
-            : AppCategories.categorizeApp(site.displayName);
+            : WebsiteCategories.categorizeSite(site.domain, site.displayName);
         return ApplicationBasicDetail(
           appId: site.domain,
           name: site.domain,

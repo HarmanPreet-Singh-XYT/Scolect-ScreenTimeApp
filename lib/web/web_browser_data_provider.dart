@@ -148,7 +148,7 @@ class WebBrowserDataProvider extends ChangeNotifier {
       final displayName = siteName.isNotEmpty ? siteName : d.domain;
       final category = (rawCat.isNotEmpty && rawCat != 'Uncategorized')
           ? rawCat
-          : AppCategories.categorizeApp(displayName);
+          : WebsiteCategories.categorizeSite(d.domain, displayName);
 
       sites.add(WebsiteBasicDetail(
         domain: d.domain,
@@ -174,7 +174,7 @@ class WebBrowserDataProvider extends ChangeNotifier {
         final rawCat = entry.value.category;
         final category = (rawCat.isNotEmpty && rawCat != 'Uncategorized')
             ? rawCat
-            : AppCategories.categorizeApp(displayName);
+            : WebsiteCategories.categorizeSite(entry.key, displayName);
         sites.add(WebsiteBasicDetail(
           domain: entry.key,
           siteName: entry.value.siteName,
@@ -202,7 +202,7 @@ class WebBrowserDataProvider extends ChangeNotifier {
         sites.add(WebsiteBasicDetail(
           domain: domain,
           siteName: '',
-          category: AppCategories.categorizeApp(domain),
+          category: WebsiteCategories.categorizeWebsite(domain),
           timeSpent: Duration.zero,
           isTracking: true,
           isHidden: false,

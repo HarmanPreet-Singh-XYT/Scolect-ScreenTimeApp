@@ -1452,6 +1452,78 @@ class AppLocalizationsFr extends AppLocalizations {
   String get categoryUncategorized => 'Non catégorisé';
 
   @override
+  String get categoryNews => 'Actualités';
+
+  @override
+  String get categoryShopping => 'Shopping';
+
+  @override
+  String get categoryFinance => 'Finance';
+
+  @override
+  String get categoryHealthFitness => 'Santé et forme';
+
+  @override
+  String get categoryTravel => 'Voyage';
+
+  @override
+  String get categoryMusic => 'Musique';
+
+  @override
+  String get categorySports => 'Sports';
+
+  @override
+  String get categoryFoodDrink => 'Cuisine et boissons';
+
+  @override
+  String get categoryReference => 'Référence';
+
+  @override
+  String get categorySearch => 'Recherche';
+
+  @override
+  String get categorySecurity => 'Sécurité';
+
+  @override
+  String get categoryAITools => 'Outils d\'IA';
+
+  @override
+  String get categoryBusiness => 'Affaires';
+
+  @override
+  String get categoryAdult => 'Adulte';
+
+  @override
+  String get categoryDating => 'Rencontres';
+
+  @override
+  String get categoryGambling => 'Jeux d\'argent';
+
+  @override
+  String get categoryBlogsPublishing => 'Blogs et édition';
+
+  @override
+  String get categoryJobsCareers => 'Emploi et carrière';
+
+  @override
+  String get categoryGovernment => 'Administration';
+
+  @override
+  String get categoryBooksReading => 'Livres et lecture';
+
+  @override
+  String get categorySystem => 'Système';
+
+  @override
+  String get categoryLifestyle => 'Style de vie';
+
+  @override
+  String get categoryRealEstate => 'Immobilier';
+
+  @override
+  String get categoryPhotography => 'Photographie';
+
+  @override
   String get appMicrosoftWord => 'Microsoft Word';
 
   @override
@@ -5284,6 +5356,47 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get clErrorCategory => 'Choisissez une catégorie.';
+
+  @override
+  String get clActionLabel => 'Quand la limite est atteinte';
+
+  @override
+  String get clActionAlert => 'Alerte seulement';
+
+  @override
+  String get clActionSoft => 'Blocage souple (peut être ignoré)';
+
+  @override
+  String get clActionHard => 'Blocage strict';
+
+  @override
+  String get clExcludedLabel => 'Applications exclues';
+
+  @override
+  String get clExcludedAdd => 'Exclure une application de cette limite';
+
+  @override
+  String get clExcludedHint =>
+      'Ces applications ne comptent pas dans cette limite et ne sont jamais bloquées par elle.';
+
+  @override
+  String get cvTitle => 'Visibilité des catégories';
+
+  @override
+  String get cvDescription =>
+      'Rendez toutes les applications et tous les sites d\'une catégorie privés ou masqués. Les éléments privés ne s\'affichent que si le mode privé est déverrouillé. Les éléments masqués ne sont ni affichés ni suivis. Vos réglages par élément sont conservés : revenir à Normal restaure tout.';
+
+  @override
+  String get cvNormal => 'Normale';
+
+  @override
+  String get cvPrivate => 'Privée';
+
+  @override
+  String get cvHidden => 'Masquée';
+
+  @override
+  String get cvAdd => 'Ajouter une catégorie';
 
   @override
   String get ddTitle => 'Bilan quotidien';

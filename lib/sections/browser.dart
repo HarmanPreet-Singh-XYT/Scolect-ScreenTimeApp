@@ -901,6 +901,14 @@ class _DesktopServerSettingsState extends State<_DesktopServerSettings> {
     super.dispose();
   }
 
+  /// The server is enabled but isn't listening — e.g. the port was taken when
+  /// the app launched. Without this the page claims "enabled" while nothing
+  /// is reachable.
+  String? _startupError(SettingsProvider settings, AppLocalizations l10n) =>
+      settings.browserExtensionEnabled && !BrowserExtensionServer.isRunning
+          ? l10n.browserServerBindFailed
+          : null;
+
   Future<void> _validateAndSavePort(
       SettingsProvider settings, AppLocalizations l10n) async {
     final value = int.tryParse(_portController.text.trim());
@@ -1048,10 +1056,10 @@ class _DesktopServerSettingsState extends State<_DesktopServerSettings> {
                     ),
                   ],
                 ),
-                if (_portError != null) ...[
+                if ((_portError ?? _startupError(settings, l10n)) != null) ...[
                   const SizedBox(height: 6),
                   Text(
-                    _portError!,
+                    (_portError ?? _startupError(settings, l10n))!,
                     style:
                         const TextStyle(fontSize: 11, color: Color(0xFFE53935)),
                   ),

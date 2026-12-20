@@ -503,7 +503,10 @@
       const unblockKey = 'scolect_unblocked_today';
       const unblockResult = await chrome.storage.local.get([unblockKey]);
       const unblockedToday = unblockResult[unblockKey] || {};
-      unblockedToday[domain] = new Date().toDateString();
+      const resetHour = Number((await chrome.storage.local.get('scolect_reset_hour'))['scolect_reset_hour']) || 0;
+      const logicalNow = new Date();
+      if (logicalNow.getHours() < resetHour) logicalNow.setDate(logicalNow.getDate() - 1);
+      unblockedToday[domain] = logicalNow.toDateString();
       await chrome.storage.local.set({ [unblockKey]: unblockedToday });
 
       chrome.runtime.sendMessage({ type: 'UNBLOCK_DOMAIN', domain }, () => {

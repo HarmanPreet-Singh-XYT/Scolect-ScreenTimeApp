@@ -10,6 +10,7 @@ import 'package:synchronized/synchronized.dart';
 import 'package:screentime/web/chrome_storage_interop.dart' if (dart.library.io) 'package:screentime/web/chrome_storage_interop_stub.dart';
 import '../../web/web_browser_data_provider.dart' if (dart.library.io) '../../web/web_browser_data_provider_stub.dart';
 import 'settings_data_controller.dart';
+import '../../utils/category_visibility.dart';
 import '../../l10n/app_localizations.dart';
 import '../../utils/browser_extension_server_stub.dart'
     if (dart.library.io) '../../utils/browser_extension_server.dart';
@@ -1790,15 +1791,30 @@ class AppDataStore extends ChangeNotifier {
     }
   }
 
+  /// Applies the user's per-category visibility on top of the item's own
+  /// flags. Read-only: the stored metadata is never changed by it, so
+  /// switching a category back to normal restores every item.
+  AppMetadata? _withCategoryVisibility(AppMetadata? meta) {
+    if (meta == null) return null;
+    switch (CategoryVisibilities.instance.of(meta.category)) {
+      case CategoryVisibility.normal:
+        return meta;
+      case CategoryVisibility.private:
+        return meta.isPrivate ? meta : meta.copyWith(isPrivate: true);
+      case CategoryVisibility.hidden:
+        return meta.isVisible ? meta.copyWith(isVisible: false) : meta;
+    }
+  }
+
   AppMetadata? getAppMetadata(String appName, {String? sourceId}) {
     if (!_ensureInitialized()) return null;
     try {
       if (sourceId != null && sourceId.isNotEmpty && appName.startsWith('web:')) {
         final scopedKey = '$appName::$sourceId';
         final scoped = _metadataCache[scopedKey];
-        if (scoped != null) return scoped;
+        if (scoped != null) return _withCategoryVisibility(scoped);
       }
-      return _metadataCache[appName];
+      return _withCategoryVisibility(_metadataCache[appName]);
     } catch (e) {
       _lastError = "Error getting metadata for $appName: $e";
       debugPrint(_lastError);
@@ -3181,7 +3197,7 @@ class AppDataStore extends ChangeNotifier {
   // ============================================================
 
   Future<void> _initWebData() async {
-    final now = DateTime.now();
+    final now = SettingsManager().getLogicalDate(DateTime.now());
     final List<String> keysToFetch = [];
     final List<DateTime> dates = [];
     

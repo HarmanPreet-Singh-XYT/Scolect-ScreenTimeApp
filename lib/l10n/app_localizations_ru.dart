@@ -1430,6 +1430,78 @@ class AppLocalizationsRu extends AppLocalizations {
   String get categoryUncategorized => 'Без категории';
 
   @override
+  String get categoryNews => 'Новости';
+
+  @override
+  String get categoryShopping => 'Покупки';
+
+  @override
+  String get categoryFinance => 'Финансы';
+
+  @override
+  String get categoryHealthFitness => 'Здоровье и фитнес';
+
+  @override
+  String get categoryTravel => 'Путешествия';
+
+  @override
+  String get categoryMusic => 'Музыка';
+
+  @override
+  String get categorySports => 'Спорт';
+
+  @override
+  String get categoryFoodDrink => 'Еда и напитки';
+
+  @override
+  String get categoryReference => 'Справочники';
+
+  @override
+  String get categorySearch => 'Поиск';
+
+  @override
+  String get categorySecurity => 'Безопасность';
+
+  @override
+  String get categoryAITools => 'ИИ-инструменты';
+
+  @override
+  String get categoryBusiness => 'Бизнес';
+
+  @override
+  String get categoryAdult => 'Для взрослых';
+
+  @override
+  String get categoryDating => 'Знакомства';
+
+  @override
+  String get categoryGambling => 'Азартные игры';
+
+  @override
+  String get categoryBlogsPublishing => 'Блоги и публикации';
+
+  @override
+  String get categoryJobsCareers => 'Работа и карьера';
+
+  @override
+  String get categoryGovernment => 'Госуслуги';
+
+  @override
+  String get categoryBooksReading => 'Книги и чтение';
+
+  @override
+  String get categorySystem => 'Система';
+
+  @override
+  String get categoryLifestyle => 'Образ жизни';
+
+  @override
+  String get categoryRealEstate => 'Недвижимость';
+
+  @override
+  String get categoryPhotography => 'Фотография';
+
+  @override
   String get appMicrosoftWord => 'Microsoft Word';
 
   @override
@@ -5247,6 +5319,47 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get clErrorCategory => 'Выберите категорию.';
+
+  @override
+  String get clActionLabel => 'Когда лимит достигнут';
+
+  @override
+  String get clActionAlert => 'Только уведомить';
+
+  @override
+  String get clActionSoft => 'Мягкая блокировка (можно закрыть)';
+
+  @override
+  String get clActionHard => 'Жёсткая блокировка';
+
+  @override
+  String get clExcludedLabel => 'Исключённые приложения';
+
+  @override
+  String get clExcludedAdd => 'Исключить приложение из этого лимита';
+
+  @override
+  String get clExcludedHint =>
+      'Эти приложения не учитываются в лимите и никогда не блокируются им.';
+
+  @override
+  String get cvTitle => 'Видимость категорий';
+
+  @override
+  String get cvDescription =>
+      'Сделайте все приложения и сайты категории приватными или скрытыми. Приватные элементы видны только при разблокированном приватном режиме. Скрытые не показываются и не отслеживаются. Настройки отдельных элементов сохраняются, поэтому возврат к «Обычной» всё восстанавливает.';
+
+  @override
+  String get cvNormal => 'Обычная';
+
+  @override
+  String get cvPrivate => 'Приватная';
+
+  @override
+  String get cvHidden => 'Скрытая';
+
+  @override
+  String get cvAdd => 'Добавить категорию';
 
   @override
   String get ddTitle => 'Дневной дайджест';

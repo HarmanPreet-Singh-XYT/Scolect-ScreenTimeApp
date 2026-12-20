@@ -465,6 +465,8 @@ See [Issues](https://github.com/HarmanPreet-Singh-XYT/Scolect-ScreenTimeApp/issu
 
 This project is licensed under the GNU AFFERO GENERAL PUBLIC LICENSE, version 3 (AGPL-3.0) - see the [LICENSE](LICENSE) file for details.
 
+**Third-party data:** the website categories in [`assets/data/website_categories.json`](assets/data/website_categories.json) include domain lists adapted from the [UT1 Blacklists](https://dsi.ut-capitole.fr/blacklists/) by Université Toulouse 1 Capitole, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). That data file remains under CC BY-SA 4.0. Sources and the changes made are listed in [`assets/data/README.md`](assets/data/README.md).
+
 ---
 
 ## 💖 Acknowledgments

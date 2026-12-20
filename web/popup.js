@@ -40,8 +40,18 @@ function timeSince(epochMs) {
   return `${Math.floor(secs / 3600)}h`;
 }
 
-function getTodayDateString() {
+// Mirrors the app's Daily Reset Time (see web/background.js) so "today" in the
+// popup is the same logical day the tracker writes to.
+let _resetHour = 0;
+
+function logicalNow() {
   const d = new Date();
+  if (d.getHours() < _resetHour) d.setDate(d.getDate() - 1);
+  return d;
+}
+
+function getTodayDateString() {
+  const d = logicalNow();
   const y = d.getFullYear();
   const mo = String(d.getMonth() + 1).padStart(2, '0');
   const da = String(d.getDate()).padStart(2, '0');
@@ -146,7 +156,7 @@ function switchTab(tab) {
  * offset 0 = today, -1 = yesterday, etc.
  */
 function getDateString(offsetDays) {
-  const d = new Date();
+  const d = logicalNow();
   d.setDate(d.getDate() + offsetDays);
   const y  = d.getFullYear();
   const mo = String(d.getMonth() + 1).padStart(2, '0');
@@ -324,7 +334,9 @@ async function render() {
       'scolect_focus_sessions',
       'scolect_blocked_domains',
       'scolect_local_focus',
+      'scolect_reset_hour',
     ]);
+    _resetHour = Number(raw['scolect_reset_hour']) || 0;
     state    = raw['scolect_app_state'] ?? null;
     settings = raw['scolect_settings']  ?? null;
     storageData = {
@@ -426,6 +438,7 @@ async function render() {
   const todaySessions = allSessions.filter(s => {
     if (!s.startTime) return false;
     const d = new Date(s.startTime);
+    if (d.getHours() < _resetHour) d.setDate(d.getDate() - 1);
     const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
     return key === todayStr;
   });
@@ -543,8 +556,15 @@ async function render() {
       syncTime.textContent  = lastSync ? `${timeSince(lastSync)} ago` : '';
     } else if (connected === false) {
       syncDot.className = 'sync-dot disconnected';
-      syncLabel.textContent = 'Desktop not reachable';
-      syncTime.textContent  = '';
+      if (state?.reason === 'unexpected') {
+        syncLabel.textContent = `Port ${state?.port || ''} is used by another program`;
+      } else {
+        syncLabel.textContent = 'Desktop not reachable';
+      }
+      // Say what to check instead of leaving a bare red dot.
+      syncTime.textContent  = state?.reason === 'unexpected'
+        ? 'Change the port in Scolect Desktop'
+        : `Check Scolect is running, "Browser extension" is on, and the port is ${state?.port || '46000'}`;
     } else {
       syncDot.className = 'sync-dot unknown';
       syncLabel.textContent = mode === 'trackerOnly' ? 'Tracker Only' : 'Hybrid mode';
@@ -646,6 +666,7 @@ function renderFocusTab(state, settings, storageData) {
   const todaySessions = allSessions.filter(s => {
     if (!s.startTime) return false;
     const d   = new Date(s.startTime);
+    if (d.getHours() < _resetHour) d.setDate(d.getDate() - 1);
     const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
     return key === todayStr;
   });

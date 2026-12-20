@@ -1426,6 +1426,78 @@ class AppLocalizationsHi extends AppLocalizations {
   String get categoryUncategorized => 'अवर्गीकृत';
 
   @override
+  String get categoryNews => 'समाचार';
+
+  @override
+  String get categoryShopping => 'खरीदारी';
+
+  @override
+  String get categoryFinance => 'वित्त';
+
+  @override
+  String get categoryHealthFitness => 'स्वास्थ्य और फिटनेस';
+
+  @override
+  String get categoryTravel => 'यात्रा';
+
+  @override
+  String get categoryMusic => 'संगीत';
+
+  @override
+  String get categorySports => 'खेल';
+
+  @override
+  String get categoryFoodDrink => 'खान-पान';
+
+  @override
+  String get categoryReference => 'संदर्भ';
+
+  @override
+  String get categorySearch => 'खोज';
+
+  @override
+  String get categorySecurity => 'सुरक्षा';
+
+  @override
+  String get categoryAITools => 'एआई टूल्स';
+
+  @override
+  String get categoryBusiness => 'व्यवसाय';
+
+  @override
+  String get categoryAdult => 'वयस्क';
+
+  @override
+  String get categoryDating => 'डेटिंग';
+
+  @override
+  String get categoryGambling => 'जुआ';
+
+  @override
+  String get categoryBlogsPublishing => 'ब्लॉग और प्रकाशन';
+
+  @override
+  String get categoryJobsCareers => 'नौकरी और करियर';
+
+  @override
+  String get categoryGovernment => 'सरकार';
+
+  @override
+  String get categoryBooksReading => 'पुस्तकें और पठन';
+
+  @override
+  String get categorySystem => 'सिस्टम';
+
+  @override
+  String get categoryLifestyle => 'जीवनशैली';
+
+  @override
+  String get categoryRealEstate => 'रियल एस्टेट';
+
+  @override
+  String get categoryPhotography => 'फ़ोटोग्राफ़ी';
+
+  @override
   String get appMicrosoftWord => 'Microsoft Word';
 
   @override
@@ -5148,6 +5220,47 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get clErrorCategory => 'एक श्रेणी चुनें।';
+
+  @override
+  String get clActionLabel => 'सीमा पूरी होने पर';
+
+  @override
+  String get clActionAlert => 'केवल अलर्ट';
+
+  @override
+  String get clActionSoft => 'सॉफ़्ट ब्लॉक (बंद किया जा सकता है)';
+
+  @override
+  String get clActionHard => 'हार्ड ब्लॉक';
+
+  @override
+  String get clExcludedLabel => 'बाहर रखे गए ऐप्स';
+
+  @override
+  String get clExcludedAdd => 'इस सीमा से कोई ऐप बाहर रखें';
+
+  @override
+  String get clExcludedHint =>
+      'ये ऐप्स इस सीमा में नहीं गिने जाते और इससे कभी ब्लॉक नहीं होते।';
+
+  @override
+  String get cvTitle => 'श्रेणी दृश्यता';
+
+  @override
+  String get cvDescription =>
+      'किसी श्रेणी के सभी ऐप्स और साइटों को निजी या छिपा हुआ बनाएँ। निजी आइटम तभी दिखते हैं जब निजी मोड अनलॉक हो। छिपे आइटम न दिखाए जाते हैं, न ट्रैक होते हैं। आइटम की अपनी सेटिंग्स सुरक्षित रहती हैं, इसलिए सामान्य पर लौटने से सब पहले जैसा हो जाता है।';
+
+  @override
+  String get cvNormal => 'सामान्य';
+
+  @override
+  String get cvPrivate => 'निजी';
+
+  @override
+  String get cvHidden => 'छिपा हुआ';
+
+  @override
+  String get cvAdd => 'श्रेणी जोड़ें';
 
   @override
   String get ddTitle => 'दैनिक डाइजेस्ट';

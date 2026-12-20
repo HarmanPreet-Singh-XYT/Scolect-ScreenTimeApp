@@ -4,8 +4,11 @@ import 'package:screentime/utils/platform_utils.dart';
 import 'dart:math' show max;
 
 import 'package:adaptive_theme/adaptive_theme.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:screentime/web/chrome_storage_interop.dart'
+    if (dart.library.io) 'package:screentime/web/chrome_storage_interop_stub.dart';
 
 // ============================================================================
 // CONSTANTS
@@ -150,6 +153,7 @@ class SettingsManager {
         "categoryRules": <Map<String, dynamic>>[],
         "trackWindowTitles": false,
         "categoryLimits": <Map<String, dynamic>>[],
+        "categoryVisibility": <String, dynamic>{},
         "customCategories": <String>[],
         "dailyDigest": {"enabled": false, "hour": 21, "lastSent": ""},
         "deviceSync": {"enabled": false, "folder": "", "deviceId": "", "deviceName": ""},
@@ -210,6 +214,7 @@ class SettingsManager {
         "migrations": {
           "appIdKeyMigrationDone": false,
           "duplicateAppCleanupDone": false,
+          "categoryCatalogVersion": 0,
         },
       };
 
@@ -222,6 +227,7 @@ class SettingsManager {
     settings = _buildDefaultSettings();
     _loadSettings();
     await _runMigrations();
+    _syncResetHourToExtension();
 
     if (_isMacOS) {
       debugPrint(
@@ -497,7 +503,18 @@ class SettingsManager {
     }
 
     _saveSettings();
+    if (key == 'tracking.resetHour') _syncResetHourToExtension();
     _logSettingUpdate(keys[0], key, value);
+  }
+
+  /// The extension's service worker can't read this app's SharedPreferences, so
+  /// the daily-reset hour is mirrored into chrome.storage for it to bucket
+  /// usage under the same logical day the dashboard reads back.
+  void _syncResetHourToExtension() {
+    if (!kIsWeb) return;
+    chromeStorageSet({
+      'scolect_reset_hour': (getSetting('tracking.resetHour') as num?)?.toInt() ?? 0,
+    });
   }
 
   void _setNestedValue(List<String> keys, dynamic value) {

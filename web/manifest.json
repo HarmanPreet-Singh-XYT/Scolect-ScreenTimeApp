@@ -59,7 +59,8 @@
 
   "host_permissions": [
     "<all_urls>",
-    "http://localhost:46000/*"
+    "http://localhost:46000/*",
+    "http://127.0.0.1/*"
   ],
 
   "content_scripts": [

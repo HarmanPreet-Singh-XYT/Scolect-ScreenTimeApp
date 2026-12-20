@@ -7,6 +7,7 @@ import 'package:screentime/main.dart';
 import 'package:screentime/sections/graphs/reports_line_chart.dart';
 import 'package:screentime/sections/graphs/reports_pie_chart.dart';
 import './controller/data_controllers/reports_controller.dart';
+import './controller/settings_data_controller.dart';
 import 'package:screentime/sections/widgets/Reports/application_usage.dart';
 import 'package:screentime/sections/widgets/Reports/top_boxes.dart';
 import 'package:screentime/sections/widgets/Overview/reusable.dart';
@@ -253,7 +254,7 @@ class _ReportsState extends State<Reports> {
   // ==================== DATE DIALOG ====================
 
   void _showDateRangeDialog() {
-    final now = DateTime.now();
+    final now = SettingsManager().getLogicalDate(DateTime.now());
     DateTime startDate = _startDate ?? DateTime(now.year, now.month - 1, 1);
     DateTime endDate = _endDate ?? DateTime(now.year, now.month, now.day);
     DateTime specificDate = _specificDate ?? now;

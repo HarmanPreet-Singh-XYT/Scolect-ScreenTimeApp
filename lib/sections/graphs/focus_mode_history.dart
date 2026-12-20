@@ -2,6 +2,7 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:fluent_ui/fluent_ui.dart' hide Colors;
 import 'package:screentime/l10n/app_localizations.dart';
+import 'package:screentime/sections/controller/settings_data_controller.dart';
 
 class FocusModeHistoryChart extends StatefulWidget {
   final Map<String, int> data;
@@ -249,7 +250,9 @@ class FocusModeHistoryChartState extends State<FocusModeHistoryChart> {
           reservedSize: 32,
           getTitlesWidget: (value, meta) {
             final index = value.toInt();
-            final isToday = DateTime.now().weekday - 1 == index;
+            final isToday =
+                SettingsManager().getLogicalDate(DateTime.now()).weekday - 1 ==
+                    index;
             return SideTitleWidget(
               meta: meta,
               space: 8,
@@ -317,7 +320,8 @@ class FocusModeHistoryChartState extends State<FocusModeHistoryChart> {
   // OPTIMIZATION: Accept pre-built localized full list; single-pass value lookup.
   List<BarChartGroupData> _getBarGroups(
       BuildContext context, int maxValue, List<String> localizedFull) {
-    final todayIndex = DateTime.now().weekday - 1;
+    final todayIndex =
+        SettingsManager().getLogicalDate(DateTime.now()).weekday - 1;
 
     return List.generate(7, (index) {
       final value = _valueForDay(localizedFull[index], index);

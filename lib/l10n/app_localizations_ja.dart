@@ -1393,6 +1393,78 @@ class AppLocalizationsJa extends AppLocalizations {
   String get categoryUncategorized => '未分類';
 
   @override
+  String get categoryNews => 'ニュース';
+
+  @override
+  String get categoryShopping => 'ショッピング';
+
+  @override
+  String get categoryFinance => '金融';
+
+  @override
+  String get categoryHealthFitness => '健康とフィットネス';
+
+  @override
+  String get categoryTravel => '旅行';
+
+  @override
+  String get categoryMusic => '音楽';
+
+  @override
+  String get categorySports => 'スポーツ';
+
+  @override
+  String get categoryFoodDrink => 'グルメ';
+
+  @override
+  String get categoryReference => 'リファレンス';
+
+  @override
+  String get categorySearch => '検索';
+
+  @override
+  String get categorySecurity => 'セキュリティ';
+
+  @override
+  String get categoryAITools => 'AIツール';
+
+  @override
+  String get categoryBusiness => 'ビジネス';
+
+  @override
+  String get categoryAdult => 'アダルト';
+
+  @override
+  String get categoryDating => '出会い';
+
+  @override
+  String get categoryGambling => 'ギャンブル';
+
+  @override
+  String get categoryBlogsPublishing => 'ブログと出版';
+
+  @override
+  String get categoryJobsCareers => '求人とキャリア';
+
+  @override
+  String get categoryGovernment => '行政';
+
+  @override
+  String get categoryBooksReading => '書籍と読書';
+
+  @override
+  String get categorySystem => 'システム';
+
+  @override
+  String get categoryLifestyle => 'ライフスタイル';
+
+  @override
+  String get categoryRealEstate => '不動産';
+
+  @override
+  String get categoryPhotography => '写真';
+
+  @override
   String get appMicrosoftWord => 'Microsoft Word';
 
   @override
@@ -5010,6 +5082,46 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get clErrorCategory => 'カテゴリを選択してください。';
+
+  @override
+  String get clActionLabel => '上限に達したとき';
+
+  @override
+  String get clActionAlert => '通知のみ';
+
+  @override
+  String get clActionSoft => 'ソフトブロック（閉じられます）';
+
+  @override
+  String get clActionHard => 'ハードブロック';
+
+  @override
+  String get clExcludedLabel => '除外するアプリ';
+
+  @override
+  String get clExcludedAdd => 'この上限からアプリを除外';
+
+  @override
+  String get clExcludedHint => 'これらのアプリはこの上限に含まれず、ブロックもされません。';
+
+  @override
+  String get cvTitle => 'カテゴリの表示設定';
+
+  @override
+  String get cvDescription =>
+      'カテゴリ内のすべてのアプリとサイトを非公開または非表示にします。非公開の項目はプライベートモードのロック解除中のみ表示されます。非表示の項目は表示も記録もされません。項目ごとの設定は保持されるため、「通常」に戻すとすべて元に戻ります。';
+
+  @override
+  String get cvNormal => '通常';
+
+  @override
+  String get cvPrivate => '非公開';
+
+  @override
+  String get cvHidden => '非表示';
+
+  @override
+  String get cvAdd => 'カテゴリを追加';
 
   @override
   String get ddTitle => 'デイリーダイジェスト';

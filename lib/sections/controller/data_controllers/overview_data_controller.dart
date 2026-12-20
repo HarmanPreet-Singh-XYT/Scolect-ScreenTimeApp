@@ -439,7 +439,7 @@ class DailyOverviewData {
           ? meta['category'] as String
           : (rawSiteMeta['category'] as String?)?.isNotEmpty == true
               ? rawSiteMeta['category'] as String
-              : AppCategories.categorizeApp(displayName);
+              : WebsiteCategories.categorizeSite(domain, displayName);
       final isPrivate = meta['isPrivate'] as bool? ?? false;
 
       // Mark domain as seen (dedup guard for the second loop)
@@ -508,7 +508,7 @@ class DailyOverviewData {
         final displayName = siteName.isNotEmpty ? siteName : domain;
         final category = (meta['category'] as String?)?.isNotEmpty == true
             ? meta['category'] as String
-            : AppCategories.categorizeApp(displayName);
+            : WebsiteCategories.categorizeSite(domain, displayName);
         limitMap[displayName] = (
           usage: Duration.zero,
           limitSeconds: limitSecs,

@@ -545,7 +545,7 @@ class UsageAnalyticsController extends ChangeNotifier {
             : (rawSiteMeta['category'] as String? ?? '');
         final category = (rawCat.isNotEmpty && rawCat != 'Uncategorized')
             ? rawCat
-            : AppCategories.categorizeApp(displayName);
+            : WebsiteCategories.categorizeSite(domain, displayName);
 
         categoryTotals[category] = (categoryTotals[category] ?? 0) + secs;
       }
@@ -591,7 +591,7 @@ class UsageAnalyticsController extends ChangeNotifier {
           : (rawSiteMeta['category'] as String? ?? '');
       final category = (rawCat.isNotEmpty && rawCat != 'Uncategorized')
           ? rawCat
-          : AppCategories.categorizeApp(displayName);
+          : WebsiteCategories.categorizeSite(domain, displayName);
 
       appUsageDetails.add(AppUsageSummary(
         appId: domain,

@@ -1,6 +1,7 @@
 import 'package:screentime/utils/date_extensions.dart';
 import 'package:flutter/foundation.dart';
 import '../../app_data_controller.dart';
+import '../../settings_data_controller.dart';
 import 'insight_models.dart';
 import 'habit_profile_models.dart';
 import 'personalization_store.dart';
@@ -92,7 +93,7 @@ class PersonalizationEngine {
     try {
       if (!_store.isInitialized) return [];
 
-      final today = DateTime.now();
+      final today = SettingsManager().getLogicalDate(DateTime.now());
       final start = today.addDays(-lookbackDays);
 
       final allUsage = _store.getAllAppUsageForRange(start, today);
@@ -124,7 +125,7 @@ class PersonalizationEngine {
         return _persist.cachedProfile!;
       }
 
-      final today = DateTime.now();
+      final today = SettingsManager().getLogicalDate(DateTime.now());
       final start = today.addDays(-lookbackDays);
       final focusSessions = _store.getFocusSessionsRange(start, today);
 
@@ -298,7 +299,7 @@ class PersonalizationEngine {
     try {
       if (!_store.isInitialized) return null;
 
-      final today = DateTime.now();
+      final today = SettingsManager().getLogicalDate(DateTime.now());
       final weekStart = today.addDays(-(today.weekday - 1));
       final thisWeekTotal = _store.getTotalScreenTimeRange(weekStart, today);
 

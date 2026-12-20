@@ -1,5 +1,8 @@
 // background_app_tracker.dart
 import 'dart:async';
+import 'package:screentime/sections/controller/category_catalog.dart';
+import 'package:screentime/utils/category_visibility.dart';
+import 'package:screentime/utils/category_limits.dart';
 import 'package:screentime/utils/platform_utils.dart';
 import 'dart:ui' as ui;
 import 'package:screentime/utils/screenstate_wrapper.dart';
@@ -215,6 +218,9 @@ class BackgroundAppTracker {
 
       await _initializeAppDataStore();
       await _loadMetadataCache();
+      // The cache holds metadata with the category overlay applied, so it
+      // must be rebuilt whenever a category's visibility changes.
+      CategoryVisibilities.instance.addListener(refreshMetadataCache);
       await _initializeWindowFocusPlugin();
 
       // Wire up screen state listener BEFORE starting tracking
@@ -259,6 +265,56 @@ class BackgroundAppTracker {
       _appDataStore = AppDataStore();
       await _appDataStore!.init();
       debugPrint('✅ AppDataStore initialized');
+      await _applyCategoryCatalog();
+    }
+  }
+
+  /// Sites can also carry the extension's own placeholders ('Browser', 'Web').
+  static bool _isPlaceholderCategory(String category, bool isSite) =>
+      category == 'Uncategorized' ||
+      (isSite && (category == 'Browser' || category == 'Web'));
+
+  /// Once per bundled catalog version, gives apps and sites that were
+  /// stored as "Uncategorized" the catalog's category. Apps already categorized (by the
+  /// user, a custom rule, or an earlier pass) are never touched.
+  Future<void> _applyCategoryCatalog() async {
+    const key = 'migrations.categoryCatalogVersion';
+    final store = _appDataStore;
+    if (store == null || !CategoryCatalog.isLoaded) return;
+    try {
+      final done = (SettingsManager().getSetting(key) as num?)?.toInt() ?? 0;
+      if (done >= CategoryCatalog.dataVersion) return;
+
+      var changed = 0;
+      for (final id in store.allAppNames) {
+        final isSite = id.startsWith('web:');
+        final meta = store.getAppMetadata(id);
+        if (meta == null || !_isPlaceholderCategory(meta.category, isSite)) {
+          continue;
+        }
+
+        // Sites are keyed 'web:domain' or 'web:domain::browserId'.
+        final String? category = isSite
+            ? CategoryCatalog.categoryForDomain(
+                id.substring(4).split('::').first)
+            : CategoryCatalog.categoryForApp(store.displayNameFor(id),
+                appId: id);
+        if (category == null) continue;
+
+        await store.updateAppMetadata(id,
+            category: category,
+            // "Uncategorized" is stored unproductive by default; only move it
+            // to productive, never the other way round.
+            isProductive:
+                !meta.isProductive && CategoryCatalog.isProductive(category)
+                    ? true
+                    : null);
+        changed++;
+      }
+      SettingsManager().updateSetting(key, CategoryCatalog.dataVersion);
+      debugPrint('🏷️ Category catalog applied to $changed apps');
+    } catch (e) {
+      debugPrint('❌ category catalog migration failed: $e');
     }
   }
 
@@ -544,6 +600,17 @@ class BackgroundAppTracker {
       }
     }
 
+    // Category limits with a blocking action.
+    if (CategoryLimits.instance.hasBlockingLimits) {
+      try {
+        final info = await ForegroundWindowPlugin.getForegroundWindowInfo();
+        _checkCategoryLimitBlock(
+            _currentApp,
+            _appDataStore?.displayNameFor(_currentApp) ?? _currentProgramName,
+            info.processId);
+      } catch (_) {}
+    }
+
     // Check if the overall (all-apps) daily limit has been exceeded. Blocks
     // whichever app is currently focused, same as a per-app limit would.
     if (AppBlockingService().behavior != BlockingBehavior.none) {
@@ -562,6 +629,29 @@ class BackgroundAppTracker {
         } catch (_) {}
       }
     }
+  }
+
+  /// Fires the blocking overlay when [appId]'s category has a blocking limit
+  /// that is already reached. Independent of the global blocking behavior:
+  /// the limit's own action (soft/hard) decides.
+  void _checkCategoryLimitBlock(String appId, String displayName, int pid) {
+    final store = _appDataStore;
+    if (store == null || appId == _selfAppId) return;
+    final limits = CategoryLimits.instance;
+    if (!limits.hasBlockingLimits) return;
+    final day = SettingsManager().getLogicalDate(DateTime.now());
+    final status = limits.blockingStatusFor(store, appId, day);
+    if (status == null) return;
+    AppBlockingService().onLimitedAppFocused(
+      appId: appId,
+      displayName: displayName,
+      pid: pid,
+      usedTime: status.used,
+      limitTime: status.limit.limit,
+      behaviorOverride: status.limit.action == CategoryLimitAction.hard
+          ? BlockingBehavior.hard
+          : BlockingBehavior.soft,
+    );
   }
 
   void _heartbeatSelfApp() {
@@ -774,6 +864,13 @@ class BackgroundAppTracker {
           }
         }
 
+        if (activeInfo != null) {
+          _checkCategoryLimitBlock(
+              newAppId,
+              _appDataStore?.displayNameFor(newAppId) ?? newProgramName,
+              activeInfo.processId);
+        }
+
         // Check if the overall (all-apps) daily limit has been exceeded —
         // re-evaluated on every app switch, not just the 60s heartbeat, so
         // switching into a new app while already over the limit blocks
@@ -894,6 +991,7 @@ class BackgroundAppTracker {
     String appCategory = displayLabel.isEmpty
         ? 'Idle'
         : (CategoryRules.instance.categorize(appId, displayLabel) ??
+            CategoryCatalog.categoryForApp(displayLabel, appId: appId) ??
             _categorizeAppWithLocale(displayLabel));
     bool isProductive = CategoryRules.isProductiveCategory(appCategory);
 

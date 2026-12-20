@@ -1431,6 +1431,78 @@ class AppLocalizationsId extends AppLocalizations {
   String get categoryUncategorized => 'Tidak Dikategorikan';
 
   @override
+  String get categoryNews => 'Berita';
+
+  @override
+  String get categoryShopping => 'Belanja';
+
+  @override
+  String get categoryFinance => 'Keuangan';
+
+  @override
+  String get categoryHealthFitness => 'Kesehatan & Kebugaran';
+
+  @override
+  String get categoryTravel => 'Perjalanan';
+
+  @override
+  String get categoryMusic => 'Musik';
+
+  @override
+  String get categorySports => 'Olahraga';
+
+  @override
+  String get categoryFoodDrink => 'Makanan & Minuman';
+
+  @override
+  String get categoryReference => 'Referensi';
+
+  @override
+  String get categorySearch => 'Pencarian';
+
+  @override
+  String get categorySecurity => 'Keamanan';
+
+  @override
+  String get categoryAITools => 'Alat AI';
+
+  @override
+  String get categoryBusiness => 'Bisnis';
+
+  @override
+  String get categoryAdult => 'Dewasa';
+
+  @override
+  String get categoryDating => 'Kencan';
+
+  @override
+  String get categoryGambling => 'Perjudian';
+
+  @override
+  String get categoryBlogsPublishing => 'Blog & Penerbitan';
+
+  @override
+  String get categoryJobsCareers => 'Pekerjaan & Karier';
+
+  @override
+  String get categoryGovernment => 'Pemerintah';
+
+  @override
+  String get categoryBooksReading => 'Buku & Bacaan';
+
+  @override
+  String get categorySystem => 'Sistem';
+
+  @override
+  String get categoryLifestyle => 'Gaya Hidup';
+
+  @override
+  String get categoryRealEstate => 'Properti';
+
+  @override
+  String get categoryPhotography => 'Fotografi';
+
+  @override
   String get appMicrosoftWord => 'Microsoft Word';
 
   @override
@@ -5133,6 +5205,47 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get clErrorCategory => 'Pilih kategori.';
+
+  @override
+  String get clActionLabel => 'Saat batas tercapai';
+
+  @override
+  String get clActionAlert => 'Hanya beri peringatan';
+
+  @override
+  String get clActionSoft => 'Blokir lunak (bisa diabaikan)';
+
+  @override
+  String get clActionHard => 'Blokir keras';
+
+  @override
+  String get clExcludedLabel => 'Aplikasi yang dikecualikan';
+
+  @override
+  String get clExcludedAdd => 'Kecualikan aplikasi dari batas ini';
+
+  @override
+  String get clExcludedHint =>
+      'Aplikasi ini tidak dihitung dalam batas ini dan tidak pernah diblokir olehnya.';
+
+  @override
+  String get cvTitle => 'Visibilitas Kategori';
+
+  @override
+  String get cvDescription =>
+      'Jadikan semua aplikasi dan situs dalam kategori bersifat privat atau tersembunyi. Item privat hanya tampil saat mode privat terbuka. Item tersembunyi tidak ditampilkan dan tidak dilacak. Pengaturan per item tetap tersimpan, jadi mengembalikan ke Normal memulihkan semuanya.';
+
+  @override
+  String get cvNormal => 'Normal';
+
+  @override
+  String get cvPrivate => 'Privat';
+
+  @override
+  String get cvHidden => 'Tersembunyi';
+
+  @override
+  String get cvAdd => 'Tambah kategori';
 
   @override
   String get ddTitle => 'Ringkasan Harian';

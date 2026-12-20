@@ -6,7 +6,6 @@ const STORAGE_PREFIX    = 'scolect_';
 const ALARM_TICK        = 'scolect_tick';
 const FLUTTER_PORT      = 46000;
 const TICK_PERIOD       = 1; // minutes (Chrome enforces ≥1 min for published extensions)
-const WS_URL            = `ws://localhost:${FLUTTER_PORT}/ws`;
 
 // ─── Browser identity ─────────────────────────────────────────────────────────
 // A UUID generated once on first run and persisted forever in chrome.storage.local
@@ -143,7 +142,10 @@ async function getWs() {
   // Another caller may have connected while we awaited the credentials.
   if (_wsAlive()) return _ws;
   const params = new URLSearchParams({ browserId: id, token, browserName: detectBrowserName() });
-  _ws = new WebSocket(`${WS_URL}?${params}`);
+  const wsUrl = desktopWsUrl(await getSettings());
+  // Another caller may have connected while we awaited the settings.
+  if (_wsAlive()) return _ws;
+  _ws = new WebSocket(`${wsUrl}?${params}`);
   _ws.onmessage = handleDesktopMessage;
   _ws.onerror   = () => { _ws = null; };
   _ws.onclose   = () => { _ws = null; };
@@ -268,6 +270,12 @@ function handleDesktopMessage(event) {
 }
 
 async function _applyFocusState(focusJson) {
+  // The desktop app owns the Daily Reset Time; adopt it so both sides agree on
+  // which logical day a given moment belongs to.
+  if (typeof focusJson.resetHour === 'number' && focusJson.resetHour !== _resetHour) {
+    _resetHour = focusJson.resetHour;
+    await chrome.storage.local.set({ scolect_reset_hour: _resetHour });
+  }
   const unblockedToday = await getUnblockedToday();
   let blocked = focusJson.blockedDomains || [];
 
@@ -405,10 +413,7 @@ async function _buildOverlayPayload(domain) {
   const siteName = meta?.siteName || appMeta[domain]?.siteName || appMeta[cleanDomain]?.siteName || domain;
   const limitSecs = meta?.dailyLimitSeconds || 0;
 
-  const todayStr = (() => {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  })();
+  const todayStr = getTodayKey();
 
   const matchDomain = (d) => d && d.replace(/^www\./, '').toLowerCase() === cleanDomain;
   let entry = null;
@@ -593,8 +598,22 @@ async function _enforceOverallLimit(settings) {
 
 // ─── Date helpers ─────────────────────────────────────────────────────────────
 
+// Hour of day (0-23) at which the "day" rolls over, mirrored from the app's
+// Daily Reset Time setting into chrome.storage so every writer and reader here
+// buckets usage under the same logical day as the dashboard / desktop app.
+let _resetHour = 0;
+chrome.storage.local.get('scolect_reset_hour').then((r) => {
+  _resetHour = Number(r['scolect_reset_hour']) || 0;
+}).catch(() => {});
+
+function getLogicalDate(now = new Date()) {
+  const d = new Date(now);
+  if (d.getHours() < _resetHour) d.setDate(d.getDate() - 1);
+  return d;
+}
+
 function getTodayKey() {
-  const d = new Date();
+  const d = getLogicalDate();
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, '0');
   const day = String(d.getDate()).padStart(2, '0');
@@ -686,7 +705,20 @@ async function updateDomain(dateKey, domain, deltaSeconds, deltaVisits) {
 
 async function getSettings() {
   const result = await chrome.storage.local.get(`${STORAGE_PREFIX}settings`);
-  return result[`${STORAGE_PREFIX}settings`] ?? { mode: 'standalone', desktopUrl: `http://localhost:${FLUTTER_PORT}`, metadata: {} };
+  return result[`${STORAGE_PREFIX}settings`] ?? { mode: 'standalone', desktopUrl: `http://127.0.0.1:${FLUTTER_PORT}`, metadata: {} };
+}
+
+// Base HTTP URL of the desktop app. The server listens on IPv4 loopback only,
+// and "localhost" can resolve to ::1 first on some setups, so saved
+// "localhost" URLs are rewritten to 127.0.0.1.
+function desktopHttpUrl(settings) {
+  const raw = settings?.desktopUrl || `http://127.0.0.1:${FLUTTER_PORT}`;
+  return raw.replace(/\/+$/, '').replace('//localhost', '//127.0.0.1');
+}
+
+// The WebSocket must follow the same (user-configurable) port as HTTP.
+function desktopWsUrl(settings) {
+  return `${desktopHttpUrl(settings).replace(/^http/, 'ws')}/ws`;
 }
 
 async function getActive() {
@@ -923,7 +955,7 @@ async function refreshAppState() {
 // ─── Blocked domains refresh ──────────────────────────────────────────────────
 
 async function getUnblockedToday() {
-  const today = new Date().toDateString();
+  const today = getLogicalDate().toDateString();
   const result = await chrome.storage.local.get(['scolect_unblocked_today']);
   const map = result['scolect_unblocked_today'] || {};
   return new Set(Object.entries(map).filter(([, d]) => d === today).map(([k]) => k));
@@ -1179,6 +1211,7 @@ async function runSync() {
 
   let connected = false;
   let pairing = 'unknown';
+  let reason = null;
   try {
     const ws = await getWs();
     await _sendWhenOpen(ws, payload);
@@ -1188,7 +1221,7 @@ async function runSync() {
     // WebSocket failed (service worker restarted, desktop not running, etc.).
     // Fall back to HTTP POST which works even without a persistent connection.
     try {
-      const desktopUrl = settings.desktopUrl || `http://localhost:${FLUTTER_PORT}`;
+      const desktopUrl = desktopHttpUrl(settings);
       const resp = await fetch(`${desktopUrl}/usage`, {
         method: 'POST',
         headers: await desktopAuthHeaders({ 'Content-Type': 'application/json' }),
@@ -1196,7 +1229,11 @@ async function runSync() {
       });
       connected = resp.ok;
       if (resp.ok) pairing = 'approved';
-      else pairing = await recordPairing(resp);
+      else {
+        pairing = await recordPairing(resp);
+        // A reply that isn't ours (e.g. 404): another program owns the port.
+        if (pairing === 'unknown') reason = 'unexpected';
+      }
       if (resp.ok) {
         const respJson = await resp.json().catch(() => null);
         if (respJson && typeof respJson.displayName === 'string' && (respJson.nameUpdatedAt || 0) > nameMeta.nameUpdatedAt) {
@@ -1210,7 +1247,10 @@ async function runSync() {
         }
       }
     } catch {
+      // Nothing answered: the desktop isn't running, its extension server is
+      // switched off, or it's on a different port.
       connected = false;
+      reason = 'unreachable';
     }
   }
 
@@ -1220,7 +1260,7 @@ async function runSync() {
   // A 401/403 means the desktop is reachable but hasn't approved this browser:
   // report that instead of "not reachable".
   const awaitingApproval = pairing === 'pending' || pairing === 'denied' || pairing === 'invalid' || pairing === 'missing';
-  const update = { [stateKey]: { ...prev, appConnected: connected, pairing, lastSyncAt: connected ? Date.now() : prev.lastSyncAt } };
+  const update = { [stateKey]: { ...prev, appConnected: connected, pairing, reason, port: new URL(desktopHttpUrl(settings)).port || String(FLUTTER_PORT), lastSyncAt: connected ? Date.now() : prev.lastSyncAt } };
   if (awaitingApproval) update[stateKey].appConnected = false;
   if (connected) update[`${STORAGE_PREFIX}ever_connected`] = true;
   await chrome.storage.local.set(update);
@@ -1236,6 +1276,9 @@ chrome.alarms.onAlarm.addListener((alarm) => {
 
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== 'local') return;
+  if (changes['scolect_reset_hour']) {
+    _resetHour = Number(changes['scolect_reset_hour'].newValue) || 0;
+  }
   if (changes['scolect_settings']) {
     refreshBlockedDomains().catch(console.error);
     setupIdleDetection().catch(console.error);
@@ -1251,7 +1294,7 @@ const _PENDING_CLEAR_KEY = 'scolect_pending_desktop_clear';
 async function _clearDesktopWebData() {
   const settings = await getSettings();
   if (settings.mode === 'standalone') return;
-  const desktopUrl = settings.desktopUrl || `http://localhost:${FLUTTER_PORT}`;
+  const desktopUrl = desktopHttpUrl(settings);
   try {
     const resp = await fetch(`${desktopUrl}/clear-web-data`, {
       method: 'POST',

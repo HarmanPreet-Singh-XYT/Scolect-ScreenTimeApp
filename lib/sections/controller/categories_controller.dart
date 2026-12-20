@@ -1,6 +1,7 @@
 import 'package:fluent_ui/fluent_ui.dart';
 import 'package:screentime/l10n/app_localizations.dart';
 import 'package:screentime/sections/controller/app_data_controller.dart';
+import 'package:screentime/sections/controller/category_catalog.dart';
 import 'package:screentime/sections/controller/settings_data_controller.dart';
 
 class AppCategory {
@@ -190,7 +191,13 @@ class AppCategories {
 
   static const _uncategorized = "Uncategorized";
 
-  static String categorizeApp(String appName, [BuildContext? context]) {
+  static String categorizeApp(String appName,
+      [BuildContext? context, String? appId]) {
+    // The bundled catalog is exact/whole-word, so it goes before the legacy
+    // substring lists below.
+    final cataloged = CategoryCatalog.categoryForApp(appName, appId: appId);
+    if (cataloged != null) return cataloged;
+
     // Skip "All" (index 0) — it matches everything
     for (var i = 1; i < categories.length; i++) {
       if (categories[i].containsApp(appName, context)) {
@@ -220,8 +227,12 @@ class AppCategories {
     "Utility": Colors.warningPrimaryColor,
   };
 
-  static Color getCategoryColor(String categoryName) =>
-      _colorMap[categoryName] ?? Colors.grey;
+  static Color getCategoryColor(String categoryName) {
+    final legacy = _colorMap[categoryName];
+    if (legacy != null) return legacy;
+    final cataloged = CategoryCatalog.category(categoryName);
+    return cataloged != null ? Color(cataloged.color) : Colors.grey;
+  }
 
   static List<String> getCategoryNames() =>
       categories.map((c) => c.name).toList(growable: false);
@@ -301,6 +312,11 @@ class AppCategories {
 
     // 1. Built-in categories
     for (final c in categories) {
+      addCandidate(c.name);
+    }
+
+    // 1b. Categories shipped in the bundled catalog
+    for (final c in CategoryCatalog.categories) {
       addCandidate(c.name);
     }
 
@@ -425,12 +441,23 @@ class WebsiteCategories {
         .replaceFirst(RegExp(r'^www\.'), '')
         .replaceFirst(RegExp(r'^m\.'), '');
 
+    final cataloged = CategoryCatalog.categoryForDomain(core);
+    if (cataloged != null) return cataloged;
+
     for (final entry in _domainPatterns.entries) {
       for (final keyword in entry.value) {
         if (core.contains(keyword)) return entry.key;
       }
     }
     return _uncategorized;
+  }
+
+  /// Category for a tracked site: its domain first, then (as the web
+  /// dashboard has always done) its display name against the app lists.
+  static String categorizeSite(String domain, String displayName) {
+    final byDomain = categorizeWebsite(domain);
+    if (byDomain != _uncategorized) return byDomain;
+    return AppCategories.categorizeApp(displayName);
   }
 
   /// Returns true if this domain's category is not yet known
@@ -457,6 +484,30 @@ const Map<String, _L10nAccessor> _categoryL10nMap = {
   "Education": _catEducation,
   "Utility": _catUtility,
   "Uncategorized": _catUncategorized,
+  "News": _catNews,
+  "Shopping": _catShopping,
+  "Finance": _catFinance,
+  "Health & Fitness": _catHealthFitness,
+  "Travel": _catTravel,
+  "Music": _catMusic,
+  "Sports": _catSports,
+  "Food & Drink": _catFoodDrink,
+  "Reference": _catReference,
+  "Search": _catSearch,
+  "Security": _catSecurity,
+  "AI Tools": _catAITools,
+  "Business": _catBusiness,
+  "Adult": _catAdult,
+  "Dating": _catDating,
+  "Gambling": _catGambling,
+  "Blogs & Publishing": _catBlogsPublishing,
+  "Jobs & Careers": _catJobsCareers,
+  "Government": _catGovernment,
+  "Books & Reading": _catBooksReading,
+  "System": _catSystem,
+  "Lifestyle": _catLifestyle,
+  "Real Estate": _catRealEstate,
+  "Photography": _catPhotography,
 };
 
 // Top-level tear-off–friendly functions (const-map compatible)
@@ -472,6 +523,30 @@ String _catCreative(AppLocalizations l) => l.categoryCreative;
 String _catEducation(AppLocalizations l) => l.categoryEducation;
 String _catUtility(AppLocalizations l) => l.categoryUtility;
 String _catUncategorized(AppLocalizations l) => l.categoryUncategorized;
+String _catNews(AppLocalizations l) => l.categoryNews;
+String _catShopping(AppLocalizations l) => l.categoryShopping;
+String _catFinance(AppLocalizations l) => l.categoryFinance;
+String _catHealthFitness(AppLocalizations l) => l.categoryHealthFitness;
+String _catTravel(AppLocalizations l) => l.categoryTravel;
+String _catMusic(AppLocalizations l) => l.categoryMusic;
+String _catSports(AppLocalizations l) => l.categorySports;
+String _catFoodDrink(AppLocalizations l) => l.categoryFoodDrink;
+String _catReference(AppLocalizations l) => l.categoryReference;
+String _catSearch(AppLocalizations l) => l.categorySearch;
+String _catSecurity(AppLocalizations l) => l.categorySecurity;
+String _catAITools(AppLocalizations l) => l.categoryAITools;
+String _catBusiness(AppLocalizations l) => l.categoryBusiness;
+String _catAdult(AppLocalizations l) => l.categoryAdult;
+String _catDating(AppLocalizations l) => l.categoryDating;
+String _catGambling(AppLocalizations l) => l.categoryGambling;
+String _catBlogsPublishing(AppLocalizations l) => l.categoryBlogsPublishing;
+String _catJobsCareers(AppLocalizations l) => l.categoryJobsCareers;
+String _catGovernment(AppLocalizations l) => l.categoryGovernment;
+String _catBooksReading(AppLocalizations l) => l.categoryBooksReading;
+String _catSystem(AppLocalizations l) => l.categorySystem;
+String _catLifestyle(AppLocalizations l) => l.categoryLifestyle;
+String _catRealEstate(AppLocalizations l) => l.categoryRealEstate;
+String _catPhotography(AppLocalizations l) => l.categoryPhotography;
 
 const Map<String, _L10nAccessor> _appL10nMap = {
   // Productivity
