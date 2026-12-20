@@ -5768,4 +5768,294 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mcpToolHideItem => 'Hide an app or website';
+
+  @override
+  String get mcpToolSearchItems => 'Search apps and websites';
+
+  @override
+  String get mcpToolGetAlertSettings => 'Alert settings';
+
+  @override
+  String get mcpToolExportUsageCsv => 'Export usage as CSV';
+
+  @override
+  String get mcpToolListCategoryLimits => 'Category limits';
+
+  @override
+  String get mcpToolGetCategoryVisibility => 'Category visibility';
+
+  @override
+  String get mcpToolListPrivacyFilters => 'Privacy filters';
+
+  @override
+  String get mcpToolGetTrackingSettings => 'Tracking settings';
+
+  @override
+  String get mcpToolGetFocusSettings => 'Focus settings';
+
+  @override
+  String get mcpToolGetDailyDigest => 'Daily digest';
+
+  @override
+  String get mcpToolGetInsights => 'Insights';
+
+  @override
+  String get mcpToolGetHabitProfile => 'Habit profile';
+
+  @override
+  String get mcpToolGetWeeklyStory => 'Weekly story';
+
+  @override
+  String get mcpToolGetManualLog => 'Manual time log';
+
+  @override
+  String get mcpToolListDevices => 'Other devices';
+
+  @override
+  String get mcpToolGetDeviceUsage => 'Usage on other devices';
+
+  @override
+  String get mcpToolGetExtensionStatus => 'Browser extension status';
+
+  @override
+  String get mcpToolListBlockedSites => 'Blocked sites';
+
+  @override
+  String get mcpToolSetCategoryLimit => 'Set a category limit';
+
+  @override
+  String get mcpToolDeleteCategoryLimit => 'Remove a category limit';
+
+  @override
+  String get mcpToolExcludeFromCategoryLimit =>
+      'Exclude an app from a category limit';
+
+  @override
+  String get mcpToolAddManualEntry => 'Log time by hand';
+
+  @override
+  String get mcpToolDeleteManualEntry => 'Delete a manual time entry';
+
+  @override
+  String get mcpToolStartStopwatch => 'Start the stopwatch';
+
+  @override
+  String get mcpToolStopStopwatch => 'Stop the stopwatch';
+
+  @override
+  String get mcpToolSetFocusSettings => 'Change focus settings';
+
+  @override
+  String get mcpToolSetAlertSettings => 'Change alert settings';
+
+  @override
+  String get mcpToolSetNotificationTypes => 'Change notification types';
+
+  @override
+  String get mcpToolSetDailyDigest => 'Change the daily digest';
+
+  @override
+  String get mcpToolUpdateCategoryRule => 'Edit a category rule';
+
+  @override
+  String get mcpToolDeleteCategoryRule => 'Delete a category rule';
+
+  @override
+  String get mcpToolMoveCategoryRule => 'Reorder a category rule';
+
+  @override
+  String get mcpToolCreateCategory => 'Create a category';
+
+  @override
+  String get mcpToolRenameItem => 'Rename an app or website';
+
+  @override
+  String get mcpToolSetCategoryVisibility =>
+      'Make a category private or hidden';
+
+  @override
+  String get mcpToolMarkPrivate => 'Mark an app or website private';
+
+  @override
+  String get mcpToolRenameBrowser => 'Rename a browser';
+
+  @override
+  String get mcpToolDismissInsight => 'Dismiss an insight';
+
+  @override
+  String get mcpToolSetBlockingBehavior => 'Set what happens at a limit';
+
+  @override
+  String get mcpToolSetIdleTimeout => 'Set the idle timeout';
+
+  @override
+  String mcpChangeCatLimit(String category, String limit, String previous) {
+    return 'Set a limit of $limit a day for the category “$category” (now: $previous)';
+  }
+
+  @override
+  String mcpChangeCatLimitSoft(String category, String limit, String previous) {
+    return 'Set a soft limit of $limit a day for the category “$category” (an overlay you can dismiss; now: $previous)';
+  }
+
+  @override
+  String mcpChangeCatLimitDelete(String category) {
+    return 'Remove the daily limit for the category “$category”';
+  }
+
+  @override
+  String mcpChangeCatLimitExclude(String name, String category) {
+    return 'Exclude “$name” from the limit for the category “$category”';
+  }
+
+  @override
+  String mcpChangeCatLimitInclude(String name, String category) {
+    return 'Include “$name” in the limit for the category “$category” again';
+  }
+
+  @override
+  String mcpChangeManualAdd(String minutes, String label) {
+    return 'Log $minutes as “$label” in the manual time log';
+  }
+
+  @override
+  String mcpChangeManualDelete(String label) {
+    return 'Delete the manual time entry “$label”';
+  }
+
+  @override
+  String mcpChangeStopwatchStart(String label) {
+    return 'Start the stopwatch for “$label”';
+  }
+
+  @override
+  String mcpChangeStopwatchStop(String label) {
+    return 'Stop the stopwatch “$label” and record the time';
+  }
+
+  @override
+  String mcpChangeFocusSettings(String details) {
+    return 'Change focus settings: $details';
+  }
+
+  @override
+  String mcpChangeAlertSettings(String details) {
+    return 'Change alert settings: $details';
+  }
+
+  @override
+  String mcpChangeNotificationTypes(String details) {
+    return 'Change notifications: $details';
+  }
+
+  @override
+  String mcpChangeDigestSet(String hour) {
+    return 'Turn on the daily digest at $hour';
+  }
+
+  @override
+  String get mcpChangeDigestOff => 'Turn off the daily digest';
+
+  @override
+  String mcpChangeIdle(String seconds) {
+    return 'Treat me as idle after $seconds without input';
+  }
+
+  @override
+  String get mcpChangeBlockingSoft =>
+      'When a limit is reached, show an overlay that can be dismissed';
+
+  @override
+  String get mcpChangeBlockingNone => 'When a limit is reached, only remind me';
+
+  @override
+  String mcpChangeRuleUpdate(String text, String category) {
+    return 'Change the category rule for “$text”: it now goes to “$category”';
+  }
+
+  @override
+  String mcpChangeRuleEnable(String text) {
+    return 'Turn on the category rule for “$text”';
+  }
+
+  @override
+  String mcpChangeRuleDisable(String text) {
+    return 'Turn off the category rule for “$text”';
+  }
+
+  @override
+  String mcpChangeRuleDelete(String text) {
+    return 'Delete the category rule for “$text”';
+  }
+
+  @override
+  String mcpChangeRuleMove(String text, String position) {
+    return 'Move the category rule for “$text” to position $position';
+  }
+
+  @override
+  String mcpChangeCategoryCreate(String name) {
+    return 'Create the category “$name”';
+  }
+
+  @override
+  String mcpChangeItemRename(String name, String newName) {
+    return 'Rename “$name” to “$newName”';
+  }
+
+  @override
+  String mcpChangeVisibilityPrivate(String category) {
+    return 'Make the category “$category” private';
+  }
+
+  @override
+  String mcpChangeVisibilityHidden(String category) {
+    return 'Hide the category “$category”';
+  }
+
+  @override
+  String mcpChangeMarkPrivate(String name) {
+    return 'Mark “$name” private';
+  }
+
+  @override
+  String mcpChangeBrowserRename(String oldName, String newName) {
+    return 'Rename the browser “$oldName” to “$newName”';
+  }
+
+  @override
+  String mcpChangeInsightDismiss(String title) {
+    return 'Dismiss the insight “$title”';
+  }
+
+  @override
+  String get mcpChangeFocusShortBreak => 'Start a short break';
+
+  @override
+  String get mcpChangeFocusLongBreak => 'Start a long break';
+
+  @override
+  String get mcpUndoStaleValue =>
+      'It was changed since, so nothing was reverted.';
+
+  @override
+  String get mcpScopeManual => 'Manual time log';
+
+  @override
+  String get mcpScopeManualDescription =>
+      'Labels you typed for time you logged yourself. Off by default.';
+
+  @override
+  String get mcpScopeDevices => 'Other devices';
+
+  @override
+  String get mcpScopeDevicesDescription =>
+      'Usage your other computers share through device sync. Off by default.';
+
+  @override
+  String get mcpCompactToolsTitle => 'Compact tool list';
+
+  @override
+  String get mcpCompactToolsDescription =>
+      'Shows assistants a short list of tool groups instead of every tool, which saves them a lot of context. They look up the tools they need. Turn off if your assistant has trouble finding tools.';
 }

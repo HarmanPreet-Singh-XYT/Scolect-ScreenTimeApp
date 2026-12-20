@@ -2,6 +2,8 @@ import 'package:screentime/sections/controller/category_catalog.dart';
 
 import 'mcp_actions.dart' show McpFocusState;
 import 'mcp_data.dart';
+import 'mcp_feature_tools.dart';
+import 'mcp_features.dart';
 import 'mcp_guard.dart';
 import 'mcp_policy.dart';
 import 'mcp_protocol.dart';
@@ -12,7 +14,11 @@ import 'mcp_range.dart';
 /// day. Free-text fields (app, site and window names) are sanitized and are
 /// described to the model as untrusted data.
 class McpTools {
-  McpTools(this.reader, this.policy, {this.focusNow, this.categoryRules});
+  McpTools(this.reader, this.policy, {this.focusNow, this.categoryRules, McpFeatures? features})
+      : features = features ?? AppFeatures();
+
+  /// Other app features (category limits, insights, manual log, devices...).
+  final McpFeatures features;
 
   final McpDataReader reader;
   final McpPolicy policy;
@@ -21,7 +27,7 @@ class McpTools {
   final McpFocusState Function()? focusNow;
 
   /// The user's category rules as (pattern, category, enabled).
-  final List<({String pattern, String category, bool enabled})> Function()?
+  final List<({String id, String pattern, String category, bool enabled})> Function()?
       categoryRules;
 
   static const Json _browserProp = {
@@ -69,11 +75,16 @@ class McpTools {
       };
 
   List<McpTool> build() => [
+        ..._core(),
+        ...McpFeatureTools(reader, policy, features).build(),
+      ];
+
+  List<McpTool> _core() => [
         McpTool(
           name: 'get_server_info',
           title: 'Scolect access info',
           description:
-              'Explains what this connection can see: history limit, enabled data areas and privacy rules. Call this when data seems missing.',
+              'Start here. Explains what this connection can see: how many days of history, which data areas are on, the day-start hour, today\'s date and the privacy rules. Call it first in a conversation, and again whenever a result looks empty or lower than expected.',
           group: McpGroups.general,
           inputSchema: _schema({}),
           handler: _serverInfo,
@@ -82,7 +93,7 @@ class McpTools {
           name: 'get_screen_time_summary',
           title: 'Screen time summary',
           description:
-              'Total screen time for a period with top apps, top websites, top categories and focus-session totals. $_untrustedNote',
+              'The best single call for "how did I do?": total screen time for a period plus the top 5 apps, websites and categories and focus totals. Use the other tools to dig into anything it shows. Times are seconds plus a readable text. $_untrustedNote',
           group: McpGroups.general,
           inputSchema: _schema(_rangeProps),
           handler: _summary,
@@ -90,7 +101,7 @@ class McpTools {
         McpTool(
           name: 'get_daily_totals',
           title: 'Daily totals',
-          description: 'Screen time per day for a period.',
+          description: 'Total screen time for each day of a period (one row per day, including days with zero). Use it for trends, best and worst days, or charts. Does not say which apps; use get_app_details for that.',
           group: McpGroups.general,
           inputSchema: _schema(_rangeProps),
           handler: _dailyTotals,
@@ -99,7 +110,7 @@ class McpTools {
           name: 'get_top_apps',
           title: 'Top apps',
           description:
-              'Most used desktop apps for a period, with category, productive flag and daily limit. $_untrustedNote',
+              'Ranking of desktop apps by time for a period, with category, productive flag, share of total and daily limit. Use it to answer "what do I spend time on?". For websites use get_top_websites. $_untrustedNote',
           group: McpGroups.apps,
           inputSchema: _schema({..._rangeProps, 'limit': _limitProp(10)}),
           handler: (a, c) => _topEntries(a, c, sites: false),
@@ -108,7 +119,7 @@ class McpTools {
           name: 'get_app_details',
           title: 'App details',
           description:
-              'Usage for one app: total, daily series, sessions, longest session, category and limit. $_untrustedNote',
+              'Deep dive on one app: total, day-by-day series, session count, longest session, category and limit. Pass the name as shown by get_top_apps; a partial name works if it matches only one app, otherwise the error lists the candidates. $_untrustedNote',
           group: McpGroups.apps,
           inputSchema: _schema({
             ..._rangeProps,
@@ -123,7 +134,7 @@ class McpTools {
           name: 'get_top_websites',
           title: 'Top websites',
           description:
-              'Most visited websites (from the browser extension) for a period. $_untrustedNote',
+              'Ranking of websites by time for a period. Needs the Scolect browser extension to be synced (see list_browsers). Add "browser" to look at a single browser. $_untrustedNote',
           group: McpGroups.websites,
           inputSchema: _schema({..._rangeProps, ..._browserProp, 'limit': _limitProp(10)}),
           handler: (a, c) => _topEntries(a, c, sites: true),
@@ -132,7 +143,7 @@ class McpTools {
           name: 'get_website_details',
           title: 'Website details',
           description:
-              'Usage for one website: total, daily series, category and limit. $_untrustedNote',
+              'Deep dive on one website: total, day-by-day series, category and limit, optionally for one browser. Pass a domain such as github.com. $_untrustedNote',
           group: McpGroups.websites,
           inputSchema: _schema({
             ..._rangeProps,
@@ -148,7 +159,7 @@ class McpTools {
           name: 'get_category_breakdown',
           title: 'Category breakdown',
           description:
-              'Time per category (apps and websites combined) for a period, with the productive share.',
+              'Time per category (apps and websites together) for a period, plus the productive share. Use it for "how productive was I?" and to spot a category that grew. Category names come from list_categories.',
           group: McpGroups.general,
           inputSchema: _schema(_rangeProps),
           handler: _categories,
@@ -157,7 +168,7 @@ class McpTools {
           name: 'compare_periods',
           title: 'Compare with previous period',
           description:
-              'Compares a period with the equally long period before it: totals, change, and the apps/sites that moved most. $_untrustedNote',
+              'Compares a period with the equally long period right before it: both totals, the change, and the apps and sites that moved most. Use it for "am I using more or less than before?" and weekly or monthly reviews. $_untrustedNote',
           group: McpGroups.general,
           inputSchema: _schema(_rangeProps),
           handler: _compare,
@@ -166,7 +177,7 @@ class McpTools {
           name: 'get_limits_status',
           title: 'Limits status',
           description:
-              "Today's usage against daily limits (overall, per app and per site), and which are near or over.",
+              "Today's usage against every daily limit (overall, per app, per site) with percent used and a status of ok, near (80% or more) or exceeded, plus what happens when a limit is reached. Category limits are separate (list_category_limits). Use it before suggesting or changing limits.",
           group: McpGroups.limits,
           inputSchema: _schema({}),
           handler: _limits,
@@ -175,7 +186,7 @@ class McpTools {
           name: 'get_focus_stats',
           title: 'Focus statistics',
           description:
-              'Focus (Pomodoro) sessions for a period: counts, completion rate, total focus time and per-day counts.',
+              'Focus (Pomodoro) history for a period: sessions started and completed, completion rate, total focus time, average length and sessions per day. For whether a timer is running right now use get_focus_status.',
           group: McpGroups.focus,
           inputSchema: _schema(_rangeProps),
           handler: _focus,
@@ -183,7 +194,7 @@ class McpTools {
         McpTool(
           name: 'list_categories',
           title: 'Categories',
-          description: 'Category names Scolect uses and whether each counts as productive.',
+          description: 'The valid category names (built-in and custom) and whether each counts as productive. Call it before set_category or add_category_rule so the name is exact.',
           group: McpGroups.general,
           inputSchema: _schema({}),
           handler: _listCategories,
@@ -223,7 +234,7 @@ class McpTools {
         McpTool(
           name: 'get_focus_status',
           title: 'Focus timer status',
-          description: 'Whether the focus (Pomodoro) timer is running right now, its phase and time left.',
+          description: 'Right now: whether the focus (Pomodoro) timer is running, its phase (work or break) and time left. For past sessions use get_focus_stats.',
           group: McpGroups.focus,
           inputSchema: _schema({}),
           handler: _focusStatus,
@@ -232,10 +243,75 @@ class McpTools {
           name: 'list_category_rules',
           title: 'Category rules',
           description:
-              'The rules that automatically put apps into categories, in the order they apply. $_untrustedNote',
+              'The user\'s own rules that automatically put apps into categories, in the order they apply (first match wins), with ids for update_category_rule, delete_category_rule and move_category_rule. Check it before add_category_rule to avoid duplicates. $_untrustedNote',
           group: McpGroups.apps,
           inputSchema: _schema({}),
           handler: _listRules,
+        ),
+        McpTool(
+          name: 'search_items',
+          title: 'Search apps and websites',
+          description:
+              'Find apps and websites by name, category or limit, with their usage for a period. Use it to resolve a name before a detail or write call, to list uncategorized items, or to list everything that has a limit. All filters are optional and combine. $_untrustedNote',
+          group: McpGroups.general,
+          inputSchema: _schema({
+            ..._rangeProps,
+            ..._browserProp,
+            'query': {
+              'type': 'string',
+              'description': 'Part of the name or domain (case-insensitive).',
+            },
+            'type': {
+              'type': 'string',
+              'enum': ['app', 'website', 'any'],
+              'default': 'any',
+            },
+            'category': {
+              'type': 'string',
+              'description': 'Only items in this category (see list_categories).',
+            },
+            'uncategorized': {
+              'type': 'boolean',
+              'description': 'Only items still in Uncategorized.',
+            },
+            'hasLimit': {
+              'type': 'boolean',
+              'description': 'true = only items with a daily limit, false = only those without.',
+            },
+            'limit': _limitProp(20),
+          }),
+          handler: _search,
+        ),
+        McpTool(
+          name: 'get_alert_settings',
+          title: 'Alert settings',
+          description:
+              'How Scolect notifies the user and what happens at a limit: reminder popups and sounds, which notification types are on, the overall daily limit, the limit-reached behavior (none, soft, hard) and whether focus mode blocks distractions. Read-only; only the user changes these.',
+          group: McpGroups.limits,
+          inputSchema: _schema({}),
+          handler: _alertSettings,
+        ),
+        McpTool(
+          name: 'export_usage_csv',
+          title: 'Export usage as CSV',
+          description:
+              'A CSV report of usage for a period, ready to save or paste into a spreadsheet. Columns: date, type, name, category, productive, seconds. Use granularity "total" for one row per item or "daily" for one row per item per day. Capped at 500 rows; the result says when rows were left out. $_untrustedNote',
+          group: McpGroups.general,
+          inputSchema: _schema({
+            ..._rangeProps,
+            ..._browserProp,
+            'type': {
+              'type': 'string',
+              'enum': ['app', 'website', 'any'],
+              'default': 'any',
+            },
+            'granularity': {
+              'type': 'string',
+              'enum': ['total', 'daily'],
+              'default': 'total',
+            },
+          }),
+          handler: _exportCsv,
         ),
         McpTool(
           name: 'get_window_titles',
@@ -304,6 +380,8 @@ class McpTools {
           'focus': policy.scopeFocus,
           'limits': policy.scopeLimits,
           'windowTitles': policy.scopeWindowTitles,
+          'manualLog': policy.scopeManualLog,
+          'otherDevices': policy.scopeDevices,
         },
         'writeAccess': policy.allowWrites,
         'ranges': kRangeNames,
@@ -364,7 +442,24 @@ class McpTools {
       final key = McpRange.dateKey(d);
       days.add({'date': key, 'weekday': d.weekday, 'time': dur(byDay[key] ?? 0)});
     }
-    return {'range': range.toJson(), 'days': days};
+    final withData = [for (final d in days) if ((d['time'] as Json)['seconds'] as int > 0) d];
+    Json? pick(bool busiest) {
+      if (withData.isEmpty) return null;
+      var best = withData.first;
+      for (final d in withData) {
+        final a = (d['time'] as Json)['seconds'] as int;
+        final b = (best['time'] as Json)['seconds'] as int;
+        if (busiest ? a > b : a < b) best = d;
+      }
+      return {'date': best['date'], 'time': best['time']};
+    }
+
+    return {
+      'range': range.toJson(),
+      'days': days,
+      if (withData.length > 1) 'busiestDay': pick(true),
+      if (withData.length > 1) 'lightestDay': pick(false),
+    };
   }
 
   Json _topEntries(Json args, McpCaller caller, {required bool sites}) {
@@ -821,6 +916,146 @@ class McpTools {
     };
   }
 
+  // Which kinds of item a "type" argument asks for.
+  ({bool apps, bool sites}) _typeArg(Json args) {
+    final t = args['type'];
+    if (t == null || t == 'any') return (apps: true, sites: true);
+    if (t == 'app') return (apps: true, sites: false);
+    if (t == 'website') return (apps: false, sites: true);
+    throw const McpToolException('"type" must be app, website or any.');
+  }
+
+  Json _search(Json args, McpCaller caller) {
+    _ready();
+    final range = _range(args, caller);
+    final limit = _limit(args, 20);
+    final kinds = _typeArg(args);
+    final browser = kinds.sites ? _browserArg(args) : null;
+    final q = args['query'];
+    if (q != null && q is! String) {
+      throw const McpToolException('"query" must be text.');
+    }
+    final query = (q as String?)?.trim().toLowerCase() ?? '';
+    final cat = args['category'];
+    if (cat != null && cat is! String) {
+      throw const McpToolException('"category" must be text.');
+    }
+    final wantCat = (cat as String?)?.trim().toLowerCase();
+    final uncategorized = args['uncategorized'] == true;
+    final hasLimit = args['hasLimit'];
+    var rows = reader
+        .aggregate(range, apps: kinds.apps, sites: kinds.sites, browserId: browser)
+        .where((e) {
+      if (query.isNotEmpty && !e.name.toLowerCase().contains(query)) return false;
+      if (wantCat != null && wantCat.isNotEmpty && e.category.toLowerCase() != wantCat) {
+        return false;
+      }
+      if (uncategorized && e.category != 'Uncategorized') return false;
+      if (hasLimit is bool && (e.limitSeconds > 0) != hasLimit) return false;
+      return true;
+    }).toList();
+    final total = _sum(rows);
+    return {
+      'range': range.toJson(),
+      'matches': rows.length,
+      'items': [for (final e in rows.take(limit)) _rowOf(e, total)],
+      if (rows.length > limit)
+        'note': 'Showing the first $limit of ${rows.length}. Narrow the filters to see others.',
+    };
+  }
+
+  Json _alertSettings(Json args, McpCaller caller) {
+    bool flag(String key) => _source.setting(key) == true;
+    final overall = _source.setting('limitsAlerts.overallLimit');
+    int? overallSecs;
+    if (overall is Map && overall['enabled'] == true) {
+      overallSecs = ((overall['hours'] as num?)?.toInt() ?? 0) * 3600 +
+          ((overall['minutes'] as num?)?.toInt() ?? 0) * 60;
+    }
+    final behavior = _source.setting('limitsAlerts.blockingBehavior');
+    final reminder = _source.setting('notificationController.reminderFrequency');
+    return {
+      'limitAlerts': {
+        'popup': flag('limitsAlerts.popup'),
+        'repeatedReminders': flag('limitsAlerts.frequent'),
+        'sound': flag('limitsAlerts.sound'),
+        'systemNotification': flag('limitsAlerts.system'),
+        if (reminder is num) 'reminderEveryMinutes': reminder.toInt(),
+      },
+      'notifications': {
+        'enabled': flag('notifications.enabled'),
+        'focusMode': flag('notifications.focusMode'),
+        'screenTime': flag('notifications.screenTime'),
+        'appScreenTime': flag('notifications.appScreenTime'),
+      },
+      'overallDailyLimit': overallSecs != null && overallSecs > 0 ? dur(overallSecs) : null,
+      'whenALimitIsReached': behavior == 'soft' || behavior == 'hard' ? behavior : 'none',
+      'whenALimitIsReachedNote':
+          'none = reminder only, soft = a dismissible overlay, hard = the app window is hidden.',
+      if (policy.scopeFocus) 'focusBlocksDistractions': flag('focusModeSettings.blockDistractions'),
+    };
+  }
+
+  static const int _maxCsvRows = 500;
+
+  /// Spreadsheet programs run text that starts with = + - @ as a formula, and
+  /// app or site names are written by third parties, so neutralize those.
+  static String _csvCell(String v) {
+    var t = v.replaceAll(RegExp(r'[\r\n\t]'), ' ');
+    if (t.isNotEmpty && '=+-@'.contains(t[0])) t = "'$t";
+    return t.contains(',') || t.contains('"') ? '"${t.replaceAll('"', '""')}"' : t;
+  }
+
+  Json _exportCsv(Json args, McpCaller caller) {
+    _ready();
+    final range = _range(args, caller);
+    final kinds = _typeArg(args);
+    final browser = kinds.sites ? _browserArg(args) : null;
+    final g = args['granularity'];
+    if (g != null && g != 'total' && g != 'daily') {
+      throw const McpToolException('"granularity" must be total or daily.');
+    }
+    final daily = g == 'daily';
+    final entries = reader.aggregate(range,
+        apps: kinds.apps, sites: kinds.sites, browserId: browser);
+    final lines = <String>['date,type,name,category,productive,seconds'];
+    var rows = 0;
+    var left = 0;
+    final from = McpRange.dateKey(range.start);
+    final to = McpRange.dateKey(range.end);
+    for (final e in entries) {
+      final type = e.isSite ? 'website' : 'app';
+      final head = '$type,${_csvCell(e.name)},${_csvCell(e.category)},${e.productive}';
+      if (daily) {
+        final days = e.perDay.entries.where((d) => d.value > 0).toList()
+          ..sort((a, b) => a.key.compareTo(b.key));
+        for (final d in days) {
+          if (rows >= _maxCsvRows) {
+            left++;
+            continue;
+          }
+          lines.add('${d.key},$head,${d.value}');
+          rows++;
+        }
+      } else {
+        if (rows >= _maxCsvRows) {
+          left++;
+          continue;
+        }
+        lines.add('$from..$to,$head,${e.seconds}');
+        rows++;
+      }
+    }
+    return {
+      'range': range.toJson(),
+      'rows': rows,
+      if (left > 0) 'rowsLeftOut': left,
+      if (left > 0)
+        'note': 'The CSV holds the first $_maxCsvRows rows, biggest items first. Use a shorter range or one type to get the rest.',
+      'csv': lines.join('\n'),
+    };
+  }
+
   Json _streaks(Json args, McpCaller caller) {
     _ready();
     final today = _source.logicalToday;
@@ -909,6 +1144,7 @@ class McpTools {
       'rules': [
         for (final r in rules)
           {
+            'id': r.id,
             'pattern': sanitizeUntrustedText(r.pattern, maxLength: 100),
             'category': sanitizeUntrustedText(r.category, maxLength: 60),
             'enabled': r.enabled,
@@ -921,7 +1157,7 @@ class McpTools {
   static int _limit(Json args, int def) {
     final v = args['limit'];
     if (v == null) return def;
-    if (v is! num) throw const McpToolException('"limit" must be a number.');
+    if (v is! num || !v.isFinite) throw const McpToolException('"limit" must be a number.');
     return v.toInt().clamp(1, 50);
   }
 }

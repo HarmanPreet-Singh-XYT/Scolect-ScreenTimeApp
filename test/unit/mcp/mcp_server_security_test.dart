@@ -48,6 +48,8 @@ void main() {
     port = free!;
     SettingsManager().updateSetting('mcp.enabled', true);
     SettingsManager().updateSetting('mcp.port', port);
+    // These tests look at the full tool list; compact mode has its own tests.
+    SettingsManager().updateSetting('mcp.compactTools', false);
     final created = (await McpClients.instance.create('Test client'))!;
     token = created.token;
     expect(await server.start(), true);

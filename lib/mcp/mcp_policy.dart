@@ -11,6 +11,8 @@ class McpGroups {
   static const focus = 'focus';
   static const limits = 'limits';
   static const titles = 'titles';
+  static const manual = 'manual';
+  static const devices = 'devices';
 
   /// Write tools; also require `mcp.allowWrites`.
   static const control = 'control';
@@ -69,7 +71,17 @@ class McpPolicy implements McpToolGate {
       _bool('mcp.scope.windowTitles', false) && _bool('trackWindowTitles', false);
 
   /// Include apps/sites the user hid from the app's lists.
+  /// Time the user logged by hand: free text they typed (meetings, reading),
+  /// so it is off until they allow it, like window titles.
+  bool get scopeManualLog => _bool('mcp.scope.manualLog', false);
+
+  /// Usage reported by the user's other devices through device sync.
+  bool get scopeDevices => _bool('mcp.scope.devices', false);
+
   bool get includeHidden => _bool('mcp.scope.hiddenCategories', false);
+
+  /// Tool list shown as groups the assistant looks inside (saves its context).
+  bool get compactTools => _bool('mcp.compactTools', true);
 
   bool get auditLogEnabled => _bool('mcp.auditLog', true);
 
@@ -105,9 +117,23 @@ class McpPolicy implements McpToolGate {
     final v = _read('mcp.tools');
     final raw = v is Map ? v[name] : null;
     if (raw == 'off') return 'off';
+    // Tools that change what is tracked or how limits bite stay off until the
+    // user switches them on.
+    if (write && raw == null && carefulTools.contains(name)) return 'off';
     if (write) return raw == 'on' ? 'on' : 'ask';
     return 'on';
   }
+
+  /// Write tools that start switched off.
+  static const Set<String> carefulTools = {
+    'set_blocking_behavior',
+    'set_idle_timeout',
+    'set_category_limit',
+    'delete_category_limit',
+    'exclude_from_category_limit',
+    'set_category_visibility',
+    'mark_private',
+  };
 
   bool toolSwitchedOn(String name) => toolState(name) != 'off';
 
@@ -118,6 +144,8 @@ class McpPolicy implements McpToolGate {
         McpGroups.focus => scopeFocus,
         McpGroups.limits => scopeLimits,
         McpGroups.titles => scopeWindowTitles,
+        McpGroups.manual => scopeManualLog,
+        McpGroups.devices => scopeDevices,
         McpGroups.control => true,
         _ => false,
       };

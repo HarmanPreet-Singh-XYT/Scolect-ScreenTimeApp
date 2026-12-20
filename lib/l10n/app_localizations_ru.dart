@@ -5835,4 +5835,295 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mcpToolHideItem => 'Скрыть приложение или сайт';
+
+  @override
+  String get mcpToolSearchItems => 'Поиск приложений и сайтов';
+
+  @override
+  String get mcpToolGetAlertSettings => 'Настройки оповещений';
+
+  @override
+  String get mcpToolExportUsageCsv => 'Экспорт использования в CSV';
+
+  @override
+  String get mcpToolListCategoryLimits => 'Лимиты по категориям';
+
+  @override
+  String get mcpToolGetCategoryVisibility => 'Видимость категорий';
+
+  @override
+  String get mcpToolListPrivacyFilters => 'Фильтры приватности';
+
+  @override
+  String get mcpToolGetTrackingSettings => 'Настройки отслеживания';
+
+  @override
+  String get mcpToolGetFocusSettings => 'Настройки фокуса';
+
+  @override
+  String get mcpToolGetDailyDigest => 'Ежедневная сводка';
+
+  @override
+  String get mcpToolGetInsights => 'Инсайты';
+
+  @override
+  String get mcpToolGetHabitProfile => 'Профиль привычек';
+
+  @override
+  String get mcpToolGetWeeklyStory => 'История недели';
+
+  @override
+  String get mcpToolGetManualLog => 'Журнал времени вручную';
+
+  @override
+  String get mcpToolListDevices => 'Другие устройства';
+
+  @override
+  String get mcpToolGetDeviceUsage => 'Использование на других устройствах';
+
+  @override
+  String get mcpToolGetExtensionStatus => 'Состояние расширения браузера';
+
+  @override
+  String get mcpToolListBlockedSites => 'Заблокированные сайты';
+
+  @override
+  String get mcpToolSetCategoryLimit => 'Задать лимит категории';
+
+  @override
+  String get mcpToolDeleteCategoryLimit => 'Удалить лимит категории';
+
+  @override
+  String get mcpToolExcludeFromCategoryLimit =>
+      'Исключить приложение из лимита категории';
+
+  @override
+  String get mcpToolAddManualEntry => 'Записать время вручную';
+
+  @override
+  String get mcpToolDeleteManualEntry => 'Удалить запись времени';
+
+  @override
+  String get mcpToolStartStopwatch => 'Запустить секундомер';
+
+  @override
+  String get mcpToolStopStopwatch => 'Остановить секундомер';
+
+  @override
+  String get mcpToolSetFocusSettings => 'Изменить настройки фокуса';
+
+  @override
+  String get mcpToolSetAlertSettings => 'Изменить настройки оповещений';
+
+  @override
+  String get mcpToolSetNotificationTypes => 'Изменить типы уведомлений';
+
+  @override
+  String get mcpToolSetDailyDigest => 'Изменить ежедневную сводку';
+
+  @override
+  String get mcpToolUpdateCategoryRule => 'Изменить правило категории';
+
+  @override
+  String get mcpToolDeleteCategoryRule => 'Удалить правило категории';
+
+  @override
+  String get mcpToolMoveCategoryRule => 'Изменить порядок правила категории';
+
+  @override
+  String get mcpToolCreateCategory => 'Создать категорию';
+
+  @override
+  String get mcpToolRenameItem => 'Переименовать приложение или сайт';
+
+  @override
+  String get mcpToolSetCategoryVisibility =>
+      'Сделать категорию приватной или скрытой';
+
+  @override
+  String get mcpToolMarkPrivate => 'Пометить приложение или сайт как приватные';
+
+  @override
+  String get mcpToolRenameBrowser => 'Переименовать браузер';
+
+  @override
+  String get mcpToolDismissInsight => 'Скрыть инсайт';
+
+  @override
+  String get mcpToolSetBlockingBehavior =>
+      'Выбрать действие при достижении лимита';
+
+  @override
+  String get mcpToolSetIdleTimeout => 'Задать время простоя';
+
+  @override
+  String mcpChangeCatLimit(String category, String limit, String previous) {
+    return 'Установить лимит $limit в день для категории «$category» (сейчас: $previous)';
+  }
+
+  @override
+  String mcpChangeCatLimitSoft(String category, String limit, String previous) {
+    return 'Установить мягкий лимит $limit в день для категории «$category» (окно, которое можно закрыть; сейчас: $previous)';
+  }
+
+  @override
+  String mcpChangeCatLimitDelete(String category) {
+    return 'Удалить дневной лимит категории «$category»';
+  }
+
+  @override
+  String mcpChangeCatLimitExclude(String name, String category) {
+    return 'Исключить «$name» из лимита категории «$category»';
+  }
+
+  @override
+  String mcpChangeCatLimitInclude(String name, String category) {
+    return 'Снова учитывать «$name» в лимите категории «$category»';
+  }
+
+  @override
+  String mcpChangeManualAdd(String minutes, String label) {
+    return 'Записать $minutes как «$label» в журнал времени';
+  }
+
+  @override
+  String mcpChangeManualDelete(String label) {
+    return 'Удалить запись времени «$label»';
+  }
+
+  @override
+  String mcpChangeStopwatchStart(String label) {
+    return 'Запустить секундомер для «$label»';
+  }
+
+  @override
+  String mcpChangeStopwatchStop(String label) {
+    return 'Остановить секундомер «$label» и записать время';
+  }
+
+  @override
+  String mcpChangeFocusSettings(String details) {
+    return 'Изменить настройки фокуса: $details';
+  }
+
+  @override
+  String mcpChangeAlertSettings(String details) {
+    return 'Изменить настройки оповещений: $details';
+  }
+
+  @override
+  String mcpChangeNotificationTypes(String details) {
+    return 'Изменить уведомления: $details';
+  }
+
+  @override
+  String mcpChangeDigestSet(String hour) {
+    return 'Включить ежедневную сводку в $hour';
+  }
+
+  @override
+  String get mcpChangeDigestOff => 'Выключить ежедневную сводку';
+
+  @override
+  String mcpChangeIdle(String seconds) {
+    return 'Считать меня неактивным после $seconds без ввода';
+  }
+
+  @override
+  String get mcpChangeBlockingSoft =>
+      'При достижении лимита показывать окно, которое можно закрыть';
+
+  @override
+  String get mcpChangeBlockingNone => 'При достижении лимита только напоминать';
+
+  @override
+  String mcpChangeRuleUpdate(String text, String category) {
+    return 'Изменить правило категории для «$text»: теперь в «$category»';
+  }
+
+  @override
+  String mcpChangeRuleEnable(String text) {
+    return 'Включить правило категории для «$text»';
+  }
+
+  @override
+  String mcpChangeRuleDisable(String text) {
+    return 'Выключить правило категории для «$text»';
+  }
+
+  @override
+  String mcpChangeRuleDelete(String text) {
+    return 'Удалить правило категории для «$text»';
+  }
+
+  @override
+  String mcpChangeRuleMove(String text, String position) {
+    return 'Переместить правило категории для «$text» на позицию $position';
+  }
+
+  @override
+  String mcpChangeCategoryCreate(String name) {
+    return 'Создать категорию «$name»';
+  }
+
+  @override
+  String mcpChangeItemRename(String name, String newName) {
+    return 'Переименовать «$name» в «$newName»';
+  }
+
+  @override
+  String mcpChangeVisibilityPrivate(String category) {
+    return 'Сделать категорию «$category» приватной';
+  }
+
+  @override
+  String mcpChangeVisibilityHidden(String category) {
+    return 'Скрыть категорию «$category»';
+  }
+
+  @override
+  String mcpChangeMarkPrivate(String name) {
+    return 'Пометить «$name» как приватное';
+  }
+
+  @override
+  String mcpChangeBrowserRename(String oldName, String newName) {
+    return 'Переименовать браузер «$oldName» в «$newName»';
+  }
+
+  @override
+  String mcpChangeInsightDismiss(String title) {
+    return 'Скрыть инсайт «$title»';
+  }
+
+  @override
+  String get mcpChangeFocusShortBreak => 'Начать короткий перерыв';
+
+  @override
+  String get mcpChangeFocusLongBreak => 'Начать длинный перерыв';
+
+  @override
+  String get mcpUndoStaleValue =>
+      'С тех пор это изменили, поэтому ничего не отменено.';
+
+  @override
+  String get mcpScopeManual => 'Журнал времени вручную';
+
+  @override
+  String get mcpScopeManualDescription =>
+      'Подписи, которые вы ввели для времени, записанного вручную. По умолчанию выключено.';
+
+  @override
+  String get mcpScopeDevices => 'Другие устройства';
+
+  @override
+  String get mcpScopeDevicesDescription =>
+      'Использование, которым делятся ваши другие компьютеры через синхронизацию устройств. По умолчанию выключено.';
+
+  @override
+  String get mcpCompactToolsTitle => 'Компактный список инструментов';
+
+  @override
+  String get mcpCompactToolsDescription =>
+      'Показывает ассистентам короткий список групп инструментов вместо всех инструментов, что сильно экономит контекст. Нужные инструменты они находят сами. Отключите, если ассистент не может найти инструменты.';
 }

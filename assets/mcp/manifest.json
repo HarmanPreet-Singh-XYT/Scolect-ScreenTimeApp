@@ -121,6 +121,174 @@
     {
       "name": "hide_item",
       "description": "Hide an app or website (needs approval)"
+    },
+    {
+      "name": "search_items",
+      "description": "Search apps and websites"
+    },
+    {
+      "name": "get_alert_settings",
+      "description": "Alert settings"
+    },
+    {
+      "name": "export_usage_csv",
+      "description": "Export usage as CSV"
+    },
+    {
+      "name": "list_category_limits",
+      "description": "Category limits"
+    },
+    {
+      "name": "get_category_visibility",
+      "description": "Category visibility"
+    },
+    {
+      "name": "list_privacy_filters",
+      "description": "Privacy filters"
+    },
+    {
+      "name": "get_tracking_settings",
+      "description": "Tracking settings"
+    },
+    {
+      "name": "get_focus_settings",
+      "description": "Focus settings"
+    },
+    {
+      "name": "get_daily_digest",
+      "description": "Daily digest"
+    },
+    {
+      "name": "get_insights",
+      "description": "Insights"
+    },
+    {
+      "name": "get_habit_profile",
+      "description": "Habit profile"
+    },
+    {
+      "name": "get_weekly_story",
+      "description": "Weekly story"
+    },
+    {
+      "name": "get_manual_log",
+      "description": "Manual time log"
+    },
+    {
+      "name": "list_devices",
+      "description": "Other devices"
+    },
+    {
+      "name": "get_device_usage",
+      "description": "Usage on other devices"
+    },
+    {
+      "name": "get_extension_status",
+      "description": "Browser extension status"
+    },
+    {
+      "name": "list_blocked_sites",
+      "description": "Blocked sites"
+    },
+    {
+      "name": "set_category_limit",
+      "description": "Set a category limit"
+    },
+    {
+      "name": "delete_category_limit",
+      "description": "Remove a category limit"
+    },
+    {
+      "name": "exclude_from_category_limit",
+      "description": "Exclude an app from a category limit"
+    },
+    {
+      "name": "add_manual_entry",
+      "description": "Log time by hand"
+    },
+    {
+      "name": "delete_manual_entry",
+      "description": "Delete a manual time entry"
+    },
+    {
+      "name": "start_stopwatch",
+      "description": "Start the stopwatch"
+    },
+    {
+      "name": "stop_stopwatch",
+      "description": "Stop the stopwatch"
+    },
+    {
+      "name": "set_focus_settings",
+      "description": "Change focus settings"
+    },
+    {
+      "name": "set_alert_settings",
+      "description": "Change alert settings"
+    },
+    {
+      "name": "set_notification_types",
+      "description": "Change notification types"
+    },
+    {
+      "name": "set_daily_digest",
+      "description": "Change the daily digest"
+    },
+    {
+      "name": "update_category_rule",
+      "description": "Edit a category rule"
+    },
+    {
+      "name": "delete_category_rule",
+      "description": "Delete a category rule"
+    },
+    {
+      "name": "move_category_rule",
+      "description": "Reorder a category rule"
+    },
+    {
+      "name": "create_category",
+      "description": "Create a category"
+    },
+    {
+      "name": "rename_item",
+      "description": "Rename an app or website"
+    },
+    {
+      "name": "set_category_visibility",
+      "description": "Make a category private or hidden"
+    },
+    {
+      "name": "mark_private",
+      "description": "Mark an app or website private"
+    },
+    {
+      "name": "rename_browser",
+      "description": "Rename a browser"
+    },
+    {
+      "name": "dismiss_insight",
+      "description": "Dismiss an insight"
+    },
+    {
+      "name": "set_blocking_behavior",
+      "description": "Set what happens at a limit"
+    },
+    {
+      "name": "set_idle_timeout",
+      "description": "Set the idle timeout"
+    },
+    {
+      "name": "list_tools",
+      "description": "Lists the tool groups and describes the tools in a group."
+    },
+    {
+      "name": "call_read_tool",
+      "description": "Runs a read-only tool found with list_tools."
+    },
+    {
+      "name": "call_write_tool",
+      "description": "Runs a tool that changes something, found with list_tools. May need approval in Scolect."
     }
   ],
   "tools_generated": true,

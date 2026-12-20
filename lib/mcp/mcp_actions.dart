@@ -37,6 +37,7 @@ abstract class McpActions {
   void focusPause();
   void focusResume();
   void focusStop();
+  void focusBreak({required bool long});
 }
 
 class AppActions implements McpActions {
@@ -133,4 +134,7 @@ class AppActions implements McpActions {
   void focusResume() => _timer.resumeTimer();
   @override
   void focusStop() => _timer.resetTimer();
+  @override
+  void focusBreak({required bool long}) =>
+      long ? _timer.startLongBreak() : _timer.startShortBreak();
 }

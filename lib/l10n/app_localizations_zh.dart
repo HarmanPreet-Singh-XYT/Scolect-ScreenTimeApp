@@ -5520,4 +5520,288 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mcpToolHideItem => '隐藏应用或网站';
+
+  @override
+  String get mcpToolSearchItems => '搜索应用和网站';
+
+  @override
+  String get mcpToolGetAlertSettings => '提醒设置';
+
+  @override
+  String get mcpToolExportUsageCsv => '将使用情况导出为 CSV';
+
+  @override
+  String get mcpToolListCategoryLimits => '类别限制';
+
+  @override
+  String get mcpToolGetCategoryVisibility => '类别可见性';
+
+  @override
+  String get mcpToolListPrivacyFilters => '隐私过滤器';
+
+  @override
+  String get mcpToolGetTrackingSettings => '跟踪设置';
+
+  @override
+  String get mcpToolGetFocusSettings => '专注设置';
+
+  @override
+  String get mcpToolGetDailyDigest => '每日摘要';
+
+  @override
+  String get mcpToolGetInsights => '洞察';
+
+  @override
+  String get mcpToolGetHabitProfile => '习惯画像';
+
+  @override
+  String get mcpToolGetWeeklyStory => '每周故事';
+
+  @override
+  String get mcpToolGetManualLog => '手动时间记录';
+
+  @override
+  String get mcpToolListDevices => '其他设备';
+
+  @override
+  String get mcpToolGetDeviceUsage => '其他设备上的使用情况';
+
+  @override
+  String get mcpToolGetExtensionStatus => '浏览器扩展状态';
+
+  @override
+  String get mcpToolListBlockedSites => '已屏蔽的网站';
+
+  @override
+  String get mcpToolSetCategoryLimit => '设置类别限制';
+
+  @override
+  String get mcpToolDeleteCategoryLimit => '移除类别限制';
+
+  @override
+  String get mcpToolExcludeFromCategoryLimit => '将应用排除在类别限制之外';
+
+  @override
+  String get mcpToolAddManualEntry => '手动记录时间';
+
+  @override
+  String get mcpToolDeleteManualEntry => '删除手动时间记录';
+
+  @override
+  String get mcpToolStartStopwatch => '启动秒表';
+
+  @override
+  String get mcpToolStopStopwatch => '停止秒表';
+
+  @override
+  String get mcpToolSetFocusSettings => '更改专注设置';
+
+  @override
+  String get mcpToolSetAlertSettings => '更改提醒设置';
+
+  @override
+  String get mcpToolSetNotificationTypes => '更改通知类型';
+
+  @override
+  String get mcpToolSetDailyDigest => '更改每日摘要';
+
+  @override
+  String get mcpToolUpdateCategoryRule => '编辑类别规则';
+
+  @override
+  String get mcpToolDeleteCategoryRule => '删除类别规则';
+
+  @override
+  String get mcpToolMoveCategoryRule => '调整类别规则顺序';
+
+  @override
+  String get mcpToolCreateCategory => '创建类别';
+
+  @override
+  String get mcpToolRenameItem => '重命名应用或网站';
+
+  @override
+  String get mcpToolSetCategoryVisibility => '将类别设为私密或隐藏';
+
+  @override
+  String get mcpToolMarkPrivate => '将应用或网站标记为私密';
+
+  @override
+  String get mcpToolRenameBrowser => '重命名浏览器';
+
+  @override
+  String get mcpToolDismissInsight => '忽略洞察';
+
+  @override
+  String get mcpToolSetBlockingBehavior => '设置达到限制时的行为';
+
+  @override
+  String get mcpToolSetIdleTimeout => '设置空闲超时';
+
+  @override
+  String mcpChangeCatLimit(String category, String limit, String previous) {
+    return '为类别“$category”设置每天 $limit 的限制（当前：$previous）';
+  }
+
+  @override
+  String mcpChangeCatLimitSoft(String category, String limit, String previous) {
+    return '为类别“$category”设置每天 $limit 的软限制（可关闭的浮层；当前：$previous）';
+  }
+
+  @override
+  String mcpChangeCatLimitDelete(String category) {
+    return '移除类别“$category”的每日限制';
+  }
+
+  @override
+  String mcpChangeCatLimitExclude(String name, String category) {
+    return '将“$name”排除在类别“$category”的限制之外';
+  }
+
+  @override
+  String mcpChangeCatLimitInclude(String name, String category) {
+    return '将“$name”重新计入类别“$category”的限制';
+  }
+
+  @override
+  String mcpChangeManualAdd(String minutes, String label) {
+    return '在手动时间记录中以“$label”记录 $minutes';
+  }
+
+  @override
+  String mcpChangeManualDelete(String label) {
+    return '删除手动时间记录“$label”';
+  }
+
+  @override
+  String mcpChangeStopwatchStart(String label) {
+    return '为“$label”启动秒表';
+  }
+
+  @override
+  String mcpChangeStopwatchStop(String label) {
+    return '停止秒表“$label”并记录时间';
+  }
+
+  @override
+  String mcpChangeFocusSettings(String details) {
+    return '更改专注设置：$details';
+  }
+
+  @override
+  String mcpChangeAlertSettings(String details) {
+    return '更改提醒设置：$details';
+  }
+
+  @override
+  String mcpChangeNotificationTypes(String details) {
+    return '更改通知：$details';
+  }
+
+  @override
+  String mcpChangeDigestSet(String hour) {
+    return '在 $hour 开启每日摘要';
+  }
+
+  @override
+  String get mcpChangeDigestOff => '关闭每日摘要';
+
+  @override
+  String mcpChangeIdle(String seconds) {
+    return '在 $seconds 无输入后视为空闲';
+  }
+
+  @override
+  String get mcpChangeBlockingSoft => '达到限制时显示可关闭的浮层';
+
+  @override
+  String get mcpChangeBlockingNone => '达到限制时仅提醒我';
+
+  @override
+  String mcpChangeRuleUpdate(String text, String category) {
+    return '更改“$text”的类别规则：现在归入“$category”';
+  }
+
+  @override
+  String mcpChangeRuleEnable(String text) {
+    return '开启“$text”的类别规则';
+  }
+
+  @override
+  String mcpChangeRuleDisable(String text) {
+    return '关闭“$text”的类别规则';
+  }
+
+  @override
+  String mcpChangeRuleDelete(String text) {
+    return '删除“$text”的类别规则';
+  }
+
+  @override
+  String mcpChangeRuleMove(String text, String position) {
+    return '将“$text”的类别规则移到第 $position 位';
+  }
+
+  @override
+  String mcpChangeCategoryCreate(String name) {
+    return '创建类别“$name”';
+  }
+
+  @override
+  String mcpChangeItemRename(String name, String newName) {
+    return '将“$name”重命名为“$newName”';
+  }
+
+  @override
+  String mcpChangeVisibilityPrivate(String category) {
+    return '将类别“$category”设为私密';
+  }
+
+  @override
+  String mcpChangeVisibilityHidden(String category) {
+    return '隐藏类别“$category”';
+  }
+
+  @override
+  String mcpChangeMarkPrivate(String name) {
+    return '将“$name”标记为私密';
+  }
+
+  @override
+  String mcpChangeBrowserRename(String oldName, String newName) {
+    return '将浏览器“$oldName”重命名为“$newName”';
+  }
+
+  @override
+  String mcpChangeInsightDismiss(String title) {
+    return '忽略洞察“$title”';
+  }
+
+  @override
+  String get mcpChangeFocusShortBreak => '开始短休息';
+
+  @override
+  String get mcpChangeFocusLongBreak => '开始长休息';
+
+  @override
+  String get mcpUndoStaleValue => '此后已被更改，因此未撤销任何内容。';
+
+  @override
+  String get mcpScopeManual => '手动时间记录';
+
+  @override
+  String get mcpScopeManualDescription => '你为自己记录的时间输入的标签。默认关闭。';
+
+  @override
+  String get mcpScopeDevices => '其他设备';
+
+  @override
+  String get mcpScopeDevicesDescription => '你的其他电脑通过设备同步共享的使用情况。默认关闭。';
+
+  @override
+  String get mcpCompactToolsTitle => '精简工具列表';
+
+  @override
+  String get mcpCompactToolsDescription =>
+      '向助手显示简短的工具分组列表，而不是全部工具，可大幅节省上下文。助手会自行查找所需工具。如果助手找不到工具，请关闭此项。';
 }

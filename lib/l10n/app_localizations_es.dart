@@ -5847,4 +5847,298 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mcpToolHideItem => 'Ocultar una app o sitio';
+
+  @override
+  String get mcpToolSearchItems => 'Buscar aplicaciones y sitios web';
+
+  @override
+  String get mcpToolGetAlertSettings => 'Ajustes de alertas';
+
+  @override
+  String get mcpToolExportUsageCsv => 'Exportar el uso como CSV';
+
+  @override
+  String get mcpToolListCategoryLimits => 'Límites por categoría';
+
+  @override
+  String get mcpToolGetCategoryVisibility => 'Visibilidad de categorías';
+
+  @override
+  String get mcpToolListPrivacyFilters => 'Filtros de privacidad';
+
+  @override
+  String get mcpToolGetTrackingSettings => 'Ajustes de seguimiento';
+
+  @override
+  String get mcpToolGetFocusSettings => 'Ajustes de enfoque';
+
+  @override
+  String get mcpToolGetDailyDigest => 'Resumen diario';
+
+  @override
+  String get mcpToolGetInsights => 'Perspectivas';
+
+  @override
+  String get mcpToolGetHabitProfile => 'Perfil de hábitos';
+
+  @override
+  String get mcpToolGetWeeklyStory => 'Historia semanal';
+
+  @override
+  String get mcpToolGetManualLog => 'Registro manual de tiempo';
+
+  @override
+  String get mcpToolListDevices => 'Otros dispositivos';
+
+  @override
+  String get mcpToolGetDeviceUsage => 'Uso en otros dispositivos';
+
+  @override
+  String get mcpToolGetExtensionStatus =>
+      'Estado de la extensión del navegador';
+
+  @override
+  String get mcpToolListBlockedSites => 'Sitios bloqueados';
+
+  @override
+  String get mcpToolSetCategoryLimit => 'Fijar un límite de categoría';
+
+  @override
+  String get mcpToolDeleteCategoryLimit => 'Quitar un límite de categoría';
+
+  @override
+  String get mcpToolExcludeFromCategoryLimit =>
+      'Excluir una aplicación de un límite de categoría';
+
+  @override
+  String get mcpToolAddManualEntry => 'Registrar tiempo manualmente';
+
+  @override
+  String get mcpToolDeleteManualEntry =>
+      'Eliminar una entrada de tiempo manual';
+
+  @override
+  String get mcpToolStartStopwatch => 'Iniciar el cronómetro';
+
+  @override
+  String get mcpToolStopStopwatch => 'Detener el cronómetro';
+
+  @override
+  String get mcpToolSetFocusSettings => 'Cambiar ajustes de enfoque';
+
+  @override
+  String get mcpToolSetAlertSettings => 'Cambiar ajustes de alertas';
+
+  @override
+  String get mcpToolSetNotificationTypes => 'Cambiar tipos de notificación';
+
+  @override
+  String get mcpToolSetDailyDigest => 'Cambiar el resumen diario';
+
+  @override
+  String get mcpToolUpdateCategoryRule => 'Editar una regla de categoría';
+
+  @override
+  String get mcpToolDeleteCategoryRule => 'Eliminar una regla de categoría';
+
+  @override
+  String get mcpToolMoveCategoryRule => 'Reordenar una regla de categoría';
+
+  @override
+  String get mcpToolCreateCategory => 'Crear una categoría';
+
+  @override
+  String get mcpToolRenameItem => 'Renombrar una aplicación o sitio web';
+
+  @override
+  String get mcpToolSetCategoryVisibility =>
+      'Hacer una categoría privada u oculta';
+
+  @override
+  String get mcpToolMarkPrivate => 'Marcar una aplicación o sitio como privado';
+
+  @override
+  String get mcpToolRenameBrowser => 'Renombrar un navegador';
+
+  @override
+  String get mcpToolDismissInsight => 'Descartar una perspectiva';
+
+  @override
+  String get mcpToolSetBlockingBehavior =>
+      'Elegir qué ocurre al llegar a un límite';
+
+  @override
+  String get mcpToolSetIdleTimeout => 'Fijar el tiempo de inactividad';
+
+  @override
+  String mcpChangeCatLimit(String category, String limit, String previous) {
+    return 'Fijar un límite de $limit al día para la categoría «$category» (ahora: $previous)';
+  }
+
+  @override
+  String mcpChangeCatLimitSoft(String category, String limit, String previous) {
+    return 'Fijar un límite flexible de $limit al día para la categoría «$category» (una superposición que puedes cerrar; ahora: $previous)';
+  }
+
+  @override
+  String mcpChangeCatLimitDelete(String category) {
+    return 'Quitar el límite diario de la categoría «$category»';
+  }
+
+  @override
+  String mcpChangeCatLimitExclude(String name, String category) {
+    return 'Excluir «$name» del límite de la categoría «$category»';
+  }
+
+  @override
+  String mcpChangeCatLimitInclude(String name, String category) {
+    return 'Incluir de nuevo «$name» en el límite de la categoría «$category»';
+  }
+
+  @override
+  String mcpChangeManualAdd(String minutes, String label) {
+    return 'Registrar $minutes como «$label» en el registro manual de tiempo';
+  }
+
+  @override
+  String mcpChangeManualDelete(String label) {
+    return 'Eliminar la entrada de tiempo manual «$label»';
+  }
+
+  @override
+  String mcpChangeStopwatchStart(String label) {
+    return 'Iniciar el cronómetro para «$label»';
+  }
+
+  @override
+  String mcpChangeStopwatchStop(String label) {
+    return 'Detener el cronómetro «$label» y registrar el tiempo';
+  }
+
+  @override
+  String mcpChangeFocusSettings(String details) {
+    return 'Cambiar ajustes de enfoque: $details';
+  }
+
+  @override
+  String mcpChangeAlertSettings(String details) {
+    return 'Cambiar ajustes de alertas: $details';
+  }
+
+  @override
+  String mcpChangeNotificationTypes(String details) {
+    return 'Cambiar notificaciones: $details';
+  }
+
+  @override
+  String mcpChangeDigestSet(String hour) {
+    return 'Activar el resumen diario a las $hour';
+  }
+
+  @override
+  String get mcpChangeDigestOff => 'Desactivar el resumen diario';
+
+  @override
+  String mcpChangeIdle(String seconds) {
+    return 'Considerarme inactivo tras $seconds sin actividad';
+  }
+
+  @override
+  String get mcpChangeBlockingSoft =>
+      'Al llegar a un límite, mostrar una superposición que se pueda cerrar';
+
+  @override
+  String get mcpChangeBlockingNone =>
+      'Al llegar a un límite, solo recordármelo';
+
+  @override
+  String mcpChangeRuleUpdate(String text, String category) {
+    return 'Cambiar la regla de categoría de «$text»: ahora va a «$category»';
+  }
+
+  @override
+  String mcpChangeRuleEnable(String text) {
+    return 'Activar la regla de categoría de «$text»';
+  }
+
+  @override
+  String mcpChangeRuleDisable(String text) {
+    return 'Desactivar la regla de categoría de «$text»';
+  }
+
+  @override
+  String mcpChangeRuleDelete(String text) {
+    return 'Eliminar la regla de categoría de «$text»';
+  }
+
+  @override
+  String mcpChangeRuleMove(String text, String position) {
+    return 'Mover la regla de categoría de «$text» a la posición $position';
+  }
+
+  @override
+  String mcpChangeCategoryCreate(String name) {
+    return 'Crear la categoría «$name»';
+  }
+
+  @override
+  String mcpChangeItemRename(String name, String newName) {
+    return 'Renombrar «$name» a «$newName»';
+  }
+
+  @override
+  String mcpChangeVisibilityPrivate(String category) {
+    return 'Hacer privada la categoría «$category»';
+  }
+
+  @override
+  String mcpChangeVisibilityHidden(String category) {
+    return 'Ocultar la categoría «$category»';
+  }
+
+  @override
+  String mcpChangeMarkPrivate(String name) {
+    return 'Marcar «$name» como privado';
+  }
+
+  @override
+  String mcpChangeBrowserRename(String oldName, String newName) {
+    return 'Renombrar el navegador «$oldName» a «$newName»';
+  }
+
+  @override
+  String mcpChangeInsightDismiss(String title) {
+    return 'Descartar la perspectiva «$title»';
+  }
+
+  @override
+  String get mcpChangeFocusShortBreak => 'Iniciar un descanso corto';
+
+  @override
+  String get mcpChangeFocusLongBreak => 'Iniciar un descanso largo';
+
+  @override
+  String get mcpUndoStaleValue =>
+      'Se cambió desde entonces, así que no se revirtió nada.';
+
+  @override
+  String get mcpScopeManual => 'Registro manual de tiempo';
+
+  @override
+  String get mcpScopeManualDescription =>
+      'Etiquetas que escribiste para el tiempo que registraste tú mismo. Desactivado por defecto.';
+
+  @override
+  String get mcpScopeDevices => 'Otros dispositivos';
+
+  @override
+  String get mcpScopeDevicesDescription =>
+      'Uso que tus otros equipos comparten mediante la sincronización de dispositivos. Desactivado por defecto.';
+
+  @override
+  String get mcpCompactToolsTitle => 'Lista de herramientas compacta';
+
+  @override
+  String get mcpCompactToolsDescription =>
+      'Muestra a los asistentes una lista corta de grupos de herramientas en lugar de todas, lo que ahorra mucho contexto. Ellos buscan las que necesitan. Desactívala si tu asistente tiene problemas para encontrar herramientas.';
 }

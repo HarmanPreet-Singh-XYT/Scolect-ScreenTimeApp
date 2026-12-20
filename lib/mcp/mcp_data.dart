@@ -302,6 +302,37 @@ class McpDataReader {
       ? _siteName(domainOf(key), source.metadata(key))
       : sanitizeUntrustedText(source.displayName(key));
 
+  /// Lower-cased names of everything this connection may not see (private,
+  /// hidden, or whole data areas switched off). Used to drop generated text
+  /// (insights, stories) that happens to mention one of them.
+  Set<String> unseenNames() {
+    final out = <String>{};
+    void add(String? n) {
+      final t = (n ?? '').trim().toLowerCase();
+      if (t.length >= 3) out.add(t);
+    }
+
+    for (final k in source.allKeys) {
+      final site = isSiteKey(k);
+      final unseen = !isVisibleKey(k) || (site ? !policy.scopeWebsites : !policy.scopeApps);
+      if (!unseen) continue;
+      if (site) {
+        add(domainOf(k));
+        add(source.metadata(k)?.siteName);
+      } else {
+        add(source.displayName(k));
+        add(k);
+      }
+    }
+    return out;
+  }
+
+  /// Whether [text] mentions any of [unseen].
+  static bool mentionsAny(String text, Set<String> unseen) {
+    final t = text.toLowerCase();
+    return unseen.any(t.contains);
+  }
+
   bool isVisibleKey(String key) {
     if (isSiteKey(key) && _privateDomains().contains(domainOf(key))) return false;
     return _visible(source.metadata(key));

@@ -5721,4 +5721,297 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get mcpToolHideItem => 'Sembunyikan aplikasi atau situs';
+
+  @override
+  String get mcpToolSearchItems => 'Cari aplikasi dan situs web';
+
+  @override
+  String get mcpToolGetAlertSettings => 'Pengaturan peringatan';
+
+  @override
+  String get mcpToolExportUsageCsv => 'Ekspor penggunaan sebagai CSV';
+
+  @override
+  String get mcpToolListCategoryLimits => 'Batas kategori';
+
+  @override
+  String get mcpToolGetCategoryVisibility => 'Visibilitas kategori';
+
+  @override
+  String get mcpToolListPrivacyFilters => 'Filter privasi';
+
+  @override
+  String get mcpToolGetTrackingSettings => 'Pengaturan pelacakan';
+
+  @override
+  String get mcpToolGetFocusSettings => 'Pengaturan fokus';
+
+  @override
+  String get mcpToolGetDailyDigest => 'Ringkasan harian';
+
+  @override
+  String get mcpToolGetInsights => 'Wawasan';
+
+  @override
+  String get mcpToolGetHabitProfile => 'Profil kebiasaan';
+
+  @override
+  String get mcpToolGetWeeklyStory => 'Cerita mingguan';
+
+  @override
+  String get mcpToolGetManualLog => 'Catatan waktu manual';
+
+  @override
+  String get mcpToolListDevices => 'Perangkat lain';
+
+  @override
+  String get mcpToolGetDeviceUsage => 'Penggunaan di perangkat lain';
+
+  @override
+  String get mcpToolGetExtensionStatus => 'Status ekstensi browser';
+
+  @override
+  String get mcpToolListBlockedSites => 'Situs yang diblokir';
+
+  @override
+  String get mcpToolSetCategoryLimit => 'Atur batas kategori';
+
+  @override
+  String get mcpToolDeleteCategoryLimit => 'Hapus batas kategori';
+
+  @override
+  String get mcpToolExcludeFromCategoryLimit =>
+      'Kecualikan aplikasi dari batas kategori';
+
+  @override
+  String get mcpToolAddManualEntry => 'Catat waktu manual';
+
+  @override
+  String get mcpToolDeleteManualEntry => 'Hapus catatan waktu manual';
+
+  @override
+  String get mcpToolStartStopwatch => 'Mulai stopwatch';
+
+  @override
+  String get mcpToolStopStopwatch => 'Hentikan stopwatch';
+
+  @override
+  String get mcpToolSetFocusSettings => 'Ubah pengaturan fokus';
+
+  @override
+  String get mcpToolSetAlertSettings => 'Ubah pengaturan peringatan';
+
+  @override
+  String get mcpToolSetNotificationTypes => 'Ubah jenis notifikasi';
+
+  @override
+  String get mcpToolSetDailyDigest => 'Ubah ringkasan harian';
+
+  @override
+  String get mcpToolUpdateCategoryRule => 'Edit aturan kategori';
+
+  @override
+  String get mcpToolDeleteCategoryRule => 'Hapus aturan kategori';
+
+  @override
+  String get mcpToolMoveCategoryRule => 'Urutkan ulang aturan kategori';
+
+  @override
+  String get mcpToolCreateCategory => 'Buat kategori';
+
+  @override
+  String get mcpToolRenameItem => 'Ubah nama aplikasi atau situs web';
+
+  @override
+  String get mcpToolSetCategoryVisibility =>
+      'Jadikan kategori pribadi atau tersembunyi';
+
+  @override
+  String get mcpToolMarkPrivate =>
+      'Tandai aplikasi atau situs web sebagai pribadi';
+
+  @override
+  String get mcpToolRenameBrowser => 'Ubah nama browser';
+
+  @override
+  String get mcpToolDismissInsight => 'Tutup wawasan';
+
+  @override
+  String get mcpToolSetBlockingBehavior =>
+      'Atur apa yang terjadi saat batas tercapai';
+
+  @override
+  String get mcpToolSetIdleTimeout => 'Atur batas waktu tidak aktif';
+
+  @override
+  String mcpChangeCatLimit(String category, String limit, String previous) {
+    return 'Atur batas $limit per hari untuk kategori “$category” (saat ini: $previous)';
+  }
+
+  @override
+  String mcpChangeCatLimitSoft(String category, String limit, String previous) {
+    return 'Atur batas lunak $limit per hari untuk kategori “$category” (overlay yang bisa ditutup; saat ini: $previous)';
+  }
+
+  @override
+  String mcpChangeCatLimitDelete(String category) {
+    return 'Hapus batas harian untuk kategori “$category”';
+  }
+
+  @override
+  String mcpChangeCatLimitExclude(String name, String category) {
+    return 'Kecualikan “$name” dari batas kategori “$category”';
+  }
+
+  @override
+  String mcpChangeCatLimitInclude(String name, String category) {
+    return 'Sertakan kembali “$name” dalam batas kategori “$category”';
+  }
+
+  @override
+  String mcpChangeManualAdd(String minutes, String label) {
+    return 'Catat $minutes sebagai “$label” di catatan waktu manual';
+  }
+
+  @override
+  String mcpChangeManualDelete(String label) {
+    return 'Hapus catatan waktu manual “$label”';
+  }
+
+  @override
+  String mcpChangeStopwatchStart(String label) {
+    return 'Mulai stopwatch untuk “$label”';
+  }
+
+  @override
+  String mcpChangeStopwatchStop(String label) {
+    return 'Hentikan stopwatch “$label” dan catat waktunya';
+  }
+
+  @override
+  String mcpChangeFocusSettings(String details) {
+    return 'Ubah pengaturan fokus: $details';
+  }
+
+  @override
+  String mcpChangeAlertSettings(String details) {
+    return 'Ubah pengaturan peringatan: $details';
+  }
+
+  @override
+  String mcpChangeNotificationTypes(String details) {
+    return 'Ubah notifikasi: $details';
+  }
+
+  @override
+  String mcpChangeDigestSet(String hour) {
+    return 'Aktifkan ringkasan harian pada $hour';
+  }
+
+  @override
+  String get mcpChangeDigestOff => 'Matikan ringkasan harian';
+
+  @override
+  String mcpChangeIdle(String seconds) {
+    return 'Anggap saya tidak aktif setelah $seconds tanpa input';
+  }
+
+  @override
+  String get mcpChangeBlockingSoft =>
+      'Saat batas tercapai, tampilkan overlay yang bisa ditutup';
+
+  @override
+  String get mcpChangeBlockingNone =>
+      'Saat batas tercapai, hanya ingatkan saya';
+
+  @override
+  String mcpChangeRuleUpdate(String text, String category) {
+    return 'Ubah aturan kategori untuk “$text”: sekarang masuk ke “$category”';
+  }
+
+  @override
+  String mcpChangeRuleEnable(String text) {
+    return 'Aktifkan aturan kategori untuk “$text”';
+  }
+
+  @override
+  String mcpChangeRuleDisable(String text) {
+    return 'Matikan aturan kategori untuk “$text”';
+  }
+
+  @override
+  String mcpChangeRuleDelete(String text) {
+    return 'Hapus aturan kategori untuk “$text”';
+  }
+
+  @override
+  String mcpChangeRuleMove(String text, String position) {
+    return 'Pindahkan aturan kategori untuk “$text” ke posisi $position';
+  }
+
+  @override
+  String mcpChangeCategoryCreate(String name) {
+    return 'Buat kategori “$name”';
+  }
+
+  @override
+  String mcpChangeItemRename(String name, String newName) {
+    return 'Ubah nama “$name” menjadi “$newName”';
+  }
+
+  @override
+  String mcpChangeVisibilityPrivate(String category) {
+    return 'Jadikan kategori “$category” pribadi';
+  }
+
+  @override
+  String mcpChangeVisibilityHidden(String category) {
+    return 'Sembunyikan kategori “$category”';
+  }
+
+  @override
+  String mcpChangeMarkPrivate(String name) {
+    return 'Tandai “$name” sebagai pribadi';
+  }
+
+  @override
+  String mcpChangeBrowserRename(String oldName, String newName) {
+    return 'Ubah nama browser “$oldName” menjadi “$newName”';
+  }
+
+  @override
+  String mcpChangeInsightDismiss(String title) {
+    return 'Tutup wawasan “$title”';
+  }
+
+  @override
+  String get mcpChangeFocusShortBreak => 'Mulai istirahat singkat';
+
+  @override
+  String get mcpChangeFocusLongBreak => 'Mulai istirahat panjang';
+
+  @override
+  String get mcpUndoStaleValue =>
+      'Sudah diubah sejak itu, jadi tidak ada yang dikembalikan.';
+
+  @override
+  String get mcpScopeManual => 'Catatan waktu manual';
+
+  @override
+  String get mcpScopeManualDescription =>
+      'Label yang Anda ketik untuk waktu yang dicatat sendiri. Mati secara bawaan.';
+
+  @override
+  String get mcpScopeDevices => 'Perangkat lain';
+
+  @override
+  String get mcpScopeDevicesDescription =>
+      'Penggunaan yang dibagikan komputer Anda yang lain lewat sinkronisasi perangkat. Mati secara bawaan.';
+
+  @override
+  String get mcpCompactToolsTitle => 'Daftar alat ringkas';
+
+  @override
+  String get mcpCompactToolsDescription =>
+      'Menampilkan daftar singkat grup alat kepada asisten, bukan semua alat, sehingga menghemat banyak konteks. Mereka mencari alat yang dibutuhkan. Matikan jika asisten Anda kesulitan menemukan alat.';
 }

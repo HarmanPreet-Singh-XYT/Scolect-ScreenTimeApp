@@ -310,3 +310,20 @@ Caveat on sources: spec-revision details (2026-07-28 RC, sessions removal, batch
 ### Audit pass (Phase 7)
 
 Fixed: overlapping start/stop/restart now run one at a time (a double toggle could close a working server); a port change recovers a server that failed to bind; audit-log argument summaries no longer walk nested JSON; non-string `range` values get a short clean error; "all history" capped at 3 years; client list loads once (a new assistant could be lost); a site marked private in any one browser is hidden for all browsers; `get_limits_status` counts a site once across browsers and lists limits not used today; regenerating a token ends that client's approval grants; a failing "show window" callback can't strand an approval; focus sessions started by an assistant use the user's configured durations; "Clear data" also clears the MCP activity and change logs; "Reset settings" stops the server; the bridge explains 503/403 and dropped connections.
+
+
+## Compact tool list (token cost)
+
+With about 100 tools, listing them all costs an assistant roughly 10,000 tokens on every conversation.
+**Compact tool list** (Settings → MCP, on by default) fixes this:
+
+- `tools/list` returns only `get_server_info`, `get_screen_time_summary`, `get_top_apps`, `get_top_websites` and three lookup tools (about 2 KB instead of about 40 KB).
+- `list_tools` with no arguments shows the categories (overview, apps, websites, limits, focus, organize, privacy, insights, time_log, devices, tracking) and the tool names in each. With `category` or `names` it returns full descriptions and input schemas.
+- `call_read_tool` and `call_write_tool` run a tool by name. They go through the same path as a direct call: the same on/off switches, scopes, approvals, rate limits, timeouts and audit log. Reads and writes are separate entry points so a client that auto-allows read-only tools does not also auto-allow changes.
+- Any tool can still be called directly by name in either mode; turning the setting off lists everything again.
+- Every tool must have a category (`lib/mcp/mcp_categories.dart`; a test enforces it).
+
+## Privacy of category names
+
+The names of categories the user made private or hidden are not shared: `get_category_visibility` only counts them,
+their limits are not listed, and write tools treat them as nonexistent (except making them stricter).

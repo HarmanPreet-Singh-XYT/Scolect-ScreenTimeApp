@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'mcp_categories.dart';
+
 /// Pure-Dart MCP (Model Context Protocol) core: JSON-RPC 2.0 envelope,
 /// lifecycle (`initialize`, `ping`) and the tools surface. No Flutter or
 /// dart:io imports so it can be unit tested without the app.
@@ -193,7 +195,21 @@ class McpProtocol {
     this.onAudit,
     this.resources = const [],
     this.prompts = const [],
+    this.compact,
+    this.compactInstructions = '',
   }) : _tools = {for (final t in tools) t.name: t};
+
+  /// Whether the tool list is compact right now (read live, so the Settings
+  /// switch takes effect without a restart). In compact mode `tools/list`
+  /// holds a few common tools plus three lookup tools instead of every tool.
+  final bool Function()? compact;
+  final String compactInstructions;
+  bool get _compact => compact?.call() ?? false;
+
+  static const String listToolsName = 'list_tools';
+  static const String callReadName = 'call_read_tool';
+  static const String callWriteName = 'call_write_tool';
+  static const Set<String> _metaNames = {listToolsName, callReadName, callWriteName};
 
   final List<McpResource> resources;
   final List<McpPrompt> prompts;
@@ -252,16 +268,26 @@ class McpProtocol {
               if (prompts.isNotEmpty) 'prompts': {'listChanged': false},
             },
             'serverInfo': {'name': serverName, 'version': serverVersion},
-            if (instructions.isNotEmpty) 'instructions': instructions,
+            if (instructions.isNotEmpty)
+              'instructions': _compact && compactInstructions.isNotEmpty
+                  ? '$instructions $compactInstructions'
+                  : instructions,
           });
         case 'ping':
           return _ok(id, <String, dynamic>{});
         case 'tools/list':
           return _ok(id, {
-            'tools': [
-              for (final t in _tools.values)
-                if (gate.isToolEnabled(t, caller)) t.toListing(),
-            ],
+            'tools': _compact
+                ? [
+                    for (final t in _tools.values)
+                      if (kDirectTools.contains(t.name) && gate.isToolEnabled(t, caller)) t.toListing(),
+                    for (final m in _metaTools)
+                      if (gate.isToolEnabled(m, caller)) m.toListing(),
+                  ]
+                : [
+                    for (final t in _tools.values)
+                      if (gate.isToolEnabled(t, caller)) t.toListing(),
+                  ],
           });
         case 'tools/call':
           return _ok(id, await _callTool(params, caller));
@@ -347,7 +373,7 @@ class McpProtocol {
       // Argument values are inserted as plain, length-limited text.
       final allowed = a['enum'];
       final clean = v is String && (allowed is! List || allowed.contains(v.trim()))
-          ? v.replaceAll(RegExp(r'[\u0000-\u001f\u007f]'), ' ').trim()
+          ? v.replaceAll(RegExp(r'[\u0000-\u001f\u007f"{}]'), ' ').trim()
           : '';
       text = text.replaceAll('{$key}',
           clean.isEmpty ? (a['default'] as String? ?? '') : (clean.length > 60 ? clean.substring(0, 60) : clean));
@@ -363,9 +389,145 @@ class McpProtocol {
     };
   }
 
+  late final List<McpTool> _metaTools = [
+    McpTool(
+      name: listToolsName,
+      title: 'List Scolect tools',
+      description:
+          'Scolect has many tools, grouped by category. With no arguments this lists the categories and the tool names in each. '
+          'Pass "category" or "names" to get the full description and input schema of those tools, then run them with call_read_tool (reads) or call_write_tool (changes).',
+      group: 'general',
+      inputSchema: {
+        'type': 'object',
+        'properties': {
+          'category': {'type': 'string', 'description': 'A category id from the overview.'},
+          'names': {
+            'type': 'array',
+            'items': {'type': 'string'},
+            'maxItems': 12,
+            'description': 'Tool names to describe.',
+          },
+        },
+        'additionalProperties': false,
+      },
+      handler: _listTools,
+    ),
+    McpTool(
+      name: callReadName,
+      title: 'Run a read-only Scolect tool',
+      description:
+          'Run a read-only tool found with list_tools. Pass its name and its arguments object. Never changes anything.',
+      group: 'general',
+      inputSchema: _callSchema,
+      handler: (a, c) => throw const McpToolException('unreachable'),
+    ),
+    McpTool(
+      name: callWriteName,
+      title: 'Run a Scolect tool that changes something',
+      description:
+          'Run a tool that changes a setting, found with list_tools. Pass its name and its arguments object. The user may be asked to approve it in Scolect.',
+      group: 'general',
+      readOnly: false,
+      timeout: const Duration(seconds: 60),
+      inputSchema: _callSchema,
+      handler: (a, c) => throw const McpToolException('unreachable'),
+    ),
+  ];
+
+  static const Json _callSchema = {
+    'type': 'object',
+    'properties': {
+      'name': {'type': 'string', 'description': 'Tool name from list_tools.'},
+      'arguments': {'type': 'object', 'description': 'The tool\'s arguments.'},
+    },
+    'required': ['name'],
+    'additionalProperties': false,
+  };
+
+  Json _listTools(Json args, McpCaller caller) {
+    final enabled = [
+      for (final t in _tools.values)
+        if (gate.isToolEnabled(t, caller)) t,
+    ];
+    Json detail(McpTool t) => {
+          'name': t.name,
+          'kind': t.readOnly ? 'read' : 'write',
+          'description': t.description,
+          'inputSchema': t.inputSchema,
+        };
+    final names = args['names'];
+    final category = args['category'];
+    if (names != null && (names is! List || names.length > 12 || names.any((n) => n is! String))) {
+      throw const McpToolException('"names" must be a list of at most 12 tool names.');
+    }
+    if (category != null && category is! String) {
+      throw const McpToolException('"category" must be a category id.');
+    }
+    if (names != null) {
+      final want = (names as List).cast<String>().toSet();
+      return {
+        'tools': [for (final t in enabled) if (want.contains(t.name)) detail(t)],
+        if (want.any((n) => !enabled.any((t) => t.name == n)))
+          'unknown': [for (final n in want) if (!enabled.any((t) => t.name == n)) n.length > 60 ? n.substring(0, 60) : n],
+      };
+    }
+    if (category != null) {
+      if (!kToolCategories.any((c) => c.id == category)) {
+        throw McpToolException(
+            'Unknown category. Use one of: ${kToolCategories.map((c) => c.id).join(', ')}.');
+      }
+      return {
+        'category': category,
+        'tools': [for (final t in enabled) if (toolCategoryOf(t.name) == category) detail(t)],
+      };
+    }
+    return {
+      'categories': [
+        for (final c in kToolCategories)
+          () {
+            final inCat = [for (final t in enabled) if (toolCategoryOf(t.name) == c.id) t];
+            if (inCat.isEmpty) return null;
+            return {
+              'id': c.id,
+              'about': c.description,
+              'tools': [for (final t in inCat) t.readOnly ? t.name : '${t.name} (changes)'],
+            };
+          }(),
+      ].whereType<Json>().toList(),
+      'howTo':
+          'Describe the tools you need with list_tools {category} or {names}, then run them with call_read_tool or call_write_tool {name, arguments}. Tools marked (changes) need call_write_tool.',
+    };
+  }
+
   Future<Json> _callTool(Json params, McpCaller caller) async {
     final name = params['name'];
     if (name is! String) throw _InvalidParams('Missing tool name');
+    if (name == callReadName || name == callWriteName) {
+      return _callViaMeta(name, params['arguments'], caller);
+    }
+    if (name == listToolsName) {
+      final meta = _metaTools.first;
+      if (!gate.isToolEnabled(meta, caller)) throw _InvalidParams('Unknown tool: $name');
+      final raw = params['arguments'];
+      if (raw != null && raw is! Map) throw _InvalidParams('arguments must be an object');
+      final args = raw == null ? <String, dynamic>{} : Map<String, dynamic>.from(raw as Map);
+      final started = DateTime.now();
+      try {
+        final result = _listTools(args, caller);
+        final text = jsonEncode(result);
+        _audit(meta, caller, args, started, ok: true, bytes: text.length);
+        return {
+          'content': [
+            {'type': 'text', 'text': text},
+          ],
+          'structuredContent': result,
+          'isError': false,
+        };
+      } on McpToolException catch (e) {
+        _audit(meta, caller, args, started, ok: false, error: e.message);
+        return _toolError(e.message);
+      }
+    }
     final tool = _tools[name];
     // Disabled tools look exactly like unknown tools.
     if (tool == null || !gate.isToolEnabled(tool, caller)) {
@@ -405,6 +567,34 @@ class McpProtocol {
       _audit(tool, caller, args, started, ok: false, error: 'internal');
       return _toolError('The tool failed unexpectedly.');
     }
+  }
+
+  /// `call_read_tool` / `call_write_tool`: runs another tool by name through the
+  /// normal path, so the same switches, approvals, limits and logging apply.
+  /// Reads and writes go through separate entry points so a client that
+  /// auto-allows read-only tools does not also auto-allow changes.
+  Future<Json> _callViaMeta(String via, Object? rawArgs, McpCaller caller) async {
+    final meta = _metaTools.firstWhere((m) => m.name == via);
+    if (!gate.isToolEnabled(meta, caller)) throw _InvalidParams('Unknown tool: $via');
+    if (rawArgs is! Map) return _toolError('Pass {"name": ..., "arguments": {...}}.');
+    final inner = rawArgs['name'];
+    if (inner is! String) return _toolError('"name" is required. Use list_tools to see the tools.');
+    final innerArgs = rawArgs['arguments'];
+    if (innerArgs != null && innerArgs is! Map) {
+      return _toolError('"arguments" must be an object.');
+    }
+    final tool = _tools[inner];
+    final short = inner.length > 60 ? inner.substring(0, 60) : inner;
+    if (_metaNames.contains(inner) || tool == null || !gate.isToolEnabled(tool, caller)) {
+      return _toolError('Unknown tool "$short". Use list_tools to see the available tools.');
+    }
+    if (via == callReadName && !tool.readOnly) {
+      return _toolError('"$short" changes something. Run it with call_write_tool.');
+    }
+    if (via == callWriteName && tool.readOnly) {
+      return _toolError('"$short" only reads. Run it with call_read_tool.');
+    }
+    return _callTool({'name': inner, 'arguments': innerArgs}, caller);
   }
 
   void _audit(McpTool tool, McpCaller caller, Json args, DateTime started,

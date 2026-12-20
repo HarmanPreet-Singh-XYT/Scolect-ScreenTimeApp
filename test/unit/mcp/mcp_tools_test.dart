@@ -15,7 +15,7 @@ class FakeSource implements McpDataSource {
   final Map<String, AppMetadata> meta;
   final List<FocusSessionRecord> focus;
   final Map<String, Object?> settings;
-  final List<McpBrowser> browserList;
+  List<McpBrowser> browserList;
 
   @override
   bool isReady = true;
@@ -75,6 +75,21 @@ AppMetadata md(String cat,
 const _caller = McpCaller(id: 'c', name: 'T');
 
 void main() {
+  test('every tool says what it is for and every property is described', () {
+    final policy = McpPolicy(read: (k) => null);
+    final tools = McpTools(McpDataReader(FakeSource({}, {}), policy), policy).build();
+    for (final t in tools) {
+      expect(t.description.length, greaterThan(50), reason: t.name);
+      final props = (t.inputSchema['properties'] as Map).cast<String, Map>();
+      for (final e in props.entries) {
+        final p = e.value;
+        expect(p['description'] != null || p['enum'] != null || p['default'] != null, true,
+            reason: '${t.name}.${e.key}');
+      }
+    }
+    expect(tools.map((t) => t.name), containsAll(['search_items', 'get_alert_settings', 'export_usage_csv']));
+  });
+
   final d1 = DateTime(2026, 3, 10);
   final d2 = DateTime(2026, 3, 11);
 

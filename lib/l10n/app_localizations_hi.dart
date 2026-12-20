@@ -5735,4 +5735,293 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mcpToolHideItem => 'ऐप या साइट छिपाएँ';
+
+  @override
+  String get mcpToolSearchItems => 'ऐप्स और वेबसाइटें खोजें';
+
+  @override
+  String get mcpToolGetAlertSettings => 'अलर्ट सेटिंग्स';
+
+  @override
+  String get mcpToolExportUsageCsv => 'उपयोग को CSV में निर्यात करें';
+
+  @override
+  String get mcpToolListCategoryLimits => 'श्रेणी सीमाएँ';
+
+  @override
+  String get mcpToolGetCategoryVisibility => 'श्रेणी दृश्यता';
+
+  @override
+  String get mcpToolListPrivacyFilters => 'गोपनीयता फ़िल्टर';
+
+  @override
+  String get mcpToolGetTrackingSettings => 'ट्रैकिंग सेटिंग्स';
+
+  @override
+  String get mcpToolGetFocusSettings => 'फ़ोकस सेटिंग्स';
+
+  @override
+  String get mcpToolGetDailyDigest => 'दैनिक सारांश';
+
+  @override
+  String get mcpToolGetInsights => 'इनसाइट्स';
+
+  @override
+  String get mcpToolGetHabitProfile => 'आदत प्रोफ़ाइल';
+
+  @override
+  String get mcpToolGetWeeklyStory => 'साप्ताहिक कहानी';
+
+  @override
+  String get mcpToolGetManualLog => 'मैनुअल समय लॉग';
+
+  @override
+  String get mcpToolListDevices => 'अन्य डिवाइस';
+
+  @override
+  String get mcpToolGetDeviceUsage => 'अन्य डिवाइस पर उपयोग';
+
+  @override
+  String get mcpToolGetExtensionStatus => 'ब्राउज़र एक्सटेंशन की स्थिति';
+
+  @override
+  String get mcpToolListBlockedSites => 'ब्लॉक की गई साइटें';
+
+  @override
+  String get mcpToolSetCategoryLimit => 'श्रेणी सीमा तय करें';
+
+  @override
+  String get mcpToolDeleteCategoryLimit => 'श्रेणी सीमा हटाएँ';
+
+  @override
+  String get mcpToolExcludeFromCategoryLimit =>
+      'किसी ऐप को श्रेणी सीमा से बाहर करें';
+
+  @override
+  String get mcpToolAddManualEntry => 'हाथ से समय दर्ज करें';
+
+  @override
+  String get mcpToolDeleteManualEntry => 'मैनुअल समय प्रविष्टि हटाएँ';
+
+  @override
+  String get mcpToolStartStopwatch => 'स्टॉपवॉच शुरू करें';
+
+  @override
+  String get mcpToolStopStopwatch => 'स्टॉपवॉच रोकें';
+
+  @override
+  String get mcpToolSetFocusSettings => 'फ़ोकस सेटिंग्स बदलें';
+
+  @override
+  String get mcpToolSetAlertSettings => 'अलर्ट सेटिंग्स बदलें';
+
+  @override
+  String get mcpToolSetNotificationTypes => 'सूचना प्रकार बदलें';
+
+  @override
+  String get mcpToolSetDailyDigest => 'दैनिक सारांश बदलें';
+
+  @override
+  String get mcpToolUpdateCategoryRule => 'श्रेणी नियम संपादित करें';
+
+  @override
+  String get mcpToolDeleteCategoryRule => 'श्रेणी नियम हटाएँ';
+
+  @override
+  String get mcpToolMoveCategoryRule => 'श्रेणी नियम का क्रम बदलें';
+
+  @override
+  String get mcpToolCreateCategory => 'श्रेणी बनाएँ';
+
+  @override
+  String get mcpToolRenameItem => 'ऐप या वेबसाइट का नाम बदलें';
+
+  @override
+  String get mcpToolSetCategoryVisibility => 'श्रेणी को निजी या छिपा हुआ बनाएँ';
+
+  @override
+  String get mcpToolMarkPrivate => 'ऐप या वेबसाइट को निजी चिह्नित करें';
+
+  @override
+  String get mcpToolRenameBrowser => 'ब्राउज़र का नाम बदलें';
+
+  @override
+  String get mcpToolDismissInsight => 'इनसाइट खारिज करें';
+
+  @override
+  String get mcpToolSetBlockingBehavior => 'सीमा पर क्या होगा चुनें';
+
+  @override
+  String get mcpToolSetIdleTimeout => 'निष्क्रियता समय सीमा तय करें';
+
+  @override
+  String mcpChangeCatLimit(String category, String limit, String previous) {
+    return 'श्रेणी “$category” के लिए प्रतिदिन $limit की सीमा तय करें (अभी: $previous)';
+  }
+
+  @override
+  String mcpChangeCatLimitSoft(String category, String limit, String previous) {
+    return 'श्रेणी “$category” के लिए प्रतिदिन $limit की नरम सीमा तय करें (ऐसा ओवरले जिसे आप बंद कर सकते हैं; अभी: $previous)';
+  }
+
+  @override
+  String mcpChangeCatLimitDelete(String category) {
+    return 'श्रेणी “$category” की दैनिक सीमा हटाएँ';
+  }
+
+  @override
+  String mcpChangeCatLimitExclude(String name, String category) {
+    return 'श्रेणी “$category” की सीमा से “$name” को बाहर करें';
+  }
+
+  @override
+  String mcpChangeCatLimitInclude(String name, String category) {
+    return 'श्रेणी “$category” की सीमा में “$name” को फिर शामिल करें';
+  }
+
+  @override
+  String mcpChangeManualAdd(String minutes, String label) {
+    return 'मैनुअल समय लॉग में “$label” के रूप में $minutes दर्ज करें';
+  }
+
+  @override
+  String mcpChangeManualDelete(String label) {
+    return 'मैनुअल समय प्रविष्टि “$label” हटाएँ';
+  }
+
+  @override
+  String mcpChangeStopwatchStart(String label) {
+    return '“$label” के लिए स्टॉपवॉच शुरू करें';
+  }
+
+  @override
+  String mcpChangeStopwatchStop(String label) {
+    return 'स्टॉपवॉच “$label” रोकें और समय दर्ज करें';
+  }
+
+  @override
+  String mcpChangeFocusSettings(String details) {
+    return 'फ़ोकस सेटिंग्स बदलें: $details';
+  }
+
+  @override
+  String mcpChangeAlertSettings(String details) {
+    return 'अलर्ट सेटिंग्स बदलें: $details';
+  }
+
+  @override
+  String mcpChangeNotificationTypes(String details) {
+    return 'सूचनाएँ बदलें: $details';
+  }
+
+  @override
+  String mcpChangeDigestSet(String hour) {
+    return 'दैनिक सारांश $hour पर चालू करें';
+  }
+
+  @override
+  String get mcpChangeDigestOff => 'दैनिक सारांश बंद करें';
+
+  @override
+  String mcpChangeIdle(String seconds) {
+    return '$seconds तक इनपुट न होने पर मुझे निष्क्रिय मानें';
+  }
+
+  @override
+  String get mcpChangeBlockingSoft =>
+      'सीमा पूरी होने पर बंद किया जा सकने वाला ओवरले दिखाएँ';
+
+  @override
+  String get mcpChangeBlockingNone => 'सीमा पूरी होने पर केवल याद दिलाएँ';
+
+  @override
+  String mcpChangeRuleUpdate(String text, String category) {
+    return '“$text” का श्रेणी नियम बदलें: अब यह “$category” में जाएगा';
+  }
+
+  @override
+  String mcpChangeRuleEnable(String text) {
+    return '“$text” का श्रेणी नियम चालू करें';
+  }
+
+  @override
+  String mcpChangeRuleDisable(String text) {
+    return '“$text” का श्रेणी नियम बंद करें';
+  }
+
+  @override
+  String mcpChangeRuleDelete(String text) {
+    return '“$text” का श्रेणी नियम हटाएँ';
+  }
+
+  @override
+  String mcpChangeRuleMove(String text, String position) {
+    return '“$text” का श्रेणी नियम स्थान $position पर ले जाएँ';
+  }
+
+  @override
+  String mcpChangeCategoryCreate(String name) {
+    return 'श्रेणी “$name” बनाएँ';
+  }
+
+  @override
+  String mcpChangeItemRename(String name, String newName) {
+    return '“$name” का नाम बदलकर “$newName” करें';
+  }
+
+  @override
+  String mcpChangeVisibilityPrivate(String category) {
+    return 'श्रेणी “$category” को निजी बनाएँ';
+  }
+
+  @override
+  String mcpChangeVisibilityHidden(String category) {
+    return 'श्रेणी “$category” को छिपाएँ';
+  }
+
+  @override
+  String mcpChangeMarkPrivate(String name) {
+    return '“$name” को निजी चिह्नित करें';
+  }
+
+  @override
+  String mcpChangeBrowserRename(String oldName, String newName) {
+    return 'ब्राउज़र “$oldName” का नाम बदलकर “$newName” करें';
+  }
+
+  @override
+  String mcpChangeInsightDismiss(String title) {
+    return 'इनसाइट “$title” खारिज करें';
+  }
+
+  @override
+  String get mcpChangeFocusShortBreak => 'छोटा ब्रेक शुरू करें';
+
+  @override
+  String get mcpChangeFocusLongBreak => 'लंबा ब्रेक शुरू करें';
+
+  @override
+  String get mcpUndoStaleValue =>
+      'इसके बाद इसे बदल दिया गया है, इसलिए कुछ भी वापस नहीं किया गया।';
+
+  @override
+  String get mcpScopeManual => 'मैनुअल समय लॉग';
+
+  @override
+  String get mcpScopeManualDescription =>
+      'आपके खुद दर्ज किए समय के लिए लिखे लेबल। डिफ़ॉल्ट रूप से बंद।';
+
+  @override
+  String get mcpScopeDevices => 'अन्य डिवाइस';
+
+  @override
+  String get mcpScopeDevicesDescription =>
+      'डिवाइस सिंक के ज़रिए आपके अन्य कंप्यूटरों द्वारा साझा किया गया उपयोग। डिफ़ॉल्ट रूप से बंद।';
+
+  @override
+  String get mcpCompactToolsTitle => 'संक्षिप्त टूल सूची';
+
+  @override
+  String get mcpCompactToolsDescription =>
+      'सहायकों को सभी टूल की जगह टूल समूहों की छोटी सूची दिखाता है, जिससे बहुत सारा संदर्भ बचता है। वे अपने लिए ज़रूरी टूल खुद खोजते हैं। यदि आपका सहायक टूल नहीं ढूँढ पाता तो इसे बंद करें।';
 }

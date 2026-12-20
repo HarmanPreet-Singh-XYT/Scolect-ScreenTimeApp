@@ -144,6 +144,20 @@ void main() {
       }
     });
 
+    test('every prompt renders with no placeholder left, and free text cannot break out of quotes', () async {
+      final p = McpProtocol(tools: const [], gate: _Gate({}), prompts: kMcpPrompts);
+      expect(kMcpPrompts.map((x) => x.name).toSet().length, kMcpPrompts.length);
+      for (final pr in kMcpPrompts) {
+        final args = {for (final a in pr.arguments) a['name'] as String: a['enum'] == null ? 'Some "App" {x}' : 'today'};
+        final r = await p.handle(_req('prompts/get', {'name': pr.name, 'arguments': args}), _caller);
+        final text = r!['result']['messages'][0]['content']['text'] as String;
+        expect(text.contains(RegExp(r'\{\w+\}')), false, reason: pr.name);
+        expect(text, isNot(contains('"App"')), reason: pr.name);
+      }
+      final r = await p.handle(_req('prompts/get', {'name': 'app_deep_dive'}), _caller);
+      expect(r!['error']['code'], RpcError.invalidParams); // required app missing
+    });
+
     test('malformed requests are rejected', () async {
       final p = _protocol();
       expect((await p.handle('hi', _caller))!['error']['code'], RpcError.invalidRequest);

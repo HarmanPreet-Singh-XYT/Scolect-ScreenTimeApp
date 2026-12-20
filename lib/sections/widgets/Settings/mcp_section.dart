@@ -10,6 +10,7 @@ import 'package:screentime/mcp/mcp_bundle_save_stub.dart'
     if (dart.library.io) 'package:screentime/mcp/mcp_bundle_save.dart';
 import 'package:screentime/mcp/mcp_clients.dart';
 import 'package:screentime/mcp/mcp_data.dart';
+import 'package:screentime/mcp/mcp_features.dart';
 import 'package:screentime/mcp/mcp_policy.dart';
 import 'package:screentime/mcp/mcp_server_stub.dart'
     if (dart.library.io) 'package:screentime/mcp/mcp_server.dart';
@@ -62,7 +63,9 @@ class _McpSectionState extends State<McpSection> {
 
   List<(String, String, bool)> _toolList() {
     final reader = McpDataReader(AppStoreDataSource(), _policy);
+    final features = AppFeatures();
     final writeTools = McpWriteTools(
+      features: features,
       reader: reader,
       policy: _policy,
       actions: AppActions(),
@@ -72,7 +75,7 @@ class _McpSectionState extends State<McpSection> {
     // So changes restored after a restart can be undone from this list too.
     _changes.resolver = writeTools.undoFrom;
     final tools = [
-      ...McpTools(reader, _policy).build(),
+      ...McpTools(reader, _policy, features: features).build(),
       ...writeTools.build(),
     ];
     return [for (final t in tools) (t.name, t.title, !t.readOnly)];
@@ -229,6 +232,14 @@ class _McpSectionState extends State<McpSection> {
                     if (!v) McpApprovals.instance.reset();
                     _set('mcp.allowWrites', v);
                   },
+                ),
+              ),
+              SettingRow(
+                title: l10n.mcpCompactToolsTitle,
+                description: l10n.mcpCompactToolsDescription,
+                control: ToggleSwitch(
+                  checked: _policy.compactTools,
+                  onChanged: (v) => _set('mcp.compactTools', v),
                 ),
               ),
               _clientsGroup(l10n, theme),
@@ -396,6 +407,18 @@ class _McpSectionState extends State<McpSection> {
         SettingsManager().getSetting('mcp.scope.windowTitles') == true,
         'mcp.scope.windowTitles',
         description: l10n.mcpScopeTitlesDescription,
+      ),
+      _toggleRow(
+        l10n.mcpScopeManual,
+        SettingsManager().getSetting('mcp.scope.manualLog') == true,
+        'mcp.scope.manualLog',
+        description: l10n.mcpScopeManualDescription,
+      ),
+      _toggleRow(
+        l10n.mcpScopeDevices,
+        SettingsManager().getSetting('mcp.scope.devices') == true,
+        'mcp.scope.devices',
+        description: l10n.mcpScopeDevicesDescription,
       ),
       _toggleRow(
         l10n.mcpScopeHidden,

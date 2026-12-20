@@ -10075,6 +10075,468 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hide an app or website'**
   String get mcpToolHideItem;
+
+  /// No description provided for @mcpToolSearchItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Search apps and websites'**
+  String get mcpToolSearchItems;
+
+  /// No description provided for @mcpToolGetAlertSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert settings'**
+  String get mcpToolGetAlertSettings;
+
+  /// No description provided for @mcpToolExportUsageCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export usage as CSV'**
+  String get mcpToolExportUsageCsv;
+
+  /// No description provided for @mcpToolListCategoryLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'Category limits'**
+  String get mcpToolListCategoryLimits;
+
+  /// No description provided for @mcpToolGetCategoryVisibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Category visibility'**
+  String get mcpToolGetCategoryVisibility;
+
+  /// No description provided for @mcpToolListPrivacyFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy filters'**
+  String get mcpToolListPrivacyFilters;
+
+  /// No description provided for @mcpToolGetTrackingSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking settings'**
+  String get mcpToolGetTrackingSettings;
+
+  /// No description provided for @mcpToolGetFocusSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus settings'**
+  String get mcpToolGetFocusSettings;
+
+  /// No description provided for @mcpToolGetDailyDigest.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily digest'**
+  String get mcpToolGetDailyDigest;
+
+  /// No description provided for @mcpToolGetInsights.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights'**
+  String get mcpToolGetInsights;
+
+  /// No description provided for @mcpToolGetHabitProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit profile'**
+  String get mcpToolGetHabitProfile;
+
+  /// No description provided for @mcpToolGetWeeklyStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly story'**
+  String get mcpToolGetWeeklyStory;
+
+  /// No description provided for @mcpToolGetManualLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual time log'**
+  String get mcpToolGetManualLog;
+
+  /// No description provided for @mcpToolListDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Other devices'**
+  String get mcpToolListDevices;
+
+  /// No description provided for @mcpToolGetDeviceUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage on other devices'**
+  String get mcpToolGetDeviceUsage;
+
+  /// No description provided for @mcpToolGetExtensionStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser extension status'**
+  String get mcpToolGetExtensionStatus;
+
+  /// No description provided for @mcpToolListBlockedSites.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked sites'**
+  String get mcpToolListBlockedSites;
+
+  /// No description provided for @mcpToolSetCategoryLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a category limit'**
+  String get mcpToolSetCategoryLimit;
+
+  /// No description provided for @mcpToolDeleteCategoryLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove a category limit'**
+  String get mcpToolDeleteCategoryLimit;
+
+  /// No description provided for @mcpToolExcludeFromCategoryLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Exclude an app from a category limit'**
+  String get mcpToolExcludeFromCategoryLimit;
+
+  /// No description provided for @mcpToolAddManualEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Log time by hand'**
+  String get mcpToolAddManualEntry;
+
+  /// No description provided for @mcpToolDeleteManualEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete a manual time entry'**
+  String get mcpToolDeleteManualEntry;
+
+  /// No description provided for @mcpToolStartStopwatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the stopwatch'**
+  String get mcpToolStartStopwatch;
+
+  /// No description provided for @mcpToolStopStopwatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the stopwatch'**
+  String get mcpToolStopStopwatch;
+
+  /// No description provided for @mcpToolSetFocusSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Change focus settings'**
+  String get mcpToolSetFocusSettings;
+
+  /// No description provided for @mcpToolSetAlertSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Change alert settings'**
+  String get mcpToolSetAlertSettings;
+
+  /// No description provided for @mcpToolSetNotificationTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'Change notification types'**
+  String get mcpToolSetNotificationTypes;
+
+  /// No description provided for @mcpToolSetDailyDigest.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the daily digest'**
+  String get mcpToolSetDailyDigest;
+
+  /// No description provided for @mcpToolUpdateCategoryRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit a category rule'**
+  String get mcpToolUpdateCategoryRule;
+
+  /// No description provided for @mcpToolDeleteCategoryRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete a category rule'**
+  String get mcpToolDeleteCategoryRule;
+
+  /// No description provided for @mcpToolMoveCategoryRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder a category rule'**
+  String get mcpToolMoveCategoryRule;
+
+  /// No description provided for @mcpToolCreateCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a category'**
+  String get mcpToolCreateCategory;
+
+  /// No description provided for @mcpToolRenameItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename an app or website'**
+  String get mcpToolRenameItem;
+
+  /// No description provided for @mcpToolSetCategoryVisibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a category private or hidden'**
+  String get mcpToolSetCategoryVisibility;
+
+  /// No description provided for @mcpToolMarkPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark an app or website private'**
+  String get mcpToolMarkPrivate;
+
+  /// No description provided for @mcpToolRenameBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename a browser'**
+  String get mcpToolRenameBrowser;
+
+  /// No description provided for @mcpToolDismissInsight.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss an insight'**
+  String get mcpToolDismissInsight;
+
+  /// No description provided for @mcpToolSetBlockingBehavior.
+  ///
+  /// In en, this message translates to:
+  /// **'Set what happens at a limit'**
+  String get mcpToolSetBlockingBehavior;
+
+  /// No description provided for @mcpToolSetIdleTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the idle timeout'**
+  String get mcpToolSetIdleTimeout;
+
+  /// No description provided for @mcpChangeCatLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a limit of {limit} a day for the category “{category}” (now: {previous})'**
+  String mcpChangeCatLimit(String category, String limit, String previous);
+
+  /// No description provided for @mcpChangeCatLimitSoft.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a soft limit of {limit} a day for the category “{category}” (an overlay you can dismiss; now: {previous})'**
+  String mcpChangeCatLimitSoft(String category, String limit, String previous);
+
+  /// No description provided for @mcpChangeCatLimitDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the daily limit for the category “{category}”'**
+  String mcpChangeCatLimitDelete(String category);
+
+  /// No description provided for @mcpChangeCatLimitExclude.
+  ///
+  /// In en, this message translates to:
+  /// **'Exclude “{name}” from the limit for the category “{category}”'**
+  String mcpChangeCatLimitExclude(String name, String category);
+
+  /// No description provided for @mcpChangeCatLimitInclude.
+  ///
+  /// In en, this message translates to:
+  /// **'Include “{name}” in the limit for the category “{category}” again'**
+  String mcpChangeCatLimitInclude(String name, String category);
+
+  /// No description provided for @mcpChangeManualAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Log {minutes} as “{label}” in the manual time log'**
+  String mcpChangeManualAdd(String minutes, String label);
+
+  /// No description provided for @mcpChangeManualDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the manual time entry “{label}”'**
+  String mcpChangeManualDelete(String label);
+
+  /// No description provided for @mcpChangeStopwatchStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the stopwatch for “{label}”'**
+  String mcpChangeStopwatchStart(String label);
+
+  /// No description provided for @mcpChangeStopwatchStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the stopwatch “{label}” and record the time'**
+  String mcpChangeStopwatchStop(String label);
+
+  /// No description provided for @mcpChangeFocusSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Change focus settings: {details}'**
+  String mcpChangeFocusSettings(String details);
+
+  /// No description provided for @mcpChangeAlertSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Change alert settings: {details}'**
+  String mcpChangeAlertSettings(String details);
+
+  /// No description provided for @mcpChangeNotificationTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'Change notifications: {details}'**
+  String mcpChangeNotificationTypes(String details);
+
+  /// No description provided for @mcpChangeDigestSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on the daily digest at {hour}'**
+  String mcpChangeDigestSet(String hour);
+
+  /// No description provided for @mcpChangeDigestOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off the daily digest'**
+  String get mcpChangeDigestOff;
+
+  /// No description provided for @mcpChangeIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Treat me as idle after {seconds} without input'**
+  String mcpChangeIdle(String seconds);
+
+  /// No description provided for @mcpChangeBlockingSoft.
+  ///
+  /// In en, this message translates to:
+  /// **'When a limit is reached, show an overlay that can be dismissed'**
+  String get mcpChangeBlockingSoft;
+
+  /// No description provided for @mcpChangeBlockingNone.
+  ///
+  /// In en, this message translates to:
+  /// **'When a limit is reached, only remind me'**
+  String get mcpChangeBlockingNone;
+
+  /// No description provided for @mcpChangeRuleUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the category rule for “{text}”: it now goes to “{category}”'**
+  String mcpChangeRuleUpdate(String text, String category);
+
+  /// No description provided for @mcpChangeRuleEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on the category rule for “{text}”'**
+  String mcpChangeRuleEnable(String text);
+
+  /// No description provided for @mcpChangeRuleDisable.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off the category rule for “{text}”'**
+  String mcpChangeRuleDisable(String text);
+
+  /// No description provided for @mcpChangeRuleDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the category rule for “{text}”'**
+  String mcpChangeRuleDelete(String text);
+
+  /// No description provided for @mcpChangeRuleMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the category rule for “{text}” to position {position}'**
+  String mcpChangeRuleMove(String text, String position);
+
+  /// No description provided for @mcpChangeCategoryCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create the category “{name}”'**
+  String mcpChangeCategoryCreate(String name);
+
+  /// No description provided for @mcpChangeItemRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename “{name}” to “{newName}”'**
+  String mcpChangeItemRename(String name, String newName);
+
+  /// No description provided for @mcpChangeVisibilityPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the category “{category}” private'**
+  String mcpChangeVisibilityPrivate(String category);
+
+  /// No description provided for @mcpChangeVisibilityHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the category “{category}”'**
+  String mcpChangeVisibilityHidden(String category);
+
+  /// No description provided for @mcpChangeMarkPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark “{name}” private'**
+  String mcpChangeMarkPrivate(String name);
+
+  /// No description provided for @mcpChangeBrowserRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename the browser “{oldName}” to “{newName}”'**
+  String mcpChangeBrowserRename(String oldName, String newName);
+
+  /// No description provided for @mcpChangeInsightDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss the insight “{title}”'**
+  String mcpChangeInsightDismiss(String title);
+
+  /// No description provided for @mcpChangeFocusShortBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a short break'**
+  String get mcpChangeFocusShortBreak;
+
+  /// No description provided for @mcpChangeFocusLongBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a long break'**
+  String get mcpChangeFocusLongBreak;
+
+  /// No description provided for @mcpUndoStaleValue.
+  ///
+  /// In en, this message translates to:
+  /// **'It was changed since, so nothing was reverted.'**
+  String get mcpUndoStaleValue;
+
+  /// No description provided for @mcpScopeManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual time log'**
+  String get mcpScopeManual;
+
+  /// No description provided for @mcpScopeManualDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Labels you typed for time you logged yourself. Off by default.'**
+  String get mcpScopeManualDescription;
+
+  /// No description provided for @mcpScopeDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Other devices'**
+  String get mcpScopeDevices;
+
+  /// No description provided for @mcpScopeDevicesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage your other computers share through device sync. Off by default.'**
+  String get mcpScopeDevicesDescription;
+
+  /// No description provided for @mcpCompactToolsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact tool list'**
+  String get mcpCompactToolsTitle;
+
+  /// No description provided for @mcpCompactToolsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows assistants a short list of tool groups instead of every tool, which saves them a lot of context. They look up the tools they need. Turn off if your assistant has trouble finding tools.'**
+  String get mcpCompactToolsDescription;
 }
 
 class _AppLocalizationsDelegate

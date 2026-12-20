@@ -5712,4 +5712,291 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mcpToolHideItem => 'إخفاء تطبيق أو موقع';
+
+  @override
+  String get mcpToolSearchItems => 'البحث في التطبيقات والمواقع';
+
+  @override
+  String get mcpToolGetAlertSettings => 'إعدادات التنبيهات';
+
+  @override
+  String get mcpToolExportUsageCsv => 'تصدير الاستخدام بصيغة CSV';
+
+  @override
+  String get mcpToolListCategoryLimits => 'حدود الفئات';
+
+  @override
+  String get mcpToolGetCategoryVisibility => 'ظهور الفئات';
+
+  @override
+  String get mcpToolListPrivacyFilters => 'مرشحات الخصوصية';
+
+  @override
+  String get mcpToolGetTrackingSettings => 'إعدادات التتبع';
+
+  @override
+  String get mcpToolGetFocusSettings => 'إعدادات التركيز';
+
+  @override
+  String get mcpToolGetDailyDigest => 'الملخص اليومي';
+
+  @override
+  String get mcpToolGetInsights => 'الرؤى';
+
+  @override
+  String get mcpToolGetHabitProfile => 'ملف العادات';
+
+  @override
+  String get mcpToolGetWeeklyStory => 'قصة الأسبوع';
+
+  @override
+  String get mcpToolGetManualLog => 'سجل الوقت اليدوي';
+
+  @override
+  String get mcpToolListDevices => 'الأجهزة الأخرى';
+
+  @override
+  String get mcpToolGetDeviceUsage => 'الاستخدام على الأجهزة الأخرى';
+
+  @override
+  String get mcpToolGetExtensionStatus => 'حالة إضافة المتصفح';
+
+  @override
+  String get mcpToolListBlockedSites => 'المواقع المحظورة';
+
+  @override
+  String get mcpToolSetCategoryLimit => 'تعيين حد لفئة';
+
+  @override
+  String get mcpToolDeleteCategoryLimit => 'إزالة حد فئة';
+
+  @override
+  String get mcpToolExcludeFromCategoryLimit => 'استثناء تطبيق من حد فئة';
+
+  @override
+  String get mcpToolAddManualEntry => 'تسجيل وقت يدويًا';
+
+  @override
+  String get mcpToolDeleteManualEntry => 'حذف إدخال وقت يدوي';
+
+  @override
+  String get mcpToolStartStopwatch => 'بدء ساعة الإيقاف';
+
+  @override
+  String get mcpToolStopStopwatch => 'إيقاف ساعة الإيقاف';
+
+  @override
+  String get mcpToolSetFocusSettings => 'تغيير إعدادات التركيز';
+
+  @override
+  String get mcpToolSetAlertSettings => 'تغيير إعدادات التنبيهات';
+
+  @override
+  String get mcpToolSetNotificationTypes => 'تغيير أنواع الإشعارات';
+
+  @override
+  String get mcpToolSetDailyDigest => 'تغيير الملخص اليومي';
+
+  @override
+  String get mcpToolUpdateCategoryRule => 'تعديل قاعدة فئة';
+
+  @override
+  String get mcpToolDeleteCategoryRule => 'حذف قاعدة فئة';
+
+  @override
+  String get mcpToolMoveCategoryRule => 'إعادة ترتيب قاعدة فئة';
+
+  @override
+  String get mcpToolCreateCategory => 'إنشاء فئة';
+
+  @override
+  String get mcpToolRenameItem => 'إعادة تسمية تطبيق أو موقع';
+
+  @override
+  String get mcpToolSetCategoryVisibility => 'جعل فئة خاصة أو مخفية';
+
+  @override
+  String get mcpToolMarkPrivate => 'وضع علامة خاص على تطبيق أو موقع';
+
+  @override
+  String get mcpToolRenameBrowser => 'إعادة تسمية متصفح';
+
+  @override
+  String get mcpToolDismissInsight => 'تجاهل رؤية';
+
+  @override
+  String get mcpToolSetBlockingBehavior => 'تحديد ما يحدث عند بلوغ الحد';
+
+  @override
+  String get mcpToolSetIdleTimeout => 'تعيين مهلة الخمول';
+
+  @override
+  String mcpChangeCatLimit(String category, String limit, String previous) {
+    return 'تعيين حد قدره $limit يوميًا للفئة «$category» (الحالي: $previous)';
+  }
+
+  @override
+  String mcpChangeCatLimitSoft(String category, String limit, String previous) {
+    return 'تعيين حد مرن قدره $limit يوميًا للفئة «$category» (نافذة يمكنك تجاهلها؛ الحالي: $previous)';
+  }
+
+  @override
+  String mcpChangeCatLimitDelete(String category) {
+    return 'إزالة الحد اليومي للفئة «$category»';
+  }
+
+  @override
+  String mcpChangeCatLimitExclude(String name, String category) {
+    return 'استثناء «$name» من حد الفئة «$category»';
+  }
+
+  @override
+  String mcpChangeCatLimitInclude(String name, String category) {
+    return 'إدراج «$name» مجددًا في حد الفئة «$category»';
+  }
+
+  @override
+  String mcpChangeManualAdd(String minutes, String label) {
+    return 'تسجيل $minutes باسم «$label» في سجل الوقت اليدوي';
+  }
+
+  @override
+  String mcpChangeManualDelete(String label) {
+    return 'حذف إدخال الوقت اليدوي «$label»';
+  }
+
+  @override
+  String mcpChangeStopwatchStart(String label) {
+    return 'بدء ساعة الإيقاف لـ «$label»';
+  }
+
+  @override
+  String mcpChangeStopwatchStop(String label) {
+    return 'إيقاف ساعة الإيقاف «$label» وتسجيل الوقت';
+  }
+
+  @override
+  String mcpChangeFocusSettings(String details) {
+    return 'تغيير إعدادات التركيز: $details';
+  }
+
+  @override
+  String mcpChangeAlertSettings(String details) {
+    return 'تغيير إعدادات التنبيهات: $details';
+  }
+
+  @override
+  String mcpChangeNotificationTypes(String details) {
+    return 'تغيير الإشعارات: $details';
+  }
+
+  @override
+  String mcpChangeDigestSet(String hour) {
+    return 'تشغيل الملخص اليومي عند $hour';
+  }
+
+  @override
+  String get mcpChangeDigestOff => 'إيقاف الملخص اليومي';
+
+  @override
+  String mcpChangeIdle(String seconds) {
+    return 'اعتباري خاملًا بعد $seconds دون إدخال';
+  }
+
+  @override
+  String get mcpChangeBlockingSoft => 'عند بلوغ الحد، عرض نافذة يمكن تجاهلها';
+
+  @override
+  String get mcpChangeBlockingNone => 'عند بلوغ الحد، التذكير فقط';
+
+  @override
+  String mcpChangeRuleUpdate(String text, String category) {
+    return 'تغيير قاعدة الفئة لـ «$text»: تنتقل الآن إلى «$category»';
+  }
+
+  @override
+  String mcpChangeRuleEnable(String text) {
+    return 'تشغيل قاعدة الفئة لـ «$text»';
+  }
+
+  @override
+  String mcpChangeRuleDisable(String text) {
+    return 'إيقاف قاعدة الفئة لـ «$text»';
+  }
+
+  @override
+  String mcpChangeRuleDelete(String text) {
+    return 'حذف قاعدة الفئة لـ «$text»';
+  }
+
+  @override
+  String mcpChangeRuleMove(String text, String position) {
+    return 'نقل قاعدة الفئة لـ «$text» إلى الموضع $position';
+  }
+
+  @override
+  String mcpChangeCategoryCreate(String name) {
+    return 'إنشاء الفئة «$name»';
+  }
+
+  @override
+  String mcpChangeItemRename(String name, String newName) {
+    return 'إعادة تسمية «$name» إلى «$newName»';
+  }
+
+  @override
+  String mcpChangeVisibilityPrivate(String category) {
+    return 'جعل الفئة «$category» خاصة';
+  }
+
+  @override
+  String mcpChangeVisibilityHidden(String category) {
+    return 'إخفاء الفئة «$category»';
+  }
+
+  @override
+  String mcpChangeMarkPrivate(String name) {
+    return 'وضع علامة خاص على «$name»';
+  }
+
+  @override
+  String mcpChangeBrowserRename(String oldName, String newName) {
+    return 'إعادة تسمية المتصفح «$oldName» إلى «$newName»';
+  }
+
+  @override
+  String mcpChangeInsightDismiss(String title) {
+    return 'تجاهل الرؤية «$title»';
+  }
+
+  @override
+  String get mcpChangeFocusShortBreak => 'بدء استراحة قصيرة';
+
+  @override
+  String get mcpChangeFocusLongBreak => 'بدء استراحة طويلة';
+
+  @override
+  String get mcpUndoStaleValue =>
+      'تم تغييره منذ ذلك الحين، لذا لم يتم التراجع عن شيء.';
+
+  @override
+  String get mcpScopeManual => 'سجل الوقت اليدوي';
+
+  @override
+  String get mcpScopeManualDescription =>
+      'التسميات التي كتبتها للوقت الذي سجلته بنفسك. متوقف افتراضيًا.';
+
+  @override
+  String get mcpScopeDevices => 'الأجهزة الأخرى';
+
+  @override
+  String get mcpScopeDevicesDescription =>
+      'الاستخدام الذي تشاركه أجهزتك الأخرى عبر مزامنة الأجهزة. متوقف افتراضيًا.';
+
+  @override
+  String get mcpCompactToolsTitle => 'قائمة أدوات مضغوطة';
+
+  @override
+  String get mcpCompactToolsDescription =>
+      'تعرض للمساعدين قائمة قصيرة بمجموعات الأدوات بدل كل الأدوات، مما يوفر الكثير من السياق. يبحثون عن الأدوات التي يحتاجونها. أوقفها إذا واجه مساعدك صعوبة في العثور على الأدوات.';
 }

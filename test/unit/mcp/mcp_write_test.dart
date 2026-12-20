@@ -98,6 +98,11 @@ class FakeActions implements McpActions {
   }
 
   @override
+  void focusBreak({required bool long}) {
+    calls.add(long ? 'long_break' : 'short_break');
+  }
+
+  @override
   void focusStop() {
     calls.add('focus stop');
     _focus = const McpFocusState(false, true, 'idle', 1500);

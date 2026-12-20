@@ -5586,4 +5586,288 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mcpToolHideItem => 'アプリやサイトを非表示にする';
+
+  @override
+  String get mcpToolSearchItems => 'アプリとウェブサイトを検索';
+
+  @override
+  String get mcpToolGetAlertSettings => 'アラート設定';
+
+  @override
+  String get mcpToolExportUsageCsv => '利用状況をCSVで書き出す';
+
+  @override
+  String get mcpToolListCategoryLimits => 'カテゴリの上限';
+
+  @override
+  String get mcpToolGetCategoryVisibility => 'カテゴリの表示設定';
+
+  @override
+  String get mcpToolListPrivacyFilters => 'プライバシーフィルター';
+
+  @override
+  String get mcpToolGetTrackingSettings => 'トラッキング設定';
+
+  @override
+  String get mcpToolGetFocusSettings => '集中設定';
+
+  @override
+  String get mcpToolGetDailyDigest => 'デイリーダイジェスト';
+
+  @override
+  String get mcpToolGetInsights => 'インサイト';
+
+  @override
+  String get mcpToolGetHabitProfile => '習慣プロフィール';
+
+  @override
+  String get mcpToolGetWeeklyStory => '週間ストーリー';
+
+  @override
+  String get mcpToolGetManualLog => '手動の時間記録';
+
+  @override
+  String get mcpToolListDevices => '他のデバイス';
+
+  @override
+  String get mcpToolGetDeviceUsage => '他のデバイスでの利用';
+
+  @override
+  String get mcpToolGetExtensionStatus => 'ブラウザ拡張機能の状態';
+
+  @override
+  String get mcpToolListBlockedSites => 'ブロックされたサイト';
+
+  @override
+  String get mcpToolSetCategoryLimit => 'カテゴリの上限を設定';
+
+  @override
+  String get mcpToolDeleteCategoryLimit => 'カテゴリの上限を削除';
+
+  @override
+  String get mcpToolExcludeFromCategoryLimit => 'アプリをカテゴリの上限から除外';
+
+  @override
+  String get mcpToolAddManualEntry => '時間を手動で記録';
+
+  @override
+  String get mcpToolDeleteManualEntry => '手動の時間記録を削除';
+
+  @override
+  String get mcpToolStartStopwatch => 'ストップウォッチを開始';
+
+  @override
+  String get mcpToolStopStopwatch => 'ストップウォッチを停止';
+
+  @override
+  String get mcpToolSetFocusSettings => '集中設定を変更';
+
+  @override
+  String get mcpToolSetAlertSettings => 'アラート設定を変更';
+
+  @override
+  String get mcpToolSetNotificationTypes => '通知の種類を変更';
+
+  @override
+  String get mcpToolSetDailyDigest => 'デイリーダイジェストを変更';
+
+  @override
+  String get mcpToolUpdateCategoryRule => 'カテゴリルールを編集';
+
+  @override
+  String get mcpToolDeleteCategoryRule => 'カテゴリルールを削除';
+
+  @override
+  String get mcpToolMoveCategoryRule => 'カテゴリルールを並べ替え';
+
+  @override
+  String get mcpToolCreateCategory => 'カテゴリを作成';
+
+  @override
+  String get mcpToolRenameItem => 'アプリまたはサイトの名前を変更';
+
+  @override
+  String get mcpToolSetCategoryVisibility => 'カテゴリを非公開または非表示にする';
+
+  @override
+  String get mcpToolMarkPrivate => 'アプリまたはサイトを非公開にする';
+
+  @override
+  String get mcpToolRenameBrowser => 'ブラウザの名前を変更';
+
+  @override
+  String get mcpToolDismissInsight => 'インサイトを閉じる';
+
+  @override
+  String get mcpToolSetBlockingBehavior => '上限到達時の動作を設定';
+
+  @override
+  String get mcpToolSetIdleTimeout => 'アイドルタイムアウトを設定';
+
+  @override
+  String mcpChangeCatLimit(String category, String limit, String previous) {
+    return 'カテゴリ「$category」に1日$limitの上限を設定（現在: $previous）';
+  }
+
+  @override
+  String mcpChangeCatLimitSoft(String category, String limit, String previous) {
+    return 'カテゴリ「$category」に1日$limitのソフト上限を設定（閉じられるオーバーレイ。現在: $previous）';
+  }
+
+  @override
+  String mcpChangeCatLimitDelete(String category) {
+    return 'カテゴリ「$category」の1日の上限を削除';
+  }
+
+  @override
+  String mcpChangeCatLimitExclude(String name, String category) {
+    return '「$name」をカテゴリ「$category」の上限から除外';
+  }
+
+  @override
+  String mcpChangeCatLimitInclude(String name, String category) {
+    return '「$name」をカテゴリ「$category」の上限に再び含める';
+  }
+
+  @override
+  String mcpChangeManualAdd(String minutes, String label) {
+    return '手動の時間記録に「$label」として$minutesを追加';
+  }
+
+  @override
+  String mcpChangeManualDelete(String label) {
+    return '手動の時間記録「$label」を削除';
+  }
+
+  @override
+  String mcpChangeStopwatchStart(String label) {
+    return '「$label」のストップウォッチを開始';
+  }
+
+  @override
+  String mcpChangeStopwatchStop(String label) {
+    return 'ストップウォッチ「$label」を停止して時間を記録';
+  }
+
+  @override
+  String mcpChangeFocusSettings(String details) {
+    return '集中設定を変更: $details';
+  }
+
+  @override
+  String mcpChangeAlertSettings(String details) {
+    return 'アラート設定を変更: $details';
+  }
+
+  @override
+  String mcpChangeNotificationTypes(String details) {
+    return '通知を変更: $details';
+  }
+
+  @override
+  String mcpChangeDigestSet(String hour) {
+    return 'デイリーダイジェストを$hourにオンにする';
+  }
+
+  @override
+  String get mcpChangeDigestOff => 'デイリーダイジェストをオフにする';
+
+  @override
+  String mcpChangeIdle(String seconds) {
+    return '入力がない状態が$seconds続いたらアイドルとみなす';
+  }
+
+  @override
+  String get mcpChangeBlockingSoft => '上限に達したら、閉じられるオーバーレイを表示';
+
+  @override
+  String get mcpChangeBlockingNone => '上限に達したら、通知のみ行う';
+
+  @override
+  String mcpChangeRuleUpdate(String text, String category) {
+    return '「$text」のカテゴリルールを変更: 今後は「$category」へ';
+  }
+
+  @override
+  String mcpChangeRuleEnable(String text) {
+    return '「$text」のカテゴリルールをオンにする';
+  }
+
+  @override
+  String mcpChangeRuleDisable(String text) {
+    return '「$text」のカテゴリルールをオフにする';
+  }
+
+  @override
+  String mcpChangeRuleDelete(String text) {
+    return '「$text」のカテゴリルールを削除';
+  }
+
+  @override
+  String mcpChangeRuleMove(String text, String position) {
+    return '「$text」のカテゴリルールを$position番目に移動';
+  }
+
+  @override
+  String mcpChangeCategoryCreate(String name) {
+    return 'カテゴリ「$name」を作成';
+  }
+
+  @override
+  String mcpChangeItemRename(String name, String newName) {
+    return '「$name」の名前を「$newName」に変更';
+  }
+
+  @override
+  String mcpChangeVisibilityPrivate(String category) {
+    return 'カテゴリ「$category」を非公開にする';
+  }
+
+  @override
+  String mcpChangeVisibilityHidden(String category) {
+    return 'カテゴリ「$category」を非表示にする';
+  }
+
+  @override
+  String mcpChangeMarkPrivate(String name) {
+    return '「$name」を非公開にする';
+  }
+
+  @override
+  String mcpChangeBrowserRename(String oldName, String newName) {
+    return 'ブラウザ「$oldName」の名前を「$newName」に変更';
+  }
+
+  @override
+  String mcpChangeInsightDismiss(String title) {
+    return 'インサイト「$title」を閉じる';
+  }
+
+  @override
+  String get mcpChangeFocusShortBreak => '短い休憩を開始';
+
+  @override
+  String get mcpChangeFocusLongBreak => '長い休憩を開始';
+
+  @override
+  String get mcpUndoStaleValue => 'その後に変更されたため、何も元に戻していません。';
+
+  @override
+  String get mcpScopeManual => '手動の時間記録';
+
+  @override
+  String get mcpScopeManualDescription => '自分で記録した時間に付けたラベル。初期設定ではオフ。';
+
+  @override
+  String get mcpScopeDevices => '他のデバイス';
+
+  @override
+  String get mcpScopeDevicesDescription => 'デバイス同期で他のパソコンが共有する利用状況。初期設定ではオフ。';
+
+  @override
+  String get mcpCompactToolsTitle => 'コンパクトなツール一覧';
+
+  @override
+  String get mcpCompactToolsDescription =>
+      'すべてのツールの代わりに、ツールグループの短い一覧をアシスタントに表示し、コンテキストを大きく節約します。必要なツールはアシスタントが自分で検索します。ツールを見つけられない場合はオフにしてください。';
 }

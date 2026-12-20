@@ -5,6 +5,8 @@ import 'mcp_actions.dart';
 import 'mcp_approvals.dart';
 import 'mcp_change.dart';
 import 'mcp_data.dart';
+import 'mcp_feature_writes.dart';
+import 'mcp_features.dart';
 import 'mcp_guard.dart';
 import 'mcp_policy.dart';
 import 'mcp_protocol.dart';
@@ -26,8 +28,13 @@ class McpWriteTools {
     required this.actions,
     required this.approvals,
     required this.changes,
+    McpFeatures? features,
     McpRateLimiter? limiter,
-  }) : _limiter = limiter ?? McpRateLimiter(maxPerWindow: 10);
+  })  : features = features ?? AppFeatures(),
+        _limiter = limiter ?? McpRateLimiter(maxPerWindow: 10);
+
+  final McpFeatures features;
+  late final McpFeatureWrites featureWrites = McpFeatureWrites(this);
 
   final McpDataReader reader;
   final McpPolicy policy;
@@ -158,29 +165,31 @@ class McpWriteTools {
           name: 'control_focus',
           title: 'Control the focus timer',
           description:
-              'Start, pause, resume or stop the focus (Pomodoro) timer. The user is asked to approve the change in Scolect.',
+              'Start, pause, resume or stop the focus (Pomodoro) timer, or jump to a short or long break. The user is asked to approve the change in Scolect.',
           group: McpGroups.focus,
           readOnly: false,
           timeout: _toolTimeout,
           inputSchema: _schema({
             'action': {
               'type': 'string',
-              'enum': ['start', 'pause', 'resume', 'stop'],
+              'enum': ['start', 'pause', 'resume', 'stop', 'short_break', 'long_break'],
             },
           }, ['action']),
           handler: _control,
         ),
+        ...featureWrites.build(),
       ];
 
   // ── shared plumbing ─────────────────────────────────────────────────────
 
   /// Asks for approval (unless the tool is `on`), applies, and logs.
-  Future<Json> _commit({
+  Future<Json> commit({
     required String tool,
     required McpCaller caller,
     required McpChange change,
     required Future<bool> Function() apply,
     Json? undoSpec,
+    Json Function()? undoSpecAfter,
     Json Function()? result,
   }) async {
     final summary = change.english;
@@ -218,19 +227,20 @@ class McpWriteTools {
     if (!applied) {
       throw const McpToolException('Scolect could not apply the change.');
     }
+    final spec = undoSpecAfter?.call() ?? undoSpec;
     changes.add(McpChangeEntry(
       time: DateTime.now(),
       clientName: caller.name,
       tool: tool,
       summary: summary,
       change: change,
-      undo: undoSpec == null ? null : undoFrom(undoSpec),
-      undoSpec: undoSpec,
+      undo: spec == null ? null : undoFrom(spec),
+      undoSpec: spec,
     ));
     return {'applied': true, 'summary': summary, ...?result?.call()};
   }
 
-  String _target(McpDataReader r, String query, {required bool site}) {
+  String target(McpDataReader r, String query, {required bool site}) {
     final keys = r.matchKeys(query, site: site);
     if (keys.isEmpty) {
       throw McpToolException(
@@ -245,7 +255,7 @@ class McpWriteTools {
 
   static int _minutes(Json args) {
     final v = args['minutes'];
-    if (v is! num || v != v.toInt()) {
+    if (v is! num || !v.isFinite || v != v.toInt()) {
       throw const McpToolException('"minutes" must be a whole number.');
     }
     final m = v.toInt();
@@ -261,13 +271,15 @@ class McpWriteTools {
   /// value is still what the assistant set, so it never overwrites a newer
   /// choice by the user.
   Future<void> Function()? undoFrom(Map<String, dynamic> spec) {
-    switch (spec['k']) {
+    final k = spec['k'];
+    if (k is String && k.startsWith('f_')) return featureWrites.undoFrom(spec);
+    switch (k) {
       case 'limit':
         final key = spec['key'], site = spec['site'] == true;
         final before = spec['before'], after = spec['after'];
         if (key is! String || before is! int || after is! int) return null;
         return () async {
-          final m = reader.source.metadata(_rawKey(key, site));
+          final m = reader.source.metadata(rawKey(key, site));
           final now = (m?.limitStatus ?? false) ? m!.dailyLimit : Duration.zero;
           if (now.inSeconds != after) throw const McpUndoRefused('stale_limit');
           await actions.setLimit(key, Duration(seconds: before));
@@ -287,7 +299,7 @@ class McpWriteTools {
         if (key is! String || old is! String || neu is! String) return null;
         final oldProductive = spec['oldProductive'] == true;
         return () async {
-          final now = reader.source.metadata(_rawKey(key, site))?.category;
+          final now = reader.source.metadata(rawKey(key, site))?.category;
           if (now != neu) throw const McpUndoRefused('stale_category');
           await actions.setCategory(key, old, oldProductive);
         };
@@ -296,7 +308,7 @@ class McpWriteTools {
         if (key is! String) return null;
         return () async {
           // Hidden items are not found by name, so check the stored record.
-          final m = reader.source.metadata(_rawKey(key, site));
+          final m = reader.source.metadata(rawKey(key, site));
           if (m == null || m.isVisible) throw const McpUndoRefused('stale_visibility');
           await actions.setHidden(key, false);
         };
@@ -324,8 +336,8 @@ class McpWriteTools {
       throw McpToolException('"${site ? 'domain' : 'app'}" is required.');
     }
     final minutes = _minutes(args);
-    final key = _target(reader, query, site: site);
-    final meta = reader.source.metadata(_rawKey(key, site));
+    final key = target(reader, query, site: site);
+    final meta = reader.source.metadata(rawKey(key, site));
     final before = (meta?.limitStatus ?? false) ? meta!.dailyLimit : Duration.zero;
     final after = Duration(minutes: minutes);
     final name = reader.nameForKey(key);
@@ -333,7 +345,7 @@ class McpWriteTools {
     if (before == after) {
       return {'applied': false, 'note': 'Already set to ${_fmt(after)}; nothing changed.'};
     }
-    return _commit(
+    return commit(
       tool: tool,
       caller: caller,
       change: McpChange('limit_set', {
@@ -355,7 +367,7 @@ class McpWriteTools {
 
   /// The metadata of a site may sit under a per-browser key; any stored key
   /// for the domain carries the same limit.
-  String _rawKey(String key, bool site) {
+  String rawKey(String key, bool site) {
     if (!site) return key;
     for (final k in reader.source.allKeys) {
       if (McpDataReader.isSiteKey(k) && 'web:${McpDataReader.domainOf(k)}' == key) {
@@ -374,7 +386,7 @@ class McpWriteTools {
     if (beforeShown == after) {
       return {'applied': false, 'note': 'Already set to ${_fmt(after)}; nothing changed.'};
     }
-    return _commit(
+    return commit(
       tool: 'set_overall_limit',
       caller: caller,
       change: McpChange('overall_set', {
@@ -411,10 +423,10 @@ class McpWriteTools {
           'The user has not allowed access to ${site ? 'websites' : 'apps'}.');
     }
 
-    final newCategory = _knownCategory(category);
+    final newCategory = knownCategory(category);
 
-    final key = _target(reader, name, site: site);
-    final meta = reader.source.metadata(_rawKey(key, site));
+    final key = target(reader, name, site: site);
+    final meta = reader.source.metadata(rawKey(key, site));
     final oldCategory = (meta?.category ?? 'Uncategorized');
     final oldProductive = meta?.isProductive ?? false;
     final newProductive = CategoryCatalog.isProductive(newCategory);
@@ -422,7 +434,7 @@ class McpWriteTools {
       return {'applied': false, 'note': 'Already in "$newCategory"; nothing changed.'};
     }
     final shown = reader.nameForKey(key);
-    return _commit(
+    return commit(
       tool: 'set_category',
       caller: caller,
       change: McpChange('category_set', {
@@ -457,9 +469,9 @@ class McpWriteTools {
       throw McpToolException(
           'The user has not allowed access to ${site ? 'websites' : 'apps'}.');
     }
-    final key = _target(reader, name, site: site);
+    final key = target(reader, name, site: site);
     final shown = reader.nameForKey(key);
-    return _commit(
+    return commit(
       tool: 'hide_item',
       caller: caller,
       change: McpChange('hide', {'name': shown}, 'Hide "$shown" from your lists'),
@@ -481,7 +493,7 @@ class McpWriteTools {
     if (text.length < 2) {
       throw const McpToolException('"contains" must be at least 2 characters.');
     }
-    final newCategory = _knownCategory(cat);
+    final newCategory = knownCategory(cat);
     // Plain text only: the pattern is escaped so an assistant can never submit
     // a regular expression (no catastrophic backtracking, no surprises).
     final pattern = RegExp.escape(text);
@@ -494,7 +506,7 @@ class McpWriteTools {
           'There are too many category rules already. Ask the user to remove some.');
     }
     final id = 'mcp_${DateTime.now().microsecondsSinceEpoch}';
-    return _commit(
+    return commit(
       tool: 'add_category_rule',
       caller: caller,
       change: McpChange('rule_add', {'text': text, 'category': newCategory},
@@ -512,7 +524,21 @@ class McpWriteTools {
     );
   }
 
-  String _knownCategory(String category) {
+  /// [concealed] lets a call name a category the user made private or hidden;
+  /// everything else treats those as if they did not exist.
+  String knownCategory(String category, {bool concealed = false}) {
+    if (!concealed) {
+      Iterable<String> concealedNames;
+      try {
+        concealedNames = features.categoryVisibility.keys.map((k) => k.toLowerCase());
+      } catch (_) {
+        concealedNames = const []; // settings not ready: nothing is concealed yet
+      }
+      if (concealedNames.contains(category.trim().toLowerCase())) {
+        throw const McpToolException(
+            'That category does not exist. Use list_categories to see the available ones.');
+      }
+    }
     final known = <String>{
       for (final c in CategoryCatalog.categories) c.name,
       ...reader.source.customCategories,
@@ -527,8 +553,10 @@ class McpWriteTools {
 
   Future<Json> _control(Json args, McpCaller caller) async {
     final action = args['action'];
-    if (action is! String || !['start', 'pause', 'resume', 'stop'].contains(action)) {
-      throw const McpToolException('"action" must be start, pause, resume or stop.');
+    if (action is! String ||
+        !['start', 'pause', 'resume', 'stop', 'short_break', 'long_break'].contains(action)) {
+      throw const McpToolException(
+          '"action" must be start, pause, resume, stop, short_break or long_break.');
     }
     final now = actions.focus;
 
@@ -547,12 +575,14 @@ class McpWriteTools {
     }
 
     final summary = switch (action) {
+      'short_break' => 'Start a short break',
+      'long_break' => 'Start a long break',
       'start' => 'Start a focus session',
       'pause' => 'Pause the focus timer',
       'resume' => 'Resume the focus timer',
       _ => 'Stop the focus session (progress will be reset)',
     };
-    return _commit(
+    return commit(
       tool: 'control_focus',
       caller: caller,
       change: McpChange('focus_$action', const {}, summary),
@@ -564,6 +594,10 @@ class McpWriteTools {
             actions.focusPause();
           case 'resume':
             actions.focusResume();
+          case 'short_break':
+            actions.focusBreak(long: false);
+          case 'long_break':
+            actions.focusBreak(long: true);
           default:
             actions.focusStop();
         }

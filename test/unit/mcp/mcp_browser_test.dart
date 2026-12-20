@@ -38,7 +38,7 @@ void main() {
 
   McpTools tools({McpFocusState? focus}) => McpTools(McpDataReader(source, policy), policy,
       focusNow: focus == null ? null : () => focus,
-      categoryRules: () => [(pattern: 'zoom', category: 'Work', enabled: true)]);
+      categoryRules: () => [(id: 'r1', pattern: 'zoom', category: 'Work', enabled: true)]);
 
   Future<Json> call(String name, [Json args = const {}]) async {
     final t = tools().build().firstWhere((x) => x.name == name);
@@ -60,7 +60,7 @@ void main() {
       'web:github.com': md('Development'),
       'web:private.com::b1': md('Personal', isPrivate: true),
       'com.code.Editor': md('Development'),
-    }, today: today, browserList: browsers);
+    }, today: today, browserList: browsers, settings: settings);
   });
 
   group('browser filter', () {
@@ -237,6 +237,59 @@ void main() {
     test('focus status follows the focus scope', () {
       settings['mcp.scope.focus'] = false;
       final t = tools().build().firstWhere((x) => x.name == 'get_focus_status');
+      expect(policy.isToolEnabled(t, _caller), false);
+    });
+  });
+
+  group('search, alerts and export', () {
+    test('search_items filters by name, type and limit, and never shows private items', () async {
+      var r = await call('search_items', {'range': 'today', 'query': 'GIT'});
+      expect((r['items'] as List).map((e) => e['name']), ['github.com']);
+      r = await call('search_items', {'range': 'today', 'type': 'app'});
+      expect((r['items'] as List).map((e) => e['type']).toSet(), {'app'});
+      r = await call('search_items', {'range': 'today', 'query': 'private'});
+      expect(r['matches'], 0);
+      r = await call('search_items', {'range': 'today', 'hasLimit': true});
+      expect(r['matches'], 0);
+      expect(() => call('search_items', {'type': 'nope'}), throwsA(isA<McpToolException>()));
+      expect(() => call('search_items', {'query': 5}), throwsA(isA<McpToolException>()));
+    });
+
+    test('export_usage_csv has a header, escapes names and blocks spreadsheet formulas', () async {
+      source = FakeSource({
+        'com.a.=HYPERLINK("x")': [rec(today, 60)],
+        'com.b.A, B': [rec(today, 30)],
+      }, {
+        'com.a.=HYPERLINK("x")': md('Work'),
+        'com.b.A, B': md('Work'),
+      }, today: today);
+      final r = await call('export_usage_csv', {'range': 'today'});
+      final lines = (r['csv'] as String).split('\n');
+      expect(lines.first, 'date,type,name,category,productive,seconds');
+      expect(lines.any((l) => l.contains(',"\'=HYPERLINK(""x"")",')), true);
+      expect(lines.any((l) => l.contains('"A, B"')), true);
+      expect(r['rows'], 2);
+    });
+
+    test('export_usage_csv daily gives one row per day and caps rows', () async {
+      final big = {for (var i = 0; i < 600; i++) 'com.x.App$i': [rec(today, 10 + i)]};
+      source = FakeSource(big, {for (final k in big.keys) k: md('Work')}, today: today);
+      final r = await call('export_usage_csv', {'range': 'today', 'granularity': 'daily'});
+      expect(r['rows'], 500);
+      expect(r['rowsLeftOut'], 100);
+      expect(() => call('export_usage_csv', {'granularity': 'hourly'}), throwsA(isA<McpToolException>()));
+    });
+
+    test('get_alert_settings reports behavior and follows the limits scope', () async {
+      settings['limitsAlerts.blockingBehavior'] = 'hard';
+      settings['limitsAlerts.popup'] = true;
+      settings['limitsAlerts.overallLimit'] = {'enabled': true, 'hours': 2, 'minutes': 30};
+      final r = await call('get_alert_settings');
+      expect(r['whenALimitIsReached'], 'hard');
+      expect(r['limitAlerts']['popup'], true);
+      expect(r['overallDailyLimit']['seconds'], 9000);
+      settings['mcp.scope.limits'] = false;
+      final t = tools().build().firstWhere((x) => x.name == 'get_alert_settings');
       expect(policy.isToolEnabled(t, _caller), false);
     });
   });
