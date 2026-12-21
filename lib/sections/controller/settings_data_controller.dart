@@ -155,7 +155,7 @@ class SettingsManager {
         "trayRightClickAction": "menu",
         "browserExtensionEnabled": false,
         "browserExtensionRequireApproval": false,
-        "browserServerPort": 46000,
+        "browserServerPort": kDefaultBrowserServerPort,
         "privacyFilters": <Map<String, dynamic>>[],
         "categoryRules": <Map<String, dynamic>>[],
         "trackWindowTitles": false,

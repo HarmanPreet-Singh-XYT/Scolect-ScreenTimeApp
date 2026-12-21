@@ -10,5 +10,9 @@ PRODUCT_NAME = Scolect
 // The application's bundle identifier
 PRODUCT_BUNDLE_IDENTIFIER = com.harmanita.scolect
 
+// Name under the icon. The Debug configuration overrides this, the name and the
+// bundle id in the project so it can run beside the installed app.
+APP_DISPLAY_NAME = Scolect - Track Screen Time & App Usage
+
 // The copyright displayed in application information
 PRODUCT_COPYRIGHT = Copyright © 2026 Scolect. All rights reserved.

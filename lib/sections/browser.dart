@@ -613,7 +613,7 @@ class _DesktopSetupScreenState extends State<_DesktopSetupScreen> {
                       child: TextBox(
                         controller: _portController,
                         keyboardType: TextInputType.number,
-                        placeholder: '46000',
+                        placeholder: '${BrowserExtensionServer.defaultPort}',
                         style: const TextStyle(fontSize: 13),
                         onChanged: (_) {
                           if (_portError != null) {
@@ -1038,7 +1038,7 @@ class _DesktopServerSettingsState extends State<_DesktopServerSettings> {
                       child: TextBox(
                         controller: _portController,
                         keyboardType: TextInputType.number,
-                        placeholder: '46000',
+                        placeholder: '${BrowserExtensionServer.defaultPort}',
                         style: const TextStyle(fontSize: 13),
                         onChanged: (_) {
                           if (_portError != null) {

@@ -12,6 +12,7 @@ import '../sections/controller/settings_data_controller.dart';
 import 'extension_auth.dart';
 import 'privacy_filters.dart';
 import '../sections/controller/services/guardian_service.dart';
+import 'app_profile.dart';
 
 /// Lightweight server on port 46000 for the Scolect browser extension.
 ///
@@ -25,7 +26,7 @@ import '../sections/controller/services/guardian_service.dart';
 ///                  and on every timer state change; extension pushes usage data
 ///                  every 5 s instead of polling once per minute.
 class BrowserExtensionServer {
-  static const int defaultPort = 46000;
+  static const int defaultPort = kDefaultBrowserServerPort;
   static const String _version = '1.0';
 
   static HttpServer? _server;

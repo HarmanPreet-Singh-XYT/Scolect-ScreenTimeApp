@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../../utils/app_profile.dart';
 import '../settings_data_controller.dart';
 import 'guardian_service.dart';
 
@@ -191,6 +192,8 @@ class GuardianDowntime extends ChangeNotifier {
     final exact = {id, file, _stripExt(file), name};
     // Scolect's own window title is "Scolect - Track Screen Time".
     if (name == 'scolect' || name.startsWith('scolect - ')) return true;
+    // The development build must not be able to block itself.
+    if (kDevBuild && id == 'com.harmanita.scolect.dev') return true;
     for (final b in builtinAllowed) {
       if (exact.contains(b) || exact.contains(_stripExt(b))) return true;
     }

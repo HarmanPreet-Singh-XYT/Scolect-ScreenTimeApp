@@ -2,6 +2,7 @@ import 'package:screentime/sections/controller/services/guardian_service.dart';
 import 'package:screentime/sections/controller/settings_data_controller.dart';
 
 import 'mcp_protocol.dart';
+import '../utils/app_profile.dart';
 
 /// Scope groups a tool can belong to. `general` is always available while the
 /// server is on; the rest follow the matching scope toggle.
@@ -35,7 +36,7 @@ class McpPolicy implements McpToolGate {
 
   final Object? Function(String key) _read;
 
-  static const int defaultPort = 46100;
+  static const int defaultPort = kDevBuild ? 46110 : 46100;
 
   /// History caps offered in Settings. 0 means "all history".
   static const List<int> rangeChoices = [7, 30, 90, 365, 0];

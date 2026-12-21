@@ -799,7 +799,7 @@ class _MyAppState extends State<MyApp>
   Future<void> _initTray() async {
     await DesktopTray.instance.init(
       icon: _trayIconNormal,
-      tooltip: "Scolect",
+      tooltip: appDisplayName,
       onOpenApp: _showApp,
       onMenu: _onTrayMenu,
     );
@@ -1020,7 +1020,7 @@ class _AppWithTheme extends StatelessWidget {
       dark: buildDarkTheme(customTheme),
       initial: themeMode,
       builder: (theme, darkTheme) => FluentApp(
-        title: 'Scolect',
+        title: appDisplayName,
         scrollBehavior: const NestedScrollBehavior(),
         theme: theme,
         darkTheme: darkTheme,

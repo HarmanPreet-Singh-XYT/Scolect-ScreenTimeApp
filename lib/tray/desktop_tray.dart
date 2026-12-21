@@ -18,6 +18,7 @@ import 'package:screentime/tray/tray_settings.dart';
 // The fork keeps the 0.5.x API (listener, menu, setIcon) in legacy.dart.
 import 'package:tray_manager/legacy.dart';
 import 'package:window_focus/window_focus.dart';
+import '../utils/app_profile.dart';
 
 class DesktopTray with TrayListener {
   DesktopTray._();
@@ -47,6 +48,8 @@ class DesktopTray with TrayListener {
     trayManager.addListener(this);
     await trayManager.setIcon(icon);
     await trayManager.setToolTip(tooltip);
+    // Tells the development build's menu-bar icon apart from the installed one.
+    if (isDevProfile && Platform.isMacOS) await trayManager.setTitle('DEV');
 
     TraySettings.onChanged = applySettings;
     await applySettings();

@@ -8,6 +8,15 @@ import 'platform_utils.dart';
 /// installed app's real data instead.
 const bool kIsolateDebugProfile = true;
 
+/// Compile-time form of [isDevProfile], for constants such as default ports.
+/// On macOS the Debug configuration also has its own bundle id and app name
+/// (com.harmanita.scolect.dev, "Scolect Dev"), set in the Xcode project.
+const bool kDevBuild = kIsolateDebugProfile && kDebugMode;
+
+/// Default port of the browser extension server. The extension talks to the
+/// installed app's 46000 unless its desktop URL is changed.
+const int kDefaultBrowserServerPort = kDevBuild ? 46010 : 46000;
+
 /// True for unpackaged development builds that must stay separate from the
 /// installed app.
 bool get isDevProfile =>
@@ -15,8 +24,11 @@ bool get isDevProfile =>
 
 const String _kPrefsPrefix = 'scolect_dev.';
 
+/// Name shown in the window title and tray.
+String get appDisplayName => isDevProfile ? 'Scolect Dev' : 'Scolect';
+
 /// Folder name for the Hive data directory.
-String get appDataFolderName => isDevProfile ? 'Scolect Dev' : 'Scolect';
+String get appDataFolderName => appDisplayName;
 
 /// Suffix for data files and folders outside Hive (AI chats, logs).
 String get devFileSuffix => isDevProfile ? '_dev' : '';
