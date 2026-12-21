@@ -6363,7 +6363,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get aiMcpNote =>
-      '让 Claude、ChatGPT、Cursor 等应用读取你的屏幕使用时间，并且只有在你批准后才能更改限额。开启共享，选择你的应用并复制设置。这与 Scolect 内置的助手是相互独立的。';
+      '让 Claude、ChatGPT、Cursor 等应用读取你的屏幕使用时间，并且只有在你批准后才能更改限额。开启本地连接，选择你的应用并复制设置。这与 Scolect 内置的助手是相互独立的。';
 
   @override
   String get aiWebReadOnly => '在浏览器扩展中，助手可以读取网站使用时间，但不能更改任何内容。';
@@ -6473,11 +6473,11 @@ class AppLocalizationsZh extends AppLocalizations {
       '已经在用 Claude、ChatGPT 或 Cursor 这样的 AI 应用？你可以让它查看你的屏幕使用时间，在那边直接提问。大约只需一分钟。';
 
   @override
-  String get aiConnectStep1Title => '开启共享';
+  String get aiConnectStep1Title => '允许这台电脑上的其他应用';
 
   @override
   String get aiConnectStep1Body =>
-      '这样这台电脑上的应用就可以向 Scolect 请求你的使用数据。除非该应用自己发送，否则数据不会离开你的电脑。';
+      '这只会在本机打开一个本地连接，因此只有你设置的应用才能向 Scolect 请求你的使用数据。Scolect 本身不会向互联网发送任何内容；你连接的应用可能会把它读取到的内容发送给其自己的 AI 服务商。你可以随时关闭此功能。';
 
   @override
   String get aiConnectStep2Title => '选择你的应用并复制设置';
@@ -6499,10 +6499,10 @@ class AppLocalizationsZh extends AppLocalizations {
       '应用只能读取你允许的内容，而且在做出任何更改之前 Scolect 都会先征求你的同意。';
 
   @override
-  String get aiConnectOn => '共享已开启';
+  String get aiConnectOn => '其他应用可以连接';
 
   @override
-  String get aiConnectOff => '共享已关闭';
+  String get aiConnectOff => '其他应用无法连接';
 
   @override
   String get aiConnectOpenSetup => '选择我的应用并复制设置';
@@ -6664,9 +6664,414 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aiHistoryUnpin => '取消置顶';
 
   @override
+  String get aiDisclaimerTitle => '使用你自己的 AI 模型';
+
+  @override
+  String get aiDisclaimerBody =>
+      'Scolect 是开源软件，不提供 AI 模型或推理服务。要使用助手，请连接你自己的服务商和 API 密钥。你使用的一切都会发送给你选择的服务商，包括你的消息、个人资料、记忆和工具结果。我们不会收集你的数据，数据保留在你的设备上，但服务商会收到回答所需的信息。';
+
+  @override
+  String get aiDisclaimerDismiss => '知道了';
+
+  @override
+  String get aiAgentTitle => '助手角色';
+
+  @override
+  String get aiAgentDesc => '给助手起个名字，并选择它的说话方式和行为风格。';
+
+  @override
+  String get aiAgentNameHint => '它应该叫什么名字？';
+
+  @override
+  String get aiPersonaLabel => '性格';
+
+  @override
+  String get aiPersonaBalanced => '均衡';
+
+  @override
+  String get aiPersonaFriendly => '友善';
+
+  @override
+  String get aiPersonaConcise => '简洁';
+
+  @override
+  String get aiPersonaCoach => '教练';
+
+  @override
+  String get aiPersonaDirect => '直接';
+
+  @override
+  String get aiPersonaCustomHint => '描述你希望它如何说话和行事。例如：有耐心、用词简单、一次只问一个问题。';
+
+  @override
+  String get aiDisplayTitle => '聊天显示';
+
+  @override
+  String get aiShowToolsTitle => '显示工具调用';
+
+  @override
+  String get aiShowToolsDesc => '显示助手执行的步骤，包括使用了哪些工具。';
+
+  @override
+  String get aiShowThinkingTitle => '显示进度';
+
+  @override
+  String get aiShowThinkingDesc => '在助手回答时显示思考、重试和运行工具的状态。';
+
+  @override
+  String get aiShowTokensTitle => '显示 token 数量';
+
+  @override
+  String get aiShowTokensDesc => '显示此聊天已使用的 token 数量。';
+
+  @override
+  String get aiShowStartersTitle => '在新聊天中显示建议';
+
+  @override
+  String get aiShowStartersDesc => '聊天为空时显示示例问题。';
+
+  @override
+  String get aiShowFollowUpsTitle => '显示后续问题';
+
+  @override
+  String get aiShowFollowUpsDesc => '在回答下方显示建议的下一个问题。';
+
+  @override
+  String get aiContextTitle => '上下文上限';
+
+  @override
+  String get aiContextDesc => '模型一次能容纳多少对话内容。“自动”会使用模型的已知上限。';
+
+  @override
+  String get aiContextAuto => '自动';
+
+  @override
   String get countBackgroundAudioTitle => '统计在其他标签页播放声音的网站';
 
   @override
   String get countBackgroundAudioDescription =>
       '同时统计你没有查看的标签页中正在播放音频或视频的网站的时间，例如工作时听的音乐或视频。默认关闭。';
+
+  @override
+  String get guardianSectionTitle => 'Parental controls';
+
+  @override
+  String get guardianStatusOff => 'Off';
+
+  @override
+  String get guardianStatusLocked => 'On, locked';
+
+  @override
+  String get guardianStatusUnlocked => 'On, unlocked';
+
+  @override
+  String get guardianIntro =>
+      'Lock limits, blocking and tracking behind a guardian PIN. Without the PIN, nobody can raise or remove a limit, hide usage, restore a backup, or let an assistant change settings.';
+
+  @override
+  String get guardianAdminNote =>
+      'This only holds on a standard (non-admin) account. Someone with administrator rights can still quit or remove Scolect; attempts are written to the log below.';
+
+  @override
+  String get guardianEnableTitle => 'Turn on parental controls';
+
+  @override
+  String get guardianEnableDescription =>
+      'Choose a PIN and keep the recovery code somewhere the child cannot see.';
+
+  @override
+  String get guardianEnableAction => 'Set up';
+
+  @override
+  String get guardianDisableTitle => 'Turn off parental controls';
+
+  @override
+  String get guardianDisableDescription =>
+      'Removes the PIN and unlocks every setting.';
+
+  @override
+  String get guardianDisableAction => 'Turn off';
+
+  @override
+  String get guardianUnlockTitle => 'Unlock settings';
+
+  @override
+  String get guardianUnlockDescription =>
+      'Needed to change limits, blocking, tracking and assistants.';
+
+  @override
+  String get guardianUnlockAction => 'Unlock';
+
+  @override
+  String get guardianLockNow => 'Lock now';
+
+  @override
+  String get guardianLockedTitle => 'Guardian PIN required';
+
+  @override
+  String get guardianLockedDescription =>
+      'Parental controls are on. Enter the guardian PIN to continue.';
+
+  @override
+  String get guardianPinPlaceholder => 'Guardian PIN';
+
+  @override
+  String get guardianPinWrong => 'Wrong PIN.';
+
+  @override
+  String guardianPinLockedOut(int minutes) {
+    return 'Too many attempts. Try again in $minutes min.';
+  }
+
+  @override
+  String get guardianForgotPin => 'Forgot PIN?';
+
+  @override
+  String get guardianNewPinPlaceholder => 'New PIN (at least 4 characters)';
+
+  @override
+  String get guardianConfirmPinPlaceholder => 'Repeat the PIN';
+
+  @override
+  String get guardianPinTooShort => 'Use at least 4 characters.';
+
+  @override
+  String get guardianPinMismatch => 'The two PINs do not match.';
+
+  @override
+  String get guardianChangePinTitle => 'Change PIN';
+
+  @override
+  String get guardianChangePinDescription => 'Needs the current PIN.';
+
+  @override
+  String get guardianCurrentPinPlaceholder => 'Current PIN';
+
+  @override
+  String get guardianRecoveryTitle => 'Save your recovery code';
+
+  @override
+  String get guardianRecoveryDescription =>
+      'This code resets the PIN if it is forgotten. It is shown only once. If both the PIN and the code are lost, the only way back is to reset Scolect\'s data.';
+
+  @override
+  String get guardianRecoverySaved => 'I have saved the code';
+
+  @override
+  String get guardianRecoveryEnterCode => 'Recovery code';
+
+  @override
+  String get guardianRecoveryAction => 'Reset PIN';
+
+  @override
+  String get guardianRecoveryWrong => 'That code is not right.';
+
+  @override
+  String get guardianDoneAction => 'Done';
+
+  @override
+  String get guardianBlockingNote =>
+      'Blocking has been set to hard so limits are enforced, not just reported.';
+
+  @override
+  String get guardianDowntimeTitle => 'Downtime';
+
+  @override
+  String get guardianDowntimeDescription =>
+      'Block every app except the allowed ones during the windows below, for example at night or during school hours.';
+
+  @override
+  String get guardianDowntimeAddWindow => 'Add a window';
+
+  @override
+  String get guardianDowntimeEditWindow => 'Edit window';
+
+  @override
+  String get guardianDowntimeName => 'Name';
+
+  @override
+  String get guardianDowntimeDays => 'Days';
+
+  @override
+  String get guardianDowntimeFrom => 'From';
+
+  @override
+  String get guardianDowntimeTo => 'To';
+
+  @override
+  String get guardianDowntimeNoWindows => 'No downtime windows yet.';
+
+  @override
+  String get guardianDowntimeNameDefault => 'Downtime';
+
+  @override
+  String get guardianAllowedAppsTitle => 'Always allowed apps';
+
+  @override
+  String get guardianAllowedAppsDescription =>
+      'App names or ids that stay usable during downtime, separated by commas. Finder, Explorer and Scolect are always allowed.';
+
+  @override
+  String get guardianSave => 'Save';
+
+  @override
+  String get guardianDelete => 'Delete';
+
+  @override
+  String get guardianDayMon => 'Mon';
+
+  @override
+  String get guardianDayTue => 'Tue';
+
+  @override
+  String get guardianDayWed => 'Wed';
+
+  @override
+  String get guardianDayThu => 'Thu';
+
+  @override
+  String get guardianDayFri => 'Fri';
+
+  @override
+  String get guardianDaySat => 'Sat';
+
+  @override
+  String get guardianDaySun => 'Sun';
+
+  @override
+  String get guardianRequestsTitle => 'Requests for more time';
+
+  @override
+  String get guardianRequestsEmpty => 'No requests waiting.';
+
+  @override
+  String guardianRequestWants(String app) {
+    return '$app wants more time.';
+  }
+
+  @override
+  String get guardianGrant15 => '15 min';
+
+  @override
+  String get guardianGrant60 => '1 hour';
+
+  @override
+  String get guardianGrantToday => 'Rest of today';
+
+  @override
+  String get guardianDeny => 'Deny';
+
+  @override
+  String get guardianRequestSent => 'Asked a guardian for more time.';
+
+  @override
+  String get guardianLogTitle => 'Activity log';
+
+  @override
+  String get guardianLogDescription =>
+      'Attempts to change locked settings and other events, newest first.';
+
+  @override
+  String get guardianLogEmpty => 'Nothing yet.';
+
+  @override
+  String get guardianLogClear => 'Clear log';
+
+  @override
+  String get guardianLogWrongPin => 'Wrong PIN entered';
+
+  @override
+  String guardianLogBlocked(String what) {
+    return 'Blocked change: $what';
+  }
+
+  @override
+  String guardianLogClockBack(String amount) {
+    return 'The clock was set back by $amount';
+  }
+
+  @override
+  String get guardianLogPolicyEdited =>
+      'Locked settings were edited outside the app and restored';
+
+  @override
+  String guardianLogGap(String amount) {
+    return 'Scolect was not running for $amount';
+  }
+
+  @override
+  String get guardianLogPinChanged => 'PIN changed';
+
+  @override
+  String get guardianLogEnabled => 'Parental controls turned on';
+
+  @override
+  String get guardianLogDisabled => 'Parental controls turned off';
+
+  @override
+  String get guardianLogRecovered => 'PIN reset with the recovery code';
+
+  @override
+  String guardianLogOverride(String what) {
+    return 'Extra time granted: $what';
+  }
+
+  @override
+  String get guardianClockTitle => 'Clock correction';
+
+  @override
+  String get guardianClockDescription =>
+      'Scolect noticed the system clock being moved back and is keeping count from where it was. Reset after fixing a genuinely wrong clock.';
+
+  @override
+  String get guardianClockReset => 'Reset';
+
+  @override
+  String get guardianSessionTitle => 'Stay unlocked for';
+
+  @override
+  String get guardianSessionDescription =>
+      'How long settings stay unlocked after entering the PIN.';
+
+  @override
+  String get guardianExitTitle => 'Quit Scolect?';
+
+  @override
+  String get guardianExitDescription =>
+      'Parental controls are on. Quitting stops limits and blocking; enter the guardian PIN to continue.';
+
+  @override
+  String get guardianAssistantLocked =>
+      'Parental controls are on, so assistants can read your usage but cannot change anything.';
+
+  @override
+  String get guardianLogQuit => 'Scolect was quit from the tray menu';
+
+  @override
+  String guardianUnlockedRetry(int minutes) {
+    return 'Unlocked for $minutes min. Repeat your change.';
+  }
+
+  @override
+  String get guardianAskMoreTimeTitle => 'Ask for more time';
+
+  @override
+  String get guardianAskMoreTimeDescription =>
+      'Sends a request for the app that was just blocked. A guardian can grant extra time with the PIN.';
+
+  @override
+  String get guardianAskMoreTimeAction => 'Ask';
+
+  @override
+  String get guardianAskMoreTimeNone => 'Nothing was blocked recently.';
+
+  @override
+  String guardianLogClockRestored(String amount) {
+    return 'The clock was put back right ($amount)';
+  }
+
+  @override
+  String guardianLogBlockedSync(String what) {
+    return 'A browser extension tried to loosen a limit: $what';
+  }
 }

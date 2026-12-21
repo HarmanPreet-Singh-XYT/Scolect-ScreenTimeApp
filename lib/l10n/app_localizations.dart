@@ -11561,7 +11561,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiMcpNote.
   ///
   /// In en, this message translates to:
-  /// **'Let apps like Claude, ChatGPT or Cursor read your screen time and, only if you approve, change limits. Turn sharing on, pick your app, and copy the setup. This is separate from the assistant built into Scolect.'**
+  /// **'Let apps like Claude, ChatGPT or Cursor read your screen time and, only if you approve, change limits. Turn on the local connection, pick your app, and copy the setup. This is separate from the assistant built into Scolect.'**
   String get aiMcpNote;
 
   /// No description provided for @aiWebReadOnly.
@@ -11765,13 +11765,13 @@ abstract class AppLocalizations {
   /// No description provided for @aiConnectStep1Title.
   ///
   /// In en, this message translates to:
-  /// **'Turn on sharing'**
+  /// **'Allow other apps on this computer'**
   String get aiConnectStep1Title;
 
   /// No description provided for @aiConnectStep1Body.
   ///
   /// In en, this message translates to:
-  /// **'This lets apps on this computer ask Scolect for your usage. Nothing leaves your computer unless that app sends it.'**
+  /// **'This starts a local-only connection on this computer, so only apps you set up can ask Scolect for your usage. Scolect itself sends nothing over the internet; an app you connect may share what it reads with its own AI provider. You can turn this off at any time.'**
   String get aiConnectStep1Body;
 
   /// No description provided for @aiConnectStep2Title.
@@ -11813,13 +11813,13 @@ abstract class AppLocalizations {
   /// No description provided for @aiConnectOn.
   ///
   /// In en, this message translates to:
-  /// **'Sharing is on'**
+  /// **'Other apps can connect'**
   String get aiConnectOn;
 
   /// No description provided for @aiConnectOff.
   ///
   /// In en, this message translates to:
-  /// **'Sharing is off'**
+  /// **'Other apps cannot connect'**
   String get aiConnectOff;
 
   /// No description provided for @aiConnectOpenSetup.
@@ -12104,6 +12104,168 @@ abstract class AppLocalizations {
   /// **'Unpin'**
   String get aiHistoryUnpin;
 
+  /// No description provided for @aiDisclaimerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring your own AI model'**
+  String get aiDisclaimerTitle;
+
+  /// No description provided for @aiDisclaimerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Scolect is open source and does not provide AI models or inference. To use the assistant, connect your own provider and API key. Anything you use is sent to the provider you choose, including your messages, profile, memory and tool results. We don\'t collect your data and it stays on your device, but your provider receives what it needs to answer.'**
+  String get aiDisclaimerBody;
+
+  /// No description provided for @aiDisclaimerDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get aiDisclaimerDismiss;
+
+  /// No description provided for @aiAgentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant persona'**
+  String get aiAgentTitle;
+
+  /// No description provided for @aiAgentDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the assistant a name and choose how it talks and behaves.'**
+  String get aiAgentDesc;
+
+  /// No description provided for @aiAgentNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What should it call itself?'**
+  String get aiAgentNameHint;
+
+  /// No description provided for @aiPersonaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Personality'**
+  String get aiPersonaLabel;
+
+  /// No description provided for @aiPersonaBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced'**
+  String get aiPersonaBalanced;
+
+  /// No description provided for @aiPersonaFriendly.
+  ///
+  /// In en, this message translates to:
+  /// **'Friendly'**
+  String get aiPersonaFriendly;
+
+  /// No description provided for @aiPersonaConcise.
+  ///
+  /// In en, this message translates to:
+  /// **'Concise'**
+  String get aiPersonaConcise;
+
+  /// No description provided for @aiPersonaCoach.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach'**
+  String get aiPersonaCoach;
+
+  /// No description provided for @aiPersonaDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct'**
+  String get aiPersonaDirect;
+
+  /// No description provided for @aiPersonaCustomHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe how it should talk and behave. For example: patient, uses simple words, asks one question at a time.'**
+  String get aiPersonaCustomHint;
+
+  /// No description provided for @aiDisplayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat display'**
+  String get aiDisplayTitle;
+
+  /// No description provided for @aiShowToolsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show tool calls'**
+  String get aiShowToolsTitle;
+
+  /// No description provided for @aiShowToolsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the steps the assistant ran, including which tools it used.'**
+  String get aiShowToolsDesc;
+
+  /// No description provided for @aiShowThinkingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show progress'**
+  String get aiShowThinkingTitle;
+
+  /// No description provided for @aiShowThinkingDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the thinking, retry and tool-running status while the assistant answers.'**
+  String get aiShowThinkingDesc;
+
+  /// No description provided for @aiShowTokensTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show token count'**
+  String get aiShowTokensTitle;
+
+  /// No description provided for @aiShowTokensDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Show how many tokens this chat has used.'**
+  String get aiShowTokensDesc;
+
+  /// No description provided for @aiShowStartersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show suggestions on a new chat'**
+  String get aiShowStartersTitle;
+
+  /// No description provided for @aiShowStartersDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Show example questions when a chat is empty.'**
+  String get aiShowStartersDesc;
+
+  /// No description provided for @aiShowFollowUpsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show follow-up questions'**
+  String get aiShowFollowUpsTitle;
+
+  /// No description provided for @aiShowFollowUpsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Show suggested next questions under an answer.'**
+  String get aiShowFollowUpsDesc;
+
+  /// No description provided for @aiContextTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Context limit'**
+  String get aiContextTitle;
+
+  /// No description provided for @aiContextDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'How much conversation the model can hold at once. Auto uses the model\'s known limit.'**
+  String get aiContextDesc;
+
+  /// No description provided for @aiContextAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get aiContextAuto;
+
   /// No description provided for @countBackgroundAudioTitle.
   ///
   /// In en, this message translates to:
@@ -12115,6 +12277,582 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Also count time for a site that is playing audio or video in a tab you are not looking at, such as music or a video you listen to while working. Off by default.'**
   String get countBackgroundAudioDescription;
+
+  /// No description provided for @guardianSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Parental controls'**
+  String get guardianSectionTitle;
+
+  /// No description provided for @guardianStatusOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get guardianStatusOff;
+
+  /// No description provided for @guardianStatusLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'On, locked'**
+  String get guardianStatusLocked;
+
+  /// No description provided for @guardianStatusUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'On, unlocked'**
+  String get guardianStatusUnlocked;
+
+  /// No description provided for @guardianIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock limits, blocking and tracking behind a guardian PIN. Without the PIN, nobody can raise or remove a limit, hide usage, restore a backup, or let an assistant change settings.'**
+  String get guardianIntro;
+
+  /// No description provided for @guardianAdminNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This only holds on a standard (non-admin) account. Someone with administrator rights can still quit or remove Scolect; attempts are written to the log below.'**
+  String get guardianAdminNote;
+
+  /// No description provided for @guardianEnableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on parental controls'**
+  String get guardianEnableTitle;
+
+  /// No description provided for @guardianEnableDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a PIN and keep the recovery code somewhere the child cannot see.'**
+  String get guardianEnableDescription;
+
+  /// No description provided for @guardianEnableAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up'**
+  String get guardianEnableAction;
+
+  /// No description provided for @guardianDisableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off parental controls'**
+  String get guardianDisableTitle;
+
+  /// No description provided for @guardianDisableDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes the PIN and unlocks every setting.'**
+  String get guardianDisableDescription;
+
+  /// No description provided for @guardianDisableAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get guardianDisableAction;
+
+  /// No description provided for @guardianUnlockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock settings'**
+  String get guardianUnlockTitle;
+
+  /// No description provided for @guardianUnlockDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed to change limits, blocking, tracking and assistants.'**
+  String get guardianUnlockDescription;
+
+  /// No description provided for @guardianUnlockAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get guardianUnlockAction;
+
+  /// No description provided for @guardianLockNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock now'**
+  String get guardianLockNow;
+
+  /// No description provided for @guardianLockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian PIN required'**
+  String get guardianLockedTitle;
+
+  /// No description provided for @guardianLockedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Parental controls are on. Enter the guardian PIN to continue.'**
+  String get guardianLockedDescription;
+
+  /// No description provided for @guardianPinPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian PIN'**
+  String get guardianPinPlaceholder;
+
+  /// No description provided for @guardianPinWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong PIN.'**
+  String get guardianPinWrong;
+
+  /// No description provided for @guardianPinLockedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again in {minutes} min.'**
+  String guardianPinLockedOut(int minutes);
+
+  /// No description provided for @guardianForgotPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot PIN?'**
+  String get guardianForgotPin;
+
+  /// No description provided for @guardianNewPinPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'New PIN (at least 4 characters)'**
+  String get guardianNewPinPlaceholder;
+
+  /// No description provided for @guardianConfirmPinPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat the PIN'**
+  String get guardianConfirmPinPlaceholder;
+
+  /// No description provided for @guardianPinTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 4 characters.'**
+  String get guardianPinTooShort;
+
+  /// No description provided for @guardianPinMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The two PINs do not match.'**
+  String get guardianPinMismatch;
+
+  /// No description provided for @guardianChangePinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change PIN'**
+  String get guardianChangePinTitle;
+
+  /// No description provided for @guardianChangePinDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs the current PIN.'**
+  String get guardianChangePinDescription;
+
+  /// No description provided for @guardianCurrentPinPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Current PIN'**
+  String get guardianCurrentPinPlaceholder;
+
+  /// No description provided for @guardianRecoveryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your recovery code'**
+  String get guardianRecoveryTitle;
+
+  /// No description provided for @guardianRecoveryDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This code resets the PIN if it is forgotten. It is shown only once. If both the PIN and the code are lost, the only way back is to reset Scolect\'s data.'**
+  String get guardianRecoveryDescription;
+
+  /// No description provided for @guardianRecoverySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'I have saved the code'**
+  String get guardianRecoverySaved;
+
+  /// No description provided for @guardianRecoveryEnterCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery code'**
+  String get guardianRecoveryEnterCode;
+
+  /// No description provided for @guardianRecoveryAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset PIN'**
+  String get guardianRecoveryAction;
+
+  /// No description provided for @guardianRecoveryWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is not right.'**
+  String get guardianRecoveryWrong;
+
+  /// No description provided for @guardianDoneAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get guardianDoneAction;
+
+  /// No description provided for @guardianBlockingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocking has been set to hard so limits are enforced, not just reported.'**
+  String get guardianBlockingNote;
+
+  /// No description provided for @guardianDowntimeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Downtime'**
+  String get guardianDowntimeTitle;
+
+  /// No description provided for @guardianDowntimeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Block every app except the allowed ones during the windows below, for example at night or during school hours.'**
+  String get guardianDowntimeDescription;
+
+  /// No description provided for @guardianDowntimeAddWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a window'**
+  String get guardianDowntimeAddWindow;
+
+  /// No description provided for @guardianDowntimeEditWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit window'**
+  String get guardianDowntimeEditWindow;
+
+  /// No description provided for @guardianDowntimeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get guardianDowntimeName;
+
+  /// No description provided for @guardianDowntimeDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get guardianDowntimeDays;
+
+  /// No description provided for @guardianDowntimeFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get guardianDowntimeFrom;
+
+  /// No description provided for @guardianDowntimeTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get guardianDowntimeTo;
+
+  /// No description provided for @guardianDowntimeNoWindows.
+  ///
+  /// In en, this message translates to:
+  /// **'No downtime windows yet.'**
+  String get guardianDowntimeNoWindows;
+
+  /// No description provided for @guardianDowntimeNameDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Downtime'**
+  String get guardianDowntimeNameDefault;
+
+  /// No description provided for @guardianAllowedAppsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Always allowed apps'**
+  String get guardianAllowedAppsTitle;
+
+  /// No description provided for @guardianAllowedAppsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'App names or ids that stay usable during downtime, separated by commas. Finder, Explorer and Scolect are always allowed.'**
+  String get guardianAllowedAppsDescription;
+
+  /// No description provided for @guardianSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get guardianSave;
+
+  /// No description provided for @guardianDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get guardianDelete;
+
+  /// No description provided for @guardianDayMon.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get guardianDayMon;
+
+  /// No description provided for @guardianDayTue.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get guardianDayTue;
+
+  /// No description provided for @guardianDayWed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get guardianDayWed;
+
+  /// No description provided for @guardianDayThu.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get guardianDayThu;
+
+  /// No description provided for @guardianDayFri.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get guardianDayFri;
+
+  /// No description provided for @guardianDaySat.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat'**
+  String get guardianDaySat;
+
+  /// No description provided for @guardianDaySun.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get guardianDaySun;
+
+  /// No description provided for @guardianRequestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests for more time'**
+  String get guardianRequestsTitle;
+
+  /// No description provided for @guardianRequestsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests waiting.'**
+  String get guardianRequestsEmpty;
+
+  /// No description provided for @guardianRequestWants.
+  ///
+  /// In en, this message translates to:
+  /// **'{app} wants more time.'**
+  String guardianRequestWants(String app);
+
+  /// No description provided for @guardianGrant15.
+  ///
+  /// In en, this message translates to:
+  /// **'15 min'**
+  String get guardianGrant15;
+
+  /// No description provided for @guardianGrant60.
+  ///
+  /// In en, this message translates to:
+  /// **'1 hour'**
+  String get guardianGrant60;
+
+  /// No description provided for @guardianGrantToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest of today'**
+  String get guardianGrantToday;
+
+  /// No description provided for @guardianDeny.
+  ///
+  /// In en, this message translates to:
+  /// **'Deny'**
+  String get guardianDeny;
+
+  /// No description provided for @guardianRequestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked a guardian for more time.'**
+  String get guardianRequestSent;
+
+  /// No description provided for @guardianLogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity log'**
+  String get guardianLogTitle;
+
+  /// No description provided for @guardianLogDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Attempts to change locked settings and other events, newest first.'**
+  String get guardianLogDescription;
+
+  /// No description provided for @guardianLogEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing yet.'**
+  String get guardianLogEmpty;
+
+  /// No description provided for @guardianLogClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear log'**
+  String get guardianLogClear;
+
+  /// No description provided for @guardianLogWrongPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong PIN entered'**
+  String get guardianLogWrongPin;
+
+  /// No description provided for @guardianLogBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked change: {what}'**
+  String guardianLogBlocked(String what);
+
+  /// No description provided for @guardianLogClockBack.
+  ///
+  /// In en, this message translates to:
+  /// **'The clock was set back by {amount}'**
+  String guardianLogClockBack(String amount);
+
+  /// No description provided for @guardianLogPolicyEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked settings were edited outside the app and restored'**
+  String get guardianLogPolicyEdited;
+
+  /// No description provided for @guardianLogGap.
+  ///
+  /// In en, this message translates to:
+  /// **'Scolect was not running for {amount}'**
+  String guardianLogGap(String amount);
+
+  /// No description provided for @guardianLogPinChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN changed'**
+  String get guardianLogPinChanged;
+
+  /// No description provided for @guardianLogEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Parental controls turned on'**
+  String get guardianLogEnabled;
+
+  /// No description provided for @guardianLogDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Parental controls turned off'**
+  String get guardianLogDisabled;
+
+  /// No description provided for @guardianLogRecovered.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN reset with the recovery code'**
+  String get guardianLogRecovered;
+
+  /// No description provided for @guardianLogOverride.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra time granted: {what}'**
+  String guardianLogOverride(String what);
+
+  /// No description provided for @guardianClockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock correction'**
+  String get guardianClockTitle;
+
+  /// No description provided for @guardianClockDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Scolect noticed the system clock being moved back and is keeping count from where it was. Reset after fixing a genuinely wrong clock.'**
+  String get guardianClockDescription;
+
+  /// No description provided for @guardianClockReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get guardianClockReset;
+
+  /// No description provided for @guardianSessionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay unlocked for'**
+  String get guardianSessionTitle;
+
+  /// No description provided for @guardianSessionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'How long settings stay unlocked after entering the PIN.'**
+  String get guardianSessionDescription;
+
+  /// No description provided for @guardianExitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit Scolect?'**
+  String get guardianExitTitle;
+
+  /// No description provided for @guardianExitDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Parental controls are on. Quitting stops limits and blocking; enter the guardian PIN to continue.'**
+  String get guardianExitDescription;
+
+  /// No description provided for @guardianAssistantLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Parental controls are on, so assistants can read your usage but cannot change anything.'**
+  String get guardianAssistantLocked;
+
+  /// No description provided for @guardianLogQuit.
+  ///
+  /// In en, this message translates to:
+  /// **'Scolect was quit from the tray menu'**
+  String get guardianLogQuit;
+
+  /// No description provided for @guardianUnlockedRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocked for {minutes} min. Repeat your change.'**
+  String guardianUnlockedRetry(int minutes);
+
+  /// No description provided for @guardianAskMoreTimeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for more time'**
+  String get guardianAskMoreTimeTitle;
+
+  /// No description provided for @guardianAskMoreTimeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Sends a request for the app that was just blocked. A guardian can grant extra time with the PIN.'**
+  String get guardianAskMoreTimeDescription;
+
+  /// No description provided for @guardianAskMoreTimeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask'**
+  String get guardianAskMoreTimeAction;
+
+  /// No description provided for @guardianAskMoreTimeNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was blocked recently.'**
+  String get guardianAskMoreTimeNone;
+
+  /// No description provided for @guardianLogClockRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'The clock was put back right ({amount})'**
+  String guardianLogClockRestored(String amount);
+
+  /// No description provided for @guardianLogBlockedSync.
+  ///
+  /// In en, this message translates to:
+  /// **'A browser extension tried to loosen a limit: {what}'**
+  String guardianLogBlockedSync(String what);
 }
 
 class _AppLocalizationsDelegate

@@ -10,10 +10,12 @@ import 'package:synchronized/synchronized.dart';
 import 'package:screentime/web/chrome_storage_interop.dart' if (dart.library.io) 'package:screentime/web/chrome_storage_interop_stub.dart';
 import '../../web/web_browser_data_provider.dart' if (dart.library.io) '../../web/web_browser_data_provider_stub.dart';
 import 'settings_data_controller.dart';
+import 'services/guardian_service.dart';
 import '../../utils/category_visibility.dart';
 import '../../l10n/app_localizations.dart';
 import '../../utils/browser_extension_server_stub.dart'
     if (dart.library.io) '../../utils/browser_extension_server.dart';
+import '../../utils/app_profile.dart';
 
 // TypeAdapters for complex types
 
@@ -534,26 +536,31 @@ class AppDataStore extends ChangeNotifier {
 
         // Platform-specific initialization
         String hivePath;
+        final dataFolder = appDataFolderName;
 
         String? supportDirPath;
         if (!kIsWeb && (Platform.isMacOS || Platform.isWindows)) {
           final docsDir = await getApplicationDocumentsDirectory();
           final supportDir = await getApplicationSupportDirectory();
           supportDirPath = supportDir.path;
-          final newHivePath = '${docsDir.path}/Scolect';
+          final newHivePath = '${docsDir.path}/$dataFolder';
           final newDir = Directory(newHivePath);
 
           // Migration logic
           String? oldHivePath;
-          if (Platform.isMacOS) {
-            oldHivePath = '${supportDir.path}/harman_screentime';
-          } else if (Platform.isWindows) {
-            // On Windows, if we were previously using initFlutter(),
-            // it likely used the documents root directly.
-            oldHivePath = docsDir.path;
+          if (!isDevProfile) {
+            if (Platform.isMacOS) {
+              oldHivePath = '${supportDir.path}/harman_screentime';
+            } else if (Platform.isWindows) {
+              // On Windows, if we were previously using initFlutter(),
+              // it likely used the documents root directly.
+              oldHivePath = docsDir.path;
+            }
           }
 
-          if (oldHivePath != null && !await newDir.exists()) {
+          if (isDevProfile) {
+            hivePath = newHivePath;
+          } else if (oldHivePath != null && !await newDir.exists()) {
             final oldDir = Directory(oldHivePath);
             if (await oldDir.exists()) {
               try {
@@ -630,7 +637,7 @@ class AppDataStore extends ChangeNotifier {
               debugPrint('⚠️ Documents folder not accessible ($e), falling back to Application Support');
             }
             if (!documentsAccessible) {
-              hivePath = '${supportDir.path}/Scolect';
+              hivePath = '${supportDir.path}/$dataFolder';
               debugPrint('📁 Using Application Support: $hivePath');
             }
           }
@@ -670,7 +677,7 @@ class AppDataStore extends ChangeNotifier {
         // from the new path.
         _usageBox = await _openBoxWithRetry<AppUsageRecord>(_usageBoxName);
         if (_usageBox == null && !kIsWeb && (Platform.isMacOS || Platform.isWindows) && supportDirPath != null) {
-          final fallbackPath = '$supportDirPath/Scolect';
+          final fallbackPath = '$supportDirPath/$dataFolder';
           debugPrint('⚠️ Box open failed, falling back to Application Support: $fallbackPath');
           await Hive.close();
           await Directory(fallbackPath).create(recursive: true);
@@ -1497,11 +1504,12 @@ class AppDataStore extends ChangeNotifier {
     if (kIsWeb) return;
     try {
       // Derive the Hive directory from the same logic used in init():
-      // prefer Documents/Scolect, fall back to Application Support/Scolect.
+      // prefer Documents/<folder>, fall back to Application Support/<folder>.
+      final dataFolder = appDataFolderName;
       String? hiveDirPath;
       try {
         final docsDir = await getApplicationDocumentsDirectory();
-        final candidate = '${docsDir.path}/Scolect';
+        final candidate = '${docsDir.path}/$dataFolder';
         if (await Directory(candidate).exists()) {
           hiveDirPath = candidate;
         }
@@ -1510,7 +1518,7 @@ class AppDataStore extends ChangeNotifier {
       if (hiveDirPath == null) {
         try {
           final supportDir = await getApplicationSupportDirectory();
-          final candidate = '${supportDir.path}/Scolect';
+          final candidate = '${supportDir.path}/$dataFolder';
           if (await Directory(candidate).exists()) {
             hiveDirPath = candidate;
           }
@@ -1744,6 +1752,24 @@ class AppDataStore extends ChangeNotifier {
       AppMetadata? existing = _metadataCache[appName];
       String defaultCategory =
           appName.startsWith(':') ? 'Idle' : 'Uncategorized';
+
+      // Guardian lock: on a managed device only an unlocked guardian may
+      // loosen an existing item (raise/remove its limit, stop tracking it,
+      // hide it, or mark it private). Tightening goes straight through.
+      if (existing != null && !GuardianService.instance.allowsLoosening) {
+        final hadLimit =
+            existing.limitStatus && existing.dailyLimit > Duration.zero;
+        final loosens = (isTracking == false && existing.isTracking) ||
+            (isVisible == false && existing.isVisible) ||
+            (isPrivate == true && !existing.isPrivate) ||
+            (hadLimit && limitStatus == false) ||
+            (hadLimit && dailyLimit != null && dailyLimit > existing.dailyLimit) ||
+            (hadLimit && dailyLimit == Duration.zero);
+        if (loosens) {
+          GuardianService.instance.check('app:$appName');
+          return false;
+        }
+      }
 
       final AppMetadata updated = AppMetadata(
         category: category ?? existing?.category ?? defaultCategory,
@@ -2922,6 +2948,7 @@ class AppDataStore extends ChangeNotifier {
   /// Clears only the web (browser extension) usage and metadata boxes.
   /// Called remotely via POST /clear-web-data when the extension clears its data.
   Future<void> clearWebData() async {
+    if (!GuardianService.instance.check('clear_web_data')) return;
     await _initLock.synchronized(() async {
       if (!_ensureInitialized()) return;
       await _runtimeCacheLock.synchronized(() async {
@@ -2986,6 +3013,7 @@ class AppDataStore extends ChangeNotifier {
   }
 
   Future<bool> clearAllData({Function(double)? progressCallback}) async {
+    if (!GuardianService.instance.check('clear_all_data')) return false;
     return await _initLock.synchronized(() async {
       if (!_ensureInitialized()) return false;
 

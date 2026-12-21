@@ -17,4 +17,10 @@ class PlatformUtils {
     if (kIsWeb) return false;
     return io.Platform.isLinux;
   }
+
+  /// True when running under `flutter test`.
+  static bool get isFlutterTest {
+    if (kIsWeb) return false;
+    return io.Platform.environment['FLUTTER_TEST'] == 'true';
+  }
 }

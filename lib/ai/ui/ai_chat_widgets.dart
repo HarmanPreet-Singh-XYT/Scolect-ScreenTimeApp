@@ -50,25 +50,43 @@ class AiUserBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final theme = FluentTheme.of(context);
     return Align(
       alignment: AlignmentDirectional.centerEnd,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 560),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          decoration: BoxDecoration(
-            color: theme.accentColor.withValues(alpha: 0.14),
-            borderRadius: const BorderRadiusDirectional.only(
-              topStart: Radius.circular(16),
-              topEnd: Radius.circular(16),
-              bottomStart: Radius.circular(16),
-              bottomEnd: Radius.circular(4),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              decoration: BoxDecoration(
+                color: theme.accentColor.withValues(alpha: 0.14),
+                borderRadius: const BorderRadiusDirectional.only(
+                  topStart: Radius.circular(16),
+                  topEnd: Radius.circular(16),
+                  bottomStart: Radius.circular(16),
+                  bottomEnd: Radius.circular(4),
+                ),
+                border: Border.all(color: theme.accentColor.withValues(alpha: 0.18)),
+              ),
+              child: SelectableText(message.text, style: theme.typography.body),
             ),
-            border: Border.all(color: theme.accentColor.withValues(alpha: 0.18)),
           ),
-          child: SelectableText(message.text, style: theme.typography.body),
-        ),
+          if (onEdit != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Tooltip(
+                message: l10n.aiEditMessage,
+                child: IconButton(
+                  icon: const Icon(FluentIcons.edit, size: 12),
+                  onPressed: onEdit,
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
@@ -238,14 +256,14 @@ class AiAssistantTurn extends StatelessWidget {
       if (shown.trim().isNotEmpty) {
         children.add(AiMarkdown(shown));
       }
-      if (m.toolCalls.isNotEmpty) {
+      if (m.toolCalls.isNotEmpty && AiSettings.showToolCalls) {
         children.add(AiStepsChip(calls: m.toolCalls, results: results, host: host));
       }
       if (m.interrupted && !(live && identical(m, turn.last))) {
         children.add(Text(l10n.aiCutOff, style: theme.typography.caption));
       }
     }
-    if (live) {
+    if (live && AiSettings.showThinking) {
       final s = status;
       String? line;
       if (s != null && s.startsWith('retry:')) {

@@ -68,12 +68,22 @@ AiException httpFailure(int status, String body, Map<String, String> headers) {
   final lower = message.toLowerCase();
   final retry = int.tryParse(headers['retry-after'] ?? '');
   final retryAfter = retry == null ? null : Duration(seconds: retry.clamp(1, 120));
-  final overContext = lower.contains('context length') ||
+  final overContext = status == 413 ||
+      lower.contains('context length') ||
       lower.contains('context_length') ||
+      lower.contains('context window') ||
+      lower.contains('context limit') ||
       lower.contains('maximum context') ||
       lower.contains('too many tokens') ||
       lower.contains('prompt is too long') ||
-      lower.contains('exceeds the context');
+      lower.contains('prompt length') ||
+      lower.contains('input is too long') ||
+      lower.contains('input length') ||
+      lower.contains('maximum number of tokens') ||
+      lower.contains('exceeds the context') ||
+      lower.contains('exceeds the maximum') ||
+      lower.contains('request too large') ||
+      lower.contains('token limit');
   final kind = overContext
       ? AiErrorKind.contextLength
       : switch (status) {

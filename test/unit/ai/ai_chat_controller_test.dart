@@ -266,6 +266,56 @@ void main() {
     expect(c.error, isNull);
   });
 
+  test('a second context-length error trims again before giving up', () async {
+    final p = FakeProvider([
+      AiException(AiErrorKind.contextLength, 'too long', status: 400),
+      AiException(AiErrorKind.contextLength, 'still too long', status: 400),
+      say('ok'),
+    ]);
+    final c = await make(p);
+    await c.send('x');
+    await idle(c);
+    expect(p.requests.length, 3);
+    expect(c.error, isNull);
+    expect(c.messages.last.text, 'ok');
+  });
+
+  test('long chats are compacted with a summary before the next turn', () async {
+    final conv = AiConversation(
+      id: 'seed',
+      title: 'Old chat',
+      messages: [
+        for (var i = 0; i < 10; i++)
+          AiMessage(
+            id: 'm$i',
+            role: i.isEven ? AiRole.user : AiRole.assistant,
+            text: i.isEven ? 'old$i ${'x' * 3000}' : 'reply $i',
+          ),
+      ],
+    );
+    await AiChatStore(blobs: blobs).save(conv);
+    final p = FakeProvider([say('Summary of earlier chat'), say('Final answer')]);
+    // Swap in a provider with a fresh script for this run.
+    final c2 = AiChatController(
+      providers: providers,
+      host: host,
+      store: AiChatStore(blobs: blobs),
+      providerFactory: (_, __) => p,
+    );
+    await c2.init();
+    await c2.openChat('seed');
+    expect(await c2.send('new question'), isTrue);
+    await idle(c2);
+    expect(p.requests.length, 2);
+    expect(p.requests[0].system, contains('condense conversations'));
+    expect(p.requests[0].maxTokens, 900);
+    expect(p.requests[1].system, contains('Summary of earlier chat'));
+    expect(p.requests[1].messages.any((m) => m.text.startsWith('old0 ')), isFalse);
+    expect(c2.conversation.summary, 'Summary of earlier chat');
+    expect(c2.conversation.summarizedCount, greaterThan(0));
+    expect(c2.error, isNull);
+  });
+
   test('stop keeps partial text, marks it cut off, and seals tool calls', () async {
     late AiChatController c;
     final started = Completer<void>();

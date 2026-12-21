@@ -1,4 +1,5 @@
 import 'package:screentime/utils/platform_utils.dart';
+import 'package:screentime/utils/app_profile.dart';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:fluent_ui/fluent_ui.dart';
@@ -122,8 +123,9 @@ class GeneralSection extends StatelessWidget {
             showDivider: false,
             control: ToggleSwitch(
               checked: settings.launchAtStartupVar,
-              onChanged: (value) =>
-                  settings.updateSetting('launchAtStartup', value),
+              onChanged: isDevProfile
+                  ? null
+                  : (value) => settings.updateSetting('launchAtStartup', value),
             ),
           ),
         if (PlatformUtils.isWindows)

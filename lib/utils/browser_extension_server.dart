@@ -11,6 +11,7 @@ import '../sections/controller/focus_mode_controller.dart';
 import '../sections/controller/settings_data_controller.dart';
 import 'extension_auth.dart';
 import 'privacy_filters.dart';
+import '../sections/controller/services/guardian_service.dart';
 
 /// Lightweight server on port 46000 for the Scolect browser extension.
 ///
@@ -228,6 +229,12 @@ class BrowserExtensionServer {
   // ─── POST /clear-web-data ────────────────────────────────────────────────
 
   static Future<void> _handleClearWebData(HttpRequest req) async {
+    if (!GuardianService.instance.allowsLoosening) {
+      GuardianService.instance.check('clear_web_data');
+      await _sendJson(req.response, HttpStatus.forbidden,
+          {'error': 'guardian_locked'});
+      return;
+    }
     await _dataStore.clearWebData();
     await _sendJson(req.response, HttpStatus.ok, {'ok': true});
   }
@@ -466,7 +473,22 @@ class BrowserExtensionServer {
   // not of which browser visited it. Payloads without a browserId (should
   // not happen with the current extension, but kept for robustness) fall
   // back to the legacy plain-domain usage key.
+  // The extension re-sends its own limits on every sync. If one of them would
+  // loosen a rule on a managed device it is refused, and that must not pop up
+  // the PIN prompt or fill the log every few seconds.
   static Future<void> _ingestDomains(
+          DateTime reportedDate, List<dynamic> domains,
+          {String? browserId,
+          String? browserName,
+          String? displayName,
+          int nameUpdatedAt = 0}) =>
+      GuardianService.runQuiet(() => _ingestDomainsImpl(reportedDate, domains,
+          browserId: browserId,
+          browserName: browserName,
+          displayName: displayName,
+          nameUpdatedAt: nameUpdatedAt));
+
+  static Future<void> _ingestDomainsImpl(
       DateTime reportedDate, List<dynamic> domains,
       {String? browserId, String? browserName, String? displayName, int nameUpdatedAt = 0}) async {
     _lastUsageSyncAt = DateTime.now();

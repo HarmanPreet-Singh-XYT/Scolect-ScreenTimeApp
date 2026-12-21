@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../utils/app_profile.dart';
 import 'ai_platform_types.dart';
 
 AiKeyStore createKeyStore() => _SecureKeyStore();
@@ -14,7 +15,8 @@ class _SecureKeyStore implements AiKeyStore {
   static const _storage = FlutterSecureStorage(
     mOptions: MacOsOptions(usesDataProtectionKeychain: false),
   );
-  static String _k(String id) => 'scolect_ai_key_$id';
+  static String _k(String id) =>
+      'scolect_ai_key${isDevProfile ? '_dev' : ''}_$id';
 
   @override
   Future<bool> get available async {
@@ -53,7 +55,8 @@ class _FileBlobStore implements AiBlobStore {
     final cached = _dir;
     if (cached != null) return cached;
     final base = await getApplicationSupportDirectory();
-    final d = Directory('${base.path}${Platform.pathSeparator}ai_chats');
+    final d = Directory(
+        '${base.path}${Platform.pathSeparator}ai_chats$devFileSuffix');
     if (!await d.exists()) await d.create(recursive: true);
     return _dir = d;
   }

@@ -2,6 +2,7 @@ import 'package:screentime/ai/ai_chat_controller.dart';
 import 'package:screentime/ai/ui/ai_settings_card.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:screentime/utils/platform_utils.dart';
+import 'package:screentime/utils/app_profile.dart';
 
 import 'package:fluent_ui/fluent_ui.dart';
 import 'package:launch_at_startup/launch_at_startup.dart';
@@ -11,6 +12,7 @@ import 'package:provider/provider.dart';
 import 'package:screentime/main.dart';
 import 'package:screentime/sections/controller/app_data_controller.dart';
 import 'package:screentime/sections/controller/settings_data_controller.dart';
+import 'package:screentime/sections/controller/services/guardian_service.dart';
 import 'package:screentime/sections/controller/application_controller.dart';
 import 'widgets/import_export_dialog.dart' as ied;
 import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
@@ -22,6 +24,8 @@ import 'package:screentime/sections/widgets/Settings/notification.dart';
 import 'package:screentime/sections/widgets/Settings/footer.dart';
 import 'package:screentime/sections/widgets/Settings/data.dart';
 import 'package:screentime/sections/widgets/Settings/privacy.dart';
+import 'package:screentime/sections/widgets/Settings/guardian_section.dart';
+import 'package:screentime/sections/UI sections/Guardian/guardian_dialogs.dart';
 import 'package:screentime/sections/widgets/Settings/category_limits_section.dart';
 import 'package:screentime/sections/widgets/Settings/device_sync_section.dart';
 import 'package:screentime/sections/widgets/Settings/window_titles_section.dart';
@@ -195,7 +199,8 @@ class SettingsProvider extends ChangeNotifier {
   void _loadSettings() {
     _theme = _settingsManager.getSetting('theme.selected');
     _language = _settingsManager.getSetting('language.selected') ?? 'en';
-    _launchAtStartupVar = _settingsManager.getSetting('launchAtStartup');
+    _launchAtStartupVar = !isDevProfile &&
+        (_settingsManager.getSetting('launchAtStartup') ?? false);
     _launchAsMinimized =
         _settingsManager.getSetting('launchAsMinimized') ?? false;
     _browserExtensionEnabled =
@@ -252,6 +257,14 @@ class SettingsProvider extends ChangeNotifier {
   /// can warn the user instead of showing the toggle as silently "on".
   Future<bool> updateSetting(String key, dynamic value,
       [BuildContext? context]) async {
+    // Guardian lock: a refused change must not leave the toggle (or a side
+    // effect such as the login item) in the new state.
+    final guardedPath = _simpleSettingPaths[key];
+    if (guardedPath != null &&
+        !GuardianService.instance.permitSettingChange(guardedPath)) {
+      notifyListeners();
+      return false;
+    }
     // Set the in-memory field
     _fieldSetters[key]?.call(this, value);
 
@@ -275,7 +288,7 @@ class SettingsProvider extends ChangeNotifier {
   Future<bool> _handleSideEffects(String key, dynamic value) async {
     switch (key) {
       case 'launchAtStartup':
-        if (PlatformUtils.isMacOS) {
+        if (PlatformUtils.isMacOS && !isDevProfile) {
           value
               ? await launchAtStartup.enable()
               : await launchAtStartup.disable();
@@ -363,6 +376,7 @@ class SettingsProvider extends ChangeNotifier {
   int getReminderFrequency() => _reminderFrequency;
 
   Future<void> clearData() async {
+    if (!kIsWeb && !GuardianService.instance.check('clear_all_data')) return;
     // Saved assistant chats hold app and site names too.
     try {
       await AiChatController.instance.clearAllChats();
@@ -384,7 +398,7 @@ class SettingsProvider extends ChangeNotifier {
     await _settingsManager.resetSettings();
     // Defaults turn the assistant server off; make the running one match.
     if (!kIsWeb) await McpServer.instance.stop();
-    if (!kIsWeb && PlatformUtils.isMacOS) {
+    if (!kIsWeb && PlatformUtils.isMacOS && !isDevProfile) {
       await launchAtStartup.enable();
     }
     _loadSettings();
@@ -600,6 +614,10 @@ class _SettingsContentState extends State<SettingsContent> {
                   const DailyDigestSection(),
                 ],
                 _kSectionSpacing,
+                if (!kIsWeb) ...[
+                  const GuardianSection(),
+                  _kSectionSpacing,
+                ],
                 const PrivacySection(),
                 _kSectionSpacing,
                 const AiSettingsCard(),
@@ -666,6 +684,10 @@ class _SettingsContentState extends State<SettingsContent> {
           const DailyDigestSection(),
         ],
         _kSectionSpacing,
+        if (!kIsWeb) ...[
+          const GuardianSection(),
+          _kSectionSpacing,
+        ],
         const PrivacySection(),
         _kSectionSpacing,
         const DataSection(),
@@ -687,6 +709,8 @@ class _SettingsContentState extends State<SettingsContent> {
   }
 
   Future<void> _showResetDialog(BuildContext context) async {
+    if (!await GuardianPinDialog.ensureUnlocked(context)) return;
+    if (!context.mounted) return;
     final l10n = AppLocalizations.of(context)!;
     final settings = context.read<SettingsProvider>();
     final warningColor = AppDesign.of(context).warningColor;

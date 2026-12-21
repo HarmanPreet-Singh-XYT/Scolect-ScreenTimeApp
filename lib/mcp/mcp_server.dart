@@ -190,12 +190,15 @@ class McpServer extends ChangeNotifier {
   /// to start and could not bind; the setting is switched back off in that case.
   Future<bool> setEnabled(bool value) => _serialized(() async {
         SettingsManager().updateSetting('mcp.enabled', value);
+        // A guardian lock (or another refused write) can leave the stored
+        // setting unchanged; never start or stop the server out of sync with it.
+        if (policy.enabled != value) return false;
         if (!value) {
           await _stop();
           return true;
         }
         final ok = await _start();
-        if (!ok) SettingsManager().updateSetting('mcp.enabled', false);
+        if (!ok) SettingsManager().updateSettingUnguarded('mcp.enabled', false);
         return ok;
       });
 
@@ -207,7 +210,7 @@ class McpServer extends ChangeNotifier {
         await _stop();
         if (!shouldRun) return true;
         final ok = await _start();
-        if (!ok) SettingsManager().updateSetting('mcp.enabled', false);
+        if (!ok) SettingsManager().updateSettingUnguarded('mcp.enabled', false);
         return ok;
       });
 
@@ -234,7 +237,7 @@ class McpServer extends ChangeNotifier {
     if (minutes <= 0 || !isRunning) return;
     _autoOffAt = DateTime.now().add(Duration(minutes: minutes));
     _autoOffTimer = Timer(Duration(minutes: minutes), () async {
-      SettingsManager().updateSetting('mcp.enabled', false);
+      SettingsManager().updateSettingUnguarded('mcp.enabled', false);
       try {
         await stop();
       } catch (e) {

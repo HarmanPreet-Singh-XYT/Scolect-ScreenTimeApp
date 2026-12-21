@@ -18,6 +18,7 @@ import '../web/extension_settings.dart'
 import './widgets/sortable_header.dart';
 import 'package:screentime/utils/responsive.dart';
 import 'controller/services/private_mode_service.dart';
+import 'controller/services/guardian_service.dart';
 import '../web/web_private_mode_service.dart'
     if (dart.library.io) '../web/web_private_mode_service_stub.dart';
 
@@ -1711,11 +1712,24 @@ class _EditAppDialogState extends State<_EditAppDialog> {
   }
 
   Future<void> _save(AppLocalizations l10n) async {
-    final finalCategory = _isCustomCategory
+    var finalCategory = _isCustomCategory
         ? (_customCategoryController.text.isNotEmpty
             ? _customCategoryController.text
             : l10n.uncategorized)
         : _selectedCategory;
+    var savedProductive = _isProductive;
+
+    // Guardian lock: re-filing an app can dodge category limits, so on a
+    // managed device the category only changes while unlocked.
+    if (!kIsWeb) {
+      final current = AppDataStore().getAppMetadata(widget.app.appId);
+      if (current != null &&
+          current.category != finalCategory &&
+          !GuardianService.instance.check('category:${widget.app.appId}')) {
+        finalCategory = current.category;
+        savedProductive = current.isProductive;
+      }
+    }
 
     final effectiveLimit = _limitStatus
         ? Duration(hours: _limitHours, minutes: _limitMinutes)
@@ -1725,7 +1739,7 @@ class _EditAppDialogState extends State<_EditAppDialog> {
       await ExtensionSettings().updateMetadata(
         widget.app.appId,
         category: finalCategory,
-        isProductive: _isProductive,
+        isProductive: savedProductive,
         isTracking: _isTracking,
         dailyLimit: effectiveLimit,
         siteName: _siteNameController.text.trim(),
@@ -1735,7 +1749,7 @@ class _EditAppDialogState extends State<_EditAppDialog> {
       await AppDataStore().updateAppMetadata(
         widget.app.appId,
         category: finalCategory,
-        isProductive: _isProductive,
+        isProductive: savedProductive,
         isTracking: _isTracking,
         isVisible: _isVisible,
         dailyLimit: effectiveLimit,

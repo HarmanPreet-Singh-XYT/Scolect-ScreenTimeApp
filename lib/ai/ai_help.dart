@@ -31,7 +31,7 @@ class AiHelp {
     ('Browser', 'Time spent on websites, collected by the Scolect browser extension and synced to the desktop app. Set website limits and block sites here.'),
     ('Settings', 'Language, theme and accent colours, notifications, daily digest, tracking options, private mode, window-title tracking, data backup and export, the browser extension connection and the AI assistant.'),
     ('Help', 'Frequently asked questions with search.'),
-    ('Private mode', 'The lock icon in the title bar pauses tracking and hides activity until you turn it off.'),
+    ('Private mode', 'The lock icon in the title bar switches to a password-protected view. Apps and websites you marked private are hidden from the normal lists and totals until you unlock. Tracking is not paused.'),
     ('AI assistant', 'The Assistant button in the title bar opens a chat that can read usage data and, only with the user\'s approval, change limits and settings. It needs the user\'s own API key or a local model, set under the chat\'s settings button.'),
     ('Using Claude, ChatGPT or another AI app', 'In the assistant\'s settings there is an MCP server tab: turn sharing on, pick the app and copy the setup. Other apps can then read usage; changes always ask for approval in Scolect.'),
     ('Browser extension', 'Install it in the browser, keep it connected to the desktop app (hybrid mode) to sync website time, or use it on its own (standalone). It has the same dashboard pages and its own assistant, read-only.'),

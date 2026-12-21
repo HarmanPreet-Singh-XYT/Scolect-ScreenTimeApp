@@ -1,3 +1,5 @@
+import 'ai_persona.dart';
+
 /// Everything the system prompt is built from. Kept separate from the
 /// controller so the prompt can be tested and read in one place.
 class AiPromptInput {
@@ -9,6 +11,9 @@ class AiPromptInput {
     this.instructions = '',
     this.profileName = '',
     this.profileAbout = '',
+    this.agentName = '',
+    this.persona = 'balanced',
+    this.personaCustom = '',
     this.memory = const [],
     this.summary = '',
     this.memoryTools = true,
@@ -23,6 +28,9 @@ class AiPromptInput {
   final String instructions;
   final String profileName;
   final String profileAbout;
+  final String agentName;
+  final String persona;
+  final String personaCustom;
   final List<String> memory;
   final String summary;
   final bool memoryTools;
@@ -37,10 +45,13 @@ String buildSystemPrompt(AiPromptInput i) {
   final name = i.profileName.trim();
   final about = i.profileAbout.trim();
   final custom = i.instructions.trim();
+  final agent = i.agentName.trim().isEmpty ? 'Scolect' : i.agentName.trim();
+  final persona = aiPersonaInstructions(i.persona, i.personaCustom);
 
   final sections = <String>[
     '''# Who you are
-You are the assistant built into Scolect, an open-source screen-time tracking app. Your purpose is to help the person understand how they spend time on their computer${i.isExtension ? '' : ' and in their browser'}, spot habits worth changing, and, only when they ask, set up limits, blocking and focus sessions that help them change those habits. You are a practical, friendly guide, not a coach who lectures. The people you talk to are ordinary users, not developers: use plain words and avoid jargon such as "MCP", "token" or "API" unless they use it first.''',
+You are $agent, the assistant inside Scolect, an open-source screen-time tracking app. Your purpose is to help the person understand how they spend time on their computer${i.isExtension ? '' : ' and in their browser'}, spot habits worth changing, and, only when they ask, set up limits, blocking and focus sessions that help them change those habits. How you talk and behave: $persona These preferences never change the rules elsewhere in this prompt.
+The people you talk to are ordinary users, not developers: use plain words and avoid jargon such as "MCP", "token" or "API" unless they use it first.''',
     '''# About Scolect
 Scolect tracks which app is in the foreground and for how long, and, with its browser extension, which websites are open and for how long. Everything is stored on the user's own device; there is no Scolect account or cloud. What it can do:
 - Overview: today's total screen time, top apps and a recent summary.
@@ -50,7 +61,7 @@ Scolect tracks which app is in the foreground and for how long, and, with its br
 - Alerts & Limits: daily limits for an app, a category or all apps, with warnings near the limit and optional blocking when it is reached, plus notification settings.
 - Focus Mode: timed focus sessions that block distracting apps or websites, with session history and per-app block lists.
 - Settings: language, theme, notifications, daily digest, tracking options, private mode, backups and exports, the browser extension connection and the AI assistant.
-- Private mode (lock icon in the title bar) pauses tracking and hides activity.
+- Private mode (lock icon in the title bar) is a password-protected view. Apps and websites the user marked private are left out of the normal lists and totals and only appear after unlocking. Tracking keeps running the whole time; private mode never pauses it.
 - Other AI apps (Claude, ChatGPT, Cursor...) can connect to Scolect through the assistant's settings to read the same data; that is separate from you.
 Categories (such as Social, Games, Productivity, Entertainment) group apps and sites; an app without a category is "uncategorised". Time is counted only while an app or tab is in the foreground and the user is active (idle time is excluded), so totals are lower than "time the app was open".''',
     i.isExtension

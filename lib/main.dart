@@ -17,6 +17,7 @@ import 'package:screentime/sections/controller/browser_source_filter.dart';
 import 'package:screentime/sections/controller/notification_controller.dart';
 import 'package:screentime/utils/mac_launch.dart';
 import 'package:screentime/utils/macos_window.dart';
+import 'package:screentime/utils/app_profile.dart';
 import 'package:screentime/utils/update_service.dart';
 import 'package:screentime/utils/device_sync.dart';
 import './sections/overview.dart';
@@ -40,6 +41,9 @@ import 'utils/single_instance_ipc.dart';
 import 'utils/browser_extension_server.dart';
 import 'package:screentime/mcp/mcp_approvals.dart';
 import 'package:screentime/sections/widgets/Settings/mcp_approval_dialog.dart';
+import 'package:screentime/sections/UI sections/Guardian/guardian_dialogs.dart';
+import 'package:screentime/sections/controller/services/guardian_requests.dart';
+import 'package:screentime/sections/controller/services/guardian_service.dart';
 import 'package:screentime/mcp/mcp_server_stub.dart'
     if (dart.library.io) 'package:screentime/mcp/mcp_server.dart';
 import 'dart:ui' show lerpDouble;
@@ -160,6 +164,7 @@ final NavigationState navigationState = NavigationState();
 // ============================================================================
 
 void main(List<String> args) async {
+  configureDevProfile();
   if (kIsWeb) {
     await _appMainWeb();
     return;
@@ -176,7 +181,7 @@ void main(List<String> args) async {
 
 /// Error log written by [_logStartupError].
 String get _startupLogPath =>
-    '${Directory.systemTemp.path}${Platform.pathSeparator}scolect_error.log';
+    '${Directory.systemTemp.path}${Platform.pathSeparator}scolect_error$devFileSuffix.log';
 
 /// Appends to `scolect_error.log` in the temp directory. Never throws.
 void _logStartupError(String where, Object error, StackTrace? stack) {
@@ -354,15 +359,28 @@ Future<void> _appMain(List<String> args) async {
   final catalogLoad =
       _guardedStep('categoryCatalog', () => CategoryCatalog.load());
   await _guardedStep('settings', () => SettingsManager().init());
+  // From here on, loosening a protected setting needs the guardian PIN.
+  SettingsManager().activateGuardianGate();
+  GuardianService.instance.start();
   await catalogLoad;
 
   if (Platform.isMacOS) {
-    final bool shouldLaunchAtStartup =
-        await SettingsManager().getSetting("launchAtStartup") ?? false;
-    if (shouldLaunchAtStartup) {
-      await launchAtStartup.enable();
+    if (isDevProfile) {
+      await _guardedStep(
+          'launchAtStartup', () => launchAtStartup.disable());
+      debugPrint('🧪 Development profile — launch at startup disabled');
     } else {
-      await launchAtStartup.disable();
+      final bool shouldLaunchAtStartup =
+          await SettingsManager().getSetting("launchAtStartup") ?? false;
+      await _guardedStep(
+          'launchAtStartup',
+          () async {
+            if (shouldLaunchAtStartup) {
+              await launchAtStartup.enable();
+            } else {
+              await launchAtStartup.disable();
+            }
+          });
     }
   }
 
@@ -701,6 +719,70 @@ class _MyAppState extends State<MyApp>
     if (autoUpdates) {
       UpdateService().addListener(_onUpdateStatusChanged);
     }
+
+    GuardianService.instance.denialTick.addListener(_onGuardianDenied);
+    GuardianRequests.instance.addListener(_onGuardianRequest);
+  }
+
+  DateTime _lastGuardianPrompt = DateTime.fromMillisecondsSinceEpoch(0);
+  bool _guardianPromptOpen = false;
+
+  /// A change to a locked setting was refused: offer the PIN prompt so the
+  /// guardian can unlock and retry. Skipped when the window is not in use
+  /// (background syncs can be refused too) and rate-limited.
+  Future<void> _onGuardianDenied() async {
+    if (_guardianPromptOpen || !mounted) return;
+    if (WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
+      return;
+    }
+    if (DateTime.now().difference(_lastGuardianPrompt) <
+        const Duration(seconds: 15)) {
+      return;
+    }
+    final ctx = navigatorKey.currentContext;
+    if (ctx == null) return;
+    _guardianPromptOpen = true;
+    try {
+      final wasLocked = !GuardianService.instance.isUnlocked;
+      final ok = await GuardianPinDialog.ensureUnlocked(ctx);
+      // The refused change is not replayed; say so, or it looks like it hung.
+      // displayInfoBar needs a context *inside* the navigator's overlay.
+      final after = navigatorKey.currentState?.overlay?.context;
+      if (ok && wasLocked && after != null && after.mounted) {
+        final l10n = AppLocalizations.of(after);
+        if (l10n != null) {
+          await displayInfoBar(after, builder: (c, close) {
+            return InfoBar(
+              title: Text(l10n.guardianUnlockedRetry(
+                  GuardianService.instance.sessionMinutes)),
+              severity: InfoBarSeverity.info,
+              onClose: close,
+            );
+          });
+        }
+      }
+    } catch (e) {
+      debugPrint('⚠️ Guardian prompt failed: $e');
+    } finally {
+      _guardianPromptOpen = false;
+      _lastGuardianPrompt = DateTime.now();
+    }
+  }
+
+  int _seenGuardianRequests = 0;
+
+  /// Brings the window forward only when a *new* request arrives, not on every
+  /// change to the queue (approving or denying also notifies).
+  void _onGuardianRequest() {
+    final count = GuardianRequests.instance.pending.length;
+    final isNew = count > _seenGuardianRequests;
+    _seenGuardianRequests = count;
+    if (!mounted || count == 0 || !isNew) return;
+    _showApp();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = navigatorKey.currentContext;
+      if (mounted && ctx != null) GuardianRequestsDialog.showPending(ctx);
+    });
   }
 
   void _onUpdateStatusChanged() {
@@ -789,6 +871,38 @@ class _MyAppState extends State<MyApp>
     navigationState.startPeriodicRefresh(refreshImmediately: true);
   }
 
+  /// Quitting stops limits and blocking, so on a managed device it needs the
+  /// guardian PIN.
+  Future<void> _confirmExit() async {
+    if (!GuardianService.instance.isManaged) {
+      _exitApp();
+      return;
+    }
+    if (_confirmingExit) return;
+    _confirmingExit = true;
+    try {
+      await _confirmExitManaged();
+    } finally {
+      _confirmingExit = false;
+    }
+  }
+
+  bool _confirmingExit = false;
+
+  Future<void> _confirmExitManaged() async {
+    _showApp();
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+    final ctx = navigatorKey.currentContext;
+    if (ctx == null || !ctx.mounted) return;
+    final l10n = AppLocalizations.of(ctx)!;
+    final ok = await GuardianPinDialog.ensureUnlocked(ctx,
+        reason: l10n.guardianExitDescription);
+    if (ok) {
+      GuardianService.instance.logTamper('quit', '');
+      _exitApp();
+    }
+  }
+
   void _exitApp() {
     navigationState.stopPeriodicRefresh();
     if (Platform.isMacOS) {
@@ -823,7 +937,7 @@ class _MyAppState extends State<MyApp>
         _showApp();
         break;
       case 'exit':
-        _exitApp();
+        _confirmExit();
         break;
       case 'nav_reports':
         _openSection(3);
@@ -856,6 +970,8 @@ class _MyAppState extends State<MyApp>
   @override
   void dispose() {
     if (autoUpdates) UpdateService().removeListener(_onUpdateStatusChanged);
+    GuardianService.instance.denialTick.removeListener(_onGuardianDenied);
+    GuardianRequests.instance.removeListener(_onGuardianRequest);
     WidgetsBinding.instance.removeObserver(this);
     BackgroundAppTracker().dispose();
     SingleInstanceIPC.dispose();

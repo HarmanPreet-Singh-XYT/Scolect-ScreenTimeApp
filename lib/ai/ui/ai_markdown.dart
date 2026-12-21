@@ -21,15 +21,17 @@ class AiMarkdown extends StatelessWidget {
     final theme = FluentTheme.of(context);
     final base = style ?? theme.typography.body ?? const TextStyle(fontSize: 14);
     final blocks = parseBlocks(text);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (var i = 0; i < blocks.length; i++)
-          Padding(
-            padding: EdgeInsets.only(top: i == 0 ? 0 : 8),
-            child: _render(context, theme, base, blocks[i]),
-          ),
-      ],
+    return SelectionArea(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (var i = 0; i < blocks.length; i++)
+            Padding(
+              padding: EdgeInsets.only(top: i == 0 ? 0 : 8),
+              child: _render(context, theme, base, blocks[i]),
+            ),
+        ],
+      ),
     );
   }
 

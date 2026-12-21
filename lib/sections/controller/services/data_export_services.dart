@@ -2,6 +2,7 @@ import 'package:screentime/utils/date_extensions.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'package:screentime/utils/platform_utils.dart';
+import 'package:screentime/utils/app_profile.dart';
 
 import 'package:archive/archive.dart';
 import 'package:file_picker/file_picker.dart';
@@ -11,6 +12,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../models/export_models.dart';
 import '../app_data_controller.dart'; // Your existing file
+import 'guardian_service.dart';
 
 class DataExportService {
   final AppDataStore _dataStore;
@@ -101,6 +103,10 @@ class DataExportService {
     ImportMode mode = ImportMode.merge,
     Function(double progress, String status)? onProgress,
   }) async {
+    // A restore can rewrite limits and usage, so it needs the guardian.
+    if (!GuardianService.instance.check('import_backup')) {
+      return ImportResult.failure('Guardian PIN required to restore a backup');
+    }
     try {
       onProgress?.call(0.0, 'Starting import...');
 
@@ -604,7 +610,8 @@ class DataExportService {
     }
     directory ??= await getApplicationDocumentsDirectory();
 
-    final exportDir = Directory('${directory.path}/Scolect-Backups');
+    final exportDir = Directory(
+        '${directory.path}/${isDevProfile ? 'Scolect-Backups Dev' : 'Scolect-Backups'}');
 
     if (!await exportDir.exists()) {
       await exportDir.create(recursive: true);

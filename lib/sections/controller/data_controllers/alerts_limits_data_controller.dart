@@ -2,6 +2,7 @@ import 'package:screentime/utils/date_extensions.dart';
 import 'package:flutter/foundation.dart';
 import '../app_data_controller.dart';
 import '../settings_data_controller.dart';
+import '../services/guardian_service.dart';
 import '../../../web/web_browser_data_provider.dart' if (dart.library.io) '../../../web/web_browser_data_provider_stub.dart';
 import '../../../utils/private_mode_access.dart';
 import '../../../utils/browser_extension_server.dart'
@@ -110,6 +111,9 @@ class ScreenTimeDataController extends ChangeNotifier {
 
   void updateOverallLimit(Duration limit, bool enabled) {
     if (_overallLimit == limit && _overallLimitEnabled == enabled) return;
+    final loosens = _overallLimitEnabled &&
+        (!enabled || limit > _overallLimit);
+    if (loosens && !GuardianService.instance.check('overall_limit')) return;
     _overallLimit = limit;
     _overallLimitEnabled = enabled;
     _invalidateSummaryCache();
@@ -169,10 +173,15 @@ class ScreenTimeDataController extends ChangeNotifier {
   }
 
   void _saveOverallLimitToStorage() {
+    // The guardian check already happened in [updateOverallLimit] (loosening
+    // needs the PIN, tightening does not), so this write bypasses the gate and
+    // then re-seals the approved policy so a restart keeps the new value.
     final settings = SettingsManager();
-    settings.updateSetting(_overallEnabledKey, _overallLimitEnabled);
-    settings.updateSetting(_overallHoursKey, _overallLimit.inHours);
-    settings.updateSetting(_overallMinutesKey, _overallLimit.inMinutes % 60);
+    settings.updateSettingUnguarded(_overallEnabledKey, _overallLimitEnabled);
+    settings.updateSettingUnguarded(_overallHoursKey, _overallLimit.inHours);
+    settings.updateSettingUnguarded(
+        _overallMinutesKey, _overallLimit.inMinutes % 60);
+    GuardianService.instance.seal();
   }
 
   // ============================================================
@@ -271,6 +280,8 @@ class ScreenTimeDataController extends ChangeNotifier {
 
   Future<bool> updateAppCategory(
       String appId, String category, bool isProductive) async {
+    // Re-filing an app can dodge category limits and productivity stats.
+    if (!GuardianService.instance.check('category:$appId')) return false;
     if (kIsWeb) {
       final ok = await WebBrowserDataProvider().updateWebsiteMetadata(
         appId,

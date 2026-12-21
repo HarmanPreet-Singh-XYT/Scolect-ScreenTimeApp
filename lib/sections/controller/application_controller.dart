@@ -1,4 +1,6 @@
 // background_app_tracker.dart
+import 'package:screentime/sections/controller/services/guardian_service.dart';
+import 'package:screentime/sections/controller/services/guardian_schedule.dart';
 import 'dart:async';
 import 'package:screentime/sections/controller/category_catalog.dart';
 import 'package:screentime/utils/category_visibility.dart';
@@ -382,6 +384,7 @@ class BackgroundAppTracker {
   // ============================================================
   Future<void> setTrackingMode(TrackingMode mode) async {
     if (_trackingMode == mode) return;
+    if (!GuardianService.instance.permitSettingChange('tracking.mode')) return;
 
     debugPrint('🔄 Switching mode: ${_trackingMode.name} → ${mode.name}');
 
@@ -609,6 +612,27 @@ class BackgroundAppTracker {
             _appDataStore?.displayNameFor(_currentApp) ?? _currentProgramName,
             info.processId);
       } catch (_) {}
+    }
+
+    // Guardian downtime (bedtime / school hours): everything except the
+    // allowed apps is blocked while a window is active.
+    if (GuardianService.instance.isManaged &&
+        _currentApp != _selfAppId &&
+        GuardianDowntime.instance.enabled) {
+      final name =
+          _appDataStore?.displayNameFor(_currentApp) ?? _currentProgramName;
+      if (GuardianDowntime.instance.blocks(_currentApp, name)) {
+        try {
+          final info = await ForegroundWindowPlugin.getForegroundWindowInfo();
+          AppBlockingService().onLimitedAppFocused(
+            appId: _currentApp,
+            displayName: name,
+            pid: info.processId,
+            usedTime: const Duration(seconds: 1),
+            limitTime: Duration.zero,
+          );
+        } catch (_) {}
+      }
     }
 
     // Check if the overall (all-apps) daily limit has been exceeded. Blocks
@@ -1193,37 +1217,44 @@ class BackgroundAppTracker {
   // SETTINGS
   // ============================================================
   Future<void> updateIdleDetection(bool enabled) async {
+    if (!GuardianService.instance.permitSettingChange('tracking.idleDetection')) return;
     SettingsManager().updateSetting("tracking.idleDetection", enabled);
     if (!enabled) _isUserActive = true;
   }
 
   Future<void> updateIdleTimeout(int seconds) async {
+    if (!GuardianService.instance.permitSettingChange('tracking.idleTimeout')) return;
     SettingsManager().updateSetting("tracking.idleTimeout", seconds);
     await _windowFocusPlugin?.setIdleThreshold(
         duration: Duration(seconds: seconds));
   }
 
   Future<void> updateAudioMonitoring(bool enabled) async {
+    if (!GuardianService.instance.permitSettingChange('tracking.monitorAudio')) return;
     SettingsManager().updateSetting("tracking.monitorAudio", enabled);
     await _windowFocusPlugin?.setAudioMonitoring(enabled);
   }
 
   Future<void> updateControllerMonitoring(bool enabled) async {
+    if (!GuardianService.instance.permitSettingChange('tracking.monitorControllers')) return;
     SettingsManager().updateSetting("tracking.monitorControllers", enabled);
     await _windowFocusPlugin?.setControllerMonitoring(enabled);
   }
 
   Future<void> updateHIDMonitoring(bool enabled) async {
+    if (!GuardianService.instance.permitSettingChange('tracking.monitorHIDDevices')) return;
     SettingsManager().updateSetting("tracking.monitorHIDDevices", enabled);
     await _windowFocusPlugin?.setHIDMonitoring(enabled);
   }
 
   Future<void> updateKeyboardMonitoring(bool enabled) async {
+    if (!GuardianService.instance.permitSettingChange('tracking.monitorKeyboard')) return;
     SettingsManager().updateSetting("tracking.monitorKeyboard", enabled);
     await _windowFocusPlugin?.setKeyboardMonitoring(enabled);
   }
 
   Future<void> updateAudioThreshold(double threshold) async {
+    if (!GuardianService.instance.permitSettingChange('tracking.audioThreshold')) return;
     SettingsManager().updateSetting("tracking.audioThreshold", threshold);
     await _windowFocusPlugin?.setAudioThreshold(threshold);
   }

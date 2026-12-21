@@ -7,6 +7,7 @@ import 'package:screentime/l10n/app_localizations.dart';
 
 import '../ai_chat_controller.dart';
 import '../ai_models.dart';
+import '../ai_settings.dart';
 import 'package:screentime/sections/help.dart' show buildFaqData;
 import 'ai_chat_widgets.dart';
 import 'ai_connect_guide.dart';
@@ -137,6 +138,11 @@ class _AiChatPageState extends State<AiChatPage> {
 
   void _openSettings({String? tab}) => AiNavigator.open(kAiSettingsIndex);
 
+  void _dismissDisclaimer() {
+    AiSettings.acknowledgeDisclaimer();
+    setState(() {});
+  }
+
   Future<void> _editLast() async {
     final l10n = AppLocalizations.of(context)!;
     final last = c.messages.lastWhere((m) => m.role == AiRole.user);
@@ -188,7 +194,7 @@ class _AiChatPageState extends State<AiChatPage> {
 
   Widget _topBar(AppLocalizations l10n, FluentThemeData theme) {
     final title = c.conversation.title.trim();
-    final shown = c.hasMessages && title.isNotEmpty ? title : l10n.aiPageTitle;
+    final shown = c.hasMessages && title.isNotEmpty ? title : AiSettings.agentName;
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 10, 12, 10),
       decoration: BoxDecoration(
@@ -206,7 +212,7 @@ class _AiChatPageState extends State<AiChatPage> {
           Expanded(
             child: Text(shown, style: theme.typography.bodyStrong, maxLines: 1, overflow: TextOverflow.ellipsis),
           ),
-          if (c.conversation.inputTokens + c.conversation.outputTokens > 0)
+          if (AiSettings.showTokens && c.conversation.inputTokens + c.conversation.outputTokens > 0)
             Padding(
               padding: const EdgeInsets.only(right: 10),
               child: Tooltip(
@@ -349,7 +355,7 @@ class _AiChatPageState extends State<AiChatPage> {
               const SizedBox(height: 22),
               if (block != AiBlock.none)
                 _blockNotice(l10n)
-              else
+              else if (AiSettings.showStarters)
                 LayoutBuilder(builder: (context, box) {
                   final wide = box.maxWidth > 520;
                   return Wrap(
@@ -394,7 +400,10 @@ class _AiChatPageState extends State<AiChatPage> {
     while (i < msgs.length) {
       final m = msgs[i];
       if (m.role == AiRole.user) {
-        items.add(AiUserBubble(message: m));
+        items.add(AiUserBubble(
+          message: m,
+          onEdit: !c.running && i == lastUserIndex ? _editLast : null,
+        ));
         i++;
         continue;
       }
@@ -445,25 +454,18 @@ class _AiChatPageState extends State<AiChatPage> {
       final lastAssistant = msgs.lastWhere((m) => m.role == AiRole.assistant, orElse: () => AiMessage(id: '', role: AiRole.tool));
       if (msgs.last.role != AiRole.user || err != null) {
         items.add(Row(children: [
-          if (lastAssistant.role == AiRole.assistant && lastAssistant.text.isNotEmpty)
+          if (AiFollowUps.strip(lastAssistant.text).trim().isNotEmpty)
             AiAnswerActions(text: AiFollowUps.strip(lastAssistant.text), onRegenerate: _regenerate)
           else if (lastUserIndex >= 0)
             Padding(
               padding: const EdgeInsets.only(left: 40),
               child: Button(onPressed: _regenerate, child: Text(l10n.aiRegenerate)),
             ),
-          if (lastUserIndex >= 0) ...[
-            const SizedBox(width: 4),
-            Tooltip(
-              message: l10n.aiEditMessage,
-              child: IconButton(icon: const Icon(FluentIcons.edit, size: 12), onPressed: _editLast),
-            ),
-          ],
         ]));
       }
     }
 
-    if (!c.running && c.error == null && c.block == AiBlock.none && msgs.isNotEmpty && msgs.last.role == AiRole.assistant) {
+    if (AiSettings.showFollowUps && !c.running && c.error == null && c.block == AiBlock.none && msgs.isNotEmpty && msgs.last.role == AiRole.assistant) {
       final ups = AiFollowUps.extract(msgs.last.text);
       if (ups.isNotEmpty) {
         items.add(Padding(
@@ -525,6 +527,26 @@ class _AiChatPageState extends State<AiChatPage> {
             child: Column(
               children: [
                 _topBar(l10n, theme),
+                if (!AiSettings.disclaimerAcknowledged)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 820),
+                        child: AiNoticeCard(
+                          icon: FluentIcons.info,
+                          title: l10n.aiDisclaimerTitle,
+                          body: l10n.aiDisclaimerBody,
+                          actions: [
+                            FilledButton(
+                              onPressed: _dismissDisclaimer,
+                              child: Text(l10n.aiDisclaimerDismiss),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
                 Expanded(
                   child: !_ready
                       ? const Center(child: ProgressRing())

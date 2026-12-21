@@ -2,6 +2,7 @@ import 'package:fluent_ui/fluent_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:screentime/l10n/app_localizations.dart';
 import 'package:screentime/sections/settings.dart';
+import 'package:screentime/sections/UI sections/Guardian/guardian_dialogs.dart';
 import 'package:screentime/sections/widgets/Settings/reusables.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -83,7 +84,11 @@ class DataSection extends StatelessWidget {
     required String cancelLabel,
     required String confirmLabel,
     required VoidCallback onConfirm,
-  }) {
+  }) async {
+    // Clearing data or resetting settings can drop limits and history, so on a
+    // managed device the guardian is asked first, not after the confirmation.
+    if (!await GuardianPinDialog.ensureUnlocked(context)) return;
+    if (!context.mounted) return;
     return showDialog<void>(
       context: context,
       builder: (ctx) => ContentDialog(

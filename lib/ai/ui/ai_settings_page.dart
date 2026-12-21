@@ -11,6 +11,7 @@ import 'package:screentime/sections/widgets/Settings/reusables.dart';
 
 import '../ai_chat_controller.dart';
 import '../ai_config.dart';
+import '../ai_persona.dart';
 import '../ai_policy.dart';
 import '../ai_settings.dart';
 import '../tool_host.dart';
@@ -33,6 +34,8 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
   final AiChatController _chat = AiChatController.instance;
   final McpPolicy _policy = buildAiPolicy();
   final TextEditingController _instructions = TextEditingController();
+  final TextEditingController _agentName = TextEditingController();
+  final TextEditingController _personaCustom = TextEditingController();
   final TextEditingController _toolSearch = TextEditingController();
   final TextEditingController _name = TextEditingController();
   final TextEditingController _about = TextEditingController();
@@ -52,6 +55,8 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
     AiConnectGuide.openMcpTabNext = false;
     _providers.addListener(_changed);
     _instructions.text = AiSettings.instructions;
+    _agentName.text = AiSettings.agentName;
+    _personaCustom.text = AiSettings.personaCustom;
     _name.text = AiSettings.profileName;
     _about.text = AiSettings.profileAbout;
     _chat.host.catalog().then((c) {
@@ -63,6 +68,8 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
   void dispose() {
     _providers.removeListener(_changed);
     _instructions.dispose();
+    _agentName.dispose();
+    _personaCustom.dispose();
     _name.dispose();
     _about.dispose();
     _newNote.dispose();
@@ -258,9 +265,110 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
     if (mounted) setState(() {});
   }
 
+  Widget _personaCard(AppLocalizations l10n, FluentThemeData theme) {
+    final raw = AiSettings.persona;
+    final selected = kAiPersonas.any((p) => p.id == raw) || raw == kAiPersonaCustom
+        ? raw
+        : kAiPersonas.first.id;
+    String label(String id) => switch (id) {
+          'friendly' => l10n.aiPersonaFriendly,
+          'concise' => l10n.aiPersonaConcise,
+          'coach' => l10n.aiPersonaCoach,
+          'direct' => l10n.aiPersonaDirect,
+          kAiPersonaCustom => l10n.custom,
+          _ => l10n.aiPersonaBalanced,
+        };
+    return SettingsCard(
+      title: l10n.aiAgentTitle,
+      icon: FluentIcons.people,
+      children: [
+        _StartPadding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Text(l10n.aiAgentDesc, style: theme.typography.caption),
+        ),
+        _StartPadding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.aiProviderName, style: theme.typography.bodyStrong),
+              const SizedBox(height: 6),
+              TextBox(
+                controller: _agentName,
+                maxLength: 40,
+                placeholder: l10n.aiAgentNameHint,
+                onChanged: (v) => AiSettings.setValue('agentName', v.trim()),
+              ),
+            ],
+          ),
+        ),
+        SettingRow(
+          title: l10n.aiPersonaLabel,
+          description: '',
+          control: ComboBox<String>(
+            value: selected,
+            items: [
+              for (final id in [
+                kAiPersonas.first.id,
+                ...kAiPersonas.skip(1).map((p) => p.id),
+                kAiPersonaCustom,
+              ])
+                ComboBoxItem(value: id, child: Text(label(id))),
+            ],
+            onChanged: (v) => _set('persona', v ?? kAiPersonas.first.id),
+          ),
+        ),
+        if (selected == kAiPersonaCustom)
+          _StartPadding(
+            padding: const EdgeInsets.only(top: 4, bottom: 12),
+            child: TextBox(
+              controller: _personaCustom,
+              minLines: 3,
+              maxLines: 6,
+              maxLength: 400,
+              placeholder: l10n.aiPersonaCustomHint,
+              onChanged: (v) =>
+                  AiSettings.setValue('personaCustom', v.trim()),
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _displayCard(AppLocalizations l10n, FluentThemeData theme) {
+    Widget toggle(String title, String desc, String key, bool value) => SettingRow(
+          title: title,
+          description: desc,
+          control: ToggleSwitch(checked: value, onChanged: (v) => _set(key, v)),
+        );
+    return SettingsCard(
+      title: l10n.aiDisplayTitle,
+      icon: FluentIcons.view,
+      children: [
+        toggle(l10n.aiShowToolsTitle, l10n.aiShowToolsDesc, 'showToolCalls', AiSettings.showToolCalls),
+        toggle(l10n.aiShowThinkingTitle, l10n.aiShowThinkingDesc, 'showThinking', AiSettings.showThinking),
+        toggle(l10n.aiShowTokensTitle, l10n.aiShowTokensDesc, 'showTokens', AiSettings.showTokens),
+        toggle(l10n.aiShowStartersTitle, l10n.aiShowStartersDesc, 'showStarters', AiSettings.showStarters),
+        toggle(l10n.aiShowFollowUpsTitle, l10n.aiShowFollowUpsDesc, 'showFollowUps', AiSettings.showFollowUps),
+      ],
+    );
+  }
+
   // ─── Assistant ────────────────────────────────────────────────────────────
 
   Widget _assistantTab(AppLocalizations l10n, FluentThemeData theme) {
+    return Column(
+      children: [
+        _personaCard(l10n, theme),
+        const SizedBox(height: 16),
+        _displayCard(l10n, theme),
+        const SizedBox(height: 16),
+        _assistantCard(l10n, theme),
+      ],
+    );
+  }
+
+  Widget _assistantCard(AppLocalizations l10n, FluentThemeData theme) {
     return SettingsCard(
       title: l10n.aiTabAssistant,
       icon: FluentIcons.robot,
@@ -312,6 +420,25 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
             value: const [4, 8, 12, 20].contains(AiSettings.maxSteps) ? AiSettings.maxSteps : 8,
             items: [for (final n in const [4, 8, 12, 20]) ComboBoxItem(value: n, child: Text('$n'))],
             onChanged: (v) => _set('maxSteps', v ?? 8),
+          ),
+        ),
+        SettingRow(
+          title: l10n.aiContextTitle,
+          description: l10n.aiContextDesc,
+          control: ComboBox<int>(
+            value: AiSettings.contextWindow,
+            items: [
+              for (final n in AiSettings.contextWindowOptions)
+                ComboBoxItem(
+                  value: n,
+                  child: Text(n == 0
+                      ? l10n.aiContextAuto
+                      : n >= 1000000
+                          ? '1M'
+                          : '${n ~/ 1000}k'),
+                ),
+            ],
+            onChanged: (v) => _set('contextWindow', v ?? 0),
           ),
         ),
         _StartPadding(

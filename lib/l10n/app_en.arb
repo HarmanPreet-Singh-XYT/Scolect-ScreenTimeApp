@@ -4235,7 +4235,7 @@
   "aiConsentRevoke": "Ask again",
   "aiToolsIntro": "Switch individual tools off, or make changes always ask. Careful tools start off.",
   "aiToolsNone": "No tools are available here.",
-  "aiMcpNote": "Let apps like Claude, ChatGPT or Cursor read your screen time and, only if you approve, change limits. Turn sharing on, pick your app, and copy the setup. This is separate from the assistant built into Scolect.",
+  "aiMcpNote": "Let apps like Claude, ChatGPT or Cursor read your screen time and, only if you approve, change limits. Turn on the local connection, pick your app, and copy the setup. This is separate from the assistant built into Scolect.",
   "aiWebReadOnly": "In the browser extension the assistant can read website time but cannot change anything.",
   "aiCardTitle": "AI assistant",
   "aiCardDescription": "Chat with a model about your screen time using your own API key, and let other apps connect through MCP.",
@@ -4276,16 +4276,16 @@
   "aiConnectLink": "Use Claude, ChatGPT or another app",
   "aiConnectTitle": "Use your own AI app with Scolect",
   "aiConnectIntro": "Already use an AI app like Claude, ChatGPT or Cursor? You can let it see your screen time, so you can ask it questions there instead of here. It takes about a minute.",
-  "aiConnectStep1Title": "Turn on sharing",
-  "aiConnectStep1Body": "This lets apps on this computer ask Scolect for your usage. Nothing leaves your computer unless that app sends it.",
+  "aiConnectStep1Title": "Allow other apps on this computer",
+  "aiConnectStep1Body": "This starts a local-only connection on this computer, so only apps you set up can ask Scolect for your usage. Scolect itself sends nothing over the internet; an app you connect may share what it reads with its own AI provider. You can turn this off at any time.",
   "aiConnectStep2Title": "Pick your app and copy the setup",
   "aiConnectStep2Body": "Choose your app from the list. Scolect shows exactly what to copy and where to paste it.",
   "aiConnectStep3Title": "Paste it and restart your app",
   "aiConnectStep3Body": "Then ask it something like \"How much time did I spend on YouTube this week?\"",
   "aiConnectStep4Title": "You stay in control",
   "aiConnectStep4Body": "Apps can only read what you allow, and Scolect asks you before anything is changed.",
-  "aiConnectOn": "Sharing is on",
-  "aiConnectOff": "Sharing is off",
+  "aiConnectOn": "Other apps can connect",
+  "aiConnectOff": "Other apps cannot connect",
   "aiConnectOpenSetup": "Pick my app and copy the setup",
   "aiConnectClose": "Close",
   "aiSetupConnectChip": "Connect a model",
@@ -4392,6 +4392,201 @@
   "aiWizardKeyMissing": "Paste your key first.",
   "aiHistoryPin": "Pin",
   "aiHistoryUnpin": "Unpin",
+  "aiDisclaimerTitle": "Bring your own AI model",
+  "aiDisclaimerBody": "Scolect is open source and does not provide AI models or inference. To use the assistant, connect your own provider and API key. Anything you use is sent to the provider you choose, including your messages, profile, memory and tool results. We don't collect your data and it stays on your device, but your provider receives what it needs to answer.",
+  "aiDisclaimerDismiss": "Got it",
+  "aiAgentTitle": "Assistant persona",
+  "aiAgentDesc": "Give the assistant a name and choose how it talks and behaves.",
+  "aiAgentNameHint": "What should it call itself?",
+  "aiPersonaLabel": "Personality",
+  "aiPersonaBalanced": "Balanced",
+  "aiPersonaFriendly": "Friendly",
+  "aiPersonaConcise": "Concise",
+  "aiPersonaCoach": "Coach",
+  "aiPersonaDirect": "Direct",
+  "aiPersonaCustomHint": "Describe how it should talk and behave. For example: patient, uses simple words, asks one question at a time.",
+  "aiDisplayTitle": "Chat display",
+  "aiShowToolsTitle": "Show tool calls",
+  "aiShowToolsDesc": "Show the steps the assistant ran, including which tools it used.",
+  "aiShowThinkingTitle": "Show progress",
+  "aiShowThinkingDesc": "Show the thinking, retry and tool-running status while the assistant answers.",
+  "aiShowTokensTitle": "Show token count",
+  "aiShowTokensDesc": "Show how many tokens this chat has used.",
+  "aiShowStartersTitle": "Show suggestions on a new chat",
+  "aiShowStartersDesc": "Show example questions when a chat is empty.",
+  "aiShowFollowUpsTitle": "Show follow-up questions",
+  "aiShowFollowUpsDesc": "Show suggested next questions under an answer.",
+  "aiContextTitle": "Context limit",
+  "aiContextDesc": "How much conversation the model can hold at once. Auto uses the model's known limit.",
+  "aiContextAuto": "Auto",
   "countBackgroundAudioTitle": "Count sites playing sound in other tabs",
-  "countBackgroundAudioDescription": "Also count time for a site that is playing audio or video in a tab you are not looking at, such as music or a video you listen to while working. Off by default."
+  "countBackgroundAudioDescription": "Also count time for a site that is playing audio or video in a tab you are not looking at, such as music or a video you listen to while working. Off by default.",
+  "guardianSectionTitle": "Parental controls",
+  "guardianStatusOff": "Off",
+  "guardianStatusLocked": "On, locked",
+  "guardianStatusUnlocked": "On, unlocked",
+  "guardianIntro": "Lock limits, blocking and tracking behind a guardian PIN. Without the PIN, nobody can raise or remove a limit, hide usage, restore a backup, or let an assistant change settings.",
+  "guardianAdminNote": "This only holds on a standard (non-admin) account. Someone with administrator rights can still quit or remove Scolect; attempts are written to the log below.",
+  "guardianEnableTitle": "Turn on parental controls",
+  "guardianEnableDescription": "Choose a PIN and keep the recovery code somewhere the child cannot see.",
+  "guardianEnableAction": "Set up",
+  "guardianDisableTitle": "Turn off parental controls",
+  "guardianDisableDescription": "Removes the PIN and unlocks every setting.",
+  "guardianDisableAction": "Turn off",
+  "guardianUnlockTitle": "Unlock settings",
+  "guardianUnlockDescription": "Needed to change limits, blocking, tracking and assistants.",
+  "guardianUnlockAction": "Unlock",
+  "guardianLockNow": "Lock now",
+  "guardianLockedTitle": "Guardian PIN required",
+  "guardianLockedDescription": "Parental controls are on. Enter the guardian PIN to continue.",
+  "guardianPinPlaceholder": "Guardian PIN",
+  "guardianPinWrong": "Wrong PIN.",
+  "guardianPinLockedOut": "Too many attempts. Try again in {minutes} min.",
+  "@guardianPinLockedOut": {
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "guardianForgotPin": "Forgot PIN?",
+  "guardianNewPinPlaceholder": "New PIN (at least 4 characters)",
+  "guardianConfirmPinPlaceholder": "Repeat the PIN",
+  "guardianPinTooShort": "Use at least 4 characters.",
+  "guardianPinMismatch": "The two PINs do not match.",
+  "guardianChangePinTitle": "Change PIN",
+  "guardianChangePinDescription": "Needs the current PIN.",
+  "guardianCurrentPinPlaceholder": "Current PIN",
+  "guardianRecoveryTitle": "Save your recovery code",
+  "guardianRecoveryDescription": "This code resets the PIN if it is forgotten. It is shown only once. If both the PIN and the code are lost, the only way back is to reset Scolect's data.",
+  "guardianRecoverySaved": "I have saved the code",
+  "guardianRecoveryEnterCode": "Recovery code",
+  "guardianRecoveryAction": "Reset PIN",
+  "guardianRecoveryWrong": "That code is not right.",
+  "guardianDoneAction": "Done",
+  "guardianBlockingNote": "Blocking has been set to hard so limits are enforced, not just reported.",
+  "guardianDowntimeTitle": "Downtime",
+  "guardianDowntimeDescription": "Block every app except the allowed ones during the windows below, for example at night or during school hours.",
+  "guardianDowntimeAddWindow": "Add a window",
+  "guardianDowntimeEditWindow": "Edit window",
+  "guardianDowntimeName": "Name",
+  "guardianDowntimeDays": "Days",
+  "guardianDowntimeFrom": "From",
+  "guardianDowntimeTo": "To",
+  "guardianDowntimeNoWindows": "No downtime windows yet.",
+  "guardianDowntimeNameDefault": "Downtime",
+  "guardianAllowedAppsTitle": "Always allowed apps",
+  "guardianAllowedAppsDescription": "App names or ids that stay usable during downtime, separated by commas. Finder, Explorer and Scolect are always allowed.",
+  "guardianSave": "Save",
+  "guardianDelete": "Delete",
+  "guardianDayMon": "Mon",
+  "guardianDayTue": "Tue",
+  "guardianDayWed": "Wed",
+  "guardianDayThu": "Thu",
+  "guardianDayFri": "Fri",
+  "guardianDaySat": "Sat",
+  "guardianDaySun": "Sun",
+  "guardianRequestsTitle": "Requests for more time",
+  "guardianRequestsEmpty": "No requests waiting.",
+  "guardianRequestWants": "{app} wants more time.",
+  "@guardianRequestWants": {
+    "placeholders": {
+      "app": {
+        "type": "String",
+        "example": "Minecraft"
+      }
+    }
+  },
+  "guardianGrant15": "15 min",
+  "guardianGrant60": "1 hour",
+  "guardianGrantToday": "Rest of today",
+  "guardianDeny": "Deny",
+  "guardianRequestSent": "Asked a guardian for more time.",
+  "guardianLogTitle": "Activity log",
+  "guardianLogDescription": "Attempts to change locked settings and other events, newest first.",
+  "guardianLogEmpty": "Nothing yet.",
+  "guardianLogClear": "Clear log",
+  "guardianLogWrongPin": "Wrong PIN entered",
+  "guardianLogBlocked": "Blocked change: {what}",
+  "@guardianLogBlocked": {
+    "placeholders": {
+      "what": {
+        "type": "String",
+        "example": "tracking.resetHour"
+      }
+    }
+  },
+  "guardianLogClockBack": "The clock was set back by {amount}",
+  "@guardianLogClockBack": {
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "3 min"
+      }
+    }
+  },
+  "guardianLogPolicyEdited": "Locked settings were edited outside the app and restored",
+  "guardianLogGap": "Scolect was not running for {amount}",
+  "@guardianLogGap": {
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "45 min"
+      }
+    }
+  },
+  "guardianLogPinChanged": "PIN changed",
+  "guardianLogEnabled": "Parental controls turned on",
+  "guardianLogDisabled": "Parental controls turned off",
+  "guardianLogRecovered": "PIN reset with the recovery code",
+  "guardianLogOverride": "Extra time granted: {what}",
+  "@guardianLogOverride": {
+    "placeholders": {
+      "what": {
+        "type": "String",
+        "example": "Game: 15 min"
+      }
+    }
+  },
+  "guardianClockTitle": "Clock correction",
+  "guardianClockDescription": "Scolect noticed the system clock being moved back and is keeping count from where it was. Reset after fixing a genuinely wrong clock.",
+  "guardianClockReset": "Reset",
+  "guardianSessionTitle": "Stay unlocked for",
+  "guardianSessionDescription": "How long settings stay unlocked after entering the PIN.",
+  "guardianExitTitle": "Quit Scolect?",
+  "guardianExitDescription": "Parental controls are on. Quitting stops limits and blocking; enter the guardian PIN to continue.",
+  "guardianAssistantLocked": "Parental controls are on, so assistants can read your usage but cannot change anything.",
+  "guardianLogQuit": "Scolect was quit from the tray menu",
+  "guardianUnlockedRetry": "Unlocked for {minutes} min. Repeat your change.",
+  "@guardianUnlockedRetry": {
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "guardianAskMoreTimeTitle": "Ask for more time",
+  "guardianAskMoreTimeDescription": "Sends a request for the app that was just blocked. A guardian can grant extra time with the PIN.",
+  "guardianAskMoreTimeAction": "Ask",
+  "guardianAskMoreTimeNone": "Nothing was blocked recently.",
+  "guardianLogClockRestored": "The clock was put back right ({amount})",
+  "@guardianLogClockRestored": {
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "3 min"
+      }
+    }
+  },
+  "guardianLogBlockedSync": "A browser extension tried to loosen a limit: {what}",
+  "@guardianLogBlockedSync": {
+    "placeholders": {
+      "what": {
+        "type": "String",
+        "example": "web:example.com"
+      }
+    }
+  }
 }

@@ -56,6 +56,16 @@ lib/sections/controller/analytics_xlsx_exporter.dart
 lib/sections/controller/maintenance_service.dart
 ```
 
+### Parental controls (guardian lock) — desktop only
+```
+lib/sections/controller/services/guardian_service.dart    # PIN (PBKDF2), lockout, tamper log, clock-rollback guard, sealed policy snapshot
+lib/sections/controller/services/guardian_schedule.dart   # Downtime windows + always-allowed apps
+lib/sections/controller/services/guardian_requests.dart   # "Ask for more time" queue (overlay buttons land here when managed)
+lib/sections/UI sections/Guardian/guardian_dialogs.dart   # PIN prompt, setup, recovery, requests dialogs
+lib/sections/widgets/Settings/guardian_section.dart       # Settings card
+```
+The lock lives in the **data layer**, never the UI or the AI prompt. Gates: `SettingsManager.updateSetting` (protected key prefixes in `GuardianService.protectedSettingPrefixes`), `AppDataStore.updateAppMetadata` (limits/tracking/visibility/private), `clearAllData`/`clearWebData`, backup import, overall limit, tracker setters, and `McpPolicy.allowWrites` (assistants are read-only while managed). Rules: any new setting or write path that can loosen a limit or hide usage must go through `GuardianService` (`permitSettingChange` / `check`); app-internal writes that must not be blocked use `updateSettingUnguarded`. Honest limit: it cannot stop an admin user from killing or deleting the app; attempts are logged.
+
 ### Shared (render on both desktop and web)
 ```
 lib/app_design.dart                      # Design tokens: colors, spacing, radius, animation durations

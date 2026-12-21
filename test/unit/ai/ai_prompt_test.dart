@@ -52,4 +52,26 @@ void main() {
     expect(ext, isNot(contains('read the tracking settings')));
     expect(ext, contains('background tab'));
   });
+
+  test('agent name and persona are included', () {
+    final coach = buildSystemPrompt(AiPromptInput(
+      now: DateTime(2026, 12, 20, 9, 5),
+      localeCode: 'en',
+      isExtension: false,
+      agentName: 'Nova',
+      persona: 'coach',
+    ));
+    expect(coach, contains('You are Nova, the assistant inside Scolect'));
+    expect(coach, contains('encouraging, motivating coach'));
+
+    final custom = buildSystemPrompt(AiPromptInput(
+      now: DateTime(2026, 12, 20, 9, 5),
+      localeCode: 'en',
+      isExtension: false,
+      persona: 'custom',
+      personaCustom: 'calm and uses short sentences',
+    ));
+    expect(custom, contains('You are Scolect, the assistant inside Scolect'));
+    expect(custom, contains('calm and uses short sentences'));
+  });
 }

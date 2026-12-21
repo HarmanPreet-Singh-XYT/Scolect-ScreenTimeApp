@@ -3,9 +3,12 @@ import 'package:bitsdojo_window/bitsdojo_window.dart';
 import 'package:window_manager/window_manager.dart';
 import 'package:flutter/foundation.dart';
 import 'macos_window.dart';
+import 'app_profile.dart';
 
 class SingleInstanceIPC {
-  static const int _port = 45999;
+  static const int _portProd = 45999;
+  static const int _portDev = 45998;
+  static int get _port => isDevProfile ? _portDev : _portProd;
   static ServerSocket? _server;
   static const String _ack = 'SCOLECT_OK';
 

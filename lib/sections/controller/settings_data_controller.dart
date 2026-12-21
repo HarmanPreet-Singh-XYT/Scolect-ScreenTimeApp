@@ -1,6 +1,8 @@
 import 'package:screentime/utils/date_extensions.dart';
+import 'package:screentime/sections/controller/services/guardian_service.dart';
 import 'dart:convert';
 import 'package:screentime/utils/platform_utils.dart';
+import 'package:screentime/utils/app_profile.dart';
 import 'dart:math' show max;
 
 import 'package:adaptive_theme/adaptive_theme.dart';
@@ -145,10 +147,11 @@ class SettingsManager {
   Map<String, dynamic> _buildDefaultSettings() => {
         "theme": {"selected": ThemeOptions.defaultTheme},
         "language": {"selected": LanguageOptions.defaultLanguage},
-        "launchAtStartup": true,
+        "launchAtStartup": !isDevProfile,
         "launchAsMinimized": false,
         "browserExtensionEnabled": false,
         "browserExtensionRequireApproval": false,
+        "browserServerPort": 46000,
         "privacyFilters": <Map<String, dynamic>>[],
         "categoryRules": <Map<String, dynamic>>[],
         "trackWindowTitles": false,
@@ -181,8 +184,17 @@ class SettingsManager {
         },
         "ai": {
           "allowWrites": true,
+          "disclaimerAcknowledged": false,
+          "agentName": "Scolect",
+          "persona": "balanced",
+          "personaCustom": "",
           "compactTools": true,
           "saveHistory": true,
+          "showToolCalls": true,
+          "showThinking": true,
+          "showTokens": true,
+          "showStarters": true,
+          "showFollowUps": true,
           "maxSteps": 8,
           "instructions": "",
           "activeProvider": "",
@@ -194,6 +206,7 @@ class SettingsManager {
           "memoryEnabled": true,
           "memory": <String>[],
           "autoCompact": true,
+          "contextWindow": 0,
           "autoDeleteDays": 0,
           "tools": <String, dynamic>{},
           "scope": {
@@ -226,7 +239,10 @@ class SettingsManager {
           "tracking": true,
           "isHidden": false,
           "selectedCategory": CategoryOptions.defaultCategory,
+          "trackingFilter": "all",
+          "visibilityFilter": "all",
         },
+        "browser": {"selectedSourceFilter": null},
         "focusModeSettings": {
           "selectedMode": FocusModeOptions.defaultMode,
           "workDuration": 25.0,
@@ -255,12 +271,36 @@ class SettingsManager {
           "idleDetection": true,
           "idleTimeout": IdleTimeoutOptions.defaultTimeout,
           "pauseOnWindowBlur": false,
+          "pauseOnTabUnfocus": false,
+          "ignoreIdleOnMedia": true,
+          "ignoreWindowBlurOnMedia": true,
+          "countBackgroundAudio": false,
           "monitorAudio": true, // re-enabled in 2.0.9 (crash fixed)
           "monitorControllers": false, // disabled — crashes
           "monitorHIDDevices": false, // disabled — crashes
           "monitorKeyboard": true,
           "audioThreshold": 0.01,
           "resetHour": 0,
+        },
+        "guardian": {
+          "enabled": false,
+          "pinHash": "",
+          "pinSalt": "",
+          "iterations": GuardianService.defaultIterations,
+          "recoveryHash": "",
+          "recoverySalt": "",
+          "failed": 0,
+          "lockedUntil": 0,
+          "sessionMinutes": 5,
+          "tamper": <Map<String, dynamic>>[],
+          "offsetMs": 0,
+          "lastSeenMs": 0,
+          "snapshot": null,
+          "downtime": {
+            "enabled": false,
+            "windows": <Map<String, dynamic>>[],
+            "allowed": <String>[],
+          },
         },
         "migrations": {
           "appIdKeyMigrationDone": false,
@@ -526,6 +566,7 @@ class SettingsManager {
   /// Get the "logical date" based on the reset hour setting.
   /// If current time is 2 AM and reset is 3 AM, it's considered "yesterday".
   DateTime getLogicalDate(DateTime date) {
+    date = GuardianService.instance.adjust(date);
     final int resetHour = getSetting("tracking.resetHour") ?? 0;
     if (resetHour == 0) return DateTime(date.year, date.month, date.day);
 
@@ -540,7 +581,22 @@ class SettingsManager {
   // PUBLIC API — Write
   // --------------------------------------------------------------------------
 
+  /// Set after startup so migrations and first-run defaults are never held
+  /// back by the guardian gate.
+  bool _guardActive = false;
+  void activateGuardianGate() => _guardActive = true;
+
   void updateSetting(String key, dynamic value, [BuildContext? context]) {
+    if (_guardActive && !GuardianService.instance.permitSettingChange(key)) {
+      return;
+    }
+    updateSettingUnguarded(key, value);
+    if (_guardActive) GuardianService.instance.onSettingChanged(key);
+  }
+
+  /// Writes without asking the guardian. Only the guardian service itself and
+  /// startup code may use this.
+  void updateSettingUnguarded(String key, dynamic value) {
     final keys = key.split(".");
 
     if (keys.length == 1) {
@@ -648,8 +704,16 @@ class SettingsManager {
   }
 
   Future<void> resetSettings([BuildContext? context]) async {
+    // Resetting would otherwise wipe the PIN and every limit in one click.
+    final guardian = GuardianService.instance;
+    final managed = _guardActive && guardian.isManaged;
+    if (_guardActive && !guardian.check('reset_settings')) return;
+    final keepGuardian = managed ? settings['guardian'] : null;
     settings = _buildDefaultSettings();
+    // The guardian's own setup survives; everything else goes back to default.
+    if (keepGuardian != null) settings['guardian'] = keepGuardian;
     _saveSettings();
+    if (managed) guardian.seal();
     debugPrint("✅ Settings reset to default values");
     if (_isMacOS) {
       debugPrint("🍎 macOS detected — notifications reset to disabled");

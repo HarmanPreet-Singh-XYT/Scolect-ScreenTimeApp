@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import '../settings_data_controller.dart';
 import '../../../foreground_window_plugin.dart';
+import 'guardian_service.dart';
+import 'guardian_requests.dart';
 
 enum BlockingBehavior { none, soft, hard }
 
@@ -18,6 +20,11 @@ class AppBlockingService {
 
   // Current overlay state
   String? _activeAppId;
+  String _activeName = '';
+
+  /// The app most recently blocked, so the child can ask for time for it
+  /// from inside Scolect (the overlay may not offer a request button).
+  ({String appId, String name, DateTime at})? lastBlocked;
   int? _activePid;
   Timer? _graceTimer;
 
@@ -37,7 +44,11 @@ class AppBlockingService {
     switch (val) {
       case 'soft': return BlockingBehavior.soft;
       case 'hard': return BlockingBehavior.hard;
-      default:     return BlockingBehavior.none;
+      default:
+        // On a managed device limits are never advisory-only.
+        return GuardianService.instance.isManaged
+            ? BlockingBehavior.soft
+            : BlockingBehavior.none;
     }
   }
 
@@ -60,6 +71,9 @@ class AppBlockingService {
   }) {
     final effective = behaviorOverride ?? behavior;
     if (effective == BlockingBehavior.none) return;
+    // No real process to act on (idle/system placeholder): nothing to block,
+    // and pid 0 must never reach hide/terminate.
+    if (pid <= 0) return;
     if (usedTime < limitTime) return;
     if (_isUnblockedToday(appId)) return;
     if (_isInGracePeriod(appId)) return;
@@ -67,7 +81,9 @@ class AppBlockingService {
     // Already showing overlay for this app — don't re-trigger
     if (_activeAppId == appId && _activePid != null) return;
 
+    lastBlocked = (appId: appId, name: displayName, at: DateTime.now());
     _activeAppId = appId;
+    _activeName = displayName;
     _activePid = pid;
 
     if (!Platform.isMacOS && !Platform.isWindows) return;
@@ -121,11 +137,20 @@ class AppBlockingService {
         await terminateOtherApp(pid);
         _clearActive();
       case 'grace':
-        _startGrace(appId);
+        if (GuardianService.instance.isManaged) {
+          // Not the child's call: ask the guardian instead.
+          GuardianRequests.instance.submit(appId, _activeName);
+        } else {
+          _startGrace(appId);
+        }
       case 'unblock':
-        unblockForToday(appId);
-        await _overlayChannel.invokeMethod('dismiss');
-        _clearActive();
+        if (GuardianService.instance.isManaged) {
+          GuardianRequests.instance.submit(appId, _activeName);
+        } else {
+          unblockForToday(appId);
+          await _overlayChannel.invokeMethod('dismiss');
+          _clearActive();
+        }
       case 'dismiss': // kept for safety but no longer surfaced in UI
         _clearActive();
     }
@@ -157,6 +182,23 @@ class AppBlockingService {
   }
 
   // ── State helpers ─────────────────────────────────────────────────────────
+
+  /// Guardian-approved extra time for [appId]: [extra] from now, or the rest
+  /// of the day when [forToday]. Closes the overlay if it is showing for it.
+  Future<void> grantOverride(String appId,
+      {Duration? extra, bool forToday = false}) async {
+    if (forToday) {
+      unblockForToday(appId);
+    } else {
+      _gracePeriods[appId] = DateTime.now().add(extra ?? const Duration(minutes: 15));
+    }
+    if (_activeAppId == appId) {
+      try {
+        await _overlayChannel.invokeMethod('dismiss');
+      } catch (_) {}
+      _clearActive();
+    }
+  }
 
   void grantGracePeriod(String appId) {
     _gracePeriods[appId] = DateTime.now().add(const Duration(minutes: 5));

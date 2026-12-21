@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import '../sections/controller/services/guardian_service.dart';
+
 import '../mcp/mcp_actions.dart';
 import '../mcp/mcp_approvals.dart';
 import '../mcp/mcp_content.dart';
@@ -154,6 +156,7 @@ class DesktopToolHost implements AiToolHost {
       if (p.scopeDevices) 'other devices',
     ];
     return 'History you can read: the last $days days. Areas allowed: ${areas.isEmpty ? 'none' : areas.join(', ')}. '
-        '${p.allowWrites ? 'You may propose changes; the user approves each one.' : 'You cannot change anything.'}';
+        '${p.allowWrites ? 'You may propose changes; the user approves each one.' : 'You cannot change anything.'}'
+        '${GuardianService.instance.isManaged ? ' This device is managed by a guardian: limits, blocking and tracking settings are locked and only the guardian PIN can change them. If the user asks you to raise, remove or work around a limit, or to change what is tracked or hidden, say that you cannot and that a guardian has to do it; never suggest a workaround.' : ''}';
   }
 }

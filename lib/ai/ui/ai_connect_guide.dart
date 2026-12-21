@@ -22,11 +22,36 @@ class AiConnectGuide extends StatefulWidget {
 class _AiConnectGuideState extends State<AiConnectGuide> {
   final McpServer _server = McpServer.instance;
   bool _busy = false;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _server.addListener(_onServer);
+  }
+
+  @override
+  void dispose() {
+    _server.removeListener(_onServer);
+    super.dispose();
+  }
+
+  void _onServer() {
+    if (mounted) setState(() {});
+  }
 
   Future<void> _toggle(bool on) async {
-    setState(() => _busy = true);
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
     try {
-      await _server.setEnabled(on);
+      final ok = await _server.setEnabled(on);
+      if (!ok && mounted) {
+        setState(() => _error = _server.lastBindError ?? 'unknown error');
+      }
+    } catch (e) {
+      if (mounted) setState(() => _error = '$e');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -89,11 +114,25 @@ class _AiConnectGuideState extends State<AiConnectGuide> {
               1,
               l10n.aiConnectStep1Title,
               l10n.aiConnectStep1Body,
-              action: Row(children: [
-                ToggleSwitch(checked: on, onChanged: _busy ? null : _toggle),
-                const SizedBox(width: 10),
-                Text(on ? l10n.aiConnectOn : l10n.aiConnectOff, style: theme.typography.caption),
-              ]),
+              action: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(children: [
+                    ToggleSwitch(checked: on, onChanged: _busy ? null : _toggle),
+                    const SizedBox(width: 10),
+                    Text(on ? l10n.aiConnectOn : l10n.aiConnectOff, style: theme.typography.caption),
+                  ]),
+                  if (_error != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Text(
+                        l10n.mcpStatusError(_error!),
+                        style: theme.typography.caption?.copyWith(
+                            color: theme.resources.systemFillColorCritical),
+                      ),
+                    ),
+                ],
+              ),
             ),
             _step(
               theme,

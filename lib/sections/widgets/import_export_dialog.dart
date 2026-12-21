@@ -9,6 +9,7 @@ import '../controller/services/data_export_services.dart';
 import '../controller/models/export_models.dart';
 import '../controller/app_data_controller.dart';
 import 'app_icon_button.dart';
+import '../UI sections/Guardian/guardian_dialogs.dart';
 import 'package:material_ui/material_ui.dart' as mt;
 
 // ============== SHARED HELPERS ==============
@@ -561,10 +562,10 @@ class _BackupRestoreDialogState extends State<BackupRestoreDialog>
     );
 
     if (result.success) {
-      final directory =
-          result.filePath!.substring(0, result.filePath!.lastIndexOf('/'));
-      final location =
-          Platform.isMacOS ? '~/Desktop/Scolect-Backups/' : directory;
+      final filePath = result.filePath!;
+      final sep = Platform.pathSeparator;
+      final cut = filePath.lastIndexOf(sep);
+      final location = cut > 0 ? filePath.substring(0, cut) : filePath;
 
       _setResult(
         success: true,
@@ -605,6 +606,10 @@ class _BackupRestoreDialogState extends State<BackupRestoreDialog>
   }
 
   Future<void> _handleImport() async {
+    // A restore can rewrite limits and usage: ask the guardian before the
+    // file picker, not after the file was chosen.
+    if (!await GuardianPinDialog.ensureUnlocked(context)) return;
+    if (!mounted) return;
     final l10n = AppLocalizations.of(context)!;
 
     final importMode = await showDialog<ImportMode>(

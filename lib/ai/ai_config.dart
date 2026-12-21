@@ -177,6 +177,7 @@ class AiProviders extends ChangeNotifier {
   final AiKeyStore _keys;
   final List<AiProviderConfig> _providers = [];
   bool _loaded = false;
+  Future<void>? _loading;
 
   List<AiProviderConfig> get providers => List.unmodifiable(_providers);
   bool get loaded => _loaded;
@@ -189,7 +190,9 @@ class AiProviders extends ChangeNotifier {
     return null;
   }
 
-  Future<void> load() async {
+  Future<void> load() => _loading ??= _load();
+
+  Future<void> _load() async {
     if (_loaded) return;
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -199,7 +202,7 @@ class AiProviders extends ChangeNotifier {
         if (list is List) {
           for (final j in list) {
             final c = AiProviderConfig.fromJson(j);
-            if (c != null) _providers.add(c);
+            if (c != null && byId(c.id) == null) _providers.add(c);
           }
         }
       }
@@ -226,23 +229,31 @@ class AiProviders extends ChangeNotifier {
   /// it for.
   Future<void> save(AiProviderConfig config, {String? key}) async {
     final i = _providers.indexWhere((p) => p.id == config.id);
-    if (i >= 0) {
-      final old = _providers[i];
-      if (_origin(old.baseUrl) != _origin(config.baseUrl) && key == null) {
+    final previous = List<AiProviderConfig>.of(_providers);
+    try {
+      // Store or clear the key before mutating the list, so a failed secure
+      // write never leaves a half-added provider behind.
+      if (key != null) {
+        if (key.isEmpty) {
+          await _keys.delete(config.id);
+        } else {
+          await _keys.write(config.id, key); // throws if it cannot be stored safely
+        }
+      } else if (i >= 0 && _origin(_providers[i].baseUrl) != _origin(config.baseUrl)) {
         await _keys.delete(config.id);
       }
-      _providers[i] = config;
-    } else {
-      _providers.add(config);
-    }
-    if (key != null) {
-      if (key.isEmpty) {
-        await _keys.delete(config.id);
+      if (i >= 0) {
+        _providers[i] = config;
       } else {
-        await _keys.write(config.id, key); // throws if it cannot be stored safely
+        _providers.add(config);
       }
+      await _save();
+    } catch (_) {
+      _providers
+        ..clear()
+        ..addAll(previous);
+      rethrow;
     }
-    await _save();
   }
 
   static String _origin(String url) {

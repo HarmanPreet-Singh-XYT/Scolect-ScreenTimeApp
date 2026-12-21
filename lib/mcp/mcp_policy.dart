@@ -1,3 +1,4 @@
+import 'package:screentime/sections/controller/services/guardian_service.dart';
 import 'package:screentime/sections/controller/settings_data_controller.dart';
 
 import 'mcp_protocol.dart';
@@ -108,7 +109,19 @@ class McpPolicy implements McpToolGate {
 
   /// Second master switch: write tools are neither listed nor callable
   /// unless this is on.
-  bool get allowWrites => _bool('mcp.allowWrites', false);
+  bool get allowWrites => !_managed && _bool('mcp.allowWrites', false);
+
+  /// On a device with a guardian, no assistant (the in-app one or an outside
+  /// MCP client) may change anything: approval would be given by whoever is
+  /// at the keyboard, which is the person the limits are for. Reads are
+  /// unaffected.
+  bool get _managed {
+    try {
+      return GuardianService.instance.isManaged;
+    } catch (_) {
+      return false;
+    }
+  }
 
   /// Per-tool state: `off`, `ask` (needs in-app approval) or `on`. Read tools
   /// default to `on`; write tools default to `ask` and never to `on` unless
