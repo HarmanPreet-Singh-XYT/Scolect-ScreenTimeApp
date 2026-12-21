@@ -12,6 +12,7 @@ import 'package:flutter/widgets.dart';
 import 'package:screentime/foreground_window_plugin.dart';
 import 'package:screentime/sections/controller/application_controller.dart';
 import 'package:screentime/sections/controller/settings_data_controller.dart';
+import 'package:screentime/tray/main_window_size.dart';
 import 'package:screentime/tray/tray_entry.dart';
 import 'package:screentime/tray/tray_settings.dart';
 // The fork keeps the 0.5.x API (listener, menu, setIcon) in legacy.dart.
@@ -70,10 +71,14 @@ class DesktopTray with TrayListener {
       return;
     }
     final popup = await trayManager.setPopup(
-      const TrayPopupConfig(
-        size: Size(popupWidth, 420),
+      TrayPopupConfig(
+        size: const Size(popupWidth, 420),
         sizing: TrayPopupSizing.content,
-        maxSize: Size(popupWidth, 640),
+        maxSize: const Size(popupWidth, 640),
+        // On Windows the main window's minimum is set with bitsdojo, which the
+        // popup cannot read back, so it is told what to put back.
+        windowMinimumSize:
+            Platform.isWindows ? mainWindowSizes().minimum : null,
         // bitsdojo already draws the window without a frame, and toggling that
         // has not been shown safe with it.
         frameless: false,
@@ -82,10 +87,10 @@ class DesktopTray with TrayListener {
         hideOnClickOutside: false,
         hideOnBlur: false,
         // A late report about the app that was in front before the popup.
-        blurGrace: Duration(milliseconds: 300),
+        blurGrace: const Duration(milliseconds: 300),
         // On Windows, pressing the tray icon moves focus to the taskbar, which
         // may just have closed the popup: the click must not reopen it.
-        reopenGuard: Duration(milliseconds: 500),
+        reopenGuard: const Duration(milliseconds: 500),
         // An open main window becomes the popup too, and comes back after.
         // Otherwise a click would only bring the app forward.
         whenWindowVisible: TrayPopupWindowConflict.takeOver,
@@ -130,7 +135,14 @@ class DesktopTray with TrayListener {
           if (e.isSeparator)
             MenuItem.separator()
           else
-            MenuItem(key: e.key, label: e.label, disabled: e.disabled),
+            MenuItem(
+              key: e.key,
+              // A lone "&" in a Windows menu marks a shortcut key and is not drawn.
+              label: Platform.isWindows
+                  ? e.label.replaceAll('&', '&&')
+                  : e.label,
+              disabled: e.disabled,
+            ),
       ]),
     );
   }

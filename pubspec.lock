@@ -1009,7 +1009,7 @@ packages:
     description:
       path: "."
       ref: "feature/tray-popup"
-      resolved-ref: "56491addb5eedf6db192eb390c60cc601b9a70d3"
+      resolved-ref: "4cd63655cde3b4a79462ec35c59597d56342daff"
       url: "https://github.com/HarmanPreet-Singh-XYT/tray_manager.git"
     source: git
     version: "0.10.0"
