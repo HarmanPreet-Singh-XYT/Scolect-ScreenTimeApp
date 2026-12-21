@@ -8,6 +8,15 @@ import 'mcp_policy.dart';
 import 'mcp_protocol.dart';
 import 'mcp_range.dart';
 import 'mcp_tools.dart';
+import 'package:screentime/tray/tray_settings.dart';
+
+/// Stored tray actions under the names assistants use.
+const Map<String, String> kTrayActionNames = {
+  TraySettings.popup: 'quick_view',
+  TraySettings.open: 'open_app',
+  TraySettings.menu: 'menu',
+  TraySettings.none: 'nothing',
+};
 
 /// Read-only tools for the app's other features: category limits and
 /// visibility, tracking/focus/digest settings, insights, the manual time log,
@@ -89,6 +98,15 @@ class McpFeatureTools {
           group: McpGroups.focus,
           inputSchema: _schema({}),
           handler: _focusSettings,
+        ),
+        McpTool(
+          name: 'get_tray_settings',
+          title: 'Tray icon settings',
+          description:
+              'What a click, double click and right click on the tray icon do, and whether the quick view popup is on.',
+          group: McpGroups.general,
+          inputSchema: _schema({}),
+          handler: _traySettings,
         ),
         McpTool(
           name: 'get_daily_digest',
@@ -286,6 +304,28 @@ class McpFeatureTools {
       'autoStart': _flag('focusModeSettings.autoStart'),
       'blockDistractions': _flag('focusModeSettings.blockDistractions'),
       'sounds': _s('focusModeSettings.enableSoundsNotifications') != false,
+    };
+  }
+
+  Json _traySettings(Json args, McpCaller caller) {
+    final popupOn = features.trayHasPopup &&
+        _flag(TraySettings.popupEnabledKey) != false;
+    final clicks = TraySettings.resolve(
+      (
+        click: _s(TraySettings.clickKey) as String? ?? TraySettings.popup,
+        doubleClick:
+            _s(TraySettings.doubleClickKey) as String? ?? TraySettings.open,
+        rightClick:
+            _s(TraySettings.rightClickKey) as String? ?? TraySettings.menu,
+      ),
+      popupEnabled: popupOn,
+    );
+    return {
+      'quickView': popupOn,
+      'click': kTrayActionNames[clicks.click],
+      if (features.trayHasPopup)
+        'doubleClick': kTrayActionNames[clicks.doubleClick],
+      'rightClick': kTrayActionNames[clicks.rightClick],
     };
   }
 

@@ -7395,4 +7395,64 @@ class AppLocalizationsEn extends AppLocalizations {
   String guardianLogBlockedSync(String what) {
     return 'A browser extension tried to loosen a limit: $what';
   }
+
+  @override
+  String get trayClickTitle => 'Click';
+
+  @override
+  String get trayClickDescription => 'What a left click on the tray icon does.';
+
+  @override
+  String get trayClickQuickView => 'Show quick view';
+
+  @override
+  String get trayClickOpenApp => 'Open Scolect';
+
+  @override
+  String get traySectionTitle => 'Tray icon';
+
+  @override
+  String get trayPopupTitle => 'Quick view popup';
+
+  @override
+  String get trayPopupDescription =>
+      'A short summary of today that opens from the tray icon.';
+
+  @override
+  String get trayDoubleClickTitle => 'Double click';
+
+  @override
+  String get trayDoubleClickDescription => 'What two quick left clicks do.';
+
+  @override
+  String get trayActionMenu => 'Show menu';
+
+  @override
+  String get trayActionNone => 'Do nothing';
+
+  @override
+  String get trayOptions => 'Options';
+
+  @override
+  String get trayRightClickTitle => 'Right click';
+
+  @override
+  String get trayRightClickDescription =>
+      'The menu or quick view stays on one click, so you can always quit.';
+
+  @override
+  String get mcpToolGetTraySettings => 'Tray icon settings';
+
+  @override
+  String get mcpToolSetTraySettings => 'Change tray icon settings';
+
+  @override
+  String mcpChangeTraySettings(String details) {
+    return 'Change tray icon settings: $details';
+  }
+
+  @override
+  String trayUpdateTo(String version) {
+    return 'Update to $version';
+  }
 }

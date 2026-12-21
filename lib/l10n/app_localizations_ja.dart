@@ -7159,4 +7159,63 @@ class AppLocalizationsJa extends AppLocalizations {
   String guardianLogBlockedSync(String what) {
     return 'A browser extension tried to loosen a limit: $what';
   }
+
+  @override
+  String get trayClickTitle => 'クリック';
+
+  @override
+  String get trayClickDescription => 'トレイアイコンを左クリックしたときの動作です。';
+
+  @override
+  String get trayClickQuickView => 'クイックビューを表示';
+
+  @override
+  String get trayClickOpenApp => 'Scolect を開く';
+
+  @override
+  String get traySectionTitle => 'トレイアイコン';
+
+  @override
+  String get trayPopupTitle => 'クイックビューのポップアップ';
+
+  @override
+  String get trayPopupDescription => 'トレイアイコンから開く、今日の簡単なまとめです。';
+
+  @override
+  String get trayDoubleClickTitle => 'ダブルクリック';
+
+  @override
+  String get trayDoubleClickDescription => '左ボタンをすばやく2回クリックしたときの動作です。';
+
+  @override
+  String get trayActionMenu => 'メニューを表示';
+
+  @override
+  String get trayActionNone => '何もしない';
+
+  @override
+  String get trayOptions => 'オプション';
+
+  @override
+  String get trayRightClickTitle => '右クリック';
+
+  @override
+  String get trayRightClickDescription =>
+      'いつでも終了できるように、メニューかクイックビューはどちらかのクリックに残ります。';
+
+  @override
+  String get mcpToolGetTraySettings => 'トレイアイコンの設定';
+
+  @override
+  String get mcpToolSetTraySettings => 'トレイアイコンの設定を変更';
+
+  @override
+  String mcpChangeTraySettings(String details) {
+    return 'トレイアイコンの設定を変更: $details';
+  }
+
+  @override
+  String trayUpdateTo(String version) {
+    return '$version にアップデート';
+  }
 }

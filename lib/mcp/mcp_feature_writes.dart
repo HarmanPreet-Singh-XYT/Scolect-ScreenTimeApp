@@ -11,6 +11,8 @@ import 'mcp_policy.dart';
 import 'mcp_protocol.dart';
 import 'mcp_tools.dart';
 import 'mcp_write_tools.dart';
+import 'package:screentime/tray/tray_settings.dart';
+import 'mcp_feature_tools.dart' show kTrayActionNames;
 
 /// Write tools for the app's other features (category limits, manual log,
 /// settings, rules, categories, names, visibility, blocking). They share the
@@ -146,6 +148,19 @@ class McpFeatureWrites {
             'blockDistractions': {'type': 'boolean'},
           }, []),
           _focusSettings,
+          idempotent: true,
+        ),
+        _tool(
+          'set_tray_settings',
+          'Change tray icon settings',
+          'Change what a click, double click and right click on the tray icon do, or turn the quick view popup on or off. At least one click has to open the menu or the quick view, since that is where Exit is. Give only what should change.',
+          McpGroups.general,
+          _schema({
+            'quickView': {'type': 'boolean', 'description': 'The popup with today\'s summary.'},
+            for (final k in ['click', 'doubleClick', 'rightClick'])
+              k: {'type': 'string', 'enum': kTrayActionNames.values.toList()},
+          }, []),
+          _traySettings,
           idempotent: true,
         ),
         _tool(
@@ -677,6 +692,85 @@ class McpFeatureWrites {
       wanted: w,
       label: (k) => names[k.split('.').last] ?? k,
       change: (d) => McpChange('focus_settings', {'details': d}, 'Change focus settings: $d'),
+    );
+  }
+
+  Future<Json> _traySettings(Json a, McpCaller caller) {
+    String? action(String arg) {
+      final v = a[arg];
+      if (v == null) return null;
+      for (final e in kTrayActionNames.entries) {
+        if (e.value == v) return e.key;
+      }
+      throw McpToolException(
+          '"$arg" must be one of ${kTrayActionNames.values.join(', ')}.');
+    }
+
+    final quickView = _flag(a, 'quickView');
+    final wanted = {
+      TraySettings.clickKey: action('click'),
+      TraySettings.doubleClickKey: action('doubleClick'),
+      TraySettings.rightClickKey: action('rightClick'),
+    };
+    if (!_f.trayHasPopup &&
+        (quickView != null || wanted[TraySettings.doubleClickKey] != null)) {
+      throw const McpToolException(
+          'The quick view and double click are not available on this system.');
+    }
+
+    String value(String key, String fallback) =>
+        wanted[key] ?? _f.getSetting(key) as String? ?? fallback;
+    final popupOn = _f.trayHasPopup &&
+        (quickView ?? _f.getSetting(TraySettings.popupEnabledKey) != false);
+    final result = TraySettings.resolve(
+      (
+        click: value(TraySettings.clickKey, TraySettings.popup),
+        doubleClick: value(TraySettings.doubleClickKey,
+            _f.trayHasPopup ? TraySettings.open : TraySettings.none),
+        rightClick: value(TraySettings.rightClickKey, TraySettings.menu),
+      ),
+      popupEnabled: popupOn,
+    );
+    // Refuse rather than store something other than what was asked.
+    final honoured = {
+      TraySettings.clickKey: result.click,
+      TraySettings.doubleClickKey: result.doubleClick,
+      TraySettings.rightClickKey: result.rightClick,
+    };
+    if (wanted.entries
+        .any((e) => e.value != null && e.value != honoured[e.key])) {
+      throw const McpToolException(
+          'That cannot be set: at least one click has to open the menu or the quick view (where Exit is), and quick_view needs the quick view turned on.');
+    }
+
+    const names = {
+      TraySettings.popupEnabledKey: 'quick view',
+      TraySettings.clickKey: 'click',
+      TraySettings.doubleClickKey: 'double click',
+      TraySettings.rightClickKey: 'right click',
+    };
+    return _settingsChange(
+      tool: 'set_tray_settings',
+      caller: caller,
+      wanted: {
+        if (quickView != null) TraySettings.popupEnabledKey: quickView,
+        for (final e in wanted.entries)
+          if (e.value != null) e.key: e.value!,
+      },
+      // Never-saved settings have no stored value for undo to go back to.
+      current: {
+        TraySettings.popupEnabledKey:
+            _f.getSetting(TraySettings.popupEnabledKey) ?? true,
+        TraySettings.clickKey:
+            _f.getSetting(TraySettings.clickKey) ?? TraySettings.popup,
+        TraySettings.doubleClickKey:
+            _f.getSetting(TraySettings.doubleClickKey) ?? TraySettings.open,
+        TraySettings.rightClickKey:
+            _f.getSetting(TraySettings.rightClickKey) ?? TraySettings.menu,
+      },
+      label: (k) => names[k]!,
+      change: (d) => McpChange(
+          'tray_settings', {'details': d}, 'Change tray icon settings: $d'),
     );
   }
 

@@ -7354,4 +7354,64 @@ class AppLocalizationsId extends AppLocalizations {
   String guardianLogBlockedSync(String what) {
     return 'A browser extension tried to loosen a limit: $what';
   }
+
+  @override
+  String get trayClickTitle => 'Klik';
+
+  @override
+  String get trayClickDescription => 'Fungsi klik kiri pada ikon baki.';
+
+  @override
+  String get trayClickQuickView => 'Tampilkan tampilan ringkas';
+
+  @override
+  String get trayClickOpenApp => 'Buka Scolect';
+
+  @override
+  String get traySectionTitle => 'Ikon baki';
+
+  @override
+  String get trayPopupTitle => 'Popup tampilan ringkas';
+
+  @override
+  String get trayPopupDescription =>
+      'Ringkasan singkat hari ini yang dibuka dari ikon baki.';
+
+  @override
+  String get trayDoubleClickTitle => 'Klik ganda';
+
+  @override
+  String get trayDoubleClickDescription => 'Fungsi dua klik kiri cepat.';
+
+  @override
+  String get trayActionMenu => 'Tampilkan menu';
+
+  @override
+  String get trayActionNone => 'Tidak melakukan apa pun';
+
+  @override
+  String get trayOptions => 'Opsi';
+
+  @override
+  String get trayRightClickTitle => 'Klik kanan';
+
+  @override
+  String get trayRightClickDescription =>
+      'Menu atau tampilan ringkas tetap ada di salah satu klik, agar Anda selalu bisa keluar.';
+
+  @override
+  String get mcpToolGetTraySettings => 'Pengaturan ikon baki';
+
+  @override
+  String get mcpToolSetTraySettings => 'Ubah pengaturan ikon baki';
+
+  @override
+  String mcpChangeTraySettings(String details) {
+    return 'Ubah pengaturan ikon baki: $details';
+  }
+
+  @override
+  String trayUpdateTo(String version) {
+    return 'Perbarui ke $version';
+  }
 }

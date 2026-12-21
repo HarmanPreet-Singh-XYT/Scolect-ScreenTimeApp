@@ -49,6 +49,8 @@ String mcpChangeText(AppLocalizations l10n, McpChange? c, String fallback) {
       return l10n.mcpChangeStopwatchStart(s('label'));
     case 'stopwatch_stop':
       return l10n.mcpChangeStopwatchStop(s('label'));
+    case 'tray_settings':
+      return l10n.mcpChangeTraySettings(s('details'));
     case 'focus_settings':
       return l10n.mcpChangeFocusSettings(s('details'));
     case 'alert_settings':
@@ -141,6 +143,7 @@ String? mcpToolTitle(AppLocalizations l10n, String name) => switch (name) {
       'list_privacy_filters' => l10n.mcpToolListPrivacyFilters,
       'get_tracking_settings' => l10n.mcpToolGetTrackingSettings,
       'get_focus_settings' => l10n.mcpToolGetFocusSettings,
+      'get_tray_settings' => l10n.mcpToolGetTraySettings,
       'get_daily_digest' => l10n.mcpToolGetDailyDigest,
       'get_insights' => l10n.mcpToolGetInsights,
       'get_habit_profile' => l10n.mcpToolGetHabitProfile,
@@ -158,6 +161,7 @@ String? mcpToolTitle(AppLocalizations l10n, String name) => switch (name) {
       'start_stopwatch' => l10n.mcpToolStartStopwatch,
       'stop_stopwatch' => l10n.mcpToolStopStopwatch,
       'set_focus_settings' => l10n.mcpToolSetFocusSettings,
+      'set_tray_settings' => l10n.mcpToolSetTraySettings,
       'set_alert_settings' => l10n.mcpToolSetAlertSettings,
       'set_notification_types' => l10n.mcpToolSetNotificationTypes,
       'set_daily_digest' => l10n.mcpToolSetDailyDigest,

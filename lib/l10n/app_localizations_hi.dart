@@ -7362,4 +7362,66 @@ class AppLocalizationsHi extends AppLocalizations {
   String guardianLogBlockedSync(String what) {
     return 'A browser extension tried to loosen a limit: $what';
   }
+
+  @override
+  String get trayClickTitle => 'क्लिक';
+
+  @override
+  String get trayClickDescription =>
+      'ट्रे आइकन पर बायाँ क्लिक करने से क्या हो।';
+
+  @override
+  String get trayClickQuickView => 'त्वरित दृश्य दिखाएँ';
+
+  @override
+  String get trayClickOpenApp => 'Scolect खोलें';
+
+  @override
+  String get traySectionTitle => 'ट्रे आइकन';
+
+  @override
+  String get trayPopupTitle => 'त्वरित दृश्य पॉपअप';
+
+  @override
+  String get trayPopupDescription =>
+      'आज का छोटा सारांश, जो ट्रे आइकन से खुलता है।';
+
+  @override
+  String get trayDoubleClickTitle => 'डबल क्लिक';
+
+  @override
+  String get trayDoubleClickDescription =>
+      'जल्दी से दो बार बायाँ क्लिक करने से क्या हो।';
+
+  @override
+  String get trayActionMenu => 'मेनू दिखाएँ';
+
+  @override
+  String get trayActionNone => 'कुछ न करें';
+
+  @override
+  String get trayOptions => 'विकल्प';
+
+  @override
+  String get trayRightClickTitle => 'दायाँ क्लिक';
+
+  @override
+  String get trayRightClickDescription =>
+      'मेनू या त्वरित दृश्य किसी एक क्लिक पर रहता है, ताकि आप हमेशा बंद कर सकें।';
+
+  @override
+  String get mcpToolGetTraySettings => 'ट्रे आइकन सेटिंग';
+
+  @override
+  String get mcpToolSetTraySettings => 'ट्रे आइकन सेटिंग बदलें';
+
+  @override
+  String mcpChangeTraySettings(String details) {
+    return 'ट्रे आइकन सेटिंग बदलें: $details';
+  }
+
+  @override
+  String trayUpdateTo(String version) {
+    return '$version पर अपडेट करें';
+  }
 }

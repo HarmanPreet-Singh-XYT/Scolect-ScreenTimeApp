@@ -7473,4 +7473,65 @@ class AppLocalizationsRu extends AppLocalizations {
   String guardianLogBlockedSync(String what) {
     return 'A browser extension tried to loosen a limit: $what';
   }
+
+  @override
+  String get trayClickTitle => 'Щелчок';
+
+  @override
+  String get trayClickDescription => 'Что делает левый щелчок по значку.';
+
+  @override
+  String get trayClickQuickView => 'Показать краткий обзор';
+
+  @override
+  String get trayClickOpenApp => 'Открыть Scolect';
+
+  @override
+  String get traySectionTitle => 'Значок в трее';
+
+  @override
+  String get trayPopupTitle => 'Всплывающий краткий обзор';
+
+  @override
+  String get trayPopupDescription =>
+      'Краткая сводка за сегодня, открывается из значка в трее.';
+
+  @override
+  String get trayDoubleClickTitle => 'Двойной щелчок';
+
+  @override
+  String get trayDoubleClickDescription =>
+      'Что делают два быстрых левых щелчка.';
+
+  @override
+  String get trayActionMenu => 'Показать меню';
+
+  @override
+  String get trayActionNone => 'Ничего не делать';
+
+  @override
+  String get trayOptions => 'Параметры';
+
+  @override
+  String get trayRightClickTitle => 'Правый щелчок';
+
+  @override
+  String get trayRightClickDescription =>
+      'Меню или краткий обзор остаётся на одном из щелчков, чтобы всегда можно было выйти.';
+
+  @override
+  String get mcpToolGetTraySettings => 'Настройки значка в трее';
+
+  @override
+  String get mcpToolSetTraySettings => 'Изменить настройки значка в трее';
+
+  @override
+  String mcpChangeTraySettings(String details) {
+    return 'Изменить настройки значка в трее: $details';
+  }
+
+  @override
+  String trayUpdateTo(String version) {
+    return 'Обновить до $version';
+  }
 }

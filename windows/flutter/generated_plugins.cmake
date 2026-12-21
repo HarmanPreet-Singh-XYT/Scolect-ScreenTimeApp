@@ -5,12 +5,13 @@
 list(APPEND FLUTTER_PLUGIN_LIST
   bitsdojo_window_windows
   flutter_localization
+  flutter_secure_storage_windows
   just_audio_windows
   local_notifier
   screen_retriever_windows
-  share_plus
   tray_manager
   url_launcher_windows
+  share_plus
   window_focus
   window_manager
 )

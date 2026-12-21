@@ -7352,4 +7352,65 @@ class AppLocalizationsUr extends AppLocalizations {
   String guardianLogBlockedSync(String what) {
     return 'A browser extension tried to loosen a limit: $what';
   }
+
+  @override
+  String get trayClickTitle => 'کلک';
+
+  @override
+  String get trayClickDescription => 'ٹرے آئیکن پر بائیں کلک سے کیا ہو۔';
+
+  @override
+  String get trayClickQuickView => 'فوری منظر دکھائیں';
+
+  @override
+  String get trayClickOpenApp => 'Scolect کھولیں';
+
+  @override
+  String get traySectionTitle => 'ٹرے آئیکن';
+
+  @override
+  String get trayPopupTitle => 'فوری منظر پاپ اپ';
+
+  @override
+  String get trayPopupDescription =>
+      'آج کا مختصر خلاصہ جو ٹرے آئیکن سے کھلتا ہے۔';
+
+  @override
+  String get trayDoubleClickTitle => 'ڈبل کلک';
+
+  @override
+  String get trayDoubleClickDescription =>
+      'جلدی سے دو بار بائیں کلک سے کیا ہو۔';
+
+  @override
+  String get trayActionMenu => 'مینو دکھائیں';
+
+  @override
+  String get trayActionNone => 'کچھ نہ کریں';
+
+  @override
+  String get trayOptions => 'اختیارات';
+
+  @override
+  String get trayRightClickTitle => 'دائیں کلک';
+
+  @override
+  String get trayRightClickDescription =>
+      'مینو یا فوری منظر کسی ایک کلک پر رہتا ہے تاکہ آپ ہمیشہ بند کر سکیں۔';
+
+  @override
+  String get mcpToolGetTraySettings => 'ٹرے آئیکن کی ترتیبات';
+
+  @override
+  String get mcpToolSetTraySettings => 'ٹرے آئیکن کی ترتیبات تبدیل کریں';
+
+  @override
+  String mcpChangeTraySettings(String details) {
+    return 'ٹرے آئیکن کی ترتیبات تبدیل کریں: $details';
+  }
+
+  @override
+  String trayUpdateTo(String version) {
+    return '$version پر اپ ڈیٹ کریں';
+  }
 }

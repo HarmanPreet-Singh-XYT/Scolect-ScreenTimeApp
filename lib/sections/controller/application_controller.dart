@@ -199,6 +199,10 @@ class BackgroundAppTracker {
   bool get isTracking => _isTracking;
   bool get isUserActive => _isUserActive;
 
+  /// The foreground app or window changing, as the tracker hears it. Reused by
+  /// the tray popup so it needs no watcher of its own.
+  Stream<AppWindowDto>? get focusChanges => _windowFocusPlugin?.onFocusChanged;
+
   // ============================================================
   // INITIALIZATION
   // ============================================================

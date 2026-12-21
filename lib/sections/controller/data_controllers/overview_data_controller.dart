@@ -22,12 +22,15 @@ class DailyOverviewData {
   }
 
   /// Fetch today's overview data - OPTIMIZED: Single pass through all apps
-  Future<OverviewData> fetchTodayOverview() async {
+  /// With [publicOnly] the result never names private items, whatever the
+  /// private view is switched to: for surfaces anyone can glance at.
+  Future<OverviewData> fetchTodayOverview({bool publicOnly = false}) async {
+    final showPrivate = !publicOnly && shouldShowPrivateOnly();
     // When the titlebar toggle has switched the view to private-only,
     // delegate to the fully-rescoped private variant so aggregate stats
     // (totalScreenTime, categoryBreakdown, applicationLimits) reflect the
     // private subset too, not just the topApplications list.
-    if (shouldShowPrivateOnly()) return fetchTodayPrivateOverview();
+    if (showPrivate) return fetchTodayPrivateOverview();
     if (kIsWeb) return _fetchWebOverview();
     await _ensureInitialized();
 
@@ -54,7 +57,6 @@ class DailyOverviewData {
     // Filter the visible top-applications and limits lists to the current
     // view — private items are never shown by name/identity outside the
     // private-only view, independent of the totals setting.
-    final showPrivate = shouldShowPrivateOnly();
     final topApplications = result.topApplications
         .where((a) => a.isPrivate == showPrivate)
         .toList();

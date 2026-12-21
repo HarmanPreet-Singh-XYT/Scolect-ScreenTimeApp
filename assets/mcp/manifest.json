@@ -219,6 +219,14 @@
       "description": "Stop the stopwatch"
     },
     {
+      "name": "get_tray_settings",
+      "description": "Tray icon settings"
+    },
+    {
+      "name": "set_tray_settings",
+      "description": "Change tray icon settings"
+    },
+    {
       "name": "set_focus_settings",
       "description": "Change focus settings"
     },

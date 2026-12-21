@@ -20,6 +20,8 @@ import 'package:screentime/sections/widgets/Settings/reusables.dart';
 import 'package:screentime/sections/widgets/app_icon_button.dart';
 import 'package:screentime/sections/widgets/Settings/general.dart';
 import 'package:screentime/sections/widgets/Settings/tracking.dart';
+import 'package:screentime/sections/widgets/Settings/tray.dart';
+import 'package:screentime/tray/tray_settings.dart';
 import 'package:screentime/sections/widgets/Settings/notification.dart';
 import 'package:screentime/sections/widgets/Settings/footer.dart';
 import 'package:screentime/sections/widgets/Settings/data.dart';
@@ -59,6 +61,10 @@ const _simpleSettingPaths = <String, String>{
   'language': 'language.selected',
   'launchAtStartup': 'launchAtStartup',
   'launchAsMinimized': 'launchAsMinimized',
+  'trayPopupEnabled': 'trayPopupEnabled',
+  'trayClickAction': 'trayClickAction',
+  'trayDoubleClickAction': 'trayDoubleClickAction',
+  'trayRightClickAction': 'trayRightClickAction',
   'browserExtensionEnabled': 'browserExtensionEnabled',
   'browserServerPort': 'browserServerPort',
   'crashReportingEnabled': 'crashReportingEnabled',
@@ -90,6 +96,10 @@ final Map<String, _FieldSetter> _fieldSetters = {
   'language': (p, v) => p._language = v,
   'launchAtStartup': (p, v) => p._launchAtStartupVar = v,
   'launchAsMinimized': (p, v) => p._launchAsMinimized = v,
+  'trayPopupEnabled': (p, v) => p._trayPopupEnabled = v,
+  'trayClickAction': (p, v) => p._trayClickAction = v,
+  'trayDoubleClickAction': (p, v) => p._trayDoubleClickAction = v,
+  'trayRightClickAction': (p, v) => p._trayRightClickAction = v,
   'browserExtensionEnabled': (p, v) => p._browserExtensionEnabled = v,
   'browserServerPort': (p, v) => p._browserServerPort = v,
   'crashReportingEnabled': (p, v) => p._crashReportingEnabled = v,
@@ -124,6 +134,10 @@ class SettingsProvider extends ChangeNotifier {
   String _language = 'en';
   bool _launchAtStartupVar = false;
   bool _launchAsMinimized = false;
+  bool _trayPopupEnabled = true;
+  String _trayClickAction = 'popup';
+  String _trayDoubleClickAction = 'open';
+  String _trayRightClickAction = 'menu';
   bool _browserExtensionEnabled = false;
   int _browserServerPort = BrowserExtensionServer.defaultPort;
   bool _crashReportingEnabled = true;
@@ -155,6 +169,10 @@ class SettingsProvider extends ChangeNotifier {
   String get language => _language;
   bool get launchAtStartupVar => _launchAtStartupVar;
   bool get launchAsMinimized => _launchAsMinimized;
+  bool get trayPopupEnabled => _trayPopupEnabled;
+  String get trayClickAction => _trayClickAction;
+  String get trayDoubleClickAction => _trayDoubleClickAction;
+  String get trayRightClickAction => _trayRightClickAction;
   bool get browserExtensionEnabled => _browserExtensionEnabled;
   int get browserServerPort => _browserServerPort;
   bool get crashReportingEnabled => _crashReportingEnabled;
@@ -203,6 +221,14 @@ class SettingsProvider extends ChangeNotifier {
         (_settingsManager.getSetting('launchAtStartup') ?? false);
     _launchAsMinimized =
         _settingsManager.getSetting('launchAsMinimized') ?? false;
+    _trayPopupEnabled =
+        _settingsManager.getSetting('trayPopupEnabled') ?? true;
+    _trayClickAction =
+        _settingsManager.getSetting('trayClickAction') ?? 'popup';
+    _trayDoubleClickAction =
+        _settingsManager.getSetting('trayDoubleClickAction') ?? 'open';
+    _trayRightClickAction =
+        _settingsManager.getSetting('trayRightClickAction') ?? 'menu';
     _browserExtensionEnabled =
         _settingsManager.getSetting('browserExtensionEnabled') ?? false;
     _browserServerPort =
@@ -396,6 +422,7 @@ class SettingsProvider extends ChangeNotifier {
 
   Future<void> resetSettings() async {
     await _settingsManager.resetSettings();
+    TraySettings.onChanged?.call();
     // Defaults turn the assistant server off; make the running one match.
     if (!kIsWeb) await McpServer.instance.stop();
     if (!kIsWeb && PlatformUtils.isMacOS && !isDevProfile) {
@@ -606,6 +633,10 @@ class _SettingsContentState extends State<SettingsContent> {
               children: [
                 GeneralSection(setLocale: widget.setLocale),
                 _kSectionSpacing,
+                if (!kIsWeb) ...[
+                  const TraySection(),
+                  _kSectionSpacing,
+                ],
                 const ThemeCustomizationSection(),
                 _kSectionSpacing,
                 notificationSection,
@@ -663,6 +694,10 @@ class _SettingsContentState extends State<SettingsContent> {
       children: [
         GeneralSection(setLocale: widget.setLocale),
         _kSectionSpacing,
+        if (!kIsWeb) ...[
+          const TraySection(),
+          _kSectionSpacing,
+        ],
         const ThemeCustomizationSection(),
         _kSectionSpacing,
         if (kIsWeb) ...[

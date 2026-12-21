@@ -4,6 +4,7 @@ import 'package:window_manager/window_manager.dart';
 import 'package:flutter/foundation.dart';
 import 'macos_window.dart';
 import 'app_profile.dart';
+import '../tray/desktop_tray.dart';
 
 class SingleInstanceIPC {
   static const int _portProd = 45999;
@@ -84,7 +85,8 @@ class SingleInstanceIPC {
     }
   }
 
-  static void _showWindow() {
+  static Future<void> _showWindow() async {
+    await DesktopTray.instance.promoteIfOpen();
     if (Platform.isMacOS) {
       MacOSWindow.show();
     } else {

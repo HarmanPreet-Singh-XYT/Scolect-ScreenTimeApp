@@ -7336,4 +7336,66 @@ class AppLocalizationsAr extends AppLocalizations {
   String guardianLogBlockedSync(String what) {
     return 'A browser extension tried to loosen a limit: $what';
   }
+
+  @override
+  String get trayClickTitle => 'النقر';
+
+  @override
+  String get trayClickDescription =>
+      'ما يحدث عند النقر بالزر الأيسر على الأيقونة.';
+
+  @override
+  String get trayClickQuickView => 'عرض سريع';
+
+  @override
+  String get trayClickOpenApp => 'فتح Scolect';
+
+  @override
+  String get traySectionTitle => 'أيقونة شريط النظام';
+
+  @override
+  String get trayPopupTitle => 'نافذة العرض السريع';
+
+  @override
+  String get trayPopupDescription =>
+      'ملخص قصير لليوم يُفتح من أيقونة شريط النظام.';
+
+  @override
+  String get trayDoubleClickTitle => 'النقر المزدوج';
+
+  @override
+  String get trayDoubleClickDescription =>
+      'ما يحدث عند نقرتين سريعتين بالزر الأيسر.';
+
+  @override
+  String get trayActionMenu => 'عرض القائمة';
+
+  @override
+  String get trayActionNone => 'لا شيء';
+
+  @override
+  String get trayOptions => 'خيارات';
+
+  @override
+  String get trayRightClickTitle => 'النقر بالزر الأيمن';
+
+  @override
+  String get trayRightClickDescription =>
+      'تبقى القائمة أو العرض السريع على إحدى النقرتين حتى يمكنك الإنهاء دائمًا.';
+
+  @override
+  String get mcpToolGetTraySettings => 'إعدادات أيقونة شريط النظام';
+
+  @override
+  String get mcpToolSetTraySettings => 'تغيير إعدادات أيقونة شريط النظام';
+
+  @override
+  String mcpChangeTraySettings(String details) {
+    return 'تغيير إعدادات أيقونة شريط النظام: $details';
+  }
+
+  @override
+  String trayUpdateTo(String version) {
+    return 'التحديث إلى $version';
+  }
 }

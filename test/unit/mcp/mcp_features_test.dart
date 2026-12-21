@@ -22,6 +22,9 @@ import 'mcp_write_test.dart' show FakeActions;
 
 /// In-memory stand-in for the app's feature controllers.
 class FakeFeatures implements McpFeatures {
+  @override
+  bool trayHasPopup = true;
+
   FakeFeatures(this.source, this.settings);
   final FakeSource source;
   final Map<String, Object?> settings;
@@ -492,6 +495,21 @@ void main() {
       expect((await write('set_focus_settings', {'workMinutes': 25}))['applied'], false);
       await expectLater(write('set_focus_settings', {}), throwsA(isA<McpToolException>()));
       await expectLater(write('set_focus_settings', {'workMinutes': 999}), throwsA(isA<McpToolException>()));
+    });
+
+    test('tray settings change, undo and never leave Exit unreachable', () async {
+      await write('set_tray_settings', {'doubleClick': 'menu'});
+      expect(settings['trayDoubleClickAction'], 'menu');
+      expect((await read('get_tray_settings'))['doubleClick'], 'menu');
+      await changes.undo(last());
+      expect(settings['trayDoubleClickAction'], isNot('menu'));
+      await expectLater(
+          write('set_tray_settings',
+              {'click': 'open_app', 'doubleClick': 'nothing', 'rightClick': 'nothing'}),
+          throwsA(isA<McpToolException>()));
+      await expectLater(
+          write('set_tray_settings', {'quickView': false, 'click': 'quick_view'}),
+          throwsA(isA<McpToolException>()));
     });
 
     test('alert, notification and digest settings change and undo; a stale undo is refused', () async {

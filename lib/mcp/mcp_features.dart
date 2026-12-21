@@ -14,6 +14,7 @@ import 'package:screentime/utils/manual_log.dart';
 import 'package:screentime/utils/privacy_filters.dart';
 
 import 'mcp_platform_stub.dart' if (dart.library.io) 'mcp_platform.dart' as platform;
+import 'package:screentime/tray/tray_settings.dart';
 
 /// Everything the feature tools need beyond usage data: category limits,
 /// visibility, manual log, other devices, insights and a few settings. A seam,
@@ -61,6 +62,9 @@ abstract class McpFeatures {
   // ── settings ──
   Object? getSetting(String key);
   void setSetting(String key, Object? value);
+
+  /// Whether the tray icon can open a quick view and tell a double click apart.
+  bool get trayHasPopup;
 
   // ── items and categories ──
   void addCustomCategory(String name);
@@ -182,7 +186,11 @@ class AppFeatures implements McpFeatures {
     if (key.startsWith('notificationController.') || key.startsWith('notifications.')) {
       NotificationController().refreshSettings();
     }
+    if (key.startsWith('tray')) TraySettings.onChanged?.call();
   }
+
+  @override
+  bool get trayHasPopup => TraySettings.hasPopup;
 
   @override
   void addCustomCategory(String name) => AppCategories.addCustomCategory(name);

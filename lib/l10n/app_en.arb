@@ -4588,5 +4588,25 @@
         "example": "web:example.com"
       }
     }
-  }
+  },
+  "trayClickTitle": "Click",
+  "trayClickDescription": "What a left click on the tray icon does.",
+  "trayClickQuickView": "Show quick view",
+  "trayClickOpenApp": "Open Scolect",
+  "traySectionTitle": "Tray icon",
+  "trayPopupTitle": "Quick view popup",
+  "trayPopupDescription": "A short summary of today that opens from the tray icon.",
+  "trayDoubleClickTitle": "Double click",
+  "trayDoubleClickDescription": "What two quick left clicks do.",
+  "trayActionMenu": "Show menu",
+  "trayActionNone": "Do nothing",
+  "trayOptions": "Options",
+  "trayRightClickTitle": "Right click",
+  "trayRightClickDescription": "The menu or quick view stays on one click, so you can always quit.",
+  "mcpToolGetTraySettings": "Tray icon settings",
+  "mcpToolSetTraySettings": "Change tray icon settings",
+  "mcpChangeTraySettings": "Change tray icon settings: {details}",
+  "@mcpChangeTraySettings": {"placeholders": {"details": {"type": "String"}}},
+  "trayUpdateTo": "Update to {version}",
+  "@trayUpdateTo": {"placeholders": {"version": {"type": "String"}}}
 }

@@ -35,7 +35,10 @@ import 'sections/controller/settings_data_controller.dart';
 import './adaptive_fluent/adaptive_theme_fluent_ui.dart';
 import 'package:adaptive_theme/adaptive_theme.dart';
 import 'package:bitsdojo_window/bitsdojo_window.dart';
-import 'package:tray_manager/tray_manager.dart';
+import 'tray/desktop_tray_stub.dart'
+    if (dart.library.io) 'tray/desktop_tray.dart';
+import 'tray/tray_entry.dart';
+import 'tray/tray_panel.dart';
 import './sections/controller/application_controller.dart';
 import 'utils/single_instance_ipc.dart';
 import 'utils/browser_extension_server.dart';
@@ -673,7 +676,7 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp>
-    with TrayListener, WidgetsBindingObserver, WindowListener {
+    with WidgetsBindingObserver, WindowListener {
   // Cached so SettingsManager is not called on every build
   final String appVersion = "v${SettingsManager().versionInfo["version"]}";
   final AppDataStore _dataStore = AppDataStore();
@@ -698,7 +701,6 @@ class _MyAppState extends State<MyApp>
     WidgetsBinding.instance.addObserver(this);
     _initDataStore();
     _initTray();
-    trayManager.addListener(this);
     if (Platform.isWindows) windowManager.addListener(this);
     if (widget.savedLocale != null) _locale = Locale(widget.savedLocale!);
 
@@ -803,7 +805,8 @@ class _MyAppState extends State<MyApp>
 
   Future<void> _setTrayIcon({required bool update}) async {
     try {
-      await trayManager.setIcon(update ? _trayIconUpdate : _trayIconNormal);
+      await DesktopTray.instance
+          .setIcon(update ? _trayIconUpdate : _trayIconNormal);
     } catch (e) {
       debugPrint('⚠️  Could not set tray icon: $e');
     }
@@ -816,50 +819,47 @@ class _MyAppState extends State<MyApp>
   }
 
   Future<void> _initTray() async {
-    await trayManager.setIcon(_trayIconNormal);
-    await trayManager.setToolTip("Scolect");
+    await DesktopTray.instance.init(
+      icon: _trayIconNormal,
+      tooltip: "Scolect",
+      onOpenApp: _showApp,
+      onMenu: _onTrayMenu,
+    );
     await _updateTrayMenu();
   }
 
   Future<void> _updateTrayMenu() async {
     final context = navigatorKey.currentContext;
-    if (context == null) return;
+    if (context == null) {
+      // Not built yet at startup: without a retry the icon has no menu.
+      WidgetsBinding.instance.addPostFrameCallback((_) => _updateTrayMenu());
+      WidgetsBinding.instance.ensureVisualUpdate();
+      return;
+    }
     final l10n = AppLocalizations.of(context)!;
     final hasUpdate = autoUpdates && UpdateService().hasUpdate;
     final updateInfo = autoUpdates ? UpdateService().availableUpdate : null;
 
-    await trayManager.setContextMenu(
-      Menu(items: [
-        MenuItem(key: 'show_window', label: l10n.trayShowWindow),
-        MenuItem.separator(),
-        if (hasUpdate) ...[
-          MenuItem(
-            key: 'do_update',
-            label: '🆕 Update to ${updateInfo?.tagName ?? 'latest'}',
-            onClick: (_) async {
-              _showApp();
-              await autoUpdater.checkForUpdates();
-            },
-          ),
-          MenuItem.separator(),
-        ],
-        MenuItem(key: 'nav_reports', label: l10n.navReports),
-        MenuItem(key: 'nav_alerts', label: l10n.navAlertsLimits),
-        MenuItem(key: 'nav_apps', label: l10n.navApplications),
-        MenuItem.separator(),
-        MenuItem(
-          key: 'version',
-          disabled: true,
-          label: l10n.trayVersion(appVersion),
-          checked: false,
-        ),
-        MenuItem.separator(),
-        MenuItem(key: 'exit', label: l10n.trayExit),
-      ]),
-    );
+    await DesktopTray.instance.setMenu([
+      TrayEntry('show_window', l10n.trayShowWindow),
+      const TrayEntry.separator(),
+      if (hasUpdate) ...[
+        TrayEntry('do_update',
+            '🆕 ${l10n.trayUpdateTo(updateInfo?.tagName ?? '')}'.trim()),
+        const TrayEntry.separator(),
+      ],
+      TrayEntry('nav_reports', l10n.navReports),
+      TrayEntry('nav_alerts', l10n.navAlertsLimits),
+      TrayEntry('nav_apps', l10n.navApplications),
+      const TrayEntry.separator(),
+      TrayEntry('version', l10n.trayVersion(appVersion), disabled: true),
+      const TrayEntry.separator(),
+      TrayEntry('exit', l10n.trayExit),
+    ]);
   }
 
-  void _showApp() {
+  Future<void> _showApp() async {
+    await DesktopTray.instance.promoteIfOpen();
     if (Platform.isMacOS) {
       MacOSWindow.show();
     } else {
@@ -915,7 +915,12 @@ class _MyAppState extends State<MyApp>
 
   @override
   void onWindowClose() {
-    if (Platform.isWindows) _hideApp();
+    if (!Platform.isWindows) return;
+    if (DesktopTray.instance.isPopupOpen) {
+      DesktopTray.instance.hidePopup();
+    } else {
+      _hideApp();
+    }
   }
 
   void _openSection(int index) {
@@ -923,18 +928,15 @@ class _MyAppState extends State<MyApp>
     _showApp();
   }
 
-  @override
-  void onTrayIconMouseDown() => _showApp();
-
-  @override
-  void onTrayIconRightMouseDown() => trayManager.popUpContextMenu();
-
   // KEY-based dispatch — robust across locale changes
-  @override
-  void onTrayMenuItemClick(MenuItem menuItem) {
-    switch (menuItem.key) {
+  Future<void> _onTrayMenu(String key) async {
+    switch (key) {
       case 'show_window':
         _showApp();
+        break;
+      case 'do_update':
+        await _showApp();
+        await autoUpdater.checkForUpdates();
         break;
       case 'exit':
         _confirmExit();
@@ -977,7 +979,7 @@ class _MyAppState extends State<MyApp>
     SingleInstanceIPC.dispose();
     BrowserExtensionServer.dispose();
     _dataStore.dispose().then((_) => Hive.close());
-    trayManager.removeListener(this);
+    DesktopTray.instance.dispose();
     if (Platform.isWindows) windowManager.removeListener(this);
     SoundManager.dispose();
     navigationState.stopPeriodicRefresh();
@@ -1050,6 +1052,23 @@ class _AppWithTheme extends StatelessWidget {
         locale: locale,
         debugShowCheckedModeBanner: false,
         // navigatorObservers: [SentryNavigatorObserver()],
+        builder: (context, child) => DesktopTray.instance.wrap(
+          child: child!,
+          panel: (_) => TrayPanel(
+              menu: DesktopTray.instance.entries,
+              onSelect: DesktopTray.instance.select,
+              onOpen: (index) async {
+            if (index != null) navigationState.changeIndex(index);
+            await DesktopTray.instance.promoteIfOpen();
+            if (Platform.isMacOS) {
+              await MacOSWindow.show();
+            } else {
+              await windowManager.show();
+              await windowManager.focus();
+            }
+            navigationState.startPeriodicRefresh(refreshImmediately: true);
+          }),
+        ),
         home: showOnboarding
             ? OnboardingScreen(setLocale: setLocale)
             : HomePage(setLocale: setLocale),

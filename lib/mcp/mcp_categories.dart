@@ -23,7 +23,8 @@ const List<McpToolCategory> kToolCategories = [
   McpToolCategory('insights', 'Insights', 'Patterns, habit profile and the weekly story.'),
   McpToolCategory('time_log', 'Manual time log', 'Time logged by hand and the stopwatch.'),
   McpToolCategory('devices', 'Other devices', 'Usage from the user\'s other devices.'),
-  McpToolCategory('tracking', 'Tracking', 'How time is tracked: idle detection and modes.'),
+  McpToolCategory('tracking', 'Tracking and tray icon',
+      'How time is tracked (idle detection and modes) and what the tray icon does.'),
 ];
 
 const Map<String, String> kToolCategoryOf = {
@@ -47,6 +48,8 @@ const Map<String, String> kToolCategoryOf = {
   'list_browsers': 'websites',
   'get_extension_status': 'websites',
   'list_blocked_sites': 'websites',
+  'get_tray_settings': 'tracking',
+  'set_tray_settings': 'tracking',
   // limits and alerts
   'get_limits_status': 'limits',
   'list_category_limits': 'limits',

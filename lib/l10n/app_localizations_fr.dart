@@ -7517,4 +7517,65 @@ class AppLocalizationsFr extends AppLocalizations {
   String guardianLogBlockedSync(String what) {
     return 'A browser extension tried to loosen a limit: $what';
   }
+
+  @override
+  String get trayClickTitle => 'Clic';
+
+  @override
+  String get trayClickDescription => 'Action du clic gauche sur l’icône.';
+
+  @override
+  String get trayClickQuickView => 'Afficher l’aperçu rapide';
+
+  @override
+  String get trayClickOpenApp => 'Ouvrir Scolect';
+
+  @override
+  String get traySectionTitle => 'Icône de notification';
+
+  @override
+  String get trayPopupTitle => 'Fenêtre d’aperçu rapide';
+
+  @override
+  String get trayPopupDescription =>
+      'Un court résumé de la journée, ouvert depuis l’icône.';
+
+  @override
+  String get trayDoubleClickTitle => 'Double clic';
+
+  @override
+  String get trayDoubleClickDescription =>
+      'Action de deux clics gauches rapides.';
+
+  @override
+  String get trayActionMenu => 'Afficher le menu';
+
+  @override
+  String get trayActionNone => 'Ne rien faire';
+
+  @override
+  String get trayOptions => 'Options';
+
+  @override
+  String get trayRightClickTitle => 'Clic droit';
+
+  @override
+  String get trayRightClickDescription =>
+      'Le menu ou l’aperçu rapide reste sur un clic, pour toujours pouvoir quitter.';
+
+  @override
+  String get mcpToolGetTraySettings => 'Réglages de l’icône de notification';
+
+  @override
+  String get mcpToolSetTraySettings => 'Modifier les réglages de l’icône';
+
+  @override
+  String mcpChangeTraySettings(String details) {
+    return 'Modifier les réglages de l’icône de notification : $details';
+  }
+
+  @override
+  String trayUpdateTo(String version) {
+    return 'Mettre à jour vers $version';
+  }
 }

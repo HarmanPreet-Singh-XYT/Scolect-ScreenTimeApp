@@ -7452,4 +7452,66 @@ class AppLocalizationsPt extends AppLocalizations {
   String guardianLogBlockedSync(String what) {
     return 'A browser extension tried to loosen a limit: $what';
   }
+
+  @override
+  String get trayClickTitle => 'Clique';
+
+  @override
+  String get trayClickDescription => 'O que o clique esquerdo no ícone faz.';
+
+  @override
+  String get trayClickQuickView => 'Mostrar visão rápida';
+
+  @override
+  String get trayClickOpenApp => 'Abrir o Scolect';
+
+  @override
+  String get traySectionTitle => 'Ícone da bandeja';
+
+  @override
+  String get trayPopupTitle => 'Pop-up de visão rápida';
+
+  @override
+  String get trayPopupDescription =>
+      'Um resumo curto do dia, aberto pelo ícone.';
+
+  @override
+  String get trayDoubleClickTitle => 'Clique duplo';
+
+  @override
+  String get trayDoubleClickDescription =>
+      'O que dois cliques esquerdos rápidos fazem.';
+
+  @override
+  String get trayActionMenu => 'Mostrar menu';
+
+  @override
+  String get trayActionNone => 'Não fazer nada';
+
+  @override
+  String get trayOptions => 'Opções';
+
+  @override
+  String get trayRightClickTitle => 'Clique direito';
+
+  @override
+  String get trayRightClickDescription =>
+      'O menu ou a visão rápida permanece em um clique, para você sempre poder sair.';
+
+  @override
+  String get mcpToolGetTraySettings => 'Configurações do ícone da bandeja';
+
+  @override
+  String get mcpToolSetTraySettings =>
+      'Alterar configurações do ícone da bandeja';
+
+  @override
+  String mcpChangeTraySettings(String details) {
+    return 'Alterar configurações do ícone da bandeja: $details';
+  }
+
+  @override
+  String trayUpdateTo(String version) {
+    return 'Atualizar para $version';
+  }
 }

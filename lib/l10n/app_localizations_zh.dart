@@ -7074,4 +7074,62 @@ class AppLocalizationsZh extends AppLocalizations {
   String guardianLogBlockedSync(String what) {
     return 'A browser extension tried to loosen a limit: $what';
   }
+
+  @override
+  String get trayClickTitle => '单击';
+
+  @override
+  String get trayClickDescription => '左键单击托盘图标时执行的操作。';
+
+  @override
+  String get trayClickQuickView => '显示快速视图';
+
+  @override
+  String get trayClickOpenApp => '打开 Scolect';
+
+  @override
+  String get traySectionTitle => '托盘图标';
+
+  @override
+  String get trayPopupTitle => '快速视图弹窗';
+
+  @override
+  String get trayPopupDescription => '从托盘图标打开的今日简要摘要。';
+
+  @override
+  String get trayDoubleClickTitle => '双击';
+
+  @override
+  String get trayDoubleClickDescription => '快速左键单击两次时执行的操作。';
+
+  @override
+  String get trayActionMenu => '显示菜单';
+
+  @override
+  String get trayActionNone => '不执行任何操作';
+
+  @override
+  String get trayOptions => '选项';
+
+  @override
+  String get trayRightClickTitle => '右键单击';
+
+  @override
+  String get trayRightClickDescription => '菜单或快速视图会保留在某一种单击上，以便随时退出。';
+
+  @override
+  String get mcpToolGetTraySettings => '托盘图标设置';
+
+  @override
+  String get mcpToolSetTraySettings => '更改托盘图标设置';
+
+  @override
+  String mcpChangeTraySettings(String details) {
+    return '更改托盘图标设置：$details';
+  }
+
+  @override
+  String trayUpdateTo(String version) {
+    return '更新到 $version';
+  }
 }

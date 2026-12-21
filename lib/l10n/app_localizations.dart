@@ -12853,6 +12853,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A browser extension tried to loosen a limit: {what}'**
   String guardianLogBlockedSync(String what);
+
+  /// No description provided for @trayClickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Click'**
+  String get trayClickTitle;
+
+  /// No description provided for @trayClickDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'What a left click on the tray icon does.'**
+  String get trayClickDescription;
+
+  /// No description provided for @trayClickQuickView.
+  ///
+  /// In en, this message translates to:
+  /// **'Show quick view'**
+  String get trayClickQuickView;
+
+  /// No description provided for @trayClickOpenApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Scolect'**
+  String get trayClickOpenApp;
+
+  /// No description provided for @traySectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tray icon'**
+  String get traySectionTitle;
+
+  /// No description provided for @trayPopupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick view popup'**
+  String get trayPopupTitle;
+
+  /// No description provided for @trayPopupDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A short summary of today that opens from the tray icon.'**
+  String get trayPopupDescription;
+
+  /// No description provided for @trayDoubleClickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Double click'**
+  String get trayDoubleClickTitle;
+
+  /// No description provided for @trayDoubleClickDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'What two quick left clicks do.'**
+  String get trayDoubleClickDescription;
+
+  /// No description provided for @trayActionMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Show menu'**
+  String get trayActionMenu;
+
+  /// No description provided for @trayActionNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Do nothing'**
+  String get trayActionNone;
+
+  /// No description provided for @trayOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Options'**
+  String get trayOptions;
+
+  /// No description provided for @trayRightClickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Right click'**
+  String get trayRightClickTitle;
+
+  /// No description provided for @trayRightClickDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The menu or quick view stays on one click, so you can always quit.'**
+  String get trayRightClickDescription;
+
+  /// No description provided for @mcpToolGetTraySettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Tray icon settings'**
+  String get mcpToolGetTraySettings;
+
+  /// No description provided for @mcpToolSetTraySettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Change tray icon settings'**
+  String get mcpToolSetTraySettings;
+
+  /// No description provided for @mcpChangeTraySettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Change tray icon settings: {details}'**
+  String mcpChangeTraySettings(String details);
+
+  /// No description provided for @trayUpdateTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Update to {version}'**
+  String trayUpdateTo(String version);
 }
 
 class _AppLocalizationsDelegate
