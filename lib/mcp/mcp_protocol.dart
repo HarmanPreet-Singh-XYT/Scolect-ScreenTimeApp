@@ -444,6 +444,44 @@ class McpProtocol {
     'additionalProperties': false,
   };
 
+  /// Many tools take the same period or limit arguments. When two or more of
+  /// the listed tools share an identical, sizeable property, it is written once
+  /// under `sharedProperties` and the tools point at it, so a category listing
+  /// does not repeat it for every tool.
+  static Json _shareProperties(List<Json> tools) {
+    final defs = <String, Set<String>>{};
+    final uses = <String, int>{};
+    Map? props(Json t) => (t['inputSchema'] as Map?)?['properties'] as Map?;
+    for (final t in tools) {
+      props(t)?.forEach((k, v) {
+        defs.putIfAbsent('$k', () => {}).add(jsonEncode(v));
+        uses['$k'] = (uses['$k'] ?? 0) + 1;
+      });
+    }
+    final shared = <String>{
+      for (final e in defs.entries)
+        if (e.value.length == 1 && (uses[e.key] ?? 0) >= 2 && e.value.first.length >= 60) e.key,
+    };
+    if (shared.isEmpty) return {'tools': tools};
+    final sharedDefs = <String, dynamic>{};
+    final out = <Json>[];
+    for (final t in tools) {
+      final schema = Map<String, dynamic>.from(t['inputSchema'] as Map);
+      final p = Map<String, dynamic>.from(schema['properties'] as Map);
+      for (final k in shared) {
+        if (!p.containsKey(k)) continue;
+        sharedDefs[k] ??= p[k];
+        p[k] = {r'$ref': '#/sharedProperties/$k'};
+      }
+      out.add({...t, 'inputSchema': {...schema, 'properties': p}});
+    }
+    return {
+      'sharedProperties': sharedDefs,
+      'note': r'A property written as {"$ref":"#/sharedProperties/x"} has the definition given once under sharedProperties.',
+      'tools': out,
+    };
+  }
+
   Json _listTools(Json args, McpCaller caller) {
     final enabled = [
       for (final t in _tools.values)
@@ -466,7 +504,7 @@ class McpProtocol {
     if (names != null) {
       final want = (names as List).cast<String>().toSet();
       return {
-        'tools': [for (final t in enabled) if (want.contains(t.name)) detail(t)],
+        ..._shareProperties([for (final t in enabled) if (want.contains(t.name)) detail(t)]),
         if (want.any((n) => !enabled.any((t) => t.name == n)))
           'unknown': [for (final n in want) if (!enabled.any((t) => t.name == n)) n.length > 60 ? n.substring(0, 60) : n],
       };
@@ -478,7 +516,10 @@ class McpProtocol {
       }
       return {
         'category': category,
-        'tools': [for (final t in enabled) if (toolCategoryOf(t.name) == category) detail(t)],
+        ..._shareProperties([
+          for (final t in enabled)
+            if (toolCategoryOf(t.name) == category) detail(t),
+        ]),
       };
     }
     return {
@@ -520,7 +561,6 @@ class McpProtocol {
           'content': [
             {'type': 'text', 'text': text},
           ],
-          'structuredContent': result,
           'isError': false,
         };
       } on McpToolException catch (e) {
@@ -554,7 +594,6 @@ class McpProtocol {
         'content': [
           {'type': 'text', 'text': text},
         ],
-        'structuredContent': result,
         'isError': false,
       };
     } on McpToolException catch (e) {

@@ -304,14 +304,14 @@
     "token": {
       "type": "string",
       "title": "Scolect token",
-      "description": "Create one in Scolect under Settings, AI Assistants, Add assistant.",
+      "description": "In Scolect, open AI settings, MCP server, then choose Claude Desktop and copy the access code.",
       "sensitive": true,
       "required": true
     },
     "port": {
       "type": "number",
       "title": "Scolect port",
-      "description": "The port shown in Scolect under Settings, AI Assistants.",
+      "description": "The port shown in Scolect under AI settings, MCP server, Advanced settings.",
       "default": 46100,
       "min": 1024,
       "max": 65535

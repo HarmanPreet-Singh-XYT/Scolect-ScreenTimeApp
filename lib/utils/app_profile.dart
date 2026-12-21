@@ -17,6 +17,12 @@ const bool kDevBuild = kIsolateDebugProfile && kDebugMode;
 /// installed app's 46000 unless its desktop URL is changed.
 const int kDefaultBrowserServerPort = kDevBuild ? 46010 : 46000;
 
+/// Port the installed app's MCP server uses by default.
+const int kReleaseMcpServerPort = 46100;
+
+/// Default port of the MCP server in this build.
+const int kDefaultMcpServerPort = kDevBuild ? 46110 : kReleaseMcpServerPort;
+
 /// True for unpackaged development builds that must stay separate from the
 /// installed app.
 bool get isDevProfile =>

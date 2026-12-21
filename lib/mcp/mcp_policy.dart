@@ -36,7 +36,7 @@ class McpPolicy implements McpToolGate {
 
   final Object? Function(String key) _read;
 
-  static const int defaultPort = kDevBuild ? 46110 : 46100;
+  static const int defaultPort = kDefaultMcpServerPort;
 
   /// History caps offered in Settings. 0 means "all history".
   static const List<int> rangeChoices = [7, 30, 90, 365, 0];

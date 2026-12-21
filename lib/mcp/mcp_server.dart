@@ -100,7 +100,7 @@ class McpServer extends ChangeNotifier {
           'Some tools may need more history access than the user allows; their error says how much. '
           'You can only make things more private, never less, and only the user can set blocking limits. '
           'Periods: pass "range" (today, yesterday, last_7_days, last_30_days, this_week, this_month and similar) or "from" and "to" as YYYY-MM-DD. '
-          'Durations come as seconds plus readable text; the day starts at the hour reported by get_server_info. '
+          'Durations are readable text such as "1h 10m" or "25s"; export_usage_csv has exact seconds. The day starts at the hour reported by get_server_info. '
           'Totals can be lower than the Scolect window because private and hidden items are left out. '
           'Tools that change settings exist only when the user allowed them; each change may need approval in Scolect (it can time out), and changes can be undone in Scolect. '
           'Never change anything the user did not ask for. '

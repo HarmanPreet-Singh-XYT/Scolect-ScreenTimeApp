@@ -65,7 +65,7 @@ async function forward(line) {
   } catch {
     if (isRequest) {
       send(rpcError(id, -32000,
-        `Cannot reach Scolect on 127.0.0.1:${port}. Open the Scolect app and turn on "Let AI assistants connect" in Settings.`));
+        `Cannot reach Scolect on 127.0.0.1:${port}. Open the Scolect app and turn on "Let AI assistants connect" in AI settings, MCP server.`));
     }
     return;
   }
@@ -82,7 +82,7 @@ async function forward(line) {
   if (res.status === 503) {
     if (isRequest) {
       send(rpcError(id, -32000,
-        'Assistant access is switched off in Scolect. Turn it on in Settings, AI Assistants.'));
+        'Assistant access is switched off in Scolect. Turn it on in AI settings, MCP server.'));
     }
     return;
   }
@@ -93,7 +93,7 @@ async function forward(line) {
   if (res.status === 401) {
     if (isRequest) {
       send(rpcError(id, -32000,
-        'Scolect rejected the token. Create a new one in Scolect (Settings, AI Assistants) and update this extension.'));
+        'Scolect rejected the token. Create a new one in Scolect (AI settings, MCP server) and update this extension.'));
     }
     return;
   }

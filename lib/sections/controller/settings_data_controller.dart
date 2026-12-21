@@ -167,7 +167,7 @@ class SettingsManager {
         "crashReportingEnabled": true,
         "mcp": {
           "enabled": false,
-          "port": 46100,
+          "port": kDefaultMcpServerPort,
           "autoOffMinutes": 0,
           "allowWrites": false,
           "compactTools": true,
@@ -446,6 +446,13 @@ class SettingsManager {
   }
 
   void _validateSettings() {
+    // Debug builds used to save the installed app's MCP port as their default,
+    // so both fought over it. Move them to their own.
+    final mcp = settings["mcp"];
+    if (isDevProfile && mcp is Map && mcp["port"] == kReleaseMcpServerPort) {
+      mcp["port"] = kDefaultMcpServerPort;
+    }
+
     // Theme
     _validateChoice(
       settings["theme"],

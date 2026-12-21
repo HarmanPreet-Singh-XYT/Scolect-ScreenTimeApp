@@ -117,9 +117,9 @@ void main() {
       final rows = r['limits'] as List;
       expect(rows, hasLength(2));
       final site = rows.firstWhere((x) => x['type'] == 'website');
-      expect(site['used']['seconds'], 3600);
+      expect(site['used'], McpTools.formatSeconds(3600));
       expect(site['status'], 'exceeded');
-      expect(rows.any((x) => x['used']['seconds'] == 0), true);
+      expect(rows.any((x) => x['used'] == '0m'), true);
     });
   });
 }

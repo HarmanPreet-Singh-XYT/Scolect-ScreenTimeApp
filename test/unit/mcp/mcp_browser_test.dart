@@ -67,20 +67,20 @@ void main() {
     test('without a filter all browsers merge and a split is shown', () async {
       final r = await call('get_top_websites');
       final site = (r['websites'] as List).first as Map;
-      expect(site['time']['seconds'], 1000);
-      final split = (r['byBrowser']['items'] as List).map((e) => '${e['browser']}:${e['time']['seconds']}').toList();
-      expect(split, ['Work Chrome:600', 'Home Edge:300', 'Unattributed:100']);
+      expect(site['time'], McpTools.formatSeconds(1000));
+      final split = (r['byBrowser']['items'] as List).map((e) => '${e['browser']}:${e['time']}').toList();
+      expect(split, ['Work Chrome:10m', 'Home Edge:5m', 'Unattributed:1m']);
     });
 
     test('a browser filter keeps only that browser and drops unattributed data', () async {
       final r = await call('get_top_websites', {'browser': 'work chrome'});
       expect(r['browser'], 'Work Chrome');
-      expect(((r['websites'] as List).first as Map)['time']['seconds'], 600);
+      expect(((r['websites'] as List).first as Map)['time'], McpTools.formatSeconds(600));
       expect(r.containsKey('byBrowser'), false);
     });
 
     test('matching by detected browser, and ambiguity is refused', () async {
-      expect(((await call('get_top_websites', {'browser': 'edge'}))['websites'] as List).first['time']['seconds'], 300);
+      expect(((await call('get_top_websites', {'browser': 'edge'}))['websites'] as List).first['time'], McpTools.formatSeconds(300));
       await expectLater(call('get_top_websites', {'browser': 'chrome'}), throwsA(isA<McpToolException>()));
       await expectLater(call('get_top_websites', {'browser': 'firefox'}), throwsA(isA<McpToolException>()));
       await expectLater(call('get_top_websites', {'browser': 5}), throwsA(isA<McpToolException>()));
@@ -89,10 +89,10 @@ void main() {
 
     test('details honor the filter and show the split', () async {
       var r = await call('get_website_details', {'domain': 'github.com', 'range': 'today'});
-      expect(r['total']['seconds'], 1000);
+      expect(r['total'], McpTools.formatSeconds(1000));
       expect((r['byBrowser']['items'] as List), hasLength(3));
       r = await call('get_website_details', {'domain': 'github.com', 'range': 'today', 'browser': 'Home Edge'});
-      expect(r['total']['seconds'], 300);
+      expect(r['total'], McpTools.formatSeconds(300));
     });
 
     test('private sites never appear, for any browser', () async {
@@ -104,9 +104,9 @@ void main() {
 
     test('list_browsers reports time per browser and the unattributed rest', () async {
       final r = await call('list_browsers', {'range': 'today'});
-      final names = (r['browsers'] as List).map((b) => '${b['name']}:${b['time']['seconds']}').toList();
-      expect(names, ['Work Chrome:600', 'Home Edge:300', 'Home Chrome:0']);
-      expect(r['unattributed']['seconds'], 100);
+      final names = (r['browsers'] as List).map((b) => '${b['name']}:${b['time']}').toList();
+      expect(names, ['Work Chrome:10m', 'Home Edge:5m', 'Home Chrome:0m']);
+      expect(r['unattributed'], McpTools.formatSeconds(100));
     });
 
     test('list_browsers explains when nothing has synced', () async {
@@ -136,11 +136,51 @@ void main() {
     test('hours, weekdays, peaks and late-night share', () async {
       final r = await call('get_usage_patterns', {'range': 'today', 'app': 'Editor'});
       final hours = r['hours'] as List;
-      expect(hours, hasLength(24));
-      expect(hours[9]['time']['seconds'], 1800);
+      // Hours with no time are left out.
+      expect(hours.map((h) => h['hour']), [9, 23]);
+      expect(hours.first['time'], McpTools.formatSeconds(1800));
       expect(r['peakHour'], 9);
       expect(r['peakWeekday'], 'Wednesday');
       expect(r['lateNightShare'], closeTo(0.25, 0.001));
+    });
+
+    test('hours that fell a little short of the day total are spread to match it', () async {
+      // Saved before hourly rounding was fixed: 7000s in the buckets, 7200s tracked.
+      source = FakeSource({
+        'com.code.Editor': [
+          AppUsageRecord(
+            date: today,
+            timeSpent: const Duration(seconds: 7200),
+            openCount: 1,
+            usagePeriods: const [],
+            hourlySeconds: {9: 3500, 10: 3500},
+          ),
+        ],
+      }, {
+        'com.code.Editor': md('Development'),
+      }, today: today, browserList: browsers, settings: settings);
+      final r = await call('get_usage_patterns', {'range': 'today'});
+      final times = (r['hours'] as List).map((h) => h['time']).toList();
+      expect(times, [McpTools.formatSeconds(3600), McpTools.formatSeconds(3600)]);
+      expect(r['total'], McpTools.formatSeconds(7200));
+    });
+
+    test('a large shortfall is real missing data and is not stretched', () async {
+      source = FakeSource({
+        'com.code.Editor': [
+          AppUsageRecord(
+            date: today,
+            timeSpent: const Duration(seconds: 7200),
+            openCount: 1,
+            usagePeriods: const [],
+            hourlySeconds: {9: 3000},
+          ),
+        ],
+      }, {
+        'com.code.Editor': md('Development'),
+      }, today: today, browserList: browsers, settings: settings);
+      final r = await call('get_usage_patterns', {'range': 'today'});
+      expect(r['total'], McpTools.formatSeconds(3000));
     });
 
     test('an empty period has no peaks and no division by zero', () async {
@@ -159,7 +199,7 @@ void main() {
 
     test('records without hourly data fall back to their sessions', () async {
       final r = await call('get_usage_patterns', {'range': 'today', 'domain': 'github.com', 'browser': 'Work Chrome'});
-      expect(r['total']['seconds'], 600);
+      expect(r['total'], McpTools.formatSeconds(600));
     });
   });
 
@@ -210,7 +250,7 @@ void main() {
         'limitsAlerts.blockingBehavior': 'hard',
       });
       final r = await call('get_limits_status');
-      expect(r['overall']['used']['seconds'], 1800);
+      expect(r['overall']['used'], McpTools.formatSeconds(1800));
       expect(r['overallNote'], isNotNull);
       expect(r['whenALimitIsReached'], 'hard');
     });
@@ -222,7 +262,7 @@ void main() {
       final r = await t.handler({}, _caller);
       expect(r['running'], true);
       expect(r['phase'], 'work');
-      expect(r['timeRemaining']['seconds'], 600);
+      expect(r['timeRemaining'], McpTools.formatSeconds(600));
       final idle = tools(focus: const McpFocusState(false, true, 'idle', 1500)).build().firstWhere((x) => x.name == 'get_focus_status');
       expect((await idle.handler({}, _caller))['secondsRemaining'], 0);
       await expectLater(call('get_focus_status'), throwsA(isA<McpToolException>()));
@@ -287,7 +327,7 @@ void main() {
       final r = await call('get_alert_settings');
       expect(r['whenALimitIsReached'], 'hard');
       expect(r['limitAlerts']['popup'], true);
-      expect(r['overallDailyLimit']['seconds'], 9000);
+      expect(r['overallDailyLimit'], McpTools.formatSeconds(9000));
       settings['mcp.scope.limits'] = false;
       final t = tools().build().firstWhere((x) => x.name == 'get_alert_settings');
       expect(policy.isToolEnabled(t, _caller), false);

@@ -11,6 +11,12 @@ These two products share `lib/` but are differentiated at compile time via `kIsW
 
 ---
 
+## MCP server (AI assistants)
+
+How to enable, connect, configure and extend it, and the full tool list: see [MCP.md](MCP.md). Update that file when tools or `mcp.*` settings change.
+
+---
+
 ## Entry points
 
 | Product | Entry | Notes |

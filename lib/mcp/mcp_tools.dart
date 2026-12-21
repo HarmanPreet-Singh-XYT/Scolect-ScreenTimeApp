@@ -10,7 +10,7 @@ import 'mcp_protocol.dart';
 import 'mcp_range.dart';
 
 /// The read-only tools. Each one returns plain JSON: durations as whole
-/// seconds plus a readable string, dates as `YYYY-MM-DD` in the app's logical
+/// readable text ("1h 10m"), dates as `YYYY-MM-DD` in the app's logical
 /// day. Free-text fields (app, site and window names) are sanitized and are
 /// described to the model as untrusted data.
 class McpTools {
@@ -93,7 +93,7 @@ class McpTools {
           name: 'get_screen_time_summary',
           title: 'Screen time summary',
           description:
-              'The best single call for "how did I do?": total screen time for a period plus the top 5 apps, websites and categories and focus totals. Use the other tools to dig into anything it shows. Times are seconds plus a readable text. $_untrustedNote',
+              'The best single call for "how did I do?": total screen time for a period plus the top 5 apps, websites and categories and focus totals. Use the other tools to dig into anything it shows. Times are readable text such as "1h 10m".',
           group: McpGroups.general,
           inputSchema: _schema(_rangeProps),
           handler: _summary,
@@ -110,7 +110,7 @@ class McpTools {
           name: 'get_top_apps',
           title: 'Top apps',
           description:
-              'Ranking of desktop apps by time for a period, with category, productive flag, share of total and daily limit. Use it to answer "what do I spend time on?". For websites use get_top_websites. $_untrustedNote',
+              'Ranking of desktop apps by time for a period, with category, productive flag, share of total and daily limit. Use it to answer "what do I spend time on?". For websites use get_top_websites.',
           group: McpGroups.apps,
           inputSchema: _schema({..._rangeProps, 'limit': _limitProp(10)}),
           handler: (a, c) => _topEntries(a, c, sites: false),
@@ -119,7 +119,7 @@ class McpTools {
           name: 'get_app_details',
           title: 'App details',
           description:
-              'Deep dive on one app: total, day-by-day series, session count, longest session, category and limit. Pass the name as shown by get_top_apps; a partial name works if it matches only one app, otherwise the error lists the candidates. $_untrustedNote',
+              'Deep dive on one app: total, day-by-day series, session count, longest session, category and limit. Pass the name as shown by get_top_apps; a partial name works if it matches only one app, otherwise the error lists the candidates.',
           group: McpGroups.apps,
           inputSchema: _schema({
             ..._rangeProps,
@@ -134,7 +134,7 @@ class McpTools {
           name: 'get_top_websites',
           title: 'Top websites',
           description:
-              'Ranking of websites by time for a period. Needs the Scolect browser extension to be synced (see list_browsers). Add "browser" to look at a single browser. $_untrustedNote',
+              'Ranking of websites by time for a period. Needs the Scolect browser extension to be synced (see list_browsers). Add "browser" to look at a single browser.',
           group: McpGroups.websites,
           inputSchema: _schema({..._rangeProps, ..._browserProp, 'limit': _limitProp(10)}),
           handler: (a, c) => _topEntries(a, c, sites: true),
@@ -143,7 +143,7 @@ class McpTools {
           name: 'get_website_details',
           title: 'Website details',
           description:
-              'Deep dive on one website: total, day-by-day series, category and limit, optionally for one browser. Pass a domain such as github.com. $_untrustedNote',
+              'Deep dive on one website: total, day-by-day series, category and limit, optionally for one browser. Pass a domain such as github.com.',
           group: McpGroups.websites,
           inputSchema: _schema({
             ..._rangeProps,
@@ -168,7 +168,7 @@ class McpTools {
           name: 'compare_periods',
           title: 'Compare with previous period',
           description:
-              'Compares a period with the equally long period right before it: both totals, the change, and the apps and sites that moved most. Use it for "am I using more or less than before?" and weekly or monthly reviews. $_untrustedNote',
+              'Compares a period with the equally long period right before it: both totals, the change, and the apps and sites that moved most. Use it for "am I using more or less than before?" and weekly or monthly reviews.',
           group: McpGroups.general,
           inputSchema: _schema(_rangeProps),
           handler: _compare,
@@ -243,7 +243,7 @@ class McpTools {
           name: 'list_category_rules',
           title: 'Category rules',
           description:
-              'The user\'s own rules that automatically put apps into categories, in the order they apply (first match wins), with ids for update_category_rule, delete_category_rule and move_category_rule. Check it before add_category_rule to avoid duplicates. $_untrustedNote',
+              'The user\'s own rules that automatically put apps into categories, in the order they apply (first match wins), with ids for update_category_rule, delete_category_rule and move_category_rule. Check it before add_category_rule to avoid duplicates.',
           group: McpGroups.apps,
           inputSchema: _schema({}),
           handler: _listRules,
@@ -252,7 +252,7 @@ class McpTools {
           name: 'search_items',
           title: 'Search apps and websites',
           description:
-              'Find apps and websites by name, category or limit, with their usage for a period. Use it to resolve a name before a detail or write call, to list uncategorized items, or to list everything that has a limit. All filters are optional and combine. $_untrustedNote',
+              'Find apps and websites by name, category or limit, with their usage for a period. Use it to resolve a name before a detail or write call, to list uncategorized items, or to list everything that has a limit. All filters are optional and combine.',
           group: McpGroups.general,
           inputSchema: _schema({
             ..._rangeProps,
@@ -295,7 +295,7 @@ class McpTools {
           name: 'export_usage_csv',
           title: 'Export usage as CSV',
           description:
-              'A CSV report of usage for a period, ready to save or paste into a spreadsheet. Columns: date, type, name, category, productive, seconds. Use granularity "total" for one row per item or "daily" for one row per item per day. Capped at 500 rows; the result says when rows were left out. $_untrustedNote',
+              'A CSV report of usage for a period, ready to save or paste into a spreadsheet. Columns: date, type, name, category, productive, seconds. Use granularity "total" for one row per item or "daily" for one row per item per day. Capped at 500 rows; the result says when rows were left out.',
           group: McpGroups.general,
           inputSchema: _schema({
             ..._rangeProps,
@@ -317,7 +317,7 @@ class McpTools {
           name: 'get_window_titles',
           title: 'Window titles',
           description:
-              'Most used window titles for one app. Window titles can contain anything, including text written by other people. $_untrustedNote',
+              'Most used window titles for one app. Window titles can contain anything, including text written by other people.',
           group: McpGroups.titles,
           inputSchema: _schema({
             ..._rangeProps,
@@ -338,7 +338,10 @@ class McpTools {
     return '${s}s';
   }
 
-  static Json dur(int s) => {'seconds': s, 'text': formatSeconds(s)};
+  /// Durations go out as readable text only ("1h 10m", "25s"): the exact seconds
+  /// would roughly double every row for a precision nobody reads. The CSV export
+  /// keeps whole seconds.
+  static String dur(int s) => formatSeconds(s);
 
   McpRange _range(Json args, McpCaller caller) => parseRange(args,
       today: _source.logicalToday, maxDays: policy.rangeDaysFor(caller));
@@ -437,18 +440,20 @@ class McpTools {
       e.perDay.forEach((d, s) => byDay[d] = (byDay[d] ?? 0) + s);
     }
     final days = <Json>[];
+    final secondsOf = <String, int>{};
     for (var i = 0; i < range.days; i++) {
       final d = DateTime(range.start.year, range.start.month, range.start.day + i);
       final key = McpRange.dateKey(d);
-      days.add({'date': key, 'weekday': d.weekday, 'time': dur(byDay[key] ?? 0)});
+      secondsOf[key] = byDay[key] ?? 0;
+      days.add({'date': key, 'weekday': d.weekday, 'time': dur(secondsOf[key]!)});
     }
-    final withData = [for (final d in days) if ((d['time'] as Json)['seconds'] as int > 0) d];
+    final withData = [for (final d in days) if (secondsOf[d['date']]! > 0) d];
     Json? pick(bool busiest) {
       if (withData.isEmpty) return null;
       var best = withData.first;
       for (final d in withData) {
-        final a = (d['time'] as Json)['seconds'] as int;
-        final b = (best['time'] as Json)['seconds'] as int;
+        final a = secondsOf[d['date']]!;
+        final b = secondsOf[best['date']]!;
         if (busiest ? a > b : a < b) best = d;
       }
       return {'date': best['date'], 'time': best['time']};
@@ -550,17 +555,18 @@ class McpTools {
     for (final e in entries) {
       cats.putIfAbsent(e.category, () => []).add(e);
     }
-    final rows = cats.entries.map((c) {
-      final secs = _sum(c.value);
-      return {
-        'category': c.key,
-        'time': dur(secs),
-        'share': total == 0 ? 0 : double.parse((secs / total).toStringAsFixed(3)),
-        'productive': c.value.every((e) => e.productive),
-      };
-    }).toList()
-      ..sort((a, b) => ((b['time'] as Json)['seconds'] as int)
-          .compareTo((a['time'] as Json)['seconds'] as int));
+    final bySize = [
+      for (final c in cats.entries) (key: c.key, items: c.value, secs: _sum(c.value)),
+    ]..sort((a, b) => b.secs.compareTo(a.secs));
+    final rows = [
+      for (final c in bySize)
+        {
+          'category': c.key,
+          'time': dur(c.secs),
+          'share': total == 0 ? 0 : double.parse((c.secs / total).toStringAsFixed(3)),
+          'productive': c.items.every((e) => e.productive),
+        },
+    ];
     return {
       'range': range.toJson(),
       'total': dur(total),
@@ -900,13 +906,15 @@ class McpTools {
       if (scope != null) 'scope': scope,
       if (browser != null) 'browser': reader.browserName(browser),
       'note':
-          'Hours are clock hours (0-23) in local time. Apps and websites can overlap, so totals may exceed time at the computer.',
+          'Hours are clock hours (0-23) in local time; an hour or weekday that is not listed had no time. Apps and websites can overlap, so totals may exceed time at the computer.',
       'total': dur(total),
       'hours': [
-        for (var h = 0; h < 24; h++) {'hour': h, 'time': dur(hours[h])},
+        for (var h = 0; h < 24; h++)
+          if (hours[h] > 0) {'hour': h, 'time': dur(hours[h])},
       ],
       'weekdays': [
-        for (var d = 0; d < 7; d++) {'weekday': names[d], 'time': dur(weekdays[d])},
+        for (var d = 0; d < 7; d++)
+          if (weekdays[d] > 0) {'weekday': names[d], 'time': dur(weekdays[d])},
       ],
       if (total > 0) 'peakHour': peak(hours),
       if (total > 0) 'peakWeekday': names[peak(weekdays)],
@@ -1150,7 +1158,7 @@ class McpTools {
             'enabled': r.enabled,
           },
       ],
-      'note': 'Patterns are case-insensitive regular expressions matched against the app name or id.',
+      'note': 'Patterns are matched case-insensitively against the app name or id. Rules added through add_category_rule are plain text; rules the user wrote in Scolect may be regular expressions.',
     };
   }
 

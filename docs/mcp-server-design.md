@@ -114,7 +114,7 @@ Own section in Settings, "AI assistants (MCP)", not inside `ExtensionAccessSecti
 
 ## 6. Tools (v1)
 
-Names are snake_case. Every result is JSON in `structuredContent` plus a short text rendering. Durations are seconds (integer) plus a human string. Dates are ISO `YYYY-MM-DD` in the app's *logical* day (honors `tracking.resetHour`). Ranges accept `today`, `yesterday`, `last_7_days`, `last_30_days`, `this_week`, or `{from, to}`.
+Names are snake_case. Every result is JSON text in `content` (no `structuredContent`, so clients do not send the payload twice). Durations are a human string such as `1h 10m`; `export_usage_csv` has exact seconds. Dates are ISO `YYYY-MM-DD` in the app's *logical* day (honors `tracking.resetHour`). Ranges accept `today`, `yesterday`, `last_7_days`, `last_30_days`, `this_week`, or `{from, to}`.
 
 **Read (annotated `readOnlyHint: true`)**
 

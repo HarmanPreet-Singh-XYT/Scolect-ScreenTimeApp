@@ -1,4 +1,5 @@
 import 'package:screentime/sections/controller/app_data_controller.dart';
+import 'package:screentime/sections/controller/categories_controller.dart';
 import 'package:screentime/sections/controller/settings_data_controller.dart';
 
 import 'mcp_guard.dart';
@@ -56,7 +57,15 @@ class AppStoreDataSource implements McpDataSource {
   List<String> get allKeys => _store.allAppNames;
 
   @override
-  List<String> get customCategories => _store.allCustomCategories;
+  List<String> get customCategories {
+    // A category made with create_category has no apps yet, so it only lives in
+    // the saved list; the store only knows categories already in use.
+    final seen = <String>{};
+    return [
+      for (final c in [...AppCategories.userCustomCategories, ..._store.allCustomCategories])
+        if (seen.add(c.toLowerCase())) c,
+    ];
+  }
 
   @override
   List<McpBrowser> get browsers => [
@@ -260,7 +269,11 @@ class McpDataReader {
         final longest = r.longestSession.inSeconds;
         if (longest > entry.longestSessionSeconds) entry.longestSessionSeconds = longest;
         entry.perDay[day] = (entry.perDay[day] ?? 0) + secs;
-        r.effectiveHourlySeconds.forEach((h, v) {
+        // Records saved before hourly rounding was fixed fall a little short of
+        // the day's total; stretch a small shortfall so the hours add up.
+        final hourly = AppUsageRecord.reconcileHourly(r.hourlySeconds, secs) ??
+            r.effectiveHourlySeconds;
+        hourly.forEach((h, v) {
           if (h >= 0 && h <= 23) entry.perHour[h] = (entry.perHour[h] ?? 0) + v;
         });
         if (site) {

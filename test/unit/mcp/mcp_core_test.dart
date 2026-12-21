@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:screentime/mcp/mcp_content.dart';
 import 'package:screentime/mcp/mcp_guard.dart';
@@ -185,7 +187,8 @@ void main() {
       final r = await _protocol().handle(
           _req('tools/call', {'name': 'echo', 'arguments': {'v': 7}}), _caller);
       expect(r!['result']['isError'], false);
-      expect(r['result']['structuredContent'], {'got': 7});
+      expect(jsonDecode(r['result']['content'][0]['text']), {'got': 7});
+      expect(r['result'].containsKey('structuredContent'), false);
       expect(r['result']['content'][0]['type'], 'text');
     });
 

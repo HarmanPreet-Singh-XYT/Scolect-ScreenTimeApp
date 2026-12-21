@@ -55,20 +55,37 @@ void main() {
     addTearDown(t.view.reset);
   }
 
-  testWidgets('sections are collapsible and the assistants one starts open', (t) async {
+  Future<void> openAdvanced(WidgetTester t) async {
+    await t.tap(find.text('Advanced settings'));
+    await t.pumpAndSettle();
+  }
+
+  testWidgets('everyday steps show first and technical settings start closed', (t) async {
     await bigWindow(t);
     await t.pumpWidget(_app(const McpSection()));
     await t.pumpAndSettle();
-    expect(find.text('Add assistant'), findsOneWidget); // inside the open section
-    await t.tap(find.text('Tools'));
+    expect(find.text('1. Connect your AI app'), findsOneWidget);
+    expect(find.text('2. Choose what it can see'), findsOneWidget);
+    expect(find.text('3. Can it change things?'), findsOneWidget);
+    expect(find.text('Port'), findsNothing);
+    await openAdvanced(t);
+    expect(find.text('Port'), findsOneWidget);
+  });
+
+  testWidgets('choosing view only turns changes off', (t) async {
+    await bigWindow(t);
+    await t.pumpWidget(_app(const McpSection()));
     await t.pumpAndSettle();
-    expect(find.text('Search tools'), findsOneWidget);
+    await t.tap(find.text('No, it can only look'));
+    await t.pumpAndSettle();
+    expect(SettingsManager().getSetting('mcp.allowWrites'), false);
   });
 
   testWidgets('tools are grouped by category and can be searched', (t) async {
     await bigWindow(t);
     await t.pumpWidget(_app(const McpSection()));
     await t.pumpAndSettle();
+    await openAdvanced(t);
     await t.tap(find.text('Tools'));
     await t.pumpAndSettle();
     expect(find.textContaining('Limits and alerts ('), findsOneWidget);
@@ -94,45 +111,41 @@ void main() {
     await t.pumpWidget(_app(const McpSection()));
     await t.pumpAndSettle();
 
-    await t.tap(find.text('Revoke'));
+    await t.tap(find.text('Remove'));
     await t.pumpAndSettle();
     expect(find.text('Remove Test bot?'), findsOneWidget);
     await t.tap(find.text('Cancel'));
     await t.pumpAndSettle();
     expect(McpClients.instance.clients.length, 1);
 
-    await t.tap(find.text('Revoke'));
+    await t.tap(find.text('Remove'));
     await t.pumpAndSettle();
-    await t.tap(find.widgetWithText(FilledButton, 'Revoke'));
+    await t.tap(find.widgetWithText(FilledButton, 'Remove'));
     await t.pumpAndSettle();
     expect(McpClients.instance.clients, isEmpty);
   });
 
-  testWidgets('a new token asks first and shows the new token', (t) async {
+  testWidgets('a new code asks first and replaces the old one', (t) async {
     await bigWindow(t);
-    await McpClients.instance.create('Test bot');
+    final made = (await McpClients.instance.create('Test bot'))!;
     await t.pumpWidget(_app(const McpSection()));
     await t.pumpAndSettle();
+    await t.tap(find.text('Setup steps'));
+    await t.pumpAndSettle();
 
-    await t.tap(find.text('New token'));
+    await t.tap(find.text('Make a new code'));
     await t.pumpAndSettle();
     expect(find.text('Create a new token for Test bot?'), findsOneWidget);
-    await t.tap(find.widgetWithText(FilledButton, 'New token'));
+    await t.tap(find.widgetWithText(FilledButton, 'Make a new code'));
     await t.pumpAndSettle();
-    expect(find.text('Copy as JSON'), findsOneWidget);
-
-    await t.tap(find.widgetWithText(Button, 'Copy').last);
-    await t.pumpAndSettle();
-    expect(find.text('Copied'), findsOneWidget);
-    await t.tap(find.text('Done'));
-    await t.pumpAndSettle();
-    expect(find.text('Copy as JSON'), findsNothing);
+    expect(McpClients.instance.tokenFor(made.record.id), isNot(made.token));
   });
 
   testWidgets('a bad port explains itself', (t) async {
     await bigWindow(t);
     await t.pumpWidget(_app(const McpSection()));
     await t.pumpAndSettle();
+    await openAdvanced(t);
     final box = find.byWidgetPredicate((w) => w is TextBox && w.maxLength == 5);
     await t.enterText(box, '12');
     await t.testTextInput.receiveAction(TextInputAction.done);
@@ -200,17 +213,17 @@ void main() {
     await t.pumpAndSettle();
   });
 
-  testWidgets('the add-assistant name field keeps a normal height', (t) async {
+  testWidgets('the other-app name field keeps a normal height', (t) async {
     await bigWindow(t);
     await t.pumpWidget(_app(const McpSection()));
     await t.pumpAndSettle();
-    await t.tap(find.text('Add assistant'));
+    await t.tap(find.text('Another app'));
     await t.pumpAndSettle();
     final field = find.byWidgetPredicate((w) => w is TextBox && w.maxLength == 40);
     expect(t.getSize(field).height, lessThan(80));
   });
 
-  testWidgets('the token window can copy ready-made settings with the real token', (t) async {
+  testWidgets('each app gets its own steps with the real code filled in', (t) async {
     await bigWindow(t);
     String? clip;
     t.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (c) async {
@@ -221,50 +234,49 @@ void main() {
 
     await t.pumpWidget(_app(const McpSection()));
     await t.pumpAndSettle();
-    await t.tap(find.text('Add assistant'));
-    await t.pumpAndSettle();
-    await t.enterText(find.byWidgetPredicate((w) => w is TextBox && w.maxLength == 40), 'Bot');
-    await t.tap(find.widgetWithText(FilledButton, 'Create'));
-    await t.pumpAndSettle();
 
-    await t.tap(find.text('Copy for Claude Code'));
-    await t.pumpAndSettle();
+    Future<void> setUpApp(String app, String button) async {
+      await t.tap(find.widgetWithText(Button, app));
+      await t.pumpAndSettle();
+      expect(find.text('Connect $app'), findsOneWidget);
+      await t.tap(find.text(button));
+      await t.pumpAndSettle();
+      expect(find.text('Copied'), findsOneWidget);
+      await t.tap(find.text('Done'));
+      await t.pumpAndSettle();
+    }
+
+    await setUpApp('Claude Code', 'Copy command');
     expect(clip, startsWith('claude mcp add --transport http scolect http://127.0.0.1:'));
     expect(clip, contains('Bearer scmcp_'));
-    expect(clip!.contains('YOUR_TOKEN'), false);
-
-    await t.tap(find.text('Copy as JSON'));
-    await t.pumpAndSettle();
-    expect(clip, contains('"Authorization": "Bearer scmcp_'));
-
-    await t.tap(find.text('Copy for Codex'));
-    await t.pumpAndSettle();
+    await setUpApp('Codex', 'Copy settings');
     expect(clip, contains('export SCOLECT_MCP_TOKEN=scmcp_'));
+    await setUpApp('Claude Desktop', 'Copy access code');
+    expect(clip, startsWith('scmcp_'));
+    expect(McpClients.instance.clients.length, 3);
   });
 
-  testWidgets('an assistant\'s token can be shown again later', (t) async {
+  testWidgets('opening an app again reuses its connection', (t) async {
+    await bigWindow(t);
+    await McpClients.instance.create('Codex');
+    await t.pumpWidget(_app(const McpSection()));
+    await t.pumpAndSettle();
+    await t.tap(find.widgetWithText(Button, 'Codex'));
+    await t.pumpAndSettle();
+    expect(McpClients.instance.clients.length, 1);
+  });
+
+  testWidgets('the setup window says when the app gets through', (t) async {
     await bigWindow(t);
     final made = (await McpClients.instance.create('Test bot'))!;
     await t.pumpWidget(_app(const McpSection()));
     await t.pumpAndSettle();
-    await t.tap(find.text('Show token'));
+    await t.tap(find.text('Setup steps'));
     await t.pumpAndSettle();
-    expect(find.text(made.token), findsOneWidget);
-    expect(find.text('Copy for Claude Code'), findsOneWidget);
-  });
-
-  testWidgets('the copy buttons keep readable one-line labels', (t) async {
-    await bigWindow(t);
-    final made = (await McpClients.instance.create('Test bot'))!;
-    expect(made.token, isNotEmpty);
-    await t.pumpWidget(_app(const McpSection()));
+    expect(find.textContaining('Waiting for your app'), findsOneWidget);
+    McpClients.instance.touch(made.record.id);
     await t.pumpAndSettle();
-    await t.tap(find.text('Show token'));
-    await t.pumpAndSettle();
-    for (final label in ['Copy for Claude Code', 'Copy for Codex', 'Copy as JSON']) {
-      expect(t.getSize(find.widgetWithText(Button, label)).height, lessThan(48), reason: label);
-    }
-    expect(find.text('Assistant token'), findsOneWidget);
+    expect(find.textContaining('Connected!'), findsOneWidget);
   });
 
   testWidgets('the connect examples fill in the chosen assistant\'s token', (t) async {
@@ -273,7 +285,8 @@ void main() {
     final b = (await McpClients.instance.create('Beta'))!;
     await t.pumpWidget(_app(const McpSection()));
     await t.pumpAndSettle();
-    await t.tap(find.text('Connect an assistant'));
+    await openAdvanced(t);
+    await t.tap(find.text('Manual setup'));
     await t.pumpAndSettle();
 
     // the first assistant is picked by default

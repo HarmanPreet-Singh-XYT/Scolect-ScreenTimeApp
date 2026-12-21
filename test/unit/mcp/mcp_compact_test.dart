@@ -36,8 +36,14 @@ void main() {
   Future<Json> rpc(String method, [Json params = const {}]) async =>
       (await proto().handle({'jsonrpc': '2.0', 'id': 1, 'method': method, 'params': params}, _caller))!;
 
-  Future<Json> call(String name, Json args) async =>
-      (await rpc('tools/call', {'name': name, 'arguments': args}))['result'] as Json;
+  /// The result, plus its JSON text decoded under `json` for the assertions.
+  Future<Json> call(String name, Json args) async {
+    final r = (await rpc('tools/call', {'name': name, 'arguments': args}))['result'] as Json;
+    expect(r.containsKey('structuredContent'), false);
+    final content = r['content'];
+    if (r['isError'] == true || content is! List || content.isEmpty) return r;
+    return {...r, 'json': jsonDecode((content.first as Map)['text'] as String)};
+  }
 
   setUp(() {
     compact = true;
@@ -99,19 +105,19 @@ void main() {
   });
 
   test('list_tools gives categories, then descriptions with schemas', () async {
-    final overview = (await call('list_tools', {}))['structuredContent'] as Json;
+    final overview = (await call('list_tools', {}))['json'] as Json;
     final cats = overview['categories'] as List;
     expect(cats.map((c) => c['id']), contains('limits'));
     final limits = cats.firstWhere((c) => c['id'] == 'limits');
     expect(limits['tools'], contains('set_app_limit (changes)'));
     expect(limits['tools'], contains('get_limits_status'));
 
-    final detail = (await call('list_tools', {'category': 'focus'}))['structuredContent'] as Json;
+    final detail = (await call('list_tools', {'category': 'focus'}))['json'] as Json;
     final first = (detail['tools'] as List).first as Map;
     expect(first['inputSchema'], isNotNull);
     expect(first['description'], isNotEmpty);
 
-    final byName = (await call('list_tools', {'names': ['get_top_apps', 'nope']}))['structuredContent'] as Json;
+    final byName = (await call('list_tools', {'names': ['get_top_apps', 'nope']}))['json'] as Json;
     expect((byName['tools'] as List).length, 1);
     expect(byName['unknown'], ['nope']);
 
@@ -120,10 +126,39 @@ void main() {
     expect((await call('list_tools', {'names': List.filled(20, 'a')}))['isError'], true);
   });
 
+  test('a category listing writes shared properties once and tools point at them', () async {
+    final detail = (await call('list_tools', {'category': 'overview'}))['json'] as Json;
+    final shared = detail['sharedProperties'] as Map;
+    // Short properties stay inline: pointing at them would cost more than they do.
+    expect(shared.keys, containsAll(['range', 'from']));
+    expect(shared.containsKey('to'), false);
+    final list = detail['tools'] as List;
+    final summary = list.firstWhere((t) => t['name'] == 'get_screen_time_summary') as Map;
+    final props = (summary['inputSchema'] as Map)['properties'] as Map;
+    expect(props['range'], {r'$ref': '#/sharedProperties/range'});
+    // The full definition is still given, once.
+    expect((shared['range'] as Map)['enum'], isNotEmpty);
+
+    final plain = jsonEncode(list);
+    expect('"enum"'.allMatches(plain).length, lessThan(list.length));
+
+    // A single tool has nothing to share with, so it keeps its own schema.
+    final one = (await call('list_tools', {'names': ['get_top_apps']}))['json'] as Json;
+    expect(one.containsKey('sharedProperties'), false);
+    final oneProps = ((one['tools'] as List).first['inputSchema'] as Map)['properties'] as Map;
+    expect((oneProps['range'] as Map)['enum'], isNotEmpty);
+  });
+
+  test('tool descriptions do not repeat the untrusted-data warning', () {
+    for (final t in tools) {
+      expect(t.description.contains('untrusted data'), false, reason: t.name);
+    }
+  });
+
   test('the overview only lists tools that are switched on', () async {
     settings['mcp.allowWrites'] = false;
     settings['mcp.scope.focus'] = false;
-    final cats = ((await call('list_tools', {}))['structuredContent'] as Json)['categories'] as List;
+    final cats = ((await call('list_tools', {}))['json'] as Json)['categories'] as List;
     final ids = cats.map((c) => c['id']);
     expect(ids.contains('focus'), false);
     expect('$cats'.contains('(changes)'), false);
@@ -133,7 +168,7 @@ void main() {
   test('call_read_tool runs reads and refuses writes, and the reverse', () async {
     final ok = await call('call_read_tool', {'name': 'get_top_apps', 'arguments': {'range': 'today'}});
     expect(ok['isError'], false);
-    expect(((ok['structuredContent'] as Json)['apps'] as List).isNotEmpty, true);
+    expect(((ok['json'] as Json)['apps'] as List).isNotEmpty, true);
 
     final wrong = await call('call_read_tool', {'name': 'set_app_limit', 'arguments': {}});
     expect(wrong['isError'], true);
@@ -162,7 +197,7 @@ void main() {
     settings['mcp.tools'] = {'get_top_apps': 'off'};
     final r = await call('call_read_tool', {'name': 'get_top_apps'});
     expect(r['isError'], true);
-    final names = ((await call('list_tools', {'names': ['get_top_apps']}))['structuredContent'] as Json)['tools'];
+    final names = ((await call('list_tools', {'names': ['get_top_apps']}))['json'] as Json)['tools'];
     expect(names, isEmpty);
   });
 

@@ -323,7 +323,7 @@ void main() {
       f.sw = RunningStopwatch('Reading', DateTime.now());
       final r = await read('get_manual_log', {'range': 'today'});
       expect(r['count'], 2);
-      expect(r['total']['seconds'], 5400);
+      expect(r['total'], McpTools.formatSeconds(5400));
       expect((r['totalsByLabel'] as List).first['label'].contains('\n'), false);
       expect(r['stopwatch']['label'], 'Reading');
     });
@@ -345,7 +345,7 @@ void main() {
       final r = await read('get_device_usage', {'range': 'today'});
       final d = (r['devices'] as List).first as Map;
       expect((d['topApps'] as List).map((e) => e['name']), ['Slack']);
-      expect(d['days'][0]['time']['seconds'], 100); // totals leave out what the list hides
+      expect(d['days'][0]['time'], McpTools.formatSeconds(100)); // totals leave out what the list hides
       expect(((await read('list_devices'))['devices'] as List).length, 1);
       expect(() => read('get_device_usage', {'device': 'nope'}), throwsA(isA<McpToolException>()));
     });

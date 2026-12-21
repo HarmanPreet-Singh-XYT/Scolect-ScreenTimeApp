@@ -146,7 +146,7 @@ void main() {
       expect(names, isNot(contains('Thing')));
       expect(names, isNot(contains('private.example')));
       // 3600+1800 editor + 600 game + (1200+300) github = 7500
-      expect((r['total'] as Json)['seconds'], 7500);
+      expect(r['total'], McpTools.formatSeconds(7500));
     });
 
     test('hidden items appear only when the user allows it', () async {
@@ -167,7 +167,7 @@ void main() {
       final sites = r['websites'] as List;
       expect(sites, hasLength(1));
       expect(sites.first['name'], 'GitHub');
-      expect(sites.first['time']['seconds'], 1500);
+      expect(sites.first['time'], McpTools.formatSeconds(1500));
     });
 
     test('scope toggles remove whole areas', () async {
@@ -218,15 +218,15 @@ void main() {
       final days = r['days'] as List;
       expect(days, hasLength(7));
       expect(days.last['date'], '2026-03-11');
-      expect(days.last['time']['seconds'], 1800 + 600 + 1500);
-      expect(days.first['time']['seconds'], 0);
+      expect(days.last['time'], McpTools.formatSeconds(1800 + 600 + 1500));
+      expect(days.first['time'], McpTools.formatSeconds(0));
     });
 
     test('app details report totals and the limit', () async {
       final r = await call(tools(source()), 'get_app_details', {'app': 'Editor', 'range': 'last_7_days'});
-      expect(r['total']['seconds'], 5400);
+      expect(r['total'], McpTools.formatSeconds(5400));
       expect(r['activeDays'], 2);
-      expect(r['dailyLimit']['seconds'], 4000);
+      expect(r['dailyLimit'], McpTools.formatSeconds(4000));
       expect(r['sessions'], 2);
     });
 
@@ -237,8 +237,8 @@ void main() {
 
     test('compare_periods reports change against the previous period', () async {
       final r = await call(tools(source()), 'compare_periods', {'range': 'today'});
-      expect(r['current']['total']['seconds'], 1800 + 600 + 1500);
-      expect(r['previous']['total']['seconds'], 3600);
+      expect(r['current']['total'], McpTools.formatSeconds(1800 + 600 + 1500));
+      expect(r['previous']['total'], McpTools.formatSeconds(3600));
       expect(r['changeSeconds'], 3900 - 3600);
     });
 
@@ -247,7 +247,7 @@ void main() {
       final rows = r['limits'] as List;
       expect(rows, hasLength(1));
       expect(rows.first['name'], 'Editor');
-      expect(rows.first['used']['seconds'], 1800);
+      expect(rows.first['used'], McpTools.formatSeconds(1800));
       expect(rows.first['status'], 'ok');
     });
 
