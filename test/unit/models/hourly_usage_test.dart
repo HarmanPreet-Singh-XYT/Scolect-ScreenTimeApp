@@ -47,6 +47,19 @@ void main() {
       expect(AppUsageRecord.hourlyFromPeriods([p]), {23: 30 * 60, 0: 30 * 60});
     });
 
+    test('fractions of a second are rounded, not cut off, so chunks add up', () {
+      // 5.4s + 5.6s is 11s; cutting each one off would give 10s.
+      final a = TimeRange(
+        startTime: DateTime(2026, 1, 1, 9, 0, 0),
+        endTime: DateTime(2026, 1, 1, 9, 0, 5, 400),
+      );
+      final b = TimeRange(
+        startTime: DateTime(2026, 1, 1, 9, 1, 0),
+        endTime: DateTime(2026, 1, 1, 9, 1, 5, 600),
+      );
+      expect(AppUsageRecord.hourlyFromPeriods([a, b]), {9: 11});
+    });
+
     test('zero-length and empty input produce nothing', () {
       expect(AppUsageRecord.hourlyFromPeriods([]), isEmpty);
       expect(AppUsageRecord.hourlyFromPeriods([_range(9, 0, 9, 0)]), isEmpty);
@@ -57,6 +70,36 @@ void main() {
           AppUsageRecord.hourlyFromPeriods(
               [_range(9, 0, 9, 10), _range(9, 30, 9, 40)]),
           {9: 20 * 60});
+    });
+  });
+
+  group('reconcileHourly', () {
+    int sum(Map<int, int> m) => m.values.fold(0, (a, b) => a + b);
+
+    test('stretches a small shortfall by share so it adds up exactly', () {
+      final r = AppUsageRecord.reconcileHourly({9: 3500, 10: 3500}, 7200)!;
+      expect(r, {9: 3600, 10: 3600});
+    });
+
+    test('leftover seconds go to the buckets that lost the most', () {
+      final r = AppUsageRecord.reconcileHourly({9: 100, 10: 100, 11: 100}, 310)!;
+      expect(sum(r), 310);
+      expect(r.values.every((v) => v == 103 || v == 104), true);
+    });
+
+    test('leaves exact, over-full, empty and badly short records alone', () {
+      expect(AppUsageRecord.reconcileHourly({9: 3600}, 3600), isNull);
+      expect(AppUsageRecord.reconcileHourly({9: 3700}, 3600), isNull);
+      expect(AppUsageRecord.reconcileHourly({}, 3600), isNull);
+      expect(AppUsageRecord.reconcileHourly({9: 3000}, 3600), isNull); // 16% short
+      expect(AppUsageRecord.reconcileHourly({9: 60}, 0), isNull);
+    });
+
+    test('keeps the shape of the day', () {
+      final r = AppUsageRecord.reconcileHourly({9: 900, 14: 100, 23: 0}, 1020)!;
+      expect(r.containsKey(23), false);
+      expect(r[9]! > r[14]! * 8, true);
+      expect(sum(r), 1020);
     });
   });
 

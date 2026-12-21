@@ -151,6 +151,63 @@ void main() {
     }, skip: !_desktop);
   });
 
+  group('hourly bucket repair', () {
+    AppUsageRecord withHours(DateTime d, int seconds, Map<int, int> hourly) =>
+        AppUsageRecord(
+          date: d,
+          timeSpent: Duration(seconds: seconds),
+          openCount: 1,
+          usagePeriods: const [],
+          hourlySeconds: hourly,
+        );
+
+    int sum(AppUsageRecord r) => r.hourlySeconds.values.fold<int>(0, (a, b) => a + b);
+
+    test('stretches slightly short buckets once and leaves everything else alone',
+        () async {
+      final d = _daysAgo(1);
+      await seed(
+        metadata: {'a': _meta(), 'b': _meta(), 'c': _meta()},
+        usage: {
+          // 200s short of 7200: within 10%, so it is stretched.
+          _key('a', d): withHours(d, 7200, {9: 3500, 10: 3500}),
+          // 4200s short: real missing data, left as it is.
+          _key('b', d): withHours(d, 7200, {9: 3000}),
+          // Already exact.
+          _key('c', d): withHours(d, 3600, {9: 3600}),
+        },
+      );
+      SettingsManager().updateSetting('migrations.appIdKeyMigrationDone', true);
+      SettingsManager().updateSetting('migrations.duplicateAppCleanupDone', true);
+
+      expect(await AppDataStore().init(), isTrue);
+
+      final a = AppDataStore().getAppUsage('a', d)!;
+      expect(a.hourlySeconds, {9: 3600, 10: 3600});
+      expect(a.timeSpent, const Duration(seconds: 7200));
+      expect(a.openCount, 1);
+      expect(sum(AppDataStore().getAppUsage('b', d)!), 3000);
+      expect(sum(AppDataStore().getAppUsage('c', d)!), 3600);
+      expect(SettingsManager().getSetting('migrations.hourlyRoundingRepairDone'),
+          isTrue);
+    }, skip: !_desktop);
+
+    test('does not run again once it has been done', () async {
+      final d = _daysAgo(1);
+      await seed(
+        metadata: {'a': _meta()},
+        usage: {_key('a', d): withHours(d, 7200, {9: 3500, 10: 3500})},
+      );
+      SettingsManager().updateSetting('migrations.appIdKeyMigrationDone', true);
+      SettingsManager().updateSetting('migrations.duplicateAppCleanupDone', true);
+      SettingsManager().updateSetting('migrations.hourlyRoundingRepairDone', true);
+
+      expect(await AppDataStore().init(), isTrue);
+
+      expect(sum(AppDataStore().getAppUsage('a', d)!), 7000);
+    }, skip: !_desktop);
+  });
+
   group('day boundaries', () {
     test('logical date follows tracking.resetHour', () async {
       final sm = SettingsManager();

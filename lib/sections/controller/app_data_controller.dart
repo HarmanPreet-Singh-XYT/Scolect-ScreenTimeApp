@@ -177,10 +177,45 @@ class AppUsageRecord {
         final nextHour =
             DateTime(cursor.year, cursor.month, cursor.day, cursor.hour + 1);
         final segmentEnd = nextHour.isBefore(p.endTime) ? nextHour : p.endTime;
-        final secs = segmentEnd.difference(cursor).inSeconds;
+        // Round, don't truncate: every chunk carries a fraction of a second, and
+        // cutting each one off made the hourly total fall ~2% short of timeSpent.
+        final secs = (segmentEnd.difference(cursor).inMilliseconds / 1000).round();
         if (secs > 0) result[cursor.hour] = (result[cursor.hour] ?? 0) + secs;
         cursor = segmentEnd;
       }
+    }
+    return result;
+  }
+
+  /// Hourly buckets that fall a little short of [totalSeconds], stretched by
+  /// share so they add up to it exactly, or null when nothing should change.
+  ///
+  /// Records saved before [hourlyFromPeriods] rounded (instead of cutting off
+  /// each chunk's fraction of a second) are about 2% short. A shortfall bigger
+  /// than 10% is real missing data, so it is left as it is, and so is a record
+  /// with no buckets (legacy records are approximated from their sessions).
+  static Map<int, int>? reconcileHourly(Map<int, int> hourly, int totalSeconds) {
+    if (hourly.isEmpty || totalSeconds <= 0) return null;
+    final sum = hourly.values.fold<int>(0, (a, b) => a + b);
+    final shortfall = totalSeconds - sum;
+    if (sum <= 0 || shortfall <= 0 || shortfall > totalSeconds ~/ 10) return null;
+
+    // Largest remainder: floor each share, then give the leftover seconds to
+    // the buckets that lost the most to flooring.
+    final result = <int, int>{};
+    final remainders = <MapEntry<int, double>>[];
+    var assigned = 0;
+    for (final e in hourly.entries) {
+      if (e.value <= 0) continue;
+      final exact = e.value * totalSeconds / sum;
+      final whole = exact.floor();
+      result[e.key] = whole;
+      assigned += whole;
+      remainders.add(MapEntry(e.key, exact - whole));
+    }
+    remainders.sort((a, b) => b.value.compareTo(a.value));
+    for (var i = 0; i < totalSeconds - assigned && i < remainders.length; i++) {
+      result[remainders[i].key] = result[remainders[i].key]! + 1;
     }
     return result;
   }
@@ -704,6 +739,10 @@ class AppDataStore extends ChangeNotifier {
           return false;
         }
 
+        // One-time repair of hourly buckets saved before rounding was fixed. Runs
+        // before the cache loads so the cache sees the repaired records.
+        if (!kIsWeb) await _repairHourlyBuckets();
+
         // Load optimized cache
         await _loadOptimizedRuntimeCache();
 
@@ -848,6 +887,47 @@ class AppDataStore extends ChangeNotifier {
       return key.substring(0, colonIndex);
     }
     return key;
+  }
+
+  // ============================================================
+  // ONE-TIME REPAIR: hourly buckets that were cut short
+  // ============================================================
+  //
+  // Hourly buckets used to be built by cutting the fraction of a second off
+  // every tracked chunk, so they ended up ~2% below timeSpent (the daily total
+  // was always exact). New data is rounded instead; this stretches the stored
+  // buckets of older records to match their timeSpent. It changes nothing but
+  // hourlySeconds, only for records within 10% of their total, and only once.
+  static const String _hourlyRepairSettingKey =
+      'migrations.hourlyRoundingRepairDone';
+
+  Future<void> _repairHourlyBuckets() async {
+    try {
+      if (SettingsManager().getSetting(_hourlyRepairSettingKey) == true) return;
+
+      var repaired = 0;
+      for (final box in [_usageBox, _webUsageBox].whereType<Box<AppUsageRecord>>()) {
+        final updates = <dynamic, AppUsageRecord>{};
+        for (final entry in box.toMap().entries) {
+          final record = entry.value;
+          final better = AppUsageRecord.reconcileHourly(
+              record.hourlySeconds, record.timeSpent.inSeconds);
+          if (better != null) {
+            updates[entry.key] = record.copyWith(hourlySeconds: better);
+          }
+        }
+        if (updates.isNotEmpty) {
+          await box.putAll(updates);
+          repaired += updates.length;
+        }
+      }
+
+      SettingsManager().updateSetting(_hourlyRepairSettingKey, true);
+      debugPrint('🔧 Hourly repair: $repaired records adjusted');
+    } catch (e) {
+      // Leave the flag unset so it is tried again on the next launch.
+      debugPrint('⚠️ Hourly repair failed, will retry on next launch: $e');
+    }
   }
 
   // ============================================================
