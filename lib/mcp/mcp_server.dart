@@ -35,6 +35,7 @@ class McpServer extends ChangeNotifier {
 
   static const int maxBodyBytes = 64 * 1024;
   static const int maxConcurrent = 4;
+  static const int _maxDrainBytes = 1024 * 1024;
   static const String path = '/mcp';
 
   final McpPolicy policy = McpPolicy();
@@ -356,19 +357,28 @@ class McpServer extends ChangeNotifier {
   }
 
   /// Reads the body, or returns null when it exceeds [maxBodyBytes].
+  ///
+  /// An oversized body is still read to its end, up to [_maxDrainBytes]:
+  /// closing with bytes unread resets the connection on Windows, and the client
+  /// never sees why it was refused.
   Future<List<int>?> _readBody(HttpRequest req) async {
-    if (req.contentLength > maxBodyBytes) return null;
+    if (req.contentLength > _maxDrainBytes) return null;
+    var size = 0;
     final builder = BytesBuilder(copy: false);
     final done = Completer<List<int>?>();
     final sub = req.listen(
       (chunk) {
-        builder.add(chunk);
-        if (builder.length > maxBodyBytes && !done.isCompleted) {
+        size += chunk.length;
+        if (size <= maxBodyBytes) {
+          builder.add(chunk);
+        } else if (size > _maxDrainBytes && !done.isCompleted) {
           done.complete(null);
         }
       },
       onDone: () {
-        if (!done.isCompleted) done.complete(builder.takeBytes());
+        if (!done.isCompleted) {
+          done.complete(size > maxBodyBytes ? null : builder.takeBytes());
+        }
       },
       onError: (_) {
         if (!done.isCompleted) done.complete(null);
