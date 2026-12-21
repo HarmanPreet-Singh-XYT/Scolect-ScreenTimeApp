@@ -5198,22 +5198,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get mcpSectionTitle => 'AIアシスタント (MCP)';
-
-  @override
   String get mcpEnableTitle => 'AIアシスタントの接続を許可';
-
-  @override
-  String get mcpEnableDescription =>
-      'このコンピュータ上でローカルサーバーを実行し、ClaudeやCodexなどのアシスタントがスクリーンタイムのデータを読み取れるようにします。既定ではオフで、他のデバイスからは接続できません。';
-
-  @override
-  String mcpStatusRunning(String port) {
-    return '127.0.0.1:$port で実行中';
-  }
-
-  @override
-  String get mcpStatusStopped => '停止中';
 
   @override
   String mcpStatusError(String error) {
@@ -5258,9 +5243,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mcpAddClient => 'アシスタントを追加';
 
   @override
-  String get mcpClientNameHint => '名前 (例: Claude Code)';
-
-  @override
   String mcpClientLastUsed(String when) {
     return '最終使用: $when';
   }
@@ -5291,16 +5273,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mcpCopied => 'コピーしました';
-
-  @override
-  String get mcpTokenTitle => 'アシスタントのトークン';
-
-  @override
-  String get mcpTokenBody =>
-      'このトークンを持つ人は、下で許可したスクリーンタイムのデータを読み取れるため、非公開にしてください。後で「トークンを表示」から再表示できます。';
-
-  @override
-  String get mcpScopeTitle => 'アシスタントが見られる内容';
 
   @override
   String get mcpScopeRangeTitle => '履歴';
@@ -5370,9 +5342,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mcpActivityKeep => 'アクティビティログを保存';
 
   @override
-  String get mcpConnectTitle => 'アシスタントを接続';
-
-  @override
   String get mcpConnectDescription => 'アシスタントを選び、お使いのツール用の設定をコピーしてください。';
 
   @override
@@ -5387,13 +5356,6 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get mcpConnectDesktopNote =>
       'Claude DesktopはURLでローカルサーバーに接続できないため、小さな拡張機能を使います。保存してファイルを開いてインストールし、求められたらトークンを貼り付けてください。';
-
-  @override
-  String get mcpAllowWritesTitle => 'アシスタントによる変更を許可';
-
-  @override
-  String get mcpAllowWritesDescription =>
-      'アシスタントが制限、カテゴリ、集中タイマーを変更できるようにします。ツールを「許可」にしない限り、変更のたびにScolectで承認が求められます。';
 
   @override
   String get mcpToolStateOff => 'オフ';
@@ -5872,9 +5834,6 @@ class AppLocalizationsJa extends AppLocalizations {
       'すべてのツールの代わりに、ツールグループの短い一覧をアシスタントに表示し、コンテキストを大きく節約します。必要なツールはアシスタントが自分で検索します。ツールを見つけられない場合はオフにしてください。';
 
   @override
-  String get mcpTokenKeepWarning => 'アシスタントの設定にコピーしてください。下のボタンで設定をそのままコピーできます。';
-
-  @override
   String mcpRevokeConfirmTitle(String client) {
     return '$client を削除しますか？';
   }
@@ -5969,14 +5928,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mcpCatTracking => 'トラッキング';
-
-  @override
-  String mcpCopyFor(String app) {
-    return '$app 用にコピー';
-  }
-
-  @override
-  String get mcpCopyJson => 'JSON としてコピー';
 
   @override
   String get mcpConnectTokenHint =>
@@ -6437,10 +6388,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get aiToolsNone => 'ここで使えるツールはありません。';
-
-  @override
-  String get aiMcpNote =>
-      'Claude、ChatGPT、Cursor などのアプリにスクリーンタイムを読み取らせ、あなたが承認したときだけ制限を変更させられます。ローカル接続をオンにし、アプリを選んで設定をコピーしてください。Scolect内蔵のアシスタントとは別です。';
 
   @override
   String get aiWebReadOnly =>
@@ -7211,4 +7158,161 @@ class AppLocalizationsJa extends AppLocalizations {
   String trayUpdateTo(String version) {
     return '$version にアップデート';
   }
+
+  @override
+  String get mcpUxTitle => 'AI アプリにスクリーンタイムを聞く';
+
+  @override
+  String get mcpUxIntro =>
+      'Claude、Codex、Cursor などを接続して、「今週 YouTube にどれくらい使った？」のように聞いてみましょう。';
+
+  @override
+  String get mcpUxEnableDescription =>
+      '接続できるのは、このコンピュータで設定したアプリだけです。Scolect はインターネットに何も送信しませんが、接続したアプリは読み取った内容を AI 提供元に送る場合があります。';
+
+  @override
+  String get mcpUxOn => 'オンです。AI アプリを使う間は Scolect を開いたままにしてください。';
+
+  @override
+  String get mcpUxOff => 'オフです。どのアプリも何も読み取れません。';
+
+  @override
+  String get mcpUxStartFailed => '接続を開始できませんでした。別のプログラムが邪魔している可能性があります。';
+
+  @override
+  String get mcpUxFix => '修復する';
+
+  @override
+  String get mcpUxConnectTitle => '1. AI アプリを接続する';
+
+  @override
+  String get mcpUxConnectHint => '使っているアプリを選ぶと、手順を案内します。';
+
+  @override
+  String get mcpUxOtherApp => 'その他のアプリ';
+
+  @override
+  String get mcpUxAppNameHint => 'アプリ名（例: Cursor）';
+
+  @override
+  String get mcpUxNotUsedYet => 'まだ接続されていません';
+
+  @override
+  String get mcpUxSetup => '設定手順';
+
+  @override
+  String get mcpUxRemove => '削除';
+
+  @override
+  String get mcpUxSeeTitle => '2. 見せる内容を選ぶ';
+
+  @override
+  String get mcpUxAppsHint => '使ったアプリと時間。';
+
+  @override
+  String get mcpUxWebsitesHint => '訪れたサイトと時間。';
+
+  @override
+  String get mcpUxFocusHint => '集中タイマーの記録。';
+
+  @override
+  String get mcpUxLimitsHint => '設定した1日の上限。';
+
+  @override
+  String get mcpUxMorePrivate => 'より個人的な情報です。オンにしない限り共有されません。';
+
+  @override
+  String get mcpUxChangeTitle => '3. 変更を許可しますか？';
+
+  @override
+  String get mcpUxViewOnly => 'いいえ、見るだけ';
+
+  @override
+  String get mcpUxViewOnlyHint => '質問に答えるだけで、何も変更しません。';
+
+  @override
+  String get mcpUxAskFirst => 'はい、ただし先に確認する';
+
+  @override
+  String get mcpUxAskFirstHint =>
+      '上限の設定、カテゴリの整理、集中タイマーの操作ができます。Scolect で承認し、ほとんどは元に戻せます。';
+
+  @override
+  String get mcpUxAdvanced => '詳細設定';
+
+  @override
+  String get mcpUxAdvancedHint => '通常の利用では変更不要です。';
+
+  @override
+  String get mcpUxManual => '手動設定';
+
+  @override
+  String mcpUxDialogTitle(String app) {
+    return '$app を接続';
+  }
+
+  @override
+  String get mcpUxDesktop1 => 'Scolect アドオンを保存します。';
+
+  @override
+  String get mcpUxSaveAddon => 'アドオンを保存';
+
+  @override
+  String get mcpUxDesktop2 => '保存したファイルを開くと、Claude Desktop がインストールを確認します。';
+
+  @override
+  String get mcpUxDesktop3 => 'Scolect のトークンを求められたら、アクセスコードを貼り付けます。';
+
+  @override
+  String mcpUxDesktopPort(String port) {
+    return 'ポートには $port を入力します。';
+  }
+
+  @override
+  String get mcpUxCopyCode => 'アクセスコードをコピー';
+
+  @override
+  String get mcpUxTerm1 => '設定コマンドをコピーします。';
+
+  @override
+  String get mcpUxCopyCommand => 'コマンドをコピー';
+
+  @override
+  String get mcpUxTerm2 => 'ターミナルを開いて貼り付け、Enter を押します。';
+
+  @override
+  String get mcpUxCopyStep => '設定をコピーします。';
+
+  @override
+  String get mcpUxCopySettings => '設定をコピー';
+
+  @override
+  String get mcpUxCodex2 =>
+      '最初の部分をホームフォルダの .codex/config.toml に追加し、最後の行をターミナルで実行します。';
+
+  @override
+  String get mcpUxOther2 => 'アプリの MCP サーバー設定でサーバーを追加し、貼り付けます。';
+
+  @override
+  String mcpUxRestart(String app) {
+    return '$app を一度終了して開き直します。';
+  }
+
+  @override
+  String get mcpUxTry => 'そして「今日のスクリーンタイムは？」と聞いてみましょう。';
+
+  @override
+  String get mcpUxPrivate => 'アクセスコードはパスワードと同じです。共有しないでください。';
+
+  @override
+  String get mcpUxShowDetails => 'コピーされる内容を表示';
+
+  @override
+  String get mcpUxWaiting => 'アプリの接続を待っています…';
+
+  @override
+  String get mcpUxSuccess => '接続できました。アプリからの通信を確認しました。';
+
+  @override
+  String get mcpUxNewCode => '新しいコードを作成';
 }

@@ -51,6 +51,8 @@ class _McpSectionState extends State<McpSection> {
   String? _connectClientId; // whose token the examples use
   bool _allChanges = false;
   bool _allActivity = false;
+  bool _advanced = false;
+  bool _history = false;
 
   @override
   void initState() {
@@ -129,13 +131,40 @@ class _McpSectionState extends State<McpSection> {
     await _applyPort('$p');
   }
 
-  Future<void> _addClient() async {
+  String get _url =>
+      'http://127.0.0.1:${_server.port == 0 ? _policy.port : _server.port}/mcp';
+
+  // Ready-to-paste settings. With a token they are complete; without one they
+  // keep a placeholder.
+  static String _claudeCodeCommand(String url, String token) =>
+      'claude mcp add --transport http scolect $url --header "Authorization: Bearer $token"';
+  static String _codexConfig(String url, {String? token}) =>
+      '[mcp_servers.scolect]\nurl = "$url"\nbearer_token_env_var = "SCOLECT_MCP_TOKEN"'
+      '${token == null ? '' : '\n\n# and in your shell:\nexport SCOLECT_MCP_TOKEN=$token'}';
+  static String _jsonConfig(String url, String token) =>
+      '{\n  "mcpServers": {\n    "scolect": {\n      "url": "$url",\n      "headers": { "Authorization": "Bearer $token" }\n    }\n  }\n}';
+
+  // Product names, not translated. A connection's name decides which steps the
+  // setup window shows.
+  static const _claudeDesktop = 'Claude Desktop';
+  static const _claudeCode = 'Claude Code';
+  static const _codex = 'Codex';
+
+  /// Opens the setup steps for [app], creating its connection first if needed.
+  Future<void> _connect(String app) async {
+    var client = _clients.clients.where((c) => c.name == app).firstOrNull;
+    client ??= (await _clients.create(app))?.record;
+    if (client == null || !mounted) return;
+    await _showSetup(client.id);
+  }
+
+  Future<void> _connectOther() async {
     final l10n = AppLocalizations.of(context)!;
     final controller = TextEditingController();
     final name = await showDialog<String>(
       context: context,
       builder: (ctx) => ContentDialog(
-        title: Text(l10n.mcpAddClient),
+        title: Text(l10n.mcpUxOtherApp),
         // In a column so the field keeps its normal height instead of
         // stretching to fill the dialog.
         content: Column(
@@ -143,7 +172,7 @@ class _McpSectionState extends State<McpSection> {
           children: [
             TextBox(
               controller: controller,
-              placeholder: l10n.mcpClientNameHint,
+              placeholder: l10n.mcpUxAppNameHint,
               maxLength: 40,
               autofocus: true,
               onSubmitted: (v) => Navigator.pop(ctx, v),
@@ -163,91 +192,202 @@ class _McpSectionState extends State<McpSection> {
     if (name == null || !mounted) return;
     final created = await _clients.create(name);
     if (created == null || !mounted) return;
-    await _showToken(created.token);
+    await _showSetup(created.record.id);
   }
 
   Future<void> _regenerate(McpClientRecord client) async {
     final l10n = AppLocalizations.of(context)!;
     if (!await _confirm(l10n.mcpNewTokenConfirmTitle(client.name),
-        l10n.mcpNewTokenConfirmBody(client.name), l10n.mcpNewToken)) {
+        l10n.mcpNewTokenConfirmBody(client.name), l10n.mcpUxNewCode)) {
       return;
     }
-    final id = client.id;
-    McpApprovals.instance.revokeClient(id); // old token's grants end too
-    final created = await _clients.regenerate(id);
-    if (created == null || !mounted) return;
-    await _showToken(created.token);
+    McpApprovals.instance.revokeClient(client.id); // old token's grants end too
+    await _clients.regenerate(client.id);
   }
 
-  String get _url =>
-      'http://127.0.0.1:${_server.port == 0 ? _policy.port : _server.port}/mcp';
-
-  // Ready-to-paste settings. With a token they are complete; without one they
-  // keep a placeholder.
-  static String _claudeCodeCommand(String url, String token) =>
-      'claude mcp add --transport http scolect $url --header "Authorization: Bearer $token"';
-  static String _codexConfig(String url, {String? token}) =>
-      '[mcp_servers.scolect]\nurl = "$url"\nbearer_token_env_var = "SCOLECT_MCP_TOKEN"'
-      '${token == null ? '' : '\n\n# and in your shell:\nexport SCOLECT_MCP_TOKEN=$token'}';
-  static String _jsonConfig(String url, String token) =>
-      '{\n  "mcpServers": {\n    "scolect": {\n      "url": "$url",\n      "headers": { "Authorization": "Bearer $token" }\n    }\n  }\n}';
-
-  Future<void> _showToken(String token) {
+  Future<void> _remove(McpClientRecord client) async {
     final l10n = AppLocalizations.of(context)!;
-    final url = _url;
+    if (!await _confirm(l10n.mcpRevokeConfirmTitle(client.name),
+        l10n.mcpRevokeConfirmBody(client.name), l10n.mcpUxRemove)) {
+      return;
+    }
+    McpApprovals.instance.revokeClient(client.id);
+    await _clients.revoke(client.id);
+  }
+
+  /// Numbered steps for one connected app. Stays open while the user follows
+  /// them and says when the app first gets through.
+  Future<void> _showSetup(String clientId) {
+    final l10n = AppLocalizations.of(context)!;
     var copied = '';
+    String? saved;
     return showDialog<void>(
       context: context,
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setLocal) => ContentDialog(
-          title: Text(l10n.mcpTokenTitle),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(l10n.mcpTokenBody),
-              const SizedBox(height: 8),
-              Text(l10n.mcpTokenKeepWarning,
-                  style: FluentTheme.of(ctx).typography.caption),
-              const SizedBox(height: 12),
-              SelectableText(token,
-                  style: const TextStyle(fontFamily: 'monospace')),
-              const SizedBox(height: 16),
-              // In the content, not the action row, so labels get room.
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final (id, label, text) in [
-                    ('token', l10n.mcpCopy, token),
-                    (
-                      'claude',
-                      l10n.mcpCopyFor('Claude Code'),
-                      _claudeCodeCommand(url, token)
+        builder: (ctx, setLocal) => ListenableBuilder(
+          listenable: _clients,
+          builder: (ctx, _) {
+            final theme = FluentTheme.of(ctx);
+            final client =
+                _clients.clients.where((c) => c.id == clientId).firstOrNull;
+            if (client == null) return const SizedBox.shrink();
+            final token = _clients.tokenFor(clientId);
+            final url = _url;
+            final app = client.name;
+
+            Widget copy(String id, String label, String text) => FilledButton(
+                  onPressed: () {
+                    Clipboard.setData(ClipboardData(text: text));
+                    setLocal(() => copied = id);
+                  },
+                  child: Text(copied == id ? l10n.mcpCopied : label),
+                );
+
+            final steps = <(String, Widget?)>[];
+            String? details;
+            if (token != null) {
+              if (app == _claudeDesktop) {
+                steps.addAll([
+                  (
+                    l10n.mcpUxDesktop1,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        FilledButton(
+                          onPressed: () async {
+                            final message = await _saveBundle();
+                            if (ctx.mounted) setLocal(() => saved = message);
+                          },
+                          child: Text(l10n.mcpUxSaveAddon),
+                        ),
+                        if (saved != null)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 4),
+                            child:
+                                Text(saved!, style: theme.typography.caption),
+                          ),
+                      ],
+                    )
+                  ),
+                  (l10n.mcpUxDesktop2, null),
+                  (
+                    _server.port == McpPolicy.defaultPort
+                        ? l10n.mcpUxDesktop3
+                        : '${l10n.mcpUxDesktop3} ${l10n.mcpUxDesktopPort('${_server.port}')}',
+                    copy('token', l10n.mcpUxCopyCode, token)
+                  ),
+                ]);
+              } else if (app == _claudeCode) {
+                details = _claudeCodeCommand(url, token);
+                steps.addAll([
+                  (
+                    l10n.mcpUxTerm1,
+                    copy('setup', l10n.mcpUxCopyCommand, details)
+                  ),
+                  (l10n.mcpUxTerm2, null),
+                ]);
+              } else if (app == _codex) {
+                details = _codexConfig(url, token: token);
+                steps.addAll([
+                  (
+                    l10n.mcpUxCopyStep,
+                    copy('setup', l10n.mcpUxCopySettings, details)
+                  ),
+                  (l10n.mcpUxCodex2, null),
+                  (l10n.mcpUxRestart(app), null),
+                ]);
+              } else {
+                details = _jsonConfig(url, token);
+                steps.addAll([
+                  (
+                    l10n.mcpUxCopyStep,
+                    copy('setup', l10n.mcpUxCopySettings, details)
+                  ),
+                  (l10n.mcpUxOther2, null),
+                  (l10n.mcpUxRestart(app), null),
+                ]);
+              }
+              steps.add((l10n.mcpUxTry, null));
+            }
+
+            return ContentDialog(
+              constraints: const BoxConstraints(maxWidth: 520),
+              title: Text(l10n.mcpUxDialogTitle(app)),
+              content: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final (i, step) in steps.indexed)
+                      _step(theme, i + 1, step.$1, step.$2),
+                    if (token != null)
+                      Text(l10n.mcpUxPrivate, style: theme.typography.caption),
+                    if (details != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Expander(
+                          header: Text(l10n.mcpUxShowDetails),
+                          content: SelectableText(details,
+                              style: const TextStyle(
+                                  fontFamily: 'monospace', fontSize: 12)),
+                        ),
+                      ),
+                    const SizedBox(height: 12),
+                    InfoBar(
+                      title: Text(client.lastUsedAt == null
+                          ? l10n.mcpUxWaiting
+                          : l10n.mcpUxSuccess),
+                      severity: client.lastUsedAt == null
+                          ? InfoBarSeverity.info
+                          : InfoBarSeverity.success,
+                      isLong: true,
                     ),
-                    (
-                      'codex',
-                      l10n.mcpCopyFor('Codex'),
-                      _codexConfig(url, token: token)
-                    ),
-                    ('json', l10n.mcpCopyJson, _jsonConfig(url, token)),
-                  ])
-                    Button(
-                      onPressed: () {
-                        Clipboard.setData(ClipboardData(text: text));
-                        setLocal(() => copied = id);
-                      },
-                      child: Text(copied == id ? l10n.mcpCopied : label),
-                    ),
-                ],
+                  ],
+                ),
               ),
-            ],
-          ),
-          actions: [
-            FilledButton(
-                onPressed: () => Navigator.pop(ctx), child: Text(l10n.mcpDone)),
-          ],
+              actions: [
+                Button(
+                    onPressed: () => _regenerate(client),
+                    child: Text(l10n.mcpUxNewCode)),
+                FilledButton(
+                    onPressed: () => Navigator.pop(ctx),
+                    child: Text(l10n.mcpDone)),
+              ],
+            );
+          },
         ),
+      ),
+    );
+  }
+
+  Widget _step(FluentThemeData theme, int n, String text, Widget? action) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 24,
+            height: 24,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+                color: theme.accentColor.withValues(alpha: 0.18),
+                shape: BoxShape.circle),
+            child: Text('$n',
+                style: theme.typography.bodyStrong
+                    ?.copyWith(color: theme.accentColor)),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(text, style: theme.typography.body),
+                if (action != null) ...[const SizedBox(height: 8), action],
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -280,63 +420,42 @@ class _McpSectionState extends State<McpSection> {
       listenable: Listenable.merge([_server, _clients, _audit, _changes]),
       builder: (context, _) {
         final enabled = _policy.enabled;
-        return SettingsCard(
-          title: l10n.mcpSectionTitle,
-          icon: FluentIcons.shield,
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SettingRow(
-              title: l10n.mcpEnableTitle,
-              description: l10n.mcpEnableDescription,
-              showDivider: true,
-              control: ToggleSwitch(
-                  checked: enabled && _server.isRunning,
-                  onChanged: _toggleEnabled),
-            ),
-            _statusLine(l10n, theme),
+            _startCard(l10n, theme),
             if (enabled) ...[
-              _portRow(l10n),
-              SettingRow(
-                title: l10n.mcpAutoOffTitle,
-                description: l10n.mcpAutoOffDescription,
-                control: ComboBox<int>(
-                  value: const [0, 30, 60, 480].contains(_policy.autoOffMinutes)
-                      ? _policy.autoOffMinutes
-                      : 0,
-                  items: [
-                    ComboBoxItem(value: 0, child: Text(l10n.mcpAutoOffNever)),
-                    ComboBoxItem(value: 30, child: Text(l10n.mcpAutoOff30m)),
-                    ComboBoxItem(value: 60, child: Text(l10n.mcpAutoOff1h)),
-                    ComboBoxItem(value: 480, child: Text(l10n.mcpAutoOff8h)),
-                  ],
-                  onChanged: (v) => _set('mcp.autoOffMinutes', v ?? 0),
-                ),
+              const SizedBox(height: 12),
+              _connectCard(l10n, theme),
+              const SizedBox(height: 12),
+              _seeCard(l10n, theme),
+              const SizedBox(height: 12),
+              _changeCard(l10n, theme),
+              const SizedBox(height: 12),
+              _historyCard(l10n, theme),
+              const SizedBox(height: 12),
+              SettingsCard(
+                title: l10n.mcpUxAdvanced,
+                icon: FluentIcons.settings,
+                isExpanded: _advanced,
+                onExpandToggle: () => setState(() => _advanced = !_advanced),
+                children: [
+                  _hint(theme, l10n.mcpUxAdvancedHint),
+                  _portRow(l10n),
+                  _autoOffRow(l10n),
+                  SettingRow(
+                    title: l10n.mcpCompactToolsTitle,
+                    description: l10n.mcpCompactToolsDescription,
+                    control: ToggleSwitch(
+                      checked: _policy.compactTools,
+                      onChanged: (v) => _set('mcp.compactTools', v),
+                    ),
+                  ),
+                  _toolsGroup(l10n, theme),
+                  _originsRow(l10n, theme),
+                  _manualGroup(l10n, theme),
+                ],
               ),
-              SettingRow(
-                title: l10n.mcpAllowWritesTitle,
-                description: l10n.mcpAllowWritesDescription,
-                control: ToggleSwitch(
-                  checked: _policy.allowWrites,
-                  onChanged: (v) {
-                    if (!v) McpApprovals.instance.reset();
-                    _set('mcp.allowWrites', v);
-                  },
-                ),
-              ),
-              SettingRow(
-                title: l10n.mcpCompactToolsTitle,
-                description: l10n.mcpCompactToolsDescription,
-                control: ToggleSwitch(
-                  checked: _policy.compactTools,
-                  onChanged: (v) => _set('mcp.compactTools', v),
-                ),
-              ),
-              _clientsGroup(l10n, theme),
-              _scopeGroup(l10n, theme),
-              _toolsGroup(l10n, theme),
-              _originsRow(l10n, theme),
-              _connectGroup(l10n, theme),
-              if (_policy.allowWrites) _changesGroup(l10n, theme),
-              _activityGroup(l10n, theme),
             ],
           ],
         );
@@ -344,18 +463,173 @@ class _McpSectionState extends State<McpSection> {
     );
   }
 
-  Widget _statusLine(AppLocalizations l10n, FluentThemeData theme) {
-    final String text;
-    if (_server.lastBindError != null) {
-      text = l10n.mcpStatusError(_server.lastBindError!);
-    } else if (_server.isRunning) {
-      text = l10n.mcpStatusRunning('${_server.port}');
-    } else {
-      text = l10n.mcpStatusStopped;
+  Widget _hint(FluentThemeData theme, String text) => Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
+          child: Text(text, style: theme.typography.caption),
+        ),
+      );
+
+  Widget _startCard(AppLocalizations l10n, FluentThemeData theme) {
+    final failed = _server.lastBindError != null;
+    final on = _policy.enabled && _server.isRunning;
+    return SettingsCard(
+      title: l10n.mcpUxTitle,
+      icon: FluentIcons.chat,
+      children: [
+        _hint(theme, l10n.mcpUxIntro),
+        SettingRow(
+          title: l10n.mcpEnableTitle,
+          description: l10n.mcpUxEnableDescription,
+          control: ToggleSwitch(checked: on, onChanged: _toggleEnabled),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: SizedBox(
+            width: double.infinity,
+            child: InfoBar(
+            title: Text(failed
+                ? l10n.mcpUxStartFailed
+                : (on ? l10n.mcpUxOn : l10n.mcpUxOff)),
+            severity: failed
+                ? InfoBarSeverity.error
+                : (on ? InfoBarSeverity.success : InfoBarSeverity.info),
+            isLong: true,
+            action: failed
+                ? Button(
+                    onPressed: () async {
+                      await _pickFreePort();
+                      await _toggleEnabled(true);
+                    },
+                    child: Text(l10n.mcpUxFix),
+                  )
+                : null,
+          ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _connectCard(AppLocalizations l10n, FluentThemeData theme) {
+    final fmt = DateFormat.yMd(l10n.localeName).add_jm();
+    final list = _clients.clients;
+    final full = list.length >= McpClients.maxClients;
+    Widget appButton(String app, VoidCallback onPressed) => Button(
+          // At the limit, only apps already on the list can be opened.
+          onPressed:
+              full && !list.any((c) => c.name == app) ? null : onPressed,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            child: Text(app),
+          ),
+        );
+
+    return SettingsCard(
+      title: l10n.mcpUxConnectTitle,
+      icon: FluentIcons.plug_connected,
+      children: [
+        _hint(theme, l10n.mcpUxConnectHint),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final app in [_claudeDesktop, _claudeCode, _codex])
+                  appButton(app, () => _connect(app)),
+                appButton(l10n.mcpUxOtherApp, _connectOther),
+              ],
+            ),
+          ),
+        ),
+        if (full) _hint(theme, l10n.mcpClientLimitReached),
+        if (list.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          for (final c in list)
+            SettingRow(
+              title: c.name,
+              description: c.lastUsedAt == null
+                  ? l10n.mcpUxNotUsedYet
+                  : l10n.mcpClientLastUsed(fmt.format(c.lastUsedAt!)),
+              showDivider: false,
+              control: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Button(
+                      onPressed: () => _showSetup(c.id),
+                      child: Text(l10n.mcpUxSetup)),
+                  const SizedBox(width: 8),
+                  Button(
+                      onPressed: () => _remove(c),
+                      child: Text(l10n.mcpUxRemove)),
+                ],
+              ),
+            ),
+        ],
+      ],
+    );
+  }
+
+  Widget _autoOffRow(AppLocalizations l10n) {
+    return SettingRow(
+      title: l10n.mcpAutoOffTitle,
+      description: l10n.mcpAutoOffDescription,
+      control: ComboBox<int>(
+        value: const [0, 30, 60, 480].contains(_policy.autoOffMinutes)
+            ? _policy.autoOffMinutes
+            : 0,
+        items: [
+          ComboBoxItem(value: 0, child: Text(l10n.mcpAutoOffNever)),
+          ComboBoxItem(value: 30, child: Text(l10n.mcpAutoOff30m)),
+          ComboBoxItem(value: 60, child: Text(l10n.mcpAutoOff1h)),
+          ComboBoxItem(value: 480, child: Text(l10n.mcpAutoOff8h)),
+        ],
+        onChanged: (v) => _set('mcp.autoOffMinutes', v ?? 0),
+      ),
+    );
+  }
+
+  Widget _changeCard(AppLocalizations l10n, FluentThemeData theme) {
+    final writes = _policy.allowWrites;
+    void choose(bool allow) {
+      if (!allow) McpApprovals.instance.reset();
+      _set('mcp.allowWrites', allow);
     }
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-      child: Text(text, style: theme.typography.caption),
+
+    Widget choice(bool value, String title, String hint) => Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: RadioButton<bool>(
+              value: value,
+              content: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: theme.typography.bodyStrong),
+                  Text(hint, style: theme.typography.caption),
+                ],
+              ),
+            ),
+          ),
+        );
+
+    return SettingsCard(
+      title: l10n.mcpUxChangeTitle,
+      icon: FluentIcons.edit,
+      children: [
+        RadioGroup<bool>(
+          groupValue: writes,
+          onChanged: (v) => choose(v ?? false),
+          child: Column(children: [
+            choice(false, l10n.mcpUxViewOnly, l10n.mcpUxViewOnlyHint),
+            choice(true, l10n.mcpUxAskFirst, l10n.mcpUxAskFirstHint),
+          ]),
+        ),
+      ],
     );
   }
 
@@ -408,138 +682,65 @@ class _McpSectionState extends State<McpSection> {
     );
   }
 
-  Widget _clientsGroup(AppLocalizations l10n, FluentThemeData theme) {
-    final fmt = DateFormat.yMd(l10n.localeName).add_jm();
-    final list = _clients.clients;
-    return _group(
-        theme,
-        l10n.mcpClientsTitle,
-        [
-          if (list.isEmpty)
-            Text(l10n.mcpClientsEmpty, style: theme.typography.caption),
-          for (final c in list)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Row(
-                children: [
-                  const Icon(FluentIcons.contact, size: 14),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(c.name, overflow: TextOverflow.ellipsis),
-                        Text(
-                          c.lastUsedAt == null
-                              ? l10n.mcpClientNeverUsed
-                              : l10n
-                                  .mcpClientLastUsed(fmt.format(c.lastUsedAt!)),
-                          style: theme.typography.caption,
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (_clients.tokenFor(c.id) != null) ...[
-                    Button(
-                        onPressed: () => _showToken(_clients.tokenFor(c.id)!),
-                        child: Text(l10n.mcpShowToken)),
-                    const SizedBox(width: 8),
-                  ],
-                  Button(
-                      onPressed: () => _regenerate(c),
-                      child: Text(l10n.mcpNewToken)),
-                  const SizedBox(width: 8),
-                  Button(
-                      onPressed: () async {
-                        if (!await _confirm(
-                            l10n.mcpRevokeConfirmTitle(c.name),
-                            l10n.mcpRevokeConfirmBody(c.name),
-                            l10n.mcpRevoke)) {
-                          return;
-                        }
-                        McpApprovals.instance.revokeClient(c.id);
-                        _clients.revoke(c.id);
-                      },
-                      child: Text(l10n.mcpRevoke)),
-                ],
-              ),
-            ),
-          const SizedBox(height: 4),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: list.length >= McpClients.maxClients
-                ? Text(l10n.mcpClientLimitReached,
-                    style: theme.typography.caption)
-                : Button(onPressed: _addClient, child: Text(l10n.mcpAddClient)),
-          ),
-        ],
-        open: true);
-  }
-
   Widget _toggleRow(String title, bool value, String key,
       {String? description}) {
     return SettingRow(
       title: title,
       description: description ?? '',
-      isSubSetting: true,
       showDivider: false,
       control: ToggleSwitch(checked: value, onChanged: (v) => _set(key, v)),
     );
   }
 
-  Widget _scopeGroup(AppLocalizations l10n, FluentThemeData theme) {
+  Widget _seeCard(AppLocalizations l10n, FluentThemeData theme) {
     final stored = SettingsManager().getSetting('mcp.scope.rangeDays');
     final days = stored is num ? stored.toInt() : 30;
-    return _group(theme, l10n.mcpScopeTitle, [
-      SettingRow(
-        title: l10n.mcpScopeRangeTitle,
-        description: l10n.mcpScopeRangeDescription,
-        isSubSetting: true,
-        showDivider: false,
-        control: ComboBox<int>(
-          value: McpPolicy.rangeChoices.contains(days) ? days : 30,
-          items: [
-            ComboBoxItem(value: 7, child: Text(l10n.mcpRange7)),
-            ComboBoxItem(value: 30, child: Text(l10n.mcpRange30)),
-            ComboBoxItem(value: 90, child: Text(l10n.mcpRange90)),
-            ComboBoxItem(value: 365, child: Text(l10n.mcpRange365)),
-            ComboBoxItem(value: 0, child: Text(l10n.mcpRangeAll)),
-          ],
-          onChanged: (v) => _set('mcp.scope.rangeDays', v ?? 30),
+    bool on(String key) => SettingsManager().getSetting(key) == true;
+    return SettingsCard(
+      title: l10n.mcpUxSeeTitle,
+      icon: FluentIcons.view,
+      children: [
+        SettingRow(
+          title: l10n.mcpScopeRangeTitle,
+          description: l10n.mcpScopeRangeDescription,
+          control: ComboBox<int>(
+            value: McpPolicy.rangeChoices.contains(days) ? days : 30,
+            items: [
+              ComboBoxItem(value: 7, child: Text(l10n.mcpRange7)),
+              ComboBoxItem(value: 30, child: Text(l10n.mcpRange30)),
+              ComboBoxItem(value: 90, child: Text(l10n.mcpRange90)),
+              ComboBoxItem(value: 365, child: Text(l10n.mcpRange365)),
+              ComboBoxItem(value: 0, child: Text(l10n.mcpRangeAll)),
+            ],
+            onChanged: (v) => _set('mcp.scope.rangeDays', v ?? 30),
+          ),
         ),
-      ),
-      _toggleRow(l10n.mcpScopeApps, _policy.scopeApps, 'mcp.scope.apps'),
-      _toggleRow(
-          l10n.mcpScopeWebsites, _policy.scopeWebsites, 'mcp.scope.websites'),
-      _toggleRow(l10n.mcpScopeFocus, _policy.scopeFocus, 'mcp.scope.focus'),
-      _toggleRow(l10n.mcpScopeLimits, _policy.scopeLimits, 'mcp.scope.limits'),
-      _toggleRow(
-        l10n.mcpScopeTitles,
-        SettingsManager().getSetting('mcp.scope.windowTitles') == true,
-        'mcp.scope.windowTitles',
-        description: l10n.mcpScopeTitlesDescription,
-      ),
-      _toggleRow(
-        l10n.mcpScopeManual,
-        SettingsManager().getSetting('mcp.scope.manualLog') == true,
-        'mcp.scope.manualLog',
-        description: l10n.mcpScopeManualDescription,
-      ),
-      _toggleRow(
-        l10n.mcpScopeDevices,
-        SettingsManager().getSetting('mcp.scope.devices') == true,
-        'mcp.scope.devices',
-        description: l10n.mcpScopeDevicesDescription,
-      ),
-      _toggleRow(
-        l10n.mcpScopeHidden,
-        _policy.includeHidden,
-        'mcp.scope.hiddenCategories',
-        description: l10n.mcpScopeHiddenDescription,
-      ),
-      const SizedBox(height: 4),
-      Text(l10n.mcpPrivateNote, style: theme.typography.caption),
-    ]);
+        _toggleRow(l10n.mcpScopeApps, _policy.scopeApps, 'mcp.scope.apps',
+            description: l10n.mcpUxAppsHint),
+        _toggleRow(
+            l10n.mcpScopeWebsites, _policy.scopeWebsites, 'mcp.scope.websites',
+            description: l10n.mcpUxWebsitesHint),
+        _toggleRow(l10n.mcpScopeFocus, _policy.scopeFocus, 'mcp.scope.focus',
+            description: l10n.mcpUxFocusHint),
+        _toggleRow(l10n.mcpScopeLimits, _policy.scopeLimits, 'mcp.scope.limits',
+            description: l10n.mcpUxLimitsHint),
+        const SizedBox(height: 8),
+        _hint(theme, l10n.mcpUxMorePrivate),
+        _toggleRow(l10n.mcpScopeTitles, on('mcp.scope.windowTitles'),
+            'mcp.scope.windowTitles',
+            description: l10n.mcpScopeTitlesDescription),
+        _toggleRow(l10n.mcpScopeManual, on('mcp.scope.manualLog'),
+            'mcp.scope.manualLog',
+            description: l10n.mcpScopeManualDescription),
+        _toggleRow(l10n.mcpScopeDevices, on('mcp.scope.devices'),
+            'mcp.scope.devices',
+            description: l10n.mcpScopeDevicesDescription),
+        _toggleRow(l10n.mcpScopeHidden, _policy.includeHidden,
+            'mcp.scope.hiddenCategories',
+            description: l10n.mcpScopeHiddenDescription),
+        _hint(theme, l10n.mcpPrivateNote),
+      ],
+    );
   }
 
   Widget _toolStateBox(AppLocalizations l10n, String name, bool write) {
@@ -685,6 +886,20 @@ class _McpSectionState extends State<McpSection> {
     );
   }
 
+  Widget _historyCard(AppLocalizations l10n, FluentThemeData theme) {
+    return SettingsCard(
+      title: l10n.mcpActivityTitle,
+      icon: FluentIcons.history,
+      isExpanded: _history,
+      onExpandToggle: () => setState(() => _history = !_history),
+      children: [
+        if (_policy.allowWrites || _changes.entries.isNotEmpty)
+          _changesGroup(l10n, theme),
+        _activityGroup(l10n, theme),
+      ],
+    );
+  }
+
   Widget _changesGroup(AppLocalizations l10n, FluentThemeData theme) {
     final fmt = DateFormat.Hms(l10n.localeName);
     final all = _changes.entries;
@@ -726,16 +941,16 @@ class _McpSectionState extends State<McpSection> {
                       Text(_allChanges ? l10n.mcpShowFewer : l10n.mcpShowMore)),
             ),
         ],
-        description: l10n.mcpChangesDescription);
+        description: l10n.mcpChangesDescription,
+        open: true);
   }
 
-  Future<void> _saveBundle() async {
+  Future<String> _saveBundle() async {
     final l10n = AppLocalizations.of(context)!;
     try {
-      final path = await saveMcpBundle();
-      if (mounted) setState(() => _bundleMessage = l10n.mcpBundleSaved(path));
+      return l10n.mcpBundleSaved(await saveMcpBundle());
     } catch (e) {
-      if (mounted) setState(() => _bundleMessage = l10n.mcpBundleFailed('$e'));
+      return l10n.mcpBundleFailed('$e');
     }
   }
 
@@ -762,7 +977,7 @@ class _McpSectionState extends State<McpSection> {
     );
   }
 
-  Widget _connectGroup(AppLocalizations l10n, FluentThemeData theme) {
+  Widget _manualGroup(AppLocalizations l10n, FluentThemeData theme) {
     final url = _url;
     // Assistants whose token we can fill in; otherwise a placeholder.
     final withToken = [
@@ -778,7 +993,7 @@ class _McpSectionState extends State<McpSection> {
     final token = picked == null ? 'YOUR_TOKEN' : _clients.tokenFor(picked)!;
     return _group(
       theme,
-      l10n.mcpConnectTitle,
+      l10n.mcpUxManual,
       [
         Padding(
           padding: const EdgeInsets.only(bottom: 10),
@@ -818,7 +1033,12 @@ class _McpSectionState extends State<McpSection> {
         const SizedBox(height: 8),
         Row(
           children: [
-            Button(onPressed: _saveBundle, child: Text(l10n.mcpBundleSave)),
+            Button(
+                onPressed: () async {
+                  final message = await _saveBundle();
+                  if (mounted) setState(() => _bundleMessage = message);
+                },
+                child: Text(l10n.mcpBundleSave)),
             if (_bundleMessage != null) ...[
               const SizedBox(width: 12),
               Expanded(
@@ -853,7 +1073,7 @@ class _McpSectionState extends State<McpSection> {
                   '${e.argsSummary.isEmpty ? '' : ' (${e.argsSummary})'}'
                   '${e.ok || e.error == null ? '' : '\n${e.error}'}',
               child: Text(
-                '${fmt.format(e.time)}  ${e.clientName}  ${e.tool}'
+                '${fmt.format(e.time)}  ${e.clientName}  ${mcpToolTitle(l10n, e.tool) ?? e.tool}'
                 '${e.argsSummary.isEmpty ? '' : '  (${e.argsSummary})'}'
                 '${e.ok ? '' : '  ✕'}',
                 style: theme.typography.caption,

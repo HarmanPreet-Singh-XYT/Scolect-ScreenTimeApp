@@ -3399,18 +3399,7 @@
       }
     }
   },
-  "mcpSectionTitle": "AI Assistants (MCP)",
   "mcpEnableTitle": "Let AI assistants connect",
-  "mcpEnableDescription": "Runs a local server on this computer so assistants such as Claude or Codex can read your screen-time data. Off by default and never reachable from other devices.",
-  "mcpStatusRunning": "Running on 127.0.0.1:{port}",
-  "@mcpStatusRunning": {
-    "placeholders": {
-      "port": {
-        "type": "String"
-      }
-    }
-  },
-  "mcpStatusStopped": "Not running",
   "mcpStatusError": "Could not start: {error}",
   "@mcpStatusError": {
     "placeholders": {
@@ -3431,7 +3420,6 @@
   "mcpClientsTitle": "Assistants",
   "mcpClientsEmpty": "No assistants yet. Add one to get a connection token.",
   "mcpAddClient": "Add assistant",
-  "mcpClientNameHint": "Name, for example Claude Code",
   "mcpClientLastUsed": "Last used {when}",
   "@mcpClientLastUsed": {
     "placeholders": {
@@ -3449,9 +3437,6 @@
   "mcpDone": "Done",
   "mcpCopy": "Copy",
   "mcpCopied": "Copied",
-  "mcpTokenTitle": "Assistant token",
-  "mcpTokenBody": "Anyone who has this token can read the screen-time data you allow below, so keep it private. You can show it again later with Show token.",
-  "mcpScopeTitle": "What assistants can see",
   "mcpScopeRangeTitle": "History",
   "mcpScopeRangeDescription": "How far back assistants can look.",
   "mcpRange7": "Last 7 days",
@@ -3474,14 +3459,11 @@
   "mcpActivityEmpty": "No requests yet.",
   "mcpActivityClear": "Clear",
   "mcpActivityKeep": "Keep an activity log",
-  "mcpConnectTitle": "Connect an assistant",
   "mcpConnectDescription": "Choose an assistant, then copy the settings for your tool.",
   "mcpConnectCodex": "Codex (config.toml)",
   "mcpConnectClaudeCode": "Claude Code (terminal)",
   "mcpConnectGeneric": "Other clients (JSON)",
   "mcpConnectDesktopNote": "Claude Desktop cannot reach local servers by URL, so it uses a small extension. Save it, open the file to install it, and paste a token when asked.",
-  "mcpAllowWritesTitle": "Allow assistants to make changes",
-  "mcpAllowWritesDescription": "Lets assistants change limits, categories and the focus timer. Each change asks for your approval in Scolect unless you set a tool to Allow.",
   "mcpToolStateOff": "Off",
   "mcpToolStateAsk": "Ask me",
   "mcpToolStateOn": "Allow",
@@ -3908,8 +3890,6 @@
   "mcpCompactToolsDescription": "Shows assistants a short list of tool groups instead of every tool, which saves them a lot of context. They look up the tools they need. Turn off if your assistant has trouble finding tools.",
   "@mcpCompactToolsTitle": {},
   "@mcpCompactToolsDescription": {},
-  "mcpTokenKeepWarning": "Copy it into your assistant's settings. Use the buttons below to copy ready-made settings.",
-  "@mcpTokenKeepWarning": {},
   "mcpRevokeConfirmTitle": "Remove {client}?",
   "@mcpRevokeConfirmTitle": {
     "placeholders": {
@@ -4005,16 +3985,6 @@
   "@mcpCatDevices": {},
   "mcpCatTracking": "Tracking",
   "@mcpCatTracking": {},
-  "mcpCopyFor": "Copy for {app}",
-  "@mcpCopyFor": {
-    "placeholders": {
-      "app": {
-        "type": "String"
-      }
-    }
-  },
-  "mcpCopyJson": "Copy as JSON",
-  "@mcpCopyJson": {},
   "mcpConnectTokenHint": "Pick an assistant and its token is filled in below, ready to copy. Assistants created before this update need a New token first.",
   "@mcpConnectTokenHint": {},
   "mcpShowToken": "Show token",
@@ -4235,7 +4205,6 @@
   "aiConsentRevoke": "Ask again",
   "aiToolsIntro": "Switch individual tools off, or make changes always ask. Careful tools start off.",
   "aiToolsNone": "No tools are available here.",
-  "aiMcpNote": "Let apps like Claude, ChatGPT or Cursor read your screen time and, only if you approve, change limits. Turn on the local connection, pick your app, and copy the setup. This is separate from the assistant built into Scolect.",
   "aiWebReadOnly": "In the browser extension the assistant can read website time but cannot change anything.",
   "aiCardTitle": "AI assistant",
   "aiCardDescription": "Chat with a model about your screen time using your own API key, and let other apps connect through MCP.",
@@ -4608,5 +4577,57 @@
   "mcpChangeTraySettings": "Change tray icon settings: {details}",
   "@mcpChangeTraySettings": {"placeholders": {"details": {"type": "String"}}},
   "trayUpdateTo": "Update to {version}",
-  "@trayUpdateTo": {"placeholders": {"version": {"type": "String"}}}
+  "@trayUpdateTo": {"placeholders": {"version": {"type": "String"}}},
+  "mcpUxTitle": "Ask your AI app about your screen time",
+  "mcpUxIntro": "Connect an app like Claude, Codex or Cursor, then ask it things like “How much time did I spend on YouTube this week?”",
+  "mcpUxEnableDescription": "Only apps you set up on this computer can connect. Scolect sends nothing over the internet, but a connected app may share what it reads with its AI company.",
+  "mcpUxOn": "On. Keep Scolect open while you use your AI app.",
+  "mcpUxOff": "Off. No app can read anything.",
+  "mcpUxStartFailed": "Scolect couldn’t start the connection. Another program may be in the way.",
+  "mcpUxFix": "Fix it",
+  "mcpUxConnectTitle": "1. Connect your AI app",
+  "mcpUxConnectHint": "Choose the app you use. Scolect walks you through it.",
+  "mcpUxOtherApp": "Another app",
+  "mcpUxAppNameHint": "App name, for example Cursor",
+  "mcpUxNotUsedYet": "Not connected yet",
+  "mcpUxSetup": "Setup steps",
+  "mcpUxRemove": "Remove",
+  "mcpUxSeeTitle": "2. Choose what it can see",
+  "mcpUxAppsHint": "Which apps you use and for how long.",
+  "mcpUxWebsitesHint": "Which websites you visit and for how long.",
+  "mcpUxFocusHint": "Your focus timer sessions.",
+  "mcpUxLimitsHint": "The daily limits you have set.",
+  "mcpUxMorePrivate": "More personal details. These stay off unless you turn them on.",
+  "mcpUxChangeTitle": "3. Can it change things?",
+  "mcpUxViewOnly": "No, it can only look",
+  "mcpUxViewOnlyHint": "It can answer questions but cannot change anything.",
+  "mcpUxAskFirst": "Yes, but ask me first",
+  "mcpUxAskFirstHint": "It can set limits, tidy categories or run the focus timer. You approve changes in Scolect and can undo most of them.",
+  "mcpUxAdvanced": "Advanced settings",
+  "mcpUxAdvancedHint": "You don’t need these for normal use.",
+  "mcpUxManual": "Manual setup",
+  "mcpUxDialogTitle": "Connect {app}",
+  "@mcpUxDialogTitle": {"placeholders": {"app": {"type": "String"}}},
+  "mcpUxDesktop1": "Save the Scolect add-on.",
+  "mcpUxSaveAddon": "Save add-on",
+  "mcpUxDesktop2": "Open the saved file. Claude Desktop will ask to install it.",
+  "mcpUxDesktop3": "When it asks for a Scolect token, paste your access code.",
+  "mcpUxDesktopPort": "For the port, enter {port}.",
+  "@mcpUxDesktopPort": {"placeholders": {"port": {"type": "String"}}},
+  "mcpUxCopyCode": "Copy access code",
+  "mcpUxTerm1": "Copy the setup command.",
+  "mcpUxCopyCommand": "Copy command",
+  "mcpUxTerm2": "Open a terminal, paste it and press Enter.",
+  "mcpUxCopyStep": "Copy the settings.",
+  "mcpUxCopySettings": "Copy settings",
+  "mcpUxCodex2": "Add the first part to the file .codex/config.toml in your home folder. Run the last line in a terminal.",
+  "mcpUxOther2": "In your app, find its MCP server settings, add a server and paste.",
+  "mcpUxRestart": "Close {app} and open it again.",
+  "@mcpUxRestart": {"placeholders": {"app": {"type": "String"}}},
+  "mcpUxTry": "Then ask it: “How much screen time did I have today?”",
+  "mcpUxPrivate": "The access code works like a password. Don’t share it.",
+  "mcpUxShowDetails": "Show what gets copied",
+  "mcpUxWaiting": "Waiting for your app to connect…",
+  "mcpUxSuccess": "Connected! Scolect has heard from your app.",
+  "mcpUxNewCode": "Make a new code"
 }

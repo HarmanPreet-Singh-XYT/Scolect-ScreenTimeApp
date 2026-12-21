@@ -5331,22 +5331,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get mcpSectionTitle => 'AI সহকারী (MCP)';
-
-  @override
   String get mcpEnableTitle => 'AI সহকারীদের সংযুক্ত হতে দিন';
-
-  @override
-  String get mcpEnableDescription =>
-      'এই কম্পিউটারে একটি স্থানীয় সার্ভার চালায়, যাতে Claude বা Codex-এর মতো সহকারীরা আপনার স্ক্রিন টাইম ডেটা পড়তে পারে। ডিফল্টভাবে বন্ধ এবং অন্য ডিভাইস থেকে কখনও পাওয়া যায় না।';
-
-  @override
-  String mcpStatusRunning(String port) {
-    return '127.0.0.1:$port-এ চলছে';
-  }
-
-  @override
-  String get mcpStatusStopped => 'চলছে না';
 
   @override
   String mcpStatusError(String error) {
@@ -5393,9 +5378,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get mcpAddClient => 'সহকারী যোগ করুন';
 
   @override
-  String get mcpClientNameHint => 'নাম, যেমন Claude Code';
-
-  @override
   String mcpClientLastUsed(String when) {
     return 'সর্বশেষ ব্যবহার: $when';
   }
@@ -5427,16 +5409,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get mcpCopied => 'কপি হয়েছে';
-
-  @override
-  String get mcpTokenTitle => 'সহকারীর টোকেন';
-
-  @override
-  String get mcpTokenBody =>
-      'এই টোকেন যার কাছে থাকবে সে নিচে আপনার অনুমোদিত স্ক্রিন-টাইম ডেটা পড়তে পারবে, তাই এটি গোপন রাখুন। পরে \"টোকেন দেখান\" দিয়ে আবার দেখতে পারবেন।';
-
-  @override
-  String get mcpScopeTitle => 'সহকারীরা কী দেখতে পারে';
 
   @override
   String get mcpScopeRangeTitle => 'ইতিহাস';
@@ -5509,9 +5481,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get mcpActivityKeep => 'কার্যকলাপ লগ রাখুন';
 
   @override
-  String get mcpConnectTitle => 'একটি সহকারী সংযুক্ত করুন';
-
-  @override
   String get mcpConnectDescription =>
       'একটি সহকারী বেছে নিন, তারপর আপনার টুলের সেটিংস কপি করুন।';
 
@@ -5527,13 +5496,6 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get mcpConnectDesktopNote =>
       'Claude Desktop URL দিয়ে স্থানীয় সার্ভারে পৌঁছাতে পারে না, তাই এটি একটি ছোট এক্সটেনশন ব্যবহার করে। এটি সংরক্ষণ করুন, ইনস্টল করতে ফাইলটি খুলুন এবং চাইলে টোকেন পেস্ট করুন।';
-
-  @override
-  String get mcpAllowWritesTitle => 'সহকারীদের পরিবর্তন করতে দিন';
-
-  @override
-  String get mcpAllowWritesDescription =>
-      'সহকারীদের সীমা, বিভাগ ও ফোকাস টাইমার পরিবর্তন করতে দেয়। কোনো টুলকে অনুমতিতে না রাখলে প্রতিটি পরিবর্তনে Scolect-এ আপনার অনুমোদন চাওয়া হয়।';
 
   @override
   String get mcpToolStateOff => 'বন্ধ';
@@ -6020,10 +5982,6 @@ class AppLocalizationsBn extends AppLocalizations {
       'সব টুলের বদলে সহকারীদের টুল গ্রুপের একটি ছোট তালিকা দেখায়, ফলে অনেক কনটেক্সট বাঁচে। তারা প্রয়োজনীয় টুল খুঁজে নেয়। সহকারী টুল খুঁজে না পেলে বন্ধ করুন।';
 
   @override
-  String get mcpTokenKeepWarning =>
-      'এটি আপনার সহকারীর সেটিংসে কপি করুন। তৈরি সেটিংস কপি করতে নিচের বোতাম ব্যবহার করুন।';
-
-  @override
   String mcpRevokeConfirmTitle(String client) {
     return '$client সরাবেন?';
   }
@@ -6124,14 +6082,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get mcpCatTracking => 'ট্র্যাকিং';
-
-  @override
-  String mcpCopyFor(String app) {
-    return '$app এর জন্য কপি';
-  }
-
-  @override
-  String get mcpCopyJson => 'JSON হিসেবে কপি';
 
   @override
   String get mcpConnectTokenHint =>
@@ -6616,10 +6566,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get aiToolsNone => 'এখানে কোনো টুল নেই।';
-
-  @override
-  String get aiMcpNote =>
-      'Claude, ChatGPT বা Cursor-এর মতো অ্যাপকে আপনার স্ক্রিন টাইম পড়তে দিন এবং শুধু আপনার অনুমোদনে সীমা বদলাতে দিন। স্থানীয় সংযোগ চালু করুন, আপনার অ্যাপ বেছে নিন ও সেটআপ কপি করুন। এটি Scolect-এর বিল্ট-ইন সহকারী থেকে আলাদা।';
 
   @override
   String get aiWebReadOnly =>
@@ -7418,4 +7364,169 @@ class AppLocalizationsBn extends AppLocalizations {
   String trayUpdateTo(String version) {
     return '$version এ আপডেট করুন';
   }
+
+  @override
+  String get mcpUxTitle =>
+      'আপনার AI অ্যাপকে স্ক্রিন টাইম সম্পর্কে জিজ্ঞাসা করুন';
+
+  @override
+  String get mcpUxIntro =>
+      'Claude, Codex বা Cursor-এর মতো অ্যাপ যুক্ত করুন, তারপর জিজ্ঞাসা করুন “এই সপ্তাহে আমি YouTube-এ কত সময় কাটিয়েছি?”';
+
+  @override
+  String get mcpUxEnableDescription =>
+      'শুধু এই কম্পিউটারে আপনার সেট করা অ্যাপগুলোই যুক্ত হতে পারে। Scolect ইন্টারনেটে কিছু পাঠায় না, তবে যুক্ত অ্যাপ যা পড়ে তা তার AI কোম্পানির সাথে শেয়ার করতে পারে।';
+
+  @override
+  String get mcpUxOn => 'চালু আছে। AI অ্যাপ ব্যবহারের সময় Scolect খোলা রাখুন।';
+
+  @override
+  String get mcpUxOff => 'বন্ধ আছে। কোনো অ্যাপ কিছু পড়তে পারবে না।';
+
+  @override
+  String get mcpUxStartFailed =>
+      'Scolect সংযোগ চালু করতে পারেনি। সম্ভবত অন্য কোনো প্রোগ্রাম বাধা দিচ্ছে।';
+
+  @override
+  String get mcpUxFix => 'ঠিক করুন';
+
+  @override
+  String get mcpUxConnectTitle => '১. আপনার AI অ্যাপ যুক্ত করুন';
+
+  @override
+  String get mcpUxConnectHint =>
+      'আপনার অ্যাপ বেছে নিন। Scolect ধাপে ধাপে দেখাবে।';
+
+  @override
+  String get mcpUxOtherApp => 'অন্য অ্যাপ';
+
+  @override
+  String get mcpUxAppNameHint => 'অ্যাপের নাম, যেমন Cursor';
+
+  @override
+  String get mcpUxNotUsedYet => 'এখনও যুক্ত হয়নি';
+
+  @override
+  String get mcpUxSetup => 'সেটআপের ধাপ';
+
+  @override
+  String get mcpUxRemove => 'সরান';
+
+  @override
+  String get mcpUxSeeTitle => '২. সে কী দেখতে পারবে বেছে নিন';
+
+  @override
+  String get mcpUxAppsHint => 'কোন অ্যাপ কতক্ষণ ব্যবহার করেন।';
+
+  @override
+  String get mcpUxWebsitesHint => 'কোন ওয়েবসাইটে কতক্ষণ থাকেন।';
+
+  @override
+  String get mcpUxFocusHint => 'আপনার ফোকাস টাইমার সেশন।';
+
+  @override
+  String get mcpUxLimitsHint => 'আপনার ঠিক করা দৈনিক সীমা।';
+
+  @override
+  String get mcpUxMorePrivate =>
+      'আরও ব্যক্তিগত তথ্য। আপনি চালু না করলে বন্ধ থাকে।';
+
+  @override
+  String get mcpUxChangeTitle => '৩. সে কি কিছু বদলাতে পারবে?';
+
+  @override
+  String get mcpUxViewOnly => 'না, শুধু দেখতে পারবে';
+
+  @override
+  String get mcpUxViewOnlyHint => 'প্রশ্নের উত্তর দেয়, কিন্তু কিছু বদলায় না।';
+
+  @override
+  String get mcpUxAskFirst => 'হ্যাঁ, তবে আগে আমাকে জিজ্ঞাসা করবে';
+
+  @override
+  String get mcpUxAskFirstHint =>
+      'সীমা ঠিক করা, ক্যাটাগরি গোছানো বা ফোকাস টাইমার চালাতে পারে। আপনি Scolect-এ অনুমোদন দেন এবং বেশিরভাগ ফিরিয়ে নিতে পারেন।';
+
+  @override
+  String get mcpUxAdvanced => 'উন্নত সেটিংস';
+
+  @override
+  String get mcpUxAdvancedHint => 'সাধারণ ব্যবহারে এগুলো লাগে না।';
+
+  @override
+  String get mcpUxManual => 'ম্যানুয়াল সেটআপ';
+
+  @override
+  String mcpUxDialogTitle(String app) {
+    return '$app যুক্ত করুন';
+  }
+
+  @override
+  String get mcpUxDesktop1 => 'Scolect অ্যাড-অন সেভ করুন।';
+
+  @override
+  String get mcpUxSaveAddon => 'অ্যাড-অন সেভ করুন';
+
+  @override
+  String get mcpUxDesktop2 =>
+      'সেভ করা ফাইলটি খুলুন। Claude Desktop ইনস্টল করতে বলবে।';
+
+  @override
+  String get mcpUxDesktop3 =>
+      'Scolect টোকেন চাইলে আপনার অ্যাক্সেস কোড পেস্ট করুন।';
+
+  @override
+  String mcpUxDesktopPort(String port) {
+    return 'পোর্টে $port লিখুন।';
+  }
+
+  @override
+  String get mcpUxCopyCode => 'অ্যাক্সেস কোড কপি করুন';
+
+  @override
+  String get mcpUxTerm1 => 'সেটআপ কমান্ড কপি করুন।';
+
+  @override
+  String get mcpUxCopyCommand => 'কমান্ড কপি করুন';
+
+  @override
+  String get mcpUxTerm2 => 'টার্মিনাল খুলে পেস্ট করুন ও Enter চাপুন।';
+
+  @override
+  String get mcpUxCopyStep => 'সেটিংস কপি করুন।';
+
+  @override
+  String get mcpUxCopySettings => 'সেটিংস কপি করুন';
+
+  @override
+  String get mcpUxCodex2 =>
+      'প্রথম অংশটি হোম ফোল্ডারের .codex/config.toml ফাইলে যোগ করুন। শেষ লাইনটি টার্মিনালে চালান।';
+
+  @override
+  String get mcpUxOther2 =>
+      'আপনার অ্যাপে MCP সার্ভার সেটিংস খুলে সার্ভার যোগ করে পেস্ট করুন।';
+
+  @override
+  String mcpUxRestart(String app) {
+    return '$app বন্ধ করে আবার খুলুন।';
+  }
+
+  @override
+  String get mcpUxTry => 'তারপর জিজ্ঞাসা করুন: “আজ আমার স্ক্রিন টাইম কত?”';
+
+  @override
+  String get mcpUxPrivate => 'অ্যাক্সেস কোড পাসওয়ার্ডের মতো। শেয়ার করবেন না।';
+
+  @override
+  String get mcpUxShowDetails => 'কী কপি হয় দেখুন';
+
+  @override
+  String get mcpUxWaiting => 'আপনার অ্যাপ যুক্ত হওয়ার অপেক্ষা…';
+
+  @override
+  String get mcpUxSuccess =>
+      'যুক্ত হয়েছে! Scolect আপনার অ্যাপের সাড়া পেয়েছে।';
+
+  @override
+  String get mcpUxNewCode => 'নতুন কোড তৈরি করুন';
 }

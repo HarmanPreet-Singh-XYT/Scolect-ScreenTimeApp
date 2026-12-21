@@ -9356,35 +9356,11 @@ abstract class AppLocalizations {
   /// **'{time} of this day isn\'t shown above because no time of day was recorded for it.'**
   String insTimelineUnplaced(String time);
 
-  /// No description provided for @mcpSectionTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'AI Assistants (MCP)'**
-  String get mcpSectionTitle;
-
   /// No description provided for @mcpEnableTitle.
   ///
   /// In en, this message translates to:
   /// **'Let AI assistants connect'**
   String get mcpEnableTitle;
-
-  /// No description provided for @mcpEnableDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Runs a local server on this computer so assistants such as Claude or Codex can read your screen-time data. Off by default and never reachable from other devices.'**
-  String get mcpEnableDescription;
-
-  /// No description provided for @mcpStatusRunning.
-  ///
-  /// In en, this message translates to:
-  /// **'Running on 127.0.0.1:{port}'**
-  String mcpStatusRunning(String port);
-
-  /// No description provided for @mcpStatusStopped.
-  ///
-  /// In en, this message translates to:
-  /// **'Not running'**
-  String get mcpStatusStopped;
 
   /// No description provided for @mcpStatusError.
   ///
@@ -9464,12 +9440,6 @@ abstract class AppLocalizations {
   /// **'Add assistant'**
   String get mcpAddClient;
 
-  /// No description provided for @mcpClientNameHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Name, for example Claude Code'**
-  String get mcpClientNameHint;
-
   /// No description provided for @mcpClientLastUsed.
   ///
   /// In en, this message translates to:
@@ -9529,24 +9499,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copied'**
   String get mcpCopied;
-
-  /// No description provided for @mcpTokenTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Assistant token'**
-  String get mcpTokenTitle;
-
-  /// No description provided for @mcpTokenBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Anyone who has this token can read the screen-time data you allow below, so keep it private. You can show it again later with Show token.'**
-  String get mcpTokenBody;
-
-  /// No description provided for @mcpScopeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'What assistants can see'**
-  String get mcpScopeTitle;
 
   /// No description provided for @mcpScopeRangeTitle.
   ///
@@ -9680,12 +9632,6 @@ abstract class AppLocalizations {
   /// **'Keep an activity log'**
   String get mcpActivityKeep;
 
-  /// No description provided for @mcpConnectTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Connect an assistant'**
-  String get mcpConnectTitle;
-
   /// No description provided for @mcpConnectDescription.
   ///
   /// In en, this message translates to:
@@ -9715,18 +9661,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Claude Desktop cannot reach local servers by URL, so it uses a small extension. Save it, open the file to install it, and paste a token when asked.'**
   String get mcpConnectDesktopNote;
-
-  /// No description provided for @mcpAllowWritesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow assistants to make changes'**
-  String get mcpAllowWritesTitle;
-
-  /// No description provided for @mcpAllowWritesDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Lets assistants change limits, categories and the focus timer. Each change asks for your approval in Scolect unless you set a tool to Allow.'**
-  String get mcpAllowWritesDescription;
 
   /// No description provided for @mcpToolStateOff.
   ///
@@ -10538,12 +10472,6 @@ abstract class AppLocalizations {
   /// **'Shows assistants a short list of tool groups instead of every tool, which saves them a lot of context. They look up the tools they need. Turn off if your assistant has trouble finding tools.'**
   String get mcpCompactToolsDescription;
 
-  /// No description provided for @mcpTokenKeepWarning.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy it into your assistant\'s settings. Use the buttons below to copy ready-made settings.'**
-  String get mcpTokenKeepWarning;
-
   /// No description provided for @mcpRevokeConfirmTitle.
   ///
   /// In en, this message translates to:
@@ -10711,18 +10639,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tracking'**
   String get mcpCatTracking;
-
-  /// No description provided for @mcpCopyFor.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy for {app}'**
-  String mcpCopyFor(String app);
-
-  /// No description provided for @mcpCopyJson.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy as JSON'**
-  String get mcpCopyJson;
 
   /// No description provided for @mcpConnectTokenHint.
   ///
@@ -11557,12 +11473,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No tools are available here.'**
   String get aiToolsNone;
-
-  /// No description provided for @aiMcpNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Let apps like Claude, ChatGPT or Cursor read your screen time and, only if you approve, change limits. Turn on the local connection, pick your app, and copy the setup. This is separate from the assistant built into Scolect.'**
-  String get aiMcpNote;
 
   /// No description provided for @aiWebReadOnly.
   ///
@@ -12961,6 +12871,300 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Update to {version}'**
   String trayUpdateTo(String version);
+
+  /// No description provided for @mcpUxTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your AI app about your screen time'**
+  String get mcpUxTitle;
+
+  /// No description provided for @mcpUxIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect an app like Claude, Codex or Cursor, then ask it things like “How much time did I spend on YouTube this week?”'**
+  String get mcpUxIntro;
+
+  /// No description provided for @mcpUxEnableDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Only apps you set up on this computer can connect. Scolect sends nothing over the internet, but a connected app may share what it reads with its AI company.'**
+  String get mcpUxEnableDescription;
+
+  /// No description provided for @mcpUxOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On. Keep Scolect open while you use your AI app.'**
+  String get mcpUxOn;
+
+  /// No description provided for @mcpUxOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off. No app can read anything.'**
+  String get mcpUxOff;
+
+  /// No description provided for @mcpUxStartFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Scolect couldn’t start the connection. Another program may be in the way.'**
+  String get mcpUxStartFailed;
+
+  /// No description provided for @mcpUxFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix it'**
+  String get mcpUxFix;
+
+  /// No description provided for @mcpUxConnectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Connect your AI app'**
+  String get mcpUxConnectTitle;
+
+  /// No description provided for @mcpUxConnectHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the app you use. Scolect walks you through it.'**
+  String get mcpUxConnectHint;
+
+  /// No description provided for @mcpUxOtherApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Another app'**
+  String get mcpUxOtherApp;
+
+  /// No description provided for @mcpUxAppNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'App name, for example Cursor'**
+  String get mcpUxAppNameHint;
+
+  /// No description provided for @mcpUxNotUsedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected yet'**
+  String get mcpUxNotUsedYet;
+
+  /// No description provided for @mcpUxSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup steps'**
+  String get mcpUxSetup;
+
+  /// No description provided for @mcpUxRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get mcpUxRemove;
+
+  /// No description provided for @mcpUxSeeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'2. Choose what it can see'**
+  String get mcpUxSeeTitle;
+
+  /// No description provided for @mcpUxAppsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Which apps you use and for how long.'**
+  String get mcpUxAppsHint;
+
+  /// No description provided for @mcpUxWebsitesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Which websites you visit and for how long.'**
+  String get mcpUxWebsitesHint;
+
+  /// No description provided for @mcpUxFocusHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your focus timer sessions.'**
+  String get mcpUxFocusHint;
+
+  /// No description provided for @mcpUxLimitsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The daily limits you have set.'**
+  String get mcpUxLimitsHint;
+
+  /// No description provided for @mcpUxMorePrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'More personal details. These stay off unless you turn them on.'**
+  String get mcpUxMorePrivate;
+
+  /// No description provided for @mcpUxChangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'3. Can it change things?'**
+  String get mcpUxChangeTitle;
+
+  /// No description provided for @mcpUxViewOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'No, it can only look'**
+  String get mcpUxViewOnly;
+
+  /// No description provided for @mcpUxViewOnlyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It can answer questions but cannot change anything.'**
+  String get mcpUxViewOnlyHint;
+
+  /// No description provided for @mcpUxAskFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, but ask me first'**
+  String get mcpUxAskFirst;
+
+  /// No description provided for @mcpUxAskFirstHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It can set limits, tidy categories or run the focus timer. You approve changes in Scolect and can undo most of them.'**
+  String get mcpUxAskFirstHint;
+
+  /// No description provided for @mcpUxAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced settings'**
+  String get mcpUxAdvanced;
+
+  /// No description provided for @mcpUxAdvancedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You don’t need these for normal use.'**
+  String get mcpUxAdvancedHint;
+
+  /// No description provided for @mcpUxManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual setup'**
+  String get mcpUxManual;
+
+  /// No description provided for @mcpUxDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect {app}'**
+  String mcpUxDialogTitle(String app);
+
+  /// No description provided for @mcpUxDesktop1.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the Scolect add-on.'**
+  String get mcpUxDesktop1;
+
+  /// No description provided for @mcpUxSaveAddon.
+  ///
+  /// In en, this message translates to:
+  /// **'Save add-on'**
+  String get mcpUxSaveAddon;
+
+  /// No description provided for @mcpUxDesktop2.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the saved file. Claude Desktop will ask to install it.'**
+  String get mcpUxDesktop2;
+
+  /// No description provided for @mcpUxDesktop3.
+  ///
+  /// In en, this message translates to:
+  /// **'When it asks for a Scolect token, paste your access code.'**
+  String get mcpUxDesktop3;
+
+  /// No description provided for @mcpUxDesktopPort.
+  ///
+  /// In en, this message translates to:
+  /// **'For the port, enter {port}.'**
+  String mcpUxDesktopPort(String port);
+
+  /// No description provided for @mcpUxCopyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy access code'**
+  String get mcpUxCopyCode;
+
+  /// No description provided for @mcpUxTerm1.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the setup command.'**
+  String get mcpUxTerm1;
+
+  /// No description provided for @mcpUxCopyCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy command'**
+  String get mcpUxCopyCommand;
+
+  /// No description provided for @mcpUxTerm2.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a terminal, paste it and press Enter.'**
+  String get mcpUxTerm2;
+
+  /// No description provided for @mcpUxCopyStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the settings.'**
+  String get mcpUxCopyStep;
+
+  /// No description provided for @mcpUxCopySettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy settings'**
+  String get mcpUxCopySettings;
+
+  /// No description provided for @mcpUxCodex2.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the first part to the file .codex/config.toml in your home folder. Run the last line in a terminal.'**
+  String get mcpUxCodex2;
+
+  /// No description provided for @mcpUxOther2.
+  ///
+  /// In en, this message translates to:
+  /// **'In your app, find its MCP server settings, add a server and paste.'**
+  String get mcpUxOther2;
+
+  /// No description provided for @mcpUxRestart.
+  ///
+  /// In en, this message translates to:
+  /// **'Close {app} and open it again.'**
+  String mcpUxRestart(String app);
+
+  /// No description provided for @mcpUxTry.
+  ///
+  /// In en, this message translates to:
+  /// **'Then ask it: “How much screen time did I have today?”'**
+  String get mcpUxTry;
+
+  /// No description provided for @mcpUxPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'The access code works like a password. Don’t share it.'**
+  String get mcpUxPrivate;
+
+  /// No description provided for @mcpUxShowDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Show what gets copied'**
+  String get mcpUxShowDetails;
+
+  /// No description provided for @mcpUxWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your app to connect…'**
+  String get mcpUxWaiting;
+
+  /// No description provided for @mcpUxSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected! Scolect has heard from your app.'**
+  String get mcpUxSuccess;
+
+  /// No description provided for @mcpUxNewCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new code'**
+  String get mcpUxNewCode;
 }
 
 class _AppLocalizationsDelegate

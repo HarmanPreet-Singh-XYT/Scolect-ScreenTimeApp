@@ -5136,22 +5136,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get mcpSectionTitle => 'AI 助手 (MCP)';
-
-  @override
   String get mcpEnableTitle => '允许 AI 助手连接';
-
-  @override
-  String get mcpEnableDescription =>
-      '在此电脑上运行本地服务器，让 Claude 或 Codex 等助手读取您的屏幕使用时间数据。默认关闭，其他设备无法访问。';
-
-  @override
-  String mcpStatusRunning(String port) {
-    return '正在 127.0.0.1:$port 上运行';
-  }
-
-  @override
-  String get mcpStatusStopped => '未运行';
 
   @override
   String mcpStatusError(String error) {
@@ -5195,9 +5180,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mcpAddClient => '添加助手';
 
   @override
-  String get mcpClientNameHint => '名称，例如 Claude Code';
-
-  @override
   String mcpClientLastUsed(String when) {
     return '上次使用：$when';
   }
@@ -5228,16 +5210,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mcpCopied => '已复制';
-
-  @override
-  String get mcpTokenTitle => '助手令牌';
-
-  @override
-  String get mcpTokenBody =>
-      '任何拥有此令牌的人都可以读取您在下方允许的屏幕使用时间数据，请妥善保密。之后可通过“显示令牌”再次查看。';
-
-  @override
-  String get mcpScopeTitle => '助手可以查看的内容';
 
   @override
   String get mcpScopeRangeTitle => '历史记录';
@@ -5306,9 +5278,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mcpActivityKeep => '保留活动日志';
 
   @override
-  String get mcpConnectTitle => '连接助手';
-
-  @override
   String get mcpConnectDescription => '选择一个助手，然后复制适用于您工具的设置。';
 
   @override
@@ -5323,13 +5292,6 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get mcpConnectDesktopNote =>
       'Claude Desktop 无法通过 URL 访问本地服务器，因此使用一个小型扩展。保存后打开文件进行安装，并在提示时粘贴令牌。';
-
-  @override
-  String get mcpAllowWritesTitle => '允许助手进行更改';
-
-  @override
-  String get mcpAllowWritesDescription =>
-      '允许助手更改限额、类别和专注计时器。除非您将某个工具设为“允许”，否则每次更改都会在 Scolect 中请求您批准。';
 
   @override
   String get mcpToolStateOff => '关闭';
@@ -5807,9 +5769,6 @@ class AppLocalizationsZh extends AppLocalizations {
       '向助手显示简短的工具分组列表，而不是全部工具，可大幅节省上下文。助手会自行查找所需工具。如果助手找不到工具，请关闭此项。';
 
   @override
-  String get mcpTokenKeepWarning => '请将其复制到助手的设置中。可使用下方按钮复制现成的设置。';
-
-  @override
   String mcpRevokeConfirmTitle(String client) {
     return '移除 $client？';
   }
@@ -5904,14 +5863,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mcpCatTracking => '追踪';
-
-  @override
-  String mcpCopyFor(String app) {
-    return '复制给 $app';
-  }
-
-  @override
-  String get mcpCopyJson => '复制为 JSON';
 
   @override
   String get mcpConnectTokenHint =>
@@ -6360,10 +6311,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get aiToolsNone => '这里没有可用的工具。';
-
-  @override
-  String get aiMcpNote =>
-      '让 Claude、ChatGPT、Cursor 等应用读取你的屏幕使用时间，并且只有在你批准后才能更改限额。开启本地连接，选择你的应用并复制设置。这与 Scolect 内置的助手是相互独立的。';
 
   @override
   String get aiWebReadOnly => '在浏览器扩展中，助手可以读取网站使用时间，但不能更改任何内容。';
@@ -7121,4 +7068,160 @@ class AppLocalizationsZh extends AppLocalizations {
   String trayUpdateTo(String version) {
     return '更新到 $version';
   }
+
+  @override
+  String get mcpUxTitle => '向你的 AI 应用询问屏幕使用时间';
+
+  @override
+  String get mcpUxIntro =>
+      '连接 Claude、Codex 或 Cursor 等应用，然后问它“我这周在 YouTube 上花了多少时间？”';
+
+  @override
+  String get mcpUxEnableDescription =>
+      '只有你在本机设置过的应用才能连接。Scolect 不会通过互联网发送任何内容，但已连接的应用可能会把读取的内容分享给它的 AI 公司。';
+
+  @override
+  String get mcpUxOn => '已开启。使用 AI 应用时请保持 Scolect 运行。';
+
+  @override
+  String get mcpUxOff => '已关闭。任何应用都无法读取数据。';
+
+  @override
+  String get mcpUxStartFailed => 'Scolect 无法启动连接，可能被其他程序占用。';
+
+  @override
+  String get mcpUxFix => '修复';
+
+  @override
+  String get mcpUxConnectTitle => '1. 连接你的 AI 应用';
+
+  @override
+  String get mcpUxConnectHint => '选择你使用的应用，Scolect 会一步步引导你。';
+
+  @override
+  String get mcpUxOtherApp => '其他应用';
+
+  @override
+  String get mcpUxAppNameHint => '应用名称，例如 Cursor';
+
+  @override
+  String get mcpUxNotUsedYet => '尚未连接';
+
+  @override
+  String get mcpUxSetup => '设置步骤';
+
+  @override
+  String get mcpUxRemove => '移除';
+
+  @override
+  String get mcpUxSeeTitle => '2. 选择它能看到什么';
+
+  @override
+  String get mcpUxAppsHint => '你使用哪些应用以及使用时长。';
+
+  @override
+  String get mcpUxWebsitesHint => '你访问哪些网站以及停留时长。';
+
+  @override
+  String get mcpUxFocusHint => '你的专注计时记录。';
+
+  @override
+  String get mcpUxLimitsHint => '你设置的每日限额。';
+
+  @override
+  String get mcpUxMorePrivate => '更私密的信息。默认关闭，需你手动开启。';
+
+  @override
+  String get mcpUxChangeTitle => '3. 它能修改设置吗？';
+
+  @override
+  String get mcpUxViewOnly => '不能，只能查看';
+
+  @override
+  String get mcpUxViewOnlyHint => '可以回答问题，但不能做任何修改。';
+
+  @override
+  String get mcpUxAskFirst => '可以，但先问我';
+
+  @override
+  String get mcpUxAskFirstHint =>
+      '可以设置限额、整理分类或控制专注计时器。修改需在 Scolect 中批准，且大多可以撤销。';
+
+  @override
+  String get mcpUxAdvanced => '高级设置';
+
+  @override
+  String get mcpUxAdvancedHint => '日常使用无需更改。';
+
+  @override
+  String get mcpUxManual => '手动设置';
+
+  @override
+  String mcpUxDialogTitle(String app) {
+    return '连接 $app';
+  }
+
+  @override
+  String get mcpUxDesktop1 => '保存 Scolect 扩展。';
+
+  @override
+  String get mcpUxSaveAddon => '保存扩展';
+
+  @override
+  String get mcpUxDesktop2 => '打开保存的文件，Claude Desktop 会提示安装。';
+
+  @override
+  String get mcpUxDesktop3 => '当它要求输入 Scolect 令牌时，粘贴你的访问码。';
+
+  @override
+  String mcpUxDesktopPort(String port) {
+    return '端口请填写 $port。';
+  }
+
+  @override
+  String get mcpUxCopyCode => '复制访问码';
+
+  @override
+  String get mcpUxTerm1 => '复制设置命令。';
+
+  @override
+  String get mcpUxCopyCommand => '复制命令';
+
+  @override
+  String get mcpUxTerm2 => '打开终端，粘贴后按回车。';
+
+  @override
+  String get mcpUxCopyStep => '复制设置内容。';
+
+  @override
+  String get mcpUxCopySettings => '复制设置';
+
+  @override
+  String get mcpUxCodex2 => '将第一部分添加到用户主目录下的 .codex/config.toml 文件，并在终端运行最后一行。';
+
+  @override
+  String get mcpUxOther2 => '在你的应用中找到 MCP 服务器设置，添加服务器并粘贴。';
+
+  @override
+  String mcpUxRestart(String app) {
+    return '关闭 $app 后重新打开。';
+  }
+
+  @override
+  String get mcpUxTry => '然后问它：“我今天的屏幕使用时间是多少？”';
+
+  @override
+  String get mcpUxPrivate => '访问码相当于密码，请勿分享。';
+
+  @override
+  String get mcpUxShowDetails => '查看复制内容';
+
+  @override
+  String get mcpUxWaiting => '正在等待你的应用连接…';
+
+  @override
+  String get mcpUxSuccess => '已连接！Scolect 收到了你的应用的请求。';
+
+  @override
+  String get mcpUxNewCode => '生成新访问码';
 }

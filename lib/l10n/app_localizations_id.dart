@@ -5322,22 +5322,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get mcpSectionTitle => 'Asisten AI (MCP)';
-
-  @override
   String get mcpEnableTitle => 'Izinkan asisten AI terhubung';
-
-  @override
-  String get mcpEnableDescription =>
-      'Menjalankan server lokal di komputer ini agar asisten seperti Claude atau Codex dapat membaca data waktu layar Anda. Nonaktif secara default dan tidak pernah dapat diakses dari perangkat lain.';
-
-  @override
-  String mcpStatusRunning(String port) {
-    return 'Berjalan di 127.0.0.1:$port';
-  }
-
-  @override
-  String get mcpStatusStopped => 'Tidak berjalan';
 
   @override
   String mcpStatusError(String error) {
@@ -5384,9 +5369,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get mcpAddClient => 'Tambah asisten';
 
   @override
-  String get mcpClientNameHint => 'Nama, misalnya Claude Code';
-
-  @override
   String mcpClientLastUsed(String when) {
     return 'Terakhir digunakan $when';
   }
@@ -5418,16 +5400,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get mcpCopied => 'Disalin';
-
-  @override
-  String get mcpTokenTitle => 'Token asisten';
-
-  @override
-  String get mcpTokenBody =>
-      'Siapa pun yang memiliki token ini dapat membaca data waktu layar yang Anda izinkan di bawah, jadi rahasiakan. Anda dapat menampilkannya lagi nanti dengan Tampilkan token.';
-
-  @override
-  String get mcpScopeTitle => 'Yang dapat dilihat asisten';
 
   @override
   String get mcpScopeRangeTitle => 'Riwayat';
@@ -5501,9 +5473,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get mcpActivityKeep => 'Simpan log aktivitas';
 
   @override
-  String get mcpConnectTitle => 'Hubungkan asisten';
-
-  @override
   String get mcpConnectDescription =>
       'Pilih asisten, lalu salin pengaturan untuk alat Anda.';
 
@@ -5519,13 +5488,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get mcpConnectDesktopNote =>
       'Claude Desktop tidak dapat menjangkau server lokal lewat URL, jadi memakai ekstensi kecil. Simpan, buka file untuk memasangnya, dan tempel token saat diminta.';
-
-  @override
-  String get mcpAllowWritesTitle => 'Izinkan asisten membuat perubahan';
-
-  @override
-  String get mcpAllowWritesDescription =>
-      'Memungkinkan asisten mengubah batas, kategori, dan timer fokus. Setiap perubahan meminta persetujuan Anda di Scolect kecuali Anda mengatur alat ke Izinkan.';
 
   @override
   String get mcpToolStateOff => 'Mati';
@@ -6016,10 +5978,6 @@ class AppLocalizationsId extends AppLocalizations {
       'Menampilkan daftar singkat grup alat kepada asisten, bukan semua alat, sehingga menghemat banyak konteks. Mereka mencari alat yang dibutuhkan. Matikan jika asisten Anda kesulitan menemukan alat.';
 
   @override
-  String get mcpTokenKeepWarning =>
-      'Salin ke pengaturan asisten Anda. Gunakan tombol di bawah untuk menyalin pengaturan siap pakai.';
-
-  @override
   String mcpRevokeConfirmTitle(String client) {
     return 'Hapus $client?';
   }
@@ -6120,14 +6078,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get mcpCatTracking => 'Pelacakan';
-
-  @override
-  String mcpCopyFor(String app) {
-    return 'Salin untuk $app';
-  }
-
-  @override
-  String get mcpCopyJson => 'Salin sebagai JSON';
 
   @override
   String get mcpConnectTokenHint =>
@@ -6609,10 +6559,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get aiToolsNone => 'Tidak ada alat yang tersedia di sini.';
-
-  @override
-  String get aiMcpNote =>
-      'Biarkan aplikasi seperti Claude, ChatGPT, atau Cursor membaca waktu layar Anda dan, hanya jika Anda setuju, mengubah batas. Aktifkan koneksi lokal, pilih aplikasi Anda, dan salin pengaturannya. Ini terpisah dari asisten bawaan Scolect.';
 
   @override
   String get aiWebReadOnly =>
@@ -7415,4 +7361,171 @@ class AppLocalizationsId extends AppLocalizations {
   String trayUpdateTo(String version) {
     return 'Perbarui ke $version';
   }
+
+  @override
+  String get mcpUxTitle => 'Tanyakan waktu layar Anda ke aplikasi AI';
+
+  @override
+  String get mcpUxIntro =>
+      'Hubungkan aplikasi seperti Claude, Codex, atau Cursor, lalu tanyakan misalnya “Berapa lama saya di YouTube minggu ini?”';
+
+  @override
+  String get mcpUxEnableDescription =>
+      'Hanya aplikasi yang Anda atur di komputer ini yang bisa terhubung. Scolect tidak mengirim apa pun lewat internet, tetapi aplikasi terhubung dapat membagikan yang dibacanya ke perusahaan AI-nya.';
+
+  @override
+  String get mcpUxOn =>
+      'Aktif. Biarkan Scolect terbuka saat memakai aplikasi AI.';
+
+  @override
+  String get mcpUxOff =>
+      'Nonaktif. Tidak ada aplikasi yang bisa membaca apa pun.';
+
+  @override
+  String get mcpUxStartFailed =>
+      'Scolect tidak bisa memulai koneksi. Mungkin ada program lain yang menghalangi.';
+
+  @override
+  String get mcpUxFix => 'Perbaiki';
+
+  @override
+  String get mcpUxConnectTitle => '1. Hubungkan aplikasi AI Anda';
+
+  @override
+  String get mcpUxConnectHint =>
+      'Pilih aplikasi yang Anda pakai. Scolect akan memandu Anda.';
+
+  @override
+  String get mcpUxOtherApp => 'Aplikasi lain';
+
+  @override
+  String get mcpUxAppNameHint => 'Nama aplikasi, misalnya Cursor';
+
+  @override
+  String get mcpUxNotUsedYet => 'Belum terhubung';
+
+  @override
+  String get mcpUxSetup => 'Langkah pengaturan';
+
+  @override
+  String get mcpUxRemove => 'Hapus';
+
+  @override
+  String get mcpUxSeeTitle => '2. Pilih yang boleh dilihatnya';
+
+  @override
+  String get mcpUxAppsHint => 'Aplikasi yang Anda pakai dan berapa lama.';
+
+  @override
+  String get mcpUxWebsitesHint => 'Situs yang Anda kunjungi dan berapa lama.';
+
+  @override
+  String get mcpUxFocusHint => 'Sesi fokus Anda.';
+
+  @override
+  String get mcpUxLimitsHint => 'Batas harian yang Anda tetapkan.';
+
+  @override
+  String get mcpUxMorePrivate =>
+      'Detail yang lebih pribadi. Tetap nonaktif kecuali Anda aktifkan.';
+
+  @override
+  String get mcpUxChangeTitle => '3. Bolehkah ia mengubah sesuatu?';
+
+  @override
+  String get mcpUxViewOnly => 'Tidak, hanya melihat';
+
+  @override
+  String get mcpUxViewOnlyHint =>
+      'Bisa menjawab pertanyaan, tetapi tidak mengubah apa pun.';
+
+  @override
+  String get mcpUxAskFirst => 'Ya, tetapi tanya saya dulu';
+
+  @override
+  String get mcpUxAskFirstHint =>
+      'Bisa membuat batas, merapikan kategori, atau menjalankan timer fokus. Anda menyetujui di Scolect dan bisa membatalkan sebagian besar.';
+
+  @override
+  String get mcpUxAdvanced => 'Pengaturan lanjutan';
+
+  @override
+  String get mcpUxAdvancedHint => 'Tidak diperlukan untuk pemakaian biasa.';
+
+  @override
+  String get mcpUxManual => 'Pengaturan manual';
+
+  @override
+  String mcpUxDialogTitle(String app) {
+    return 'Hubungkan $app';
+  }
+
+  @override
+  String get mcpUxDesktop1 => 'Simpan add-on Scolect.';
+
+  @override
+  String get mcpUxSaveAddon => 'Simpan add-on';
+
+  @override
+  String get mcpUxDesktop2 =>
+      'Buka file yang disimpan. Claude Desktop akan meminta memasangnya.';
+
+  @override
+  String get mcpUxDesktop3 =>
+      'Saat diminta token Scolect, tempel kode akses Anda.';
+
+  @override
+  String mcpUxDesktopPort(String port) {
+    return 'Untuk port, isi $port.';
+  }
+
+  @override
+  String get mcpUxCopyCode => 'Salin kode akses';
+
+  @override
+  String get mcpUxTerm1 => 'Salin perintah pengaturan.';
+
+  @override
+  String get mcpUxCopyCommand => 'Salin perintah';
+
+  @override
+  String get mcpUxTerm2 => 'Buka terminal, tempel, lalu tekan Enter.';
+
+  @override
+  String get mcpUxCopyStep => 'Salin pengaturannya.';
+
+  @override
+  String get mcpUxCopySettings => 'Salin pengaturan';
+
+  @override
+  String get mcpUxCodex2 =>
+      'Tambahkan bagian pertama ke file .codex/config.toml di folder pribadi. Jalankan baris terakhir di terminal.';
+
+  @override
+  String get mcpUxOther2 =>
+      'Di aplikasi Anda, buka pengaturan server MCP, tambahkan server, lalu tempel.';
+
+  @override
+  String mcpUxRestart(String app) {
+    return 'Tutup $app lalu buka lagi.';
+  }
+
+  @override
+  String get mcpUxTry => 'Lalu tanyakan: “Berapa waktu layar saya hari ini?”';
+
+  @override
+  String get mcpUxPrivate => 'Kode akses seperti kata sandi. Jangan dibagikan.';
+
+  @override
+  String get mcpUxShowDetails => 'Lihat yang disalin';
+
+  @override
+  String get mcpUxWaiting => 'Menunggu aplikasi Anda terhubung…';
+
+  @override
+  String get mcpUxSuccess =>
+      'Terhubung! Scolect sudah menerima sinyal dari aplikasi Anda.';
+
+  @override
+  String get mcpUxNewCode => 'Buat kode baru';
 }

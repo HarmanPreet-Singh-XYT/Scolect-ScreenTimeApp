@@ -5315,22 +5315,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get mcpSectionTitle => 'مساعدو الذكاء الاصطناعي (MCP)';
-
-  @override
   String get mcpEnableTitle => 'السماح لمساعدي الذكاء الاصطناعي بالاتصال';
-
-  @override
-  String get mcpEnableDescription =>
-      'يشغّل خادمًا محليًا على هذا الكمبيوتر حتى يتمكن مساعدون مثل Claude أو Codex من قراءة بيانات وقت الشاشة. متوقف افتراضيًا ولا يمكن الوصول إليه من أجهزة أخرى.';
-
-  @override
-  String mcpStatusRunning(String port) {
-    return 'يعمل على 127.0.0.1:$port';
-  }
-
-  @override
-  String get mcpStatusStopped => 'متوقف';
 
   @override
   String mcpStatusError(String error) {
@@ -5377,9 +5362,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mcpAddClient => 'إضافة مساعد';
 
   @override
-  String get mcpClientNameHint => 'الاسم، مثل Claude Code';
-
-  @override
   String mcpClientLastUsed(String when) {
     return 'آخر استخدام: $when';
   }
@@ -5410,16 +5392,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mcpCopied => 'تم النسخ';
-
-  @override
-  String get mcpTokenTitle => 'رمز المساعد';
-
-  @override
-  String get mcpTokenBody =>
-      'أي شخص يملك هذا الرمز يمكنه قراءة بيانات وقت الشاشة التي تسمح بها أدناه، فاحتفظ به سرًا. يمكنك عرضه مجددًا لاحقًا عبر «إظهار الرمز».';
-
-  @override
-  String get mcpScopeTitle => 'ما يمكن للمساعدين رؤيته';
 
   @override
   String get mcpScopeRangeTitle => 'السجل';
@@ -5493,9 +5465,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mcpActivityKeep => 'الاحتفاظ بسجل النشاط';
 
   @override
-  String get mcpConnectTitle => 'ربط مساعد';
-
-  @override
   String get mcpConnectDescription => 'اختر مساعدًا ثم انسخ إعدادات أداتك.';
 
   @override
@@ -5510,13 +5479,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get mcpConnectDesktopNote =>
       'لا يستطيع Claude Desktop الوصول إلى الخوادم المحلية عبر عنوان URL، لذا يستخدم امتدادًا صغيرًا. احفظه، وافتح الملف لتثبيته، والصق الرمز عند الطلب.';
-
-  @override
-  String get mcpAllowWritesTitle => 'السماح للمساعدين بإجراء تغييرات';
-
-  @override
-  String get mcpAllowWritesDescription =>
-      'يتيح للمساعدين تغيير الحدود والفئات ومؤقت التركيز. يطلب كل تغيير موافقتك في Scolect ما لم تضبط الأداة على السماح.';
 
   @override
   String get mcpToolStateOff => 'متوقف';
@@ -6000,10 +5962,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعرض للمساعدين قائمة قصيرة بمجموعات الأدوات بدل كل الأدوات، مما يوفر الكثير من السياق. يبحثون عن الأدوات التي يحتاجونها. أوقفها إذا واجه مساعدك صعوبة في العثور على الأدوات.';
 
   @override
-  String get mcpTokenKeepWarning =>
-      'انسخه إلى إعدادات مساعدك. استخدم الأزرار أدناه لنسخ إعدادات جاهزة.';
-
-  @override
   String mcpRevokeConfirmTitle(String client) {
     return 'إزالة $client؟';
   }
@@ -6104,14 +6062,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mcpCatTracking => 'التتبع';
-
-  @override
-  String mcpCopyFor(String app) {
-    return 'نسخ لـ $app';
-  }
-
-  @override
-  String get mcpCopyJson => 'نسخ بصيغة JSON';
 
   @override
   String get mcpConnectTokenHint =>
@@ -6594,10 +6544,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aiToolsNone => 'لا توجد أدوات متاحة هنا.';
-
-  @override
-  String get aiMcpNote =>
-      'دع تطبيقات مثل Claude أو ChatGPT أو Cursor تقرأ وقت الشاشة لديك، ولا تغيّر الحدود إلا إذا وافقت. فعّل الاتصال المحلي واختر تطبيقك وانسخ الإعداد. هذا منفصل عن المساعد المدمج في Scolect.';
 
   @override
   String get aiWebReadOnly =>
@@ -7398,4 +7344,167 @@ class AppLocalizationsAr extends AppLocalizations {
   String trayUpdateTo(String version) {
     return 'التحديث إلى $version';
   }
+
+  @override
+  String get mcpUxTitle => 'اسأل تطبيق الذكاء الاصطناعي عن وقت الشاشة';
+
+  @override
+  String get mcpUxIntro =>
+      'اربط تطبيقًا مثل Claude أو Codex أو Cursor ثم اسأله مثلًا: «كم من الوقت قضيت على YouTube هذا الأسبوع؟»';
+
+  @override
+  String get mcpUxEnableDescription =>
+      'لا يمكن الاتصال إلا للتطبيقات التي تعدّها على هذا الحاسوب. لا يرسل Scolect شيئًا عبر الإنترنت، لكن قد يشارك التطبيق المتصل ما يقرؤه مع شركة الذكاء الاصطناعي الخاصة به.';
+
+  @override
+  String get mcpUxOn =>
+      'مفعّل. أبقِ Scolect مفتوحًا أثناء استخدام تطبيق الذكاء الاصطناعي.';
+
+  @override
+  String get mcpUxOff => 'متوقف. لا يمكن لأي تطبيق قراءة أي شيء.';
+
+  @override
+  String get mcpUxStartFailed =>
+      'تعذّر على Scolect بدء الاتصال. ربما يعيقه برنامج آخر.';
+
+  @override
+  String get mcpUxFix => 'إصلاح';
+
+  @override
+  String get mcpUxConnectTitle => '١. اربط تطبيق الذكاء الاصطناعي';
+
+  @override
+  String get mcpUxConnectHint =>
+      'اختر التطبيق الذي تستخدمه وسيرشدك Scolect خطوة بخطوة.';
+
+  @override
+  String get mcpUxOtherApp => 'تطبيق آخر';
+
+  @override
+  String get mcpUxAppNameHint => 'اسم التطبيق، مثل Cursor';
+
+  @override
+  String get mcpUxNotUsedYet => 'لم يتصل بعد';
+
+  @override
+  String get mcpUxSetup => 'خطوات الإعداد';
+
+  @override
+  String get mcpUxRemove => 'إزالة';
+
+  @override
+  String get mcpUxSeeTitle => '٢. اختر ما يمكنه رؤيته';
+
+  @override
+  String get mcpUxAppsHint => 'التطبيقات التي تستخدمها ومدة استخدامها.';
+
+  @override
+  String get mcpUxWebsitesHint => 'المواقع التي تزورها ومدة الزيارة.';
+
+  @override
+  String get mcpUxFocusHint => 'جلسات التركيز الخاصة بك.';
+
+  @override
+  String get mcpUxLimitsHint => 'الحدود اليومية التي وضعتها.';
+
+  @override
+  String get mcpUxMorePrivate =>
+      'تفاصيل أكثر خصوصية. تبقى متوقفة ما لم تفعّلها.';
+
+  @override
+  String get mcpUxChangeTitle => '٣. هل يمكنه تغيير الأشياء؟';
+
+  @override
+  String get mcpUxViewOnly => 'لا، يمكنه الاطلاع فقط';
+
+  @override
+  String get mcpUxViewOnlyHint => 'يجيب عن الأسئلة ولا يغيّر شيئًا.';
+
+  @override
+  String get mcpUxAskFirst => 'نعم، لكن اسألني أولًا';
+
+  @override
+  String get mcpUxAskFirstHint =>
+      'يمكنه وضع الحدود وترتيب الفئات وتشغيل مؤقت التركيز. توافق على التغييرات في Scolect ويمكنك التراجع عن معظمها.';
+
+  @override
+  String get mcpUxAdvanced => 'إعدادات متقدمة';
+
+  @override
+  String get mcpUxAdvancedHint => 'لا تحتاج إليها في الاستخدام العادي.';
+
+  @override
+  String get mcpUxManual => 'إعداد يدوي';
+
+  @override
+  String mcpUxDialogTitle(String app) {
+    return 'ربط $app';
+  }
+
+  @override
+  String get mcpUxDesktop1 => 'احفظ إضافة Scolect.';
+
+  @override
+  String get mcpUxSaveAddon => 'حفظ الإضافة';
+
+  @override
+  String get mcpUxDesktop2 =>
+      'افتح الملف المحفوظ وسيطلب Claude Desktop تثبيته.';
+
+  @override
+  String get mcpUxDesktop3 => 'عندما يطلب رمز Scolect، الصق رمز الوصول.';
+
+  @override
+  String mcpUxDesktopPort(String port) {
+    return 'في خانة المنفذ أدخل $port.';
+  }
+
+  @override
+  String get mcpUxCopyCode => 'نسخ رمز الوصول';
+
+  @override
+  String get mcpUxTerm1 => 'انسخ أمر الإعداد.';
+
+  @override
+  String get mcpUxCopyCommand => 'نسخ الأمر';
+
+  @override
+  String get mcpUxTerm2 => 'افتح الطرفية والصقه ثم اضغط Enter.';
+
+  @override
+  String get mcpUxCopyStep => 'انسخ الإعدادات.';
+
+  @override
+  String get mcpUxCopySettings => 'نسخ الإعدادات';
+
+  @override
+  String get mcpUxCodex2 =>
+      'أضف الجزء الأول إلى الملف .codex/config.toml في مجلدك الرئيسي، ونفّذ السطر الأخير في الطرفية.';
+
+  @override
+  String get mcpUxOther2 =>
+      'في تطبيقك افتح إعدادات خوادم MCP وأضف خادمًا ثم الصق.';
+
+  @override
+  String mcpUxRestart(String app) {
+    return 'أغلق $app ثم افتحه من جديد.';
+  }
+
+  @override
+  String get mcpUxTry => 'ثم اسأله: «كم كان وقت الشاشة لدي اليوم؟»';
+
+  @override
+  String get mcpUxPrivate => 'رمز الوصول مثل كلمة المرور. لا تشاركه.';
+
+  @override
+  String get mcpUxShowDetails => 'عرض ما يتم نسخه';
+
+  @override
+  String get mcpUxWaiting => 'في انتظار اتصال تطبيقك…';
+
+  @override
+  String get mcpUxSuccess => 'تم الاتصال! تلقّى Scolect طلبًا من تطبيقك.';
+
+  @override
+  String get mcpUxNewCode => 'إنشاء رمز جديد';
 }

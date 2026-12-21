@@ -151,14 +151,7 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
                     _Tab.memory => _memoryTab(l10n, theme),
                     _Tab.access => _accessTab(l10n, theme),
                     _Tab.tools => _toolsTab(l10n, theme),
-                    _Tab.mcp => Column(children: [
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
-                          child: InfoBar(
-                              title: Text(l10n.aiMcpNote), severity: InfoBarSeverity.info, isLong: true),
-                        ),
-                        const McpSection(),
-                      ]),
+                    _Tab.mcp => const McpSection(),
                   },
                 ),
               ),
