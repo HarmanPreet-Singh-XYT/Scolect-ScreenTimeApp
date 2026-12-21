@@ -216,7 +216,6 @@ class _TrayPanelState extends State<TrayPanel> {
                 fraction: app.screenTime.inSeconds /
                     topApps.first.screenTime.inSeconds,
                 color: design.primaryAccent,
-                badge: true,
               ),
         ],
       ),
@@ -390,15 +389,11 @@ class _UsageRow extends StatelessWidget {
   final double fraction;
   final Color color;
 
-  /// Leads the row with the name's initial, to tell apps apart at a glance.
-  final bool badge;
-
   const _UsageRow({
     required this.label,
     required this.value,
     required this.fraction,
     required this.color,
-    this.badge = false,
   });
 
   @override
@@ -406,50 +401,26 @@ class _UsageRow extends StatelessWidget {
     final theme = FluentTheme.of(context);
     return Padding(
       padding: const EdgeInsets.only(top: AppDesign.spacingSm),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (badge) ...[
-            Container(
-              width: 28,
-              height: 28,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: color.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(AppDesign.radiusSm),
+          Row(
+            children: [
+              Expanded(
+                child: Text(label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.typography.body!
+                        .copyWith(fontSize: AppDesign.fontMd)),
               ),
-              child: Text(
-                label.characters.isEmpty
-                    ? '?'
-                    : label.characters.first.toUpperCase(),
-                style: theme.typography.bodyStrong,
-              ),
-            ),
-            const SizedBox(width: AppDesign.spacingSm),
-          ],
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(label,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.typography.body!
-                              .copyWith(fontSize: AppDesign.fontMd)),
-                    ),
-                    const SizedBox(width: AppDesign.spacingSm),
-                    Text(value,
-                        style: theme.typography.caption!
-                            .copyWith(fontFeatures: _tabular)),
-                  ],
-                ),
-                const SizedBox(height: AppDesign.spacingXs),
-                _Bar(fraction: fraction, color: color),
-              ],
-            ),
+              const SizedBox(width: AppDesign.spacingSm),
+              Text(value,
+                  style: theme.typography.caption!
+                      .copyWith(fontFeatures: _tabular)),
+            ],
           ),
+          const SizedBox(height: AppDesign.spacingXs),
+          _Bar(fraction: fraction, color: color),
         ],
       ),
     );
