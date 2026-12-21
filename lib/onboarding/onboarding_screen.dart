@@ -205,7 +205,21 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 isDark: isDark,
               ),
 
-              // Skip button
+              // Page content
+              PageView.builder(
+                controller: _pageController,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: slides.length,
+                itemBuilder: (context, index) {
+                  return _OnboardingSlide(
+                    slide: slides[index],
+                    isDark: isDark,
+                  );
+                },
+              ),
+
+              // Skip button. Stays after the PageView: the page view fills the
+              // screen and would otherwise take the clicks.
               Positioned(
                 top: 20,
                 right: 24,
@@ -225,19 +239,6 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                     ),
                   ),
                 ),
-              ),
-
-              // Page content
-              PageView.builder(
-                controller: _pageController,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: slides.length,
-                itemBuilder: (context, index) {
-                  return _OnboardingSlide(
-                    slide: slides[index],
-                    isDark: isDark,
-                  );
-                },
               ),
 
               // Bottom controls
