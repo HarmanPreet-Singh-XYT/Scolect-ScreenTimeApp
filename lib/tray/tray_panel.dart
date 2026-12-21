@@ -28,7 +28,8 @@ class TrayPanel extends StatefulWidget {
 }
 
 class _TrayPanelState extends State<TrayPanel> {
-  static const int _appCount = 4;
+  // Rows of the app list that show before it scrolls (a half row peeks out).
+  static const double _appListMaxHeight = 190;
   static const int _limitCount = 3;
 
   // Kept between openings so the popup appears with content, not a spinner.
@@ -134,7 +135,7 @@ class _TrayPanelState extends State<TrayPanel> {
             .toList() ??
         [];
     apps.sort((a, b) => b.screenTime.compareTo(a.screenTime));
-    final topApps = apps.take(_appCount).toList();
+    final topApps = apps;
 
     final limits = [...?data?.applicationLimits]
       ..removeWhere((a) => a.dailyLimit <= Duration.zero)
@@ -208,15 +209,27 @@ class _TrayPanelState extends State<TrayPanel> {
               ),
             )
           else
-            for (final app in topApps)
-              _UsageRow(
-                label: app.name,
-                value: app.formattedScreenTime,
-                // Against the busiest app, so small days still read.
-                fraction: app.screenTime.inSeconds /
-                    topApps.first.screenTime.inSeconds,
-                color: design.primaryAccent,
+            // Every app, scrolling on its own so the popup keeps its height.
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxHeight: _appListMaxHeight),
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final app in topApps)
+                      _UsageRow(
+                        label: app.name,
+                        value: app.formattedScreenTime,
+                        // Against the busiest app, so small days still read.
+                        fraction: app.screenTime.inSeconds /
+                            topApps.first.screenTime.inSeconds,
+                        color: design.primaryAccent,
+                      ),
+                  ],
+                ),
               ),
+            ),
         ],
       ),
       if (limits.isNotEmpty) ...[

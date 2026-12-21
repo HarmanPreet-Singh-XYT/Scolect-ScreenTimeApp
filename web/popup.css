@@ -400,7 +400,11 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  max-height: 232px; /* ~4 rows visible, the rest scroll */
+  flex-shrink: 0;
+  scrollbar-width: thin;
 }
 
 .site-row {

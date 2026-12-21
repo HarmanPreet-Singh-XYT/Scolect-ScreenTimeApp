@@ -447,7 +447,7 @@ async function render() {
   const blockedDomains = storageData?.scolect_blocked_domains ?? [];
   document.getElementById('blockedCount').textContent = String(blockedDomains.length);
 
-  // ── Top sites (max 4) — private domains are never shown by name in the
+  // ── Top sites (all, scrollable) — private domains are never shown by name in the
   // list; whether they count toward totalSec/visitCount/siteCount above
   // depends on the "Include Private Items in Totals" setting.
   const list = document.getElementById('sitesList');
@@ -467,7 +467,7 @@ async function render() {
         <p>Start browsing to see<br>your top sites here.</p>
       </div>`);
   } else {
-    const top    = visibleDomains.slice(0, 4);
+    const top    = visibleDomains;
     const maxSec = top[0]?.seconds || 1;
 
     top.forEach((d, i) => {
@@ -518,7 +518,7 @@ async function render() {
 
   // Section hint
   const hint = document.getElementById('sectionHint');
-  hint.textContent = visibleDomains.length > 4 ? `+${visibleDomains.length - 4} more` : '';
+  hint.textContent = visibleDomains.length > 4 ? `${visibleDomains.length} sites` : '';
 
   // ── Site + Focus tabs (rendered every cycle regardless of active tab)
   await renderSiteTab(state, storageData);
