@@ -21,6 +21,14 @@ import 'mcp_tools.dart';
 ///
 /// They are only listed when `mcp.allowWrites` is on, and a per-tool setting
 /// of `off` hides them. The server never trusts the `readOnlyHint` annotation.
+int _idCount = 0;
+
+/// An id for something an assistant creates. The clock alone is not enough:
+/// on Windows two calls can read the same time, and deleting one of the two
+/// would then delete both.
+String newMcpId() =>
+    'mcp_${DateTime.now().microsecondsSinceEpoch}_${_idCount++}';
+
 class McpWriteTools {
   McpWriteTools({
     required this.reader,
@@ -505,7 +513,7 @@ class McpWriteTools {
       throw const McpToolException(
           'There are too many category rules already. Ask the user to remove some.');
     }
-    final id = 'mcp_${DateTime.now().microsecondsSinceEpoch}';
+    final id = newMcpId();
     return commit(
       tool: 'add_category_rule',
       caller: caller,

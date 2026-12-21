@@ -561,6 +561,11 @@ void main() {
   });
 
   group('rules, categories, names, privacy', () {
+    test('ids made in the same instant still differ', () {
+      final ids = {for (var i = 0; i < 1000; i++) newMcpId()};
+      expect(ids.length, 1000);
+    });
+
     test('rules can be edited, moved and deleted, each undoable', () async {
       await write('add_category_rule', {'contains': 'zoom', 'category': 'Hobby'});
       await write('add_category_rule', {'contains': 'figma', 'category': 'Hobby'});

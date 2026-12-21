@@ -478,7 +478,7 @@ class McpFeatureWrites {
       throw const McpToolException('There are too many category limits already. Ask the user to remove some.');
     }
     final after = CategoryLimit(
-      id: before?.id ?? 'mcp_${DateTime.now().microsecondsSinceEpoch}',
+      id: before?.id ?? newMcpId(),
       category: category,
       minutes: minutes,
       action: action,
