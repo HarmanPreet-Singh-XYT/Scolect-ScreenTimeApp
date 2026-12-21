@@ -6753,326 +6753,315 @@ class AppLocalizationsZh extends AppLocalizations {
       '同时统计你没有查看的标签页中正在播放音频或视频的网站的时间，例如工作时听的音乐或视频。默认关闭。';
 
   @override
-  String get guardianSectionTitle => 'Parental controls';
+  String get guardianSectionTitle => '家长控制';
 
   @override
-  String get guardianStatusOff => 'Off';
+  String get guardianStatusOff => '已关闭';
 
   @override
-  String get guardianStatusLocked => 'On, locked';
+  String get guardianStatusLocked => '已开启，已锁定';
 
   @override
-  String get guardianStatusUnlocked => 'On, unlocked';
+  String get guardianStatusUnlocked => '已开启，已解锁';
 
   @override
   String get guardianIntro =>
-      'Lock limits, blocking and tracking behind a guardian PIN. Without the PIN, nobody can raise or remove a limit, hide usage, restore a backup, or let an assistant change settings.';
+      '用监护人 PIN 锁定限额、拦截和跟踪。没有 PIN，任何人都无法提高或取消限额、隐藏使用记录、恢复备份，或让助手更改设置。';
 
   @override
   String get guardianAdminNote =>
-      'This only holds on a standard (non-admin) account. Someone with administrator rights can still quit or remove Scolect; attempts are written to the log below.';
+      '此功能仅在标准（非管理员）账户上有效。拥有管理员权限的人仍可退出或删除 Scolect;相关尝试会记录在下方日志中。';
 
   @override
-  String get guardianEnableTitle => 'Turn on parental controls';
+  String get guardianEnableTitle => '开启家长控制';
 
   @override
-  String get guardianEnableDescription =>
-      'Choose a PIN and keep the recovery code somewhere the child cannot see.';
+  String get guardianEnableDescription => '设置一个 PIN，并将恢复码放在孩子看不到的地方。';
 
   @override
-  String get guardianEnableAction => 'Set up';
+  String get guardianEnableAction => '设置';
 
   @override
-  String get guardianDisableTitle => 'Turn off parental controls';
+  String get guardianDisableTitle => '关闭家长控制';
 
   @override
-  String get guardianDisableDescription =>
-      'Removes the PIN and unlocks every setting.';
+  String get guardianDisableDescription => '移除 PIN 并解锁所有设置。';
 
   @override
-  String get guardianDisableAction => 'Turn off';
+  String get guardianDisableAction => '关闭';
 
   @override
-  String get guardianUnlockTitle => 'Unlock settings';
+  String get guardianUnlockTitle => '解锁设置';
 
   @override
-  String get guardianUnlockDescription =>
-      'Needed to change limits, blocking, tracking and assistants.';
+  String get guardianUnlockDescription => '更改限额、拦截、跟踪和助手时需要。';
 
   @override
-  String get guardianUnlockAction => 'Unlock';
+  String get guardianUnlockAction => '解锁';
 
   @override
-  String get guardianLockNow => 'Lock now';
+  String get guardianLockNow => '立即锁定';
 
   @override
-  String get guardianLockedTitle => 'Guardian PIN required';
+  String get guardianLockedTitle => '需要监护人 PIN';
 
   @override
-  String get guardianLockedDescription =>
-      'Parental controls are on. Enter the guardian PIN to continue.';
+  String get guardianLockedDescription => '家长控制已开启。请输入监护人 PIN 以继续。';
 
   @override
-  String get guardianPinPlaceholder => 'Guardian PIN';
+  String get guardianPinPlaceholder => '监护人 PIN';
 
   @override
-  String get guardianPinWrong => 'Wrong PIN.';
+  String get guardianPinWrong => 'PIN 错误。';
 
   @override
   String guardianPinLockedOut(int minutes) {
-    return 'Too many attempts. Try again in $minutes min.';
+    return '尝试次数过多。请在 $minutes 分钟后重试。';
   }
 
   @override
-  String get guardianForgotPin => 'Forgot PIN?';
+  String get guardianForgotPin => '忘记 PIN？';
 
   @override
-  String get guardianNewPinPlaceholder => 'New PIN (at least 4 characters)';
+  String get guardianNewPinPlaceholder => '新 PIN（至少 4 个字符）';
 
   @override
-  String get guardianConfirmPinPlaceholder => 'Repeat the PIN';
+  String get guardianConfirmPinPlaceholder => '再次输入 PIN';
 
   @override
-  String get guardianPinTooShort => 'Use at least 4 characters.';
+  String get guardianPinTooShort => '请至少使用 4 个字符。';
 
   @override
-  String get guardianPinMismatch => 'The two PINs do not match.';
+  String get guardianPinMismatch => '两次输入的 PIN 不一致。';
 
   @override
-  String get guardianChangePinTitle => 'Change PIN';
+  String get guardianChangePinTitle => '更改 PIN';
 
   @override
-  String get guardianChangePinDescription => 'Needs the current PIN.';
+  String get guardianChangePinDescription => '需要当前 PIN。';
 
   @override
-  String get guardianCurrentPinPlaceholder => 'Current PIN';
+  String get guardianCurrentPinPlaceholder => '当前 PIN';
 
   @override
-  String get guardianRecoveryTitle => 'Save your recovery code';
+  String get guardianRecoveryTitle => '保存您的恢复码';
 
   @override
   String get guardianRecoveryDescription =>
-      'This code resets the PIN if it is forgotten. It is shown only once. If both the PIN and the code are lost, the only way back is to reset Scolect\'s data.';
+      '忘记 PIN 时可用此码重置。它只显示一次。如果 PIN 和恢复码都丢失，只能重置 Scolect 的数据。';
 
   @override
-  String get guardianRecoverySaved => 'I have saved the code';
+  String get guardianRecoverySaved => '我已保存恢复码';
 
   @override
-  String get guardianRecoveryEnterCode => 'Recovery code';
+  String get guardianRecoveryEnterCode => '恢复码';
 
   @override
-  String get guardianRecoveryAction => 'Reset PIN';
+  String get guardianRecoveryAction => '重置 PIN';
 
   @override
-  String get guardianRecoveryWrong => 'That code is not right.';
+  String get guardianRecoveryWrong => '恢复码不正确。';
 
   @override
-  String get guardianDoneAction => 'Done';
+  String get guardianDoneAction => '完成';
 
   @override
-  String get guardianBlockingNote =>
-      'Blocking has been set to hard so limits are enforced, not just reported.';
+  String get guardianBlockingNote => '拦截已设为严格模式，限额将被强制执行，而不仅仅是提醒。';
 
   @override
-  String get guardianDowntimeTitle => 'Downtime';
+  String get guardianDowntimeTitle => '停用时间';
 
   @override
-  String get guardianDowntimeDescription =>
-      'Block every app except the allowed ones during the windows below, for example at night or during school hours.';
+  String get guardianDowntimeDescription => '在下列时段内拦截除允许应用外的所有应用，例如夜间或上课时间。';
 
   @override
-  String get guardianDowntimeAddWindow => 'Add a window';
+  String get guardianDowntimeAddWindow => '添加时段';
 
   @override
-  String get guardianDowntimeEditWindow => 'Edit window';
+  String get guardianDowntimeEditWindow => '编辑时段';
 
   @override
-  String get guardianDowntimeName => 'Name';
+  String get guardianDowntimeName => '名称';
 
   @override
-  String get guardianDowntimeDays => 'Days';
+  String get guardianDowntimeDays => '日期';
 
   @override
-  String get guardianDowntimeFrom => 'From';
+  String get guardianDowntimeFrom => '从';
 
   @override
-  String get guardianDowntimeTo => 'To';
+  String get guardianDowntimeTo => '到';
 
   @override
-  String get guardianDowntimeNoWindows => 'No downtime windows yet.';
+  String get guardianDowntimeNoWindows => '尚无停用时段。';
 
   @override
-  String get guardianDowntimeNameDefault => 'Downtime';
+  String get guardianDowntimeNameDefault => '停用时间';
 
   @override
-  String get guardianAllowedAppsTitle => 'Always allowed apps';
+  String get guardianAllowedAppsTitle => '始终允许的应用';
 
   @override
   String get guardianAllowedAppsDescription =>
-      'App names or ids that stay usable during downtime, separated by commas. Finder, Explorer and Scolect are always allowed.';
+      '停用时间内仍可使用的应用名称或 ID，用逗号分隔。Finder、Explorer 和 Scolect 始终允许。';
 
   @override
-  String get guardianSave => 'Save';
+  String get guardianSave => '保存';
 
   @override
-  String get guardianDelete => 'Delete';
+  String get guardianDelete => '删除';
 
   @override
-  String get guardianDayMon => 'Mon';
+  String get guardianDayMon => '周一';
 
   @override
-  String get guardianDayTue => 'Tue';
+  String get guardianDayTue => '周二';
 
   @override
-  String get guardianDayWed => 'Wed';
+  String get guardianDayWed => '周三';
 
   @override
-  String get guardianDayThu => 'Thu';
+  String get guardianDayThu => '周四';
 
   @override
-  String get guardianDayFri => 'Fri';
+  String get guardianDayFri => '周五';
 
   @override
-  String get guardianDaySat => 'Sat';
+  String get guardianDaySat => '周六';
 
   @override
-  String get guardianDaySun => 'Sun';
+  String get guardianDaySun => '周日';
 
   @override
-  String get guardianRequestsTitle => 'Requests for more time';
+  String get guardianRequestsTitle => '延时请求';
 
   @override
-  String get guardianRequestsEmpty => 'No requests waiting.';
+  String get guardianRequestsEmpty => '没有待处理的请求。';
 
   @override
   String guardianRequestWants(String app) {
-    return '$app wants more time.';
+    return '$app 请求更多时间。';
   }
 
   @override
-  String get guardianGrant15 => '15 min';
+  String get guardianGrant15 => '15 分钟';
 
   @override
-  String get guardianGrant60 => '1 hour';
+  String get guardianGrant60 => '1 小时';
 
   @override
-  String get guardianGrantToday => 'Rest of today';
+  String get guardianGrantToday => '今天剩余时间';
 
   @override
-  String get guardianDeny => 'Deny';
+  String get guardianDeny => '拒绝';
 
   @override
-  String get guardianRequestSent => 'Asked a guardian for more time.';
+  String get guardianRequestSent => '已向监护人请求更多时间。';
 
   @override
-  String get guardianLogTitle => 'Activity log';
+  String get guardianLogTitle => '活动日志';
 
   @override
-  String get guardianLogDescription =>
-      'Attempts to change locked settings and other events, newest first.';
+  String get guardianLogDescription => '更改已锁定设置的尝试及其他事件，最新的排在前面。';
 
   @override
-  String get guardianLogEmpty => 'Nothing yet.';
+  String get guardianLogEmpty => '暂无记录。';
 
   @override
-  String get guardianLogClear => 'Clear log';
+  String get guardianLogClear => '清除日志';
 
   @override
-  String get guardianLogWrongPin => 'Wrong PIN entered';
+  String get guardianLogWrongPin => '输入了错误的 PIN';
 
   @override
   String guardianLogBlocked(String what) {
-    return 'Blocked change: $what';
+    return '已阻止更改：$what';
   }
 
   @override
   String guardianLogClockBack(String amount) {
-    return 'The clock was set back by $amount';
+    return '时钟被回拨了 $amount';
   }
 
   @override
-  String get guardianLogPolicyEdited =>
-      'Locked settings were edited outside the app and restored';
+  String get guardianLogPolicyEdited => '已锁定的设置在应用外被修改，现已恢复';
 
   @override
   String guardianLogGap(String amount) {
-    return 'Scolect was not running for $amount';
+    return 'Scolect 有 $amount 未运行';
   }
 
   @override
-  String get guardianLogPinChanged => 'PIN changed';
+  String get guardianLogPinChanged => 'PIN 已更改';
 
   @override
-  String get guardianLogEnabled => 'Parental controls turned on';
+  String get guardianLogEnabled => '家长控制已开启';
 
   @override
-  String get guardianLogDisabled => 'Parental controls turned off';
+  String get guardianLogDisabled => '家长控制已关闭';
 
   @override
-  String get guardianLogRecovered => 'PIN reset with the recovery code';
+  String get guardianLogRecovered => '已使用恢复码重置 PIN';
 
   @override
   String guardianLogOverride(String what) {
-    return 'Extra time granted: $what';
+    return '已批准额外时间：$what';
   }
 
   @override
-  String get guardianClockTitle => 'Clock correction';
+  String get guardianClockTitle => '时钟校正';
 
   @override
   String get guardianClockDescription =>
-      'Scolect noticed the system clock being moved back and is keeping count from where it was. Reset after fixing a genuinely wrong clock.';
+      'Scolect 发现系统时钟被回拨，仍从原来的时间继续计时。修正确实错误的时钟后，请重置。';
 
   @override
-  String get guardianClockReset => 'Reset';
+  String get guardianClockReset => '重置';
 
   @override
-  String get guardianSessionTitle => 'Stay unlocked for';
+  String get guardianSessionTitle => '保持解锁时长';
 
   @override
-  String get guardianSessionDescription =>
-      'How long settings stay unlocked after entering the PIN.';
+  String get guardianSessionDescription => '输入 PIN 后设置保持解锁的时间。';
 
   @override
-  String get guardianExitTitle => 'Quit Scolect?';
+  String get guardianExitTitle => '退出 Scolect？';
 
   @override
-  String get guardianExitDescription =>
-      'Parental controls are on. Quitting stops limits and blocking; enter the guardian PIN to continue.';
+  String get guardianExitDescription => '家长控制已开启。退出后限额和拦截将停止;请输入监护人 PIN 以继续。';
 
   @override
-  String get guardianAssistantLocked =>
-      'Parental controls are on, so assistants can read your usage but cannot change anything.';
+  String get guardianAssistantLocked => '家长控制已开启，助手可以读取您的使用情况，但不能做任何更改。';
 
   @override
-  String get guardianLogQuit => 'Scolect was quit from the tray menu';
+  String get guardianLogQuit => 'Scolect 已从托盘菜单退出';
 
   @override
   String guardianUnlockedRetry(int minutes) {
-    return 'Unlocked for $minutes min. Repeat your change.';
+    return '已解锁 $minutes 分钟。请重新进行更改。';
   }
 
   @override
-  String get guardianAskMoreTimeTitle => 'Ask for more time';
+  String get guardianAskMoreTimeTitle => '请求更多时间';
 
   @override
   String get guardianAskMoreTimeDescription =>
-      'Sends a request for the app that was just blocked. A guardian can grant extra time with the PIN.';
+      '为刚被拦截的应用发送请求。监护人可使用 PIN 批准额外时间。';
 
   @override
-  String get guardianAskMoreTimeAction => 'Ask';
+  String get guardianAskMoreTimeAction => '请求';
 
   @override
-  String get guardianAskMoreTimeNone => 'Nothing was blocked recently.';
+  String get guardianAskMoreTimeNone => '最近没有拦截任何内容。';
 
   @override
   String guardianLogClockRestored(String amount) {
-    return 'The clock was put back right ($amount)';
+    return '时钟已调回正确时间（$amount）';
   }
 
   @override
   String guardianLogBlockedSync(String what) {
-    return 'A browser extension tried to loosen a limit: $what';
+    return '某个浏览器扩展试图放宽限额：$what';
   }
 
   @override

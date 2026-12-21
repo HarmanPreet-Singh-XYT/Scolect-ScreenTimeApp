@@ -7031,326 +7031,326 @@ class AppLocalizationsUr extends AppLocalizations {
       'اس سائٹ کا وقت بھی شمار کریں جو کسی ایسے ٹیب میں آڈیو یا ویڈیو چلا رہی ہو جسے آپ نہیں دیکھ رہے، جیسے کام کے دوران سنی جانے والی موسیقی یا ویڈیو۔ بطور ڈیفالٹ بند۔';
 
   @override
-  String get guardianSectionTitle => 'Parental controls';
+  String get guardianSectionTitle => 'والدین کا کنٹرول';
 
   @override
-  String get guardianStatusOff => 'Off';
+  String get guardianStatusOff => 'بند';
 
   @override
-  String get guardianStatusLocked => 'On, locked';
+  String get guardianStatusLocked => 'فعال، مقفل';
 
   @override
-  String get guardianStatusUnlocked => 'On, unlocked';
+  String get guardianStatusUnlocked => 'فعال، غیر مقفل';
 
   @override
   String get guardianIntro =>
-      'Lock limits, blocking and tracking behind a guardian PIN. Without the PIN, nobody can raise or remove a limit, hide usage, restore a backup, or let an assistant change settings.';
+      'حدود، بلاکنگ اور ٹریکنگ کو سرپرست PIN سے مقفل کریں۔ PIN کے بغیر کوئی بھی حد نہ بڑھا یا ہٹا سکتا ہے، نہ استعمال چھپا سکتا ہے، نہ بیک اپ بحال کر سکتا ہے اور نہ کسی معاون کو ترتیبات بدلنے دے سکتا ہے۔';
 
   @override
   String get guardianAdminNote =>
-      'This only holds on a standard (non-admin) account. Someone with administrator rights can still quit or remove Scolect; attempts are written to the log below.';
+      'یہ صرف عام (غیر ایڈمن) اکاؤنٹ پر ہی مؤثر ہے۔ ایڈمن اختیارات رکھنے والا پھر بھی Scolect کو بند یا حذف کر سکتا ہے؛ ایسی کوششیں نیچے لاگ میں درج ہوتی ہیں۔';
 
   @override
-  String get guardianEnableTitle => 'Turn on parental controls';
+  String get guardianEnableTitle => 'والدین کا کنٹرول آن کریں';
 
   @override
   String get guardianEnableDescription =>
-      'Choose a PIN and keep the recovery code somewhere the child cannot see.';
+      'ایک PIN منتخب کریں اور بازیابی کوڈ ایسی جگہ رکھیں جہاں بچہ نہ دیکھ سکے۔';
 
   @override
-  String get guardianEnableAction => 'Set up';
+  String get guardianEnableAction => 'سیٹ اپ کریں';
 
   @override
-  String get guardianDisableTitle => 'Turn off parental controls';
+  String get guardianDisableTitle => 'والدین کا کنٹرول آف کریں';
 
   @override
   String get guardianDisableDescription =>
-      'Removes the PIN and unlocks every setting.';
+      'PIN ہٹاتا ہے اور تمام ترتیبات کھول دیتا ہے۔';
 
   @override
-  String get guardianDisableAction => 'Turn off';
+  String get guardianDisableAction => 'آف کریں';
 
   @override
-  String get guardianUnlockTitle => 'Unlock settings';
+  String get guardianUnlockTitle => 'ترتیبات کھولیں';
 
   @override
   String get guardianUnlockDescription =>
-      'Needed to change limits, blocking, tracking and assistants.';
+      'حدود، بلاکنگ، ٹریکنگ اور معاونین بدلنے کے لیے ضروری ہے۔';
 
   @override
-  String get guardianUnlockAction => 'Unlock';
+  String get guardianUnlockAction => 'کھولیں';
 
   @override
-  String get guardianLockNow => 'Lock now';
+  String get guardianLockNow => 'ابھی مقفل کریں';
 
   @override
-  String get guardianLockedTitle => 'Guardian PIN required';
+  String get guardianLockedTitle => 'سرپرست PIN درکار ہے';
 
   @override
   String get guardianLockedDescription =>
-      'Parental controls are on. Enter the guardian PIN to continue.';
+      'والدین کا کنٹرول آن ہے۔ جاری رکھنے کے لیے سرپرست PIN درج کریں۔';
 
   @override
-  String get guardianPinPlaceholder => 'Guardian PIN';
+  String get guardianPinPlaceholder => 'سرپرست PIN';
 
   @override
-  String get guardianPinWrong => 'Wrong PIN.';
+  String get guardianPinWrong => 'غلط PIN۔';
 
   @override
   String guardianPinLockedOut(int minutes) {
-    return 'Too many attempts. Try again in $minutes min.';
+    return 'بہت زیادہ کوششیں۔ $minutes منٹ بعد دوبارہ کوشش کریں۔';
   }
 
   @override
-  String get guardianForgotPin => 'Forgot PIN?';
+  String get guardianForgotPin => 'PIN بھول گئے؟';
 
   @override
-  String get guardianNewPinPlaceholder => 'New PIN (at least 4 characters)';
+  String get guardianNewPinPlaceholder => 'نیا PIN (کم از کم 4 حروف)';
 
   @override
-  String get guardianConfirmPinPlaceholder => 'Repeat the PIN';
+  String get guardianConfirmPinPlaceholder => 'PIN دوبارہ درج کریں';
 
   @override
-  String get guardianPinTooShort => 'Use at least 4 characters.';
+  String get guardianPinTooShort => 'کم از کم 4 حروف استعمال کریں۔';
 
   @override
-  String get guardianPinMismatch => 'The two PINs do not match.';
+  String get guardianPinMismatch => 'دونوں PIN ایک جیسے نہیں ہیں۔';
 
   @override
-  String get guardianChangePinTitle => 'Change PIN';
+  String get guardianChangePinTitle => 'PIN تبدیل کریں';
 
   @override
-  String get guardianChangePinDescription => 'Needs the current PIN.';
+  String get guardianChangePinDescription => 'موجودہ PIN درکار ہے۔';
 
   @override
-  String get guardianCurrentPinPlaceholder => 'Current PIN';
+  String get guardianCurrentPinPlaceholder => 'موجودہ PIN';
 
   @override
-  String get guardianRecoveryTitle => 'Save your recovery code';
+  String get guardianRecoveryTitle => 'اپنا بازیابی کوڈ محفوظ کریں';
 
   @override
   String get guardianRecoveryDescription =>
-      'This code resets the PIN if it is forgotten. It is shown only once. If both the PIN and the code are lost, the only way back is to reset Scolect\'s data.';
+      'PIN بھول جانے پر یہ کوڈ اسے ری سیٹ کرتا ہے۔ یہ صرف ایک بار دکھایا جاتا ہے۔ اگر PIN اور کوڈ دونوں گم ہو جائیں تو واحد راستہ Scolect کا ڈیٹا ری سیٹ کرنا ہے۔';
 
   @override
-  String get guardianRecoverySaved => 'I have saved the code';
+  String get guardianRecoverySaved => 'میں نے کوڈ محفوظ کر لیا ہے';
 
   @override
-  String get guardianRecoveryEnterCode => 'Recovery code';
+  String get guardianRecoveryEnterCode => 'بازیابی کوڈ';
 
   @override
-  String get guardianRecoveryAction => 'Reset PIN';
+  String get guardianRecoveryAction => 'PIN ری سیٹ کریں';
 
   @override
-  String get guardianRecoveryWrong => 'That code is not right.';
+  String get guardianRecoveryWrong => 'یہ کوڈ درست نہیں ہے۔';
 
   @override
-  String get guardianDoneAction => 'Done';
+  String get guardianDoneAction => 'ہو گیا';
 
   @override
   String get guardianBlockingNote =>
-      'Blocking has been set to hard so limits are enforced, not just reported.';
+      'بلاکنگ کو سخت کر دیا گیا ہے تاکہ حدود صرف بتائی نہ جائیں بلکہ نافذ ہوں۔';
 
   @override
-  String get guardianDowntimeTitle => 'Downtime';
+  String get guardianDowntimeTitle => 'ڈاؤن ٹائم';
 
   @override
   String get guardianDowntimeDescription =>
-      'Block every app except the allowed ones during the windows below, for example at night or during school hours.';
+      'نیچے دیے گئے اوقات میں اجازت یافتہ ایپس کے سوا ہر ایپ بلاک کریں، مثلاً رات کو یا اسکول کے اوقات میں۔';
 
   @override
-  String get guardianDowntimeAddWindow => 'Add a window';
+  String get guardianDowntimeAddWindow => 'وقفہ شامل کریں';
 
   @override
-  String get guardianDowntimeEditWindow => 'Edit window';
+  String get guardianDowntimeEditWindow => 'وقفہ ترمیم کریں';
 
   @override
-  String get guardianDowntimeName => 'Name';
+  String get guardianDowntimeName => 'نام';
 
   @override
-  String get guardianDowntimeDays => 'Days';
+  String get guardianDowntimeDays => 'دن';
 
   @override
-  String get guardianDowntimeFrom => 'From';
+  String get guardianDowntimeFrom => 'سے';
 
   @override
-  String get guardianDowntimeTo => 'To';
+  String get guardianDowntimeTo => 'تک';
 
   @override
-  String get guardianDowntimeNoWindows => 'No downtime windows yet.';
+  String get guardianDowntimeNoWindows => 'ابھی کوئی ڈاؤن ٹائم وقفہ نہیں۔';
 
   @override
-  String get guardianDowntimeNameDefault => 'Downtime';
+  String get guardianDowntimeNameDefault => 'ڈاؤن ٹائم';
 
   @override
-  String get guardianAllowedAppsTitle => 'Always allowed apps';
+  String get guardianAllowedAppsTitle => 'ہمیشہ اجازت یافتہ ایپس';
 
   @override
   String get guardianAllowedAppsDescription =>
-      'App names or ids that stay usable during downtime, separated by commas. Finder, Explorer and Scolect are always allowed.';
+      'ڈاؤن ٹائم میں قابلِ استعمال ایپس کے نام یا آئی ڈی، کاما سے الگ کریں۔ Finder، Explorer اور Scolect کی ہمیشہ اجازت ہے۔';
 
   @override
-  String get guardianSave => 'Save';
+  String get guardianSave => 'محفوظ کریں';
 
   @override
-  String get guardianDelete => 'Delete';
+  String get guardianDelete => 'حذف کریں';
 
   @override
-  String get guardianDayMon => 'Mon';
+  String get guardianDayMon => 'پیر';
 
   @override
-  String get guardianDayTue => 'Tue';
+  String get guardianDayTue => 'منگل';
 
   @override
-  String get guardianDayWed => 'Wed';
+  String get guardianDayWed => 'بدھ';
 
   @override
-  String get guardianDayThu => 'Thu';
+  String get guardianDayThu => 'جمعرات';
 
   @override
-  String get guardianDayFri => 'Fri';
+  String get guardianDayFri => 'جمعہ';
 
   @override
-  String get guardianDaySat => 'Sat';
+  String get guardianDaySat => 'ہفتہ';
 
   @override
-  String get guardianDaySun => 'Sun';
+  String get guardianDaySun => 'اتوار';
 
   @override
-  String get guardianRequestsTitle => 'Requests for more time';
+  String get guardianRequestsTitle => 'مزید وقت کی درخواستیں';
 
   @override
-  String get guardianRequestsEmpty => 'No requests waiting.';
+  String get guardianRequestsEmpty => 'کوئی درخواست زیرِ التوا نہیں۔';
 
   @override
   String guardianRequestWants(String app) {
-    return '$app wants more time.';
+    return '$app کو مزید وقت چاہیے۔';
   }
 
   @override
-  String get guardianGrant15 => '15 min';
+  String get guardianGrant15 => '15 منٹ';
 
   @override
-  String get guardianGrant60 => '1 hour';
+  String get guardianGrant60 => '1 گھنٹہ';
 
   @override
-  String get guardianGrantToday => 'Rest of today';
+  String get guardianGrantToday => 'آج کا باقی وقت';
 
   @override
-  String get guardianDeny => 'Deny';
+  String get guardianDeny => 'مسترد کریں';
 
   @override
-  String get guardianRequestSent => 'Asked a guardian for more time.';
+  String get guardianRequestSent => 'سرپرست سے مزید وقت مانگا گیا ہے۔';
 
   @override
-  String get guardianLogTitle => 'Activity log';
+  String get guardianLogTitle => 'سرگرمی لاگ';
 
   @override
   String get guardianLogDescription =>
-      'Attempts to change locked settings and other events, newest first.';
+      'مقفل ترتیبات بدلنے کی کوششیں اور دیگر واقعات، تازہ ترین پہلے۔';
 
   @override
-  String get guardianLogEmpty => 'Nothing yet.';
+  String get guardianLogEmpty => 'ابھی کچھ نہیں۔';
 
   @override
-  String get guardianLogClear => 'Clear log';
+  String get guardianLogClear => 'لاگ صاف کریں';
 
   @override
-  String get guardianLogWrongPin => 'Wrong PIN entered';
+  String get guardianLogWrongPin => 'غلط PIN درج کیا گیا';
 
   @override
   String guardianLogBlocked(String what) {
-    return 'Blocked change: $what';
+    return 'تبدیلی روک دی گئی: $what';
   }
 
   @override
   String guardianLogClockBack(String amount) {
-    return 'The clock was set back by $amount';
+    return 'گھڑی $amount پیچھے کی گئی';
   }
 
   @override
   String get guardianLogPolicyEdited =>
-      'Locked settings were edited outside the app and restored';
+      'مقفل ترتیبات ایپ کے باہر سے بدلی گئیں اور بحال کر دی گئیں';
 
   @override
   String guardianLogGap(String amount) {
-    return 'Scolect was not running for $amount';
+    return 'Scolect $amount تک نہیں چل رہا تھا';
   }
 
   @override
-  String get guardianLogPinChanged => 'PIN changed';
+  String get guardianLogPinChanged => 'PIN تبدیل کیا گیا';
 
   @override
-  String get guardianLogEnabled => 'Parental controls turned on';
+  String get guardianLogEnabled => 'والدین کا کنٹرول آن کیا گیا';
 
   @override
-  String get guardianLogDisabled => 'Parental controls turned off';
+  String get guardianLogDisabled => 'والدین کا کنٹرول آف کیا گیا';
 
   @override
-  String get guardianLogRecovered => 'PIN reset with the recovery code';
+  String get guardianLogRecovered => 'بازیابی کوڈ سے PIN ری سیٹ کیا گیا';
 
   @override
   String guardianLogOverride(String what) {
-    return 'Extra time granted: $what';
+    return 'اضافی وقت دیا گیا: $what';
   }
 
   @override
-  String get guardianClockTitle => 'Clock correction';
+  String get guardianClockTitle => 'گھڑی کی درستی';
 
   @override
   String get guardianClockDescription =>
-      'Scolect noticed the system clock being moved back and is keeping count from where it was. Reset after fixing a genuinely wrong clock.';
+      'Scolect نے دیکھا کہ سسٹم کی گھڑی پیچھے کی گئی ہے اور وہ پچھلی جگہ سے گنتی جاری رکھے ہوئے ہے۔ واقعی غلط گھڑی ٹھیک کرنے کے بعد ری سیٹ کریں۔';
 
   @override
-  String get guardianClockReset => 'Reset';
+  String get guardianClockReset => 'ری سیٹ کریں';
 
   @override
-  String get guardianSessionTitle => 'Stay unlocked for';
+  String get guardianSessionTitle => 'اتنی دیر کھلا رہے';
 
   @override
   String get guardianSessionDescription =>
-      'How long settings stay unlocked after entering the PIN.';
+      'PIN درج کرنے کے بعد ترتیبات کتنی دیر کھلی رہتی ہیں۔';
 
   @override
-  String get guardianExitTitle => 'Quit Scolect?';
+  String get guardianExitTitle => 'Scolect بند کریں؟';
 
   @override
   String get guardianExitDescription =>
-      'Parental controls are on. Quitting stops limits and blocking; enter the guardian PIN to continue.';
+      'والدین کا کنٹرول آن ہے۔ بند کرنے سے حدود اور بلاکنگ رک جاتی ہیں؛ جاری رکھنے کے لیے سرپرست PIN درج کریں۔';
 
   @override
   String get guardianAssistantLocked =>
-      'Parental controls are on, so assistants can read your usage but cannot change anything.';
+      'والدین کا کنٹرول آن ہے، اس لیے معاونین آپ کا استعمال پڑھ سکتے ہیں مگر کچھ بدل نہیں سکتے۔';
 
   @override
-  String get guardianLogQuit => 'Scolect was quit from the tray menu';
+  String get guardianLogQuit => 'Scolect کو ٹرے مینو سے بند کیا گیا';
 
   @override
   String guardianUnlockedRetry(int minutes) {
-    return 'Unlocked for $minutes min. Repeat your change.';
+    return '$minutes منٹ کے لیے کھلا ہے۔ اپنی تبدیلی دوبارہ کریں۔';
   }
 
   @override
-  String get guardianAskMoreTimeTitle => 'Ask for more time';
+  String get guardianAskMoreTimeTitle => 'مزید وقت مانگیں';
 
   @override
   String get guardianAskMoreTimeDescription =>
-      'Sends a request for the app that was just blocked. A guardian can grant extra time with the PIN.';
+      'ابھی بلاک ہونے والی ایپ کے لیے درخواست بھیجتا ہے۔ سرپرست PIN سے اضافی وقت دے سکتا ہے۔';
 
   @override
-  String get guardianAskMoreTimeAction => 'Ask';
+  String get guardianAskMoreTimeAction => 'مانگیں';
 
   @override
-  String get guardianAskMoreTimeNone => 'Nothing was blocked recently.';
+  String get guardianAskMoreTimeNone => 'حال ہی میں کچھ بلاک نہیں ہوا۔';
 
   @override
   String guardianLogClockRestored(String amount) {
-    return 'The clock was put back right ($amount)';
+    return 'گھڑی دوبارہ درست کر دی گئی ($amount)';
   }
 
   @override
   String guardianLogBlockedSync(String what) {
-    return 'A browser extension tried to loosen a limit: $what';
+    return 'ایک براؤزر ایکسٹینشن نے حد نرم کرنے کی کوشش کی: $what';
   }
 
   @override
