@@ -4629,5 +4629,10 @@
   "mcpUxShowDetails": "Show what gets copied",
   "mcpUxWaiting": "Waiting for your app to connect…",
   "mcpUxSuccess": "Connected! Scolect has heard from your app.",
-  "mcpUxNewCode": "Make a new code"
+  "mcpUxNewCode": "Make a new code",
+  "exportIncludePrivateTitle": "Include private apps and websites",
+  "exportIncludePrivateOffDescription": "Private items are left out of the list and the totals.",
+  "exportIncludePrivateWarning": "The file is not password protected. Anyone who opens it can see your private items.",
+  "exportIncludePrivateSetupHint": "Set a Private Mode password in Settings to include private items.",
+  "exportPrivateOnlyNote": "You're viewing private items, so this file will contain only those."
 }

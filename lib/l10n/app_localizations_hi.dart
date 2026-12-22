@@ -7531,4 +7531,23 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mcpUxNewCode => 'नया कोड बनाएँ';
+
+  @override
+  String get exportIncludePrivateTitle => 'निजी ऐप्स और वेबसाइट शामिल करें';
+
+  @override
+  String get exportIncludePrivateOffDescription =>
+      'निजी आइटम सूची और कुल योग से बाहर रखे जाते हैं।';
+
+  @override
+  String get exportIncludePrivateWarning =>
+      'फ़ाइल पासवर्ड से सुरक्षित नहीं है। इसे खोलने वाला कोई भी आपके निजी आइटम देख सकता है।';
+
+  @override
+  String get exportIncludePrivateSetupHint =>
+      'निजी आइटम शामिल करने के लिए सेटिंग्स में प्राइवेट मोड पासवर्ड सेट करें।';
+
+  @override
+  String get exportPrivateOnlyNote =>
+      'आप निजी आइटम देख रहे हैं, इसलिए इस फ़ाइल में केवल वही होंगे।';
 }

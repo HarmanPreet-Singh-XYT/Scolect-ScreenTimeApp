@@ -112,6 +112,7 @@ class UsageAnalyticsController extends ChangeNotifier {
   bool _isLoading = false;
   bool _initialized = false;
   String? _error;
+  _AnalyticsDateRange? _lastRange;
 
   bool get isLoading => _isLoading;
   String? get error => _error;
@@ -278,9 +279,12 @@ class UsageAnalyticsController extends ChangeNotifier {
     _setLoading(true);
 
     try {
-      final result = kIsWeb
-          ? await _computeWebAnalytics(range)
-          : _computeAnalytics(range);
+      _lastRange = range;
+      final result = await _compute(
+        range,
+        showPrivate: shouldShowPrivateOnly(),
+        includePrivate: shouldIncludePrivateInTotals(),
+      );
       _setLoading(false);
       return result;
     } catch (e) {
@@ -290,10 +294,45 @@ class UsageAnalyticsController extends ChangeNotifier {
     }
   }
 
+  /// The last loaded range, recomputed for a file that leaves the app.
+  ///
+  /// Unlike the on-screen summary this ignores the "include private items in
+  /// totals" setting: private names and time are left out unless asked for.
+  /// Asking only works while Private Mode is unlocked, so the check lives here
+  /// and not only in the dialog.
+  Future<AnalyticsSummary?> getSummaryForExport({
+    required bool includePrivate,
+    bool privateOnly = false,
+  }) async {
+    final range = _lastRange;
+    if (range == null) return null;
+    final unlocked = isPrivateModeUnlocked();
+    return _compute(
+      range,
+      showPrivate: privateOnly && unlocked,
+      includePrivate: includePrivate && unlocked,
+    );
+  }
+
+  Future<AnalyticsSummary> _compute(
+    _AnalyticsDateRange range, {
+    required bool showPrivate,
+    required bool includePrivate,
+  }) async {
+    if (kIsWeb) {
+      return _computeWebAnalytics(range,
+          showPrivate: showPrivate, includePrivate: includePrivate);
+    }
+    return _computeAnalytics(range,
+        showPrivate: showPrivate, includePrivate: includePrivate);
+  }
+
   /// OPTIMIZED: Single-pass computation for all analytics data
-  AnalyticsSummary _computeAnalytics(_AnalyticsDateRange range) {
-    final showPrivate = shouldShowPrivateOnly();
-    final includePrivate = shouldIncludePrivateInTotals();
+  AnalyticsSummary _computeAnalytics(
+    _AnalyticsDateRange range, {
+    required bool showPrivate,
+    required bool includePrivate,
+  }) {
 
     // ── Collect per-day data in a single date iteration ──
     final dailyScreenTimeData = <DailyScreenTime>[];
@@ -375,7 +414,8 @@ class UsageAnalyticsController extends ChangeNotifier {
         .fold(Duration.zero, (sum, d) => sum + d);
     final productiveTime = showPrivate
         ? totalScreenTime
-        : _sumProductiveTime(range.startDate, range.endDate);
+        : _sumProductiveTime(range.startDate, range.endDate,
+            includePrivate: includePrivate);
 
     // ── Most used app from accumulated totals ──
     String mostUsedApp = 'None';
@@ -427,6 +467,7 @@ class UsageAnalyticsController extends ChangeNotifier {
       final compData = _computeComparisonData(
         range.comparisonStartDate!,
         range.comparisonEndDate!,
+        includePrivate: includePrivate,
       );
       screenTimeComparisonPercent = _percentageChange(
           totalScreenTime.inMinutes, compData.totalScreenTime.inMinutes);
@@ -458,18 +499,34 @@ class UsageAnalyticsController extends ChangeNotifier {
   /// productiveTime from the private-only appTotalUsage sum instead, since
   /// "productive" is a per-app property and the whole-day store total can't
   /// be split into private/public without per-app data.
-  Duration _sumProductiveTime(DateTime start, DateTime end) {
+  Duration _sumProductiveTime(DateTime start, DateTime end,
+      {required bool includePrivate}) {
     Duration total = Duration.zero;
     DateTime d = start;
     while (!d.isAfter(end)) {
       total += _dataStore.getProductiveTime(d);
+      if (!includePrivate) total -= _privateTime(d, productiveOnly: true);
       d = d.addDays(1);
+    }
+    return total.isNegative ? Duration.zero : total;
+  }
+
+  /// Time spent in private native apps on [date].
+  Duration _privateTime(DateTime date, {bool productiveOnly = false}) {
+    Duration total = Duration.zero;
+    for (final appName in _dataStore.allAppNames) {
+      if (appName.startsWith('web:')) continue;
+      final metadata = _dataStore.getAppMetadata(appName);
+      if (metadata == null || !metadata.isPrivate) continue;
+      if (productiveOnly && !metadata.isProductive) continue;
+      total += _dataStore.getAppUsage(appName, date)?.timeSpent ?? Duration.zero;
     }
     return total;
   }
 
   /// Lightweight comparison data — only computes what's needed for % change
-  _ComparisonData _computeComparisonData(DateTime startDate, DateTime endDate) {
+  _ComparisonData _computeComparisonData(DateTime startDate, DateTime endDate,
+      {required bool includePrivate}) {
     Duration totalScreenTime = Duration.zero;
     Duration productiveTime = Duration.zero;
     int focusSessionsCount = 0;
@@ -478,6 +535,10 @@ class UsageAnalyticsController extends ChangeNotifier {
     while (!currentDate.isAfter(endDate)) {
       totalScreenTime += _dataStore.getTotalScreenTime(currentDate);
       productiveTime += _dataStore.getProductiveTime(currentDate);
+      if (!includePrivate) {
+        totalScreenTime -= _privateTime(currentDate);
+        productiveTime -= _privateTime(currentDate, productiveOnly: true);
+      }
       focusSessionsCount += _dataStore.getFocusSessionsCount(currentDate);
       currentDate = currentDate.addDays(1);
     }
@@ -489,9 +550,11 @@ class UsageAnalyticsController extends ChangeNotifier {
     );
   }
 
-  Future<AnalyticsSummary> _computeWebAnalytics(_AnalyticsDateRange range) async {
-    final showPrivate = shouldShowPrivateOnly();
-    final includePrivate = shouldIncludePrivateInTotals();
+  Future<AnalyticsSummary> _computeWebAnalytics(
+    _AnalyticsDateRange range, {
+    required bool showPrivate,
+    required bool includePrivate,
+  }) async {
     final metaRes = await chromeStorageGet(['scolect_app_metadata', 'scolect_settings']);
     final siteMeta = (metaRes['scolect_app_metadata'] as Map<dynamic, dynamic>?) ?? {};
     final settingsMap = (metaRes['scolect_settings'] as Map<dynamic, dynamic>?) ?? {};

@@ -3340,5 +3340,10 @@
   "mcpUxShowDetails": "查看复制内容",
   "mcpUxWaiting": "正在等待你的应用连接…",
   "mcpUxSuccess": "已连接！Scolect 收到了你的应用的请求。",
-  "mcpUxNewCode": "生成新访问码"
+  "mcpUxNewCode": "生成新访问码",
+  "exportIncludePrivateTitle": "包含私密应用和网站",
+  "exportIncludePrivateOffDescription": "私密项目不会出现在列表和总计中。",
+  "exportIncludePrivateWarning": "该文件没有密码保护。任何打开它的人都能看到你的私密项目。",
+  "exportIncludePrivateSetupHint": "请在设置中设置隐私模式密码，以便包含私密项目。",
+  "exportPrivateOnlyNote": "你正在查看私密项目，因此该文件只包含这些项目。"
 }

@@ -13165,6 +13165,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Make a new code'**
   String get mcpUxNewCode;
+
+  /// No description provided for @exportIncludePrivateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Include private apps and websites'**
+  String get exportIncludePrivateTitle;
+
+  /// No description provided for @exportIncludePrivateOffDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Private items are left out of the list and the totals.'**
+  String get exportIncludePrivateOffDescription;
+
+  /// No description provided for @exportIncludePrivateWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is not password protected. Anyone who opens it can see your private items.'**
+  String get exportIncludePrivateWarning;
+
+  /// No description provided for @exportIncludePrivateSetupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a Private Mode password in Settings to include private items.'**
+  String get exportIncludePrivateSetupHint;
+
+  /// No description provided for @exportPrivateOnlyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re viewing private items, so this file will contain only those.'**
+  String get exportPrivateOnlyNote;
 }
 
 class _AppLocalizationsDelegate

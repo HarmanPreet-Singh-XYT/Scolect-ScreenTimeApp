@@ -340,6 +340,7 @@ class DataExportService {
           isVisible: metadata.isVisible,
           dailyLimitMicroseconds: metadata.dailyLimit.inMicroseconds,
           limitStatus: metadata.limitStatus,
+          isPrivate: metadata.isPrivate,
         ));
       }
     }
@@ -371,6 +372,7 @@ class DataExportService {
               isVisible: item.isVisible,
               dailyLimit: Duration(microseconds: item.dailyLimitMicroseconds),
               limitStatus: item.limitStatus,
+              isPrivate: item.isPrivate ? true : null,
             );
             updated++;
             break;
@@ -387,6 +389,7 @@ class DataExportService {
           isVisible: item.isVisible,
           dailyLimit: Duration(microseconds: item.dailyLimitMicroseconds),
           limitStatus: item.limitStatus,
+          isPrivate: item.isPrivate ? true : null,
         );
         imported++;
       }

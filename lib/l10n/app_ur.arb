@@ -3340,5 +3340,10 @@
   "mcpUxShowDetails": "دیکھیں کیا کاپی ہوتا ہے",
   "mcpUxWaiting": "آپ کی ایپ کے جڑنے کا انتظار…",
   "mcpUxSuccess": "جڑ گئی! Scolect کو آپ کی ایپ کا پیغام ملا۔",
-  "mcpUxNewCode": "نیا کوڈ بنائیں"
+  "mcpUxNewCode": "نیا کوڈ بنائیں",
+  "exportIncludePrivateTitle": "نجی ایپس اور ویب سائٹس شامل کریں",
+  "exportIncludePrivateOffDescription": "نجی آئٹمز فہرست اور کل میزان سے باہر رکھے جاتے ہیں۔",
+  "exportIncludePrivateWarning": "فائل پاس ورڈ سے محفوظ نہیں ہے۔ اسے کھولنے والا کوئی بھی آپ کے نجی آئٹمز دیکھ سکتا ہے۔",
+  "exportIncludePrivateSetupHint": "نجی آئٹمز شامل کرنے کے لیے سیٹنگز میں پرائیویٹ موڈ کا پاس ورڈ سیٹ کریں۔",
+  "exportPrivateOnlyNote": "آپ نجی آئٹمز دیکھ رہے ہیں، اس لیے اس فائل میں صرف وہی ہوں گے۔"
 }

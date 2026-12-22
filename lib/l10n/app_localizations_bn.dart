@@ -7529,4 +7529,24 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get mcpUxNewCode => 'নতুন কোড তৈরি করুন';
+
+  @override
+  String get exportIncludePrivateTitle =>
+      'ব্যক্তিগত অ্যাপ ও ওয়েবসাইট অন্তর্ভুক্ত করুন';
+
+  @override
+  String get exportIncludePrivateOffDescription =>
+      'ব্যক্তিগত আইটেমগুলো তালিকা ও মোট হিসাব থেকে বাদ থাকে।';
+
+  @override
+  String get exportIncludePrivateWarning =>
+      'ফাইলটি পাসওয়ার্ড দিয়ে সুরক্ষিত নয়। যে কেউ এটি খুললে আপনার ব্যক্তিগত আইটেম দেখতে পাবে।';
+
+  @override
+  String get exportIncludePrivateSetupHint =>
+      'ব্যক্তিগত আইটেম অন্তর্ভুক্ত করতে সেটিংসে প্রাইভেট মোড পাসওয়ার্ড সেট করুন।';
+
+  @override
+  String get exportPrivateOnlyNote =>
+      'আপনি ব্যক্তিগত আইটেম দেখছেন, তাই এই ফাইলে শুধু সেগুলোই থাকবে।';
 }

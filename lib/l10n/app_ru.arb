@@ -3340,5 +3340,10 @@
   "mcpUxShowDetails": "Показать, что копируется",
   "mcpUxWaiting": "Ждём подключения приложения…",
   "mcpUxSuccess": "Подключено! Scolect получил запрос от приложения.",
-  "mcpUxNewCode": "Создать новый код"
+  "mcpUxNewCode": "Создать новый код",
+  "exportIncludePrivateTitle": "Включить приватные приложения и сайты",
+  "exportIncludePrivateOffDescription": "Приватные элементы не входят ни в список, ни в итоги.",
+  "exportIncludePrivateWarning": "Файл не защищён паролем. Любой, кто его откроет, увидит ваши приватные элементы.",
+  "exportIncludePrivateSetupHint": "Чтобы включить приватные элементы, задайте пароль приватного режима в настройках.",
+  "exportPrivateOnlyNote": "Вы просматриваете приватные элементы, поэтому в файле будут только они."
 }

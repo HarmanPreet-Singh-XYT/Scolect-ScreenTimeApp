@@ -7224,4 +7224,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mcpUxNewCode => '生成新访问码';
+
+  @override
+  String get exportIncludePrivateTitle => '包含私密应用和网站';
+
+  @override
+  String get exportIncludePrivateOffDescription => '私密项目不会出现在列表和总计中。';
+
+  @override
+  String get exportIncludePrivateWarning => '该文件没有密码保护。任何打开它的人都能看到你的私密项目。';
+
+  @override
+  String get exportIncludePrivateSetupHint => '请在设置中设置隐私模式密码，以便包含私密项目。';
+
+  @override
+  String get exportPrivateOnlyNote => '你正在查看私密项目，因此该文件只包含这些项目。';
 }

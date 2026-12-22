@@ -3340,5 +3340,10 @@
   "mcpUxShowDetails": "コピーされる内容を表示",
   "mcpUxWaiting": "アプリの接続を待っています…",
   "mcpUxSuccess": "接続できました。アプリからの通信を確認しました。",
-  "mcpUxNewCode": "新しいコードを作成"
+  "mcpUxNewCode": "新しいコードを作成",
+  "exportIncludePrivateTitle": "プライベートなアプリとウェブサイトを含める",
+  "exportIncludePrivateOffDescription": "プライベートな項目は一覧と合計から除外されます。",
+  "exportIncludePrivateWarning": "このファイルはパスワードで保護されていません。開いた人は誰でもプライベートな項目を閲覧できます。",
+  "exportIncludePrivateSetupHint": "プライベートな項目を含めるには、設定でプライベートモードのパスワードを設定してください。",
+  "exportPrivateOnlyNote": "プライベートな項目を表示中のため、このファイルにはその項目のみが含まれます。"
 }

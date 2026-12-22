@@ -7528,4 +7528,24 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get mcpUxNewCode => 'Buat kode baru';
+
+  @override
+  String get exportIncludePrivateTitle =>
+      'Sertakan aplikasi dan situs web pribadi';
+
+  @override
+  String get exportIncludePrivateOffDescription =>
+      'Item pribadi tidak dimasukkan ke daftar maupun total.';
+
+  @override
+  String get exportIncludePrivateWarning =>
+      'File ini tidak dilindungi kata sandi. Siapa pun yang membukanya dapat melihat item pribadi Anda.';
+
+  @override
+  String get exportIncludePrivateSetupHint =>
+      'Atur kata sandi Mode Pribadi di Pengaturan untuk menyertakan item pribadi.';
+
+  @override
+  String get exportPrivateOnlyNote =>
+      'Anda sedang melihat item pribadi, jadi file ini hanya akan berisi item tersebut.';
 }

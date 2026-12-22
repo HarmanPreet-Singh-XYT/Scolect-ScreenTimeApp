@@ -3340,5 +3340,10 @@
   "mcpUxShowDetails": "Lihat yang disalin",
   "mcpUxWaiting": "Menunggu aplikasi Anda terhubung…",
   "mcpUxSuccess": "Terhubung! Scolect sudah menerima sinyal dari aplikasi Anda.",
-  "mcpUxNewCode": "Buat kode baru"
+  "mcpUxNewCode": "Buat kode baru",
+  "exportIncludePrivateTitle": "Sertakan aplikasi dan situs web pribadi",
+  "exportIncludePrivateOffDescription": "Item pribadi tidak dimasukkan ke daftar maupun total.",
+  "exportIncludePrivateWarning": "File ini tidak dilindungi kata sandi. Siapa pun yang membukanya dapat melihat item pribadi Anda.",
+  "exportIncludePrivateSetupHint": "Atur kata sandi Mode Pribadi di Pengaturan untuk menyertakan item pribadi.",
+  "exportPrivateOnlyNote": "Anda sedang melihat item pribadi, jadi file ini hanya akan berisi item tersebut."
 }

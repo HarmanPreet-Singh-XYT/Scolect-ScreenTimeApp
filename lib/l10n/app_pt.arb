@@ -3340,5 +3340,10 @@
   "mcpUxShowDetails": "Ver o que é copiado",
   "mcpUxWaiting": "Aguardando seu app se conectar…",
   "mcpUxSuccess": "Conectado! O Scolect recebeu seu app.",
-  "mcpUxNewCode": "Gerar novo código"
+  "mcpUxNewCode": "Gerar novo código",
+  "exportIncludePrivateTitle": "Incluir apps e sites privados",
+  "exportIncludePrivateOffDescription": "Os itens privados ficam fora da lista e dos totais.",
+  "exportIncludePrivateWarning": "O arquivo não é protegido por senha. Qualquer pessoa que o abrir poderá ver seus itens privados.",
+  "exportIncludePrivateSetupHint": "Defina uma senha do Modo Privado em Configurações para incluir itens privados.",
+  "exportPrivateOnlyNote": "Você está vendo itens privados, então este arquivo conterá apenas eles."
 }

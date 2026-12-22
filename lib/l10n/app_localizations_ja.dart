@@ -7315,4 +7315,21 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mcpUxNewCode => '新しいコードを作成';
+
+  @override
+  String get exportIncludePrivateTitle => 'プライベートなアプリとウェブサイトを含める';
+
+  @override
+  String get exportIncludePrivateOffDescription => 'プライベートな項目は一覧と合計から除外されます。';
+
+  @override
+  String get exportIncludePrivateWarning =>
+      'このファイルはパスワードで保護されていません。開いた人は誰でもプライベートな項目を閲覧できます。';
+
+  @override
+  String get exportIncludePrivateSetupHint =>
+      'プライベートな項目を含めるには、設定でプライベートモードのパスワードを設定してください。';
+
+  @override
+  String get exportPrivateOnlyNote => 'プライベートな項目を表示中のため、このファイルにはその項目のみが含まれます。';
 }

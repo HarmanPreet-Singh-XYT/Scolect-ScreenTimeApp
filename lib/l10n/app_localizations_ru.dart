@@ -7649,4 +7649,24 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mcpUxNewCode => 'Создать новый код';
+
+  @override
+  String get exportIncludePrivateTitle =>
+      'Включить приватные приложения и сайты';
+
+  @override
+  String get exportIncludePrivateOffDescription =>
+      'Приватные элементы не входят ни в список, ни в итоги.';
+
+  @override
+  String get exportIncludePrivateWarning =>
+      'Файл не защищён паролем. Любой, кто его откроет, увидит ваши приватные элементы.';
+
+  @override
+  String get exportIncludePrivateSetupHint =>
+      'Чтобы включить приватные элементы, задайте пароль приватного режима в настройках.';
+
+  @override
+  String get exportPrivateOnlyNote =>
+      'Вы просматриваете приватные элементы, поэтому в файле будут только они.';
 }

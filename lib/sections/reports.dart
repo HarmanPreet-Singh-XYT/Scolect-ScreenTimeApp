@@ -14,6 +14,9 @@ import 'package:screentime/sections/widgets/Overview/reusable.dart';
 import 'package:screentime/sections/controller/analytics_xlsx_exporter.dart';
 import 'package:screentime/utils/responsive.dart';
 import 'controller/services/private_mode_service.dart';
+import 'package:screentime/utils/private_mode_access.dart';
+import 'package:screentime/sections/widgets/Settings/privacy.dart'
+    show showPrivateModePasswordPrompt;
 import '../web/web_private_mode_service.dart'
     if (dart.library.io) '../web/web_private_mode_service_stub.dart';
 
@@ -192,27 +195,52 @@ class _ReportsState extends State<Reports> {
   // ==================== EXPORT ====================
 
   Future<void> _showExportDialog() async {
+    final isSetUp = kIsWeb
+        ? await WebPrivateModeService().isSetUp
+        : PrivateModeController().isSetUp;
+    if (!mounted) return;
+
+    final privateOnly = shouldShowPrivateOnly();
     await showDialog(
       context: context,
       barrierDismissible: true,
       builder: (ctx) => _ExportDialog(
         l10n: _l10n,
-        onExport: _exportComprehensiveReport,
+        isPrivateModeSetUp: isSetUp,
+        privateOnly: privateOnly,
+        requestUnlock: () async =>
+            isPrivateModeUnlocked() ||
+            await showPrivateModePasswordPrompt(ctx),
+        onExport: (includePrivate) => _exportComprehensiveReport(
+          includePrivate: includePrivate,
+          privateOnly: privateOnly,
+        ),
       ),
     );
   }
 
-  Future<void> _exportComprehensiveReport() async {
+  Future<void> _exportComprehensiveReport({
+    required bool includePrivate,
+    required bool privateOnly,
+  }) async {
     if (_analyticsSummary == null || _xlsxExporter == null) return;
 
     setState(() => _isExporting = true);
 
     try {
+      final summary = await _analyticsController.getSummaryForExport(
+        includePrivate: includePrivate,
+        privateOnly: privateOnly,
+      );
+      if (summary == null) return;
+
+      final isCustomRange =
+          _selectedPeriod == PeriodType.custom && _isDateRangeMode;
       final success = await _xlsxExporter!.exportAnalyticsReport(
-        summary: _analyticsSummary!,
+        summary: summary,
         periodLabel: _getPeriodLabel(_selectedPeriod),
-        startDate: _startDate,
-        endDate: _endDate,
+        startDate: isCustomRange ? _startDate : null,
+        endDate: isCustomRange ? _endDate : null,
       );
 
       if (success) {
@@ -633,9 +661,22 @@ class _ExportButton extends StatelessWidget {
 
 class _ExportDialog extends StatefulWidget {
   final AppLocalizations l10n;
-  final VoidCallback onExport;
+  final bool isPrivateModeSetUp;
 
-  const _ExportDialog({required this.l10n, required this.onExport});
+  /// The page is showing only private items, so the file will too.
+  final bool privateOnly;
+
+  /// Returns true when Private Mode is (or becomes) unlocked.
+  final Future<bool> Function() requestUnlock;
+  final ValueChanged<bool> onExport;
+
+  const _ExportDialog({
+    required this.l10n,
+    required this.isPrivateModeSetUp,
+    required this.privateOnly,
+    required this.requestUnlock,
+    required this.onExport,
+  });
 
   @override
   State<_ExportDialog> createState() => _ExportDialogState();
@@ -643,6 +684,46 @@ class _ExportDialog extends StatefulWidget {
 
 class _ExportDialogState extends State<_ExportDialog> {
   bool _isHovered = false;
+  late bool _includePrivate = widget.privateOnly;
+
+  Future<void> _setIncludePrivate(bool value) async {
+    if (value && !await widget.requestUnlock()) return;
+    if (mounted) setState(() => _includePrivate = value);
+  }
+
+  Future<void> _submit() async {
+    // The session may have relocked while the dialog was open.
+    if (_includePrivate && !await widget.requestUnlock()) return;
+    if (!mounted) return;
+    Navigator.pop(context);
+    widget.onExport(_includePrivate);
+  }
+
+  Widget _buildPrivateOption(FluentThemeData theme, AppLocalizations l10n) {
+    final caption = TextStyle(color: theme.inactiveColor, fontSize: 11);
+    if (widget.privateOnly) {
+      return Text(l10n.exportPrivateOnlyNote, style: caption);
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ToggleSwitch(
+          checked: _includePrivate,
+          onChanged: widget.isPrivateModeSetUp ? _setIncludePrivate : null,
+          content: Flexible(child: Text(l10n.exportIncludePrivateTitle)),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          !widget.isPrivateModeSetUp
+              ? l10n.exportIncludePrivateSetupHint
+              : _includePrivate
+                  ? l10n.exportIncludePrivateWarning
+                  : l10n.exportIncludePrivateOffDescription,
+          style: caption,
+        ),
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -736,7 +817,9 @@ class _ExportDialogState extends State<_ExportDialog> {
               ),
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
+          _buildPrivateOption(theme, l10n),
+          const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
@@ -772,10 +855,7 @@ class _ExportDialogState extends State<_ExportDialog> {
           style: ButtonStyle(
             backgroundColor: WidgetStateProperty.all(Colors.green),
           ),
-          onPressed: () {
-            Navigator.pop(context);
-            widget.onExport();
-          },
+          onPressed: _submit,
           child: Text(l10n.export),
         ),
       ],

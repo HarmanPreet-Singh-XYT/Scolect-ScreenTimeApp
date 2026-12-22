@@ -141,6 +141,8 @@ class _PrivacySectionState extends State<PrivacySection> {
   }
 
   Future<void> _openSetPasswordDialog({required bool isChange}) async {
+    if (isChange && !await showPrivateModePasswordPrompt(context)) return;
+    if (!mounted) return;
     final result = await showDialog<bool>(
       context: context,
       barrierDismissible: true,
@@ -162,7 +164,15 @@ class _PrivacySectionState extends State<PrivacySection> {
     );
   }
 
+  Future<void> _regenerateRecovery() async {
+    if (!await showPrivateModePasswordPrompt(context)) return;
+    if (!mounted) return;
+    await _openRecoverySetupDialog();
+  }
+
   Future<void> _resetPassword() async {
+    if (!await showPrivateModePasswordPrompt(context)) return;
+    if (!mounted) return;
     final l10n = AppLocalizations.of(context)!;
     final confirmed = await showDialog<bool>(
       context: context,
@@ -250,7 +260,7 @@ class _PrivacySectionState extends State<PrivacySection> {
                   title: l10n.privateModeRecoveryOptionsTitle,
                   description: l10n.privateModeRecoveryOptionsDescription,
                   control: Button(
-                    onPressed: _openRecoverySetupDialog,
+                    onPressed: _regenerateRecovery,
                     child: Text(l10n.privateModeRegenerateRecoveryAction),
                   ),
                 ),
@@ -388,6 +398,23 @@ Future<void> showPrivateModeRecoveryFlow(BuildContext context) async {
     barrierDismissible: false,
     builder: (_) => const PrivateModeRecoverySetupDialog(),
   );
+}
+
+/// Asks for the Private Mode password, even during an unlocked session.
+/// Returns true only when it was entered correctly. "Forgot password?" runs
+/// the recovery flow and returns false.
+Future<bool> showPrivateModePasswordPrompt(BuildContext context) async {
+  final ok = await showDialog<bool>(
+    context: context,
+    barrierDismissible: false,
+    builder: (_) => PrivateModeUnlockDialog(
+      onUnlock: (password) => kIsWeb
+          ? WebPrivateModeService().unlock(password)
+          : Future.value(PrivateModeController().unlock(password)),
+      onForgotPassword: () => showPrivateModeRecoveryFlow(context),
+    ),
+  );
+  return ok == true;
 }
 
 /// Entry point for first-time password setup from the titlebar or settings.

@@ -7699,4 +7699,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mcpUxNewCode => 'Créer un nouveau code';
+
+  @override
+  String get exportIncludePrivateTitle =>
+      'Inclure les applis et sites web privés';
+
+  @override
+  String get exportIncludePrivateOffDescription =>
+      'Les éléments privés sont exclus de la liste et des totaux.';
+
+  @override
+  String get exportIncludePrivateWarning =>
+      'Le fichier n\'est pas protégé par mot de passe. Toute personne qui l\'ouvre peut voir vos éléments privés.';
+
+  @override
+  String get exportIncludePrivateSetupHint =>
+      'Définissez un mot de passe du mode privé dans les Paramètres pour inclure les éléments privés.';
+
+  @override
+  String get exportPrivateOnlyNote =>
+      'Vous consultez les éléments privés : ce fichier ne contiendra qu\'eux.';
 }

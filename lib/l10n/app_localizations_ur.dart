@@ -7522,4 +7522,23 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get mcpUxNewCode => 'نیا کوڈ بنائیں';
+
+  @override
+  String get exportIncludePrivateTitle => 'نجی ایپس اور ویب سائٹس شامل کریں';
+
+  @override
+  String get exportIncludePrivateOffDescription =>
+      'نجی آئٹمز فہرست اور کل میزان سے باہر رکھے جاتے ہیں۔';
+
+  @override
+  String get exportIncludePrivateWarning =>
+      'فائل پاس ورڈ سے محفوظ نہیں ہے۔ اسے کھولنے والا کوئی بھی آپ کے نجی آئٹمز دیکھ سکتا ہے۔';
+
+  @override
+  String get exportIncludePrivateSetupHint =>
+      'نجی آئٹمز شامل کرنے کے لیے سیٹنگز میں پرائیویٹ موڈ کا پاس ورڈ سیٹ کریں۔';
+
+  @override
+  String get exportPrivateOnlyNote =>
+      'آپ نجی آئٹمز دیکھ رہے ہیں، اس لیے اس فائل میں صرف وہی ہوں گے۔';
 }

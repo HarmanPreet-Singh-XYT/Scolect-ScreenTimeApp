@@ -3340,5 +3340,10 @@
   "mcpUxShowDetails": "عرض ما يتم نسخه",
   "mcpUxWaiting": "في انتظار اتصال تطبيقك…",
   "mcpUxSuccess": "تم الاتصال! تلقّى Scolect طلبًا من تطبيقك.",
-  "mcpUxNewCode": "إنشاء رمز جديد"
+  "mcpUxNewCode": "إنشاء رمز جديد",
+  "exportIncludePrivateTitle": "تضمين التطبيقات والمواقع الخاصة",
+  "exportIncludePrivateOffDescription": "تُستبعد العناصر الخاصة من القائمة ومن الإجماليات.",
+  "exportIncludePrivateWarning": "الملف غير محمي بكلمة مرور. يمكن لأي شخص يفتحه رؤية عناصرك الخاصة.",
+  "exportIncludePrivateSetupHint": "عيّن كلمة مرور للوضع الخاص في الإعدادات لتضمين العناصر الخاصة.",
+  "exportPrivateOnlyNote": "أنت تعرض العناصر الخاصة، لذا سيحتوي هذا الملف عليها فقط."
 }

@@ -242,6 +242,7 @@ class ExportableAppMetadata {
   final bool isVisible;
   final int dailyLimitMicroseconds;
   final bool limitStatus;
+  final bool isPrivate;
 
   ExportableAppMetadata({
     required this.appName,
@@ -251,6 +252,7 @@ class ExportableAppMetadata {
     required this.isVisible,
     required this.dailyLimitMicroseconds,
     required this.limitStatus,
+    this.isPrivate = false,
   });
 
   Map<String, dynamic> toJson() => {
@@ -261,6 +263,9 @@ class ExportableAppMetadata {
     'isVisible': isVisible,
     'dailyLimitMicroseconds': dailyLimitMicroseconds,
     'limitStatus': limitStatus,
+    // Written only when set: the checksum is rebuilt from this map, so an
+    // older backup must serialize back exactly as it was read.
+    if (isPrivate) 'isPrivate': true,
   };
 
   factory ExportableAppMetadata.fromJson(Map<String, dynamic> json) {
@@ -272,6 +277,7 @@ class ExportableAppMetadata {
       isVisible: json['isVisible'] as bool,
       dailyLimitMicroseconds: json['dailyLimitMicroseconds'] as int,
       limitStatus: json['limitStatus'] as bool,
+      isPrivate: json['isPrivate'] as bool? ?? false,
     );
   }
 }

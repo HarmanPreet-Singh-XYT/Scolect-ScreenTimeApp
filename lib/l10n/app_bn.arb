@@ -3340,5 +3340,10 @@
   "mcpUxShowDetails": "কী কপি হয় দেখুন",
   "mcpUxWaiting": "আপনার অ্যাপ যুক্ত হওয়ার অপেক্ষা…",
   "mcpUxSuccess": "যুক্ত হয়েছে! Scolect আপনার অ্যাপের সাড়া পেয়েছে।",
-  "mcpUxNewCode": "নতুন কোড তৈরি করুন"
+  "mcpUxNewCode": "নতুন কোড তৈরি করুন",
+  "exportIncludePrivateTitle": "ব্যক্তিগত অ্যাপ ও ওয়েবসাইট অন্তর্ভুক্ত করুন",
+  "exportIncludePrivateOffDescription": "ব্যক্তিগত আইটেমগুলো তালিকা ও মোট হিসাব থেকে বাদ থাকে।",
+  "exportIncludePrivateWarning": "ফাইলটি পাসওয়ার্ড দিয়ে সুরক্ষিত নয়। যে কেউ এটি খুললে আপনার ব্যক্তিগত আইটেম দেখতে পাবে।",
+  "exportIncludePrivateSetupHint": "ব্যক্তিগত আইটেম অন্তর্ভুক্ত করতে সেটিংসে প্রাইভেট মোড পাসওয়ার্ড সেট করুন।",
+  "exportPrivateOnlyNote": "আপনি ব্যক্তিগত আইটেম দেখছেন, তাই এই ফাইলে শুধু সেগুলোই থাকবে।"
 }

@@ -7507,4 +7507,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mcpUxNewCode => 'إنشاء رمز جديد';
+
+  @override
+  String get exportIncludePrivateTitle => 'تضمين التطبيقات والمواقع الخاصة';
+
+  @override
+  String get exportIncludePrivateOffDescription =>
+      'تُستبعد العناصر الخاصة من القائمة ومن الإجماليات.';
+
+  @override
+  String get exportIncludePrivateWarning =>
+      'الملف غير محمي بكلمة مرور. يمكن لأي شخص يفتحه رؤية عناصرك الخاصة.';
+
+  @override
+  String get exportIncludePrivateSetupHint =>
+      'عيّن كلمة مرور للوضع الخاص في الإعدادات لتضمين العناصر الخاصة.';
+
+  @override
+  String get exportPrivateOnlyNote =>
+      'أنت تعرض العناصر الخاصة، لذا سيحتوي هذا الملف عليها فقط.';
 }

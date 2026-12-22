@@ -367,7 +367,14 @@ class AnalyticsXLSXExporter {
       if (rank == 3) rankText = '#3';
 
       _setCell(sheet, 0, row, rankText, bold: rank <= 3);
-      _setCell(sheet, 1, row, appDetail.appName, bold: rank <= 3);
+      _setCell(
+          sheet,
+          1,
+          row,
+          appDetail.isPrivate
+              ? '${appDetail.appName} (${l10n.markAsPrivate})'
+              : appDetail.appName,
+          bold: rank <= 3);
       _setCell(sheet, 2, row, appDetail.category);
       _setCell(sheet, 3, row, _formatDuration(appDetail.totalTime), bold: true);
       _setCell(sheet, 4, row, '${percentage.toStringAsFixed(1)}%');
