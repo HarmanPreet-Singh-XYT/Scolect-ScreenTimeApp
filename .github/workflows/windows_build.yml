@@ -61,7 +61,7 @@ jobs:
       - name: Set up Flutter (git, ARM64 host)
         shell: pwsh
         run: |
-          git clone https://github.com/flutter/flutter.git --depth 1 --branch 3.47.0 "$env:RUNNER_TEMP\flutter"
+          git clone https://github.com/flutter/flutter.git --depth 1 --branch 3.50.3 "$env:RUNNER_TEMP\flutter"
           "$env:RUNNER_TEMP\flutter\bin" | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
 
       - name: Enable Windows Desktop Support
