@@ -222,6 +222,9 @@ class _TrayPanelState extends State<TrayPanel> {
             ConstrainedBox(
               constraints: const BoxConstraints(maxHeight: _appListMaxHeight),
               child: SingleChildScrollView(
+                // The scrollbar is drawn over the content, so leave it room.
+                padding:
+                    const EdgeInsetsDirectional.only(end: AppDesign.spacingMd),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
