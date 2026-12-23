@@ -136,7 +136,7 @@ class SettingsManager {
   static final bool _isMacOS = PlatformUtils.isMacOS;
 
   Map<String, String> versionInfo = {
-    "version": "2.4.2",
+    "version": "2.5.0",
     "type": "Stable Build",
   };
 
