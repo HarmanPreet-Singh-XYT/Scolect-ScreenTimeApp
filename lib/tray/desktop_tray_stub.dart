@@ -32,6 +32,7 @@ class DesktopTray {
   Future<void> promoteIfOpen() async {}
 
   Future<void> hidePopup() async {}
+  Future<void> shutdown() async {}
 
   void dispose() {}
 }

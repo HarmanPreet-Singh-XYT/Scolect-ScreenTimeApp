@@ -881,11 +881,12 @@ class _MyAppState extends State<MyApp>
     }
   }
 
-  void _exitApp() {
+  Future<void> _exitApp() async {
     navigationState.stopPeriodicRefresh();
     if (Platform.isMacOS) {
       MacOSWindow.exit();
     } else {
+      await DesktopTray.instance.shutdown();
       // destroy() bypasses setPreventClose, unlike appWindow.close().
       windowManager.destroy();
     }

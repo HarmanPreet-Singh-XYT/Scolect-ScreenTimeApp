@@ -227,6 +227,21 @@ class DesktopTray with TrayListener {
     if (key != null) _onMenu?.call(key);
   }
 
+  /// Takes the icon, the popup and their native listeners down before quitting,
+  /// while Dart can still answer them. Left to the engine's own teardown they
+  /// outlive it.
+  Future<void> shutdown() async {
+    // Exit may come from the menu, whose native call is then still running and
+    // must not have the icon removed from under it.
+    await Future<void>.delayed(Duration.zero);
+    try {
+      dispose();
+      await trayManager.destroy().timeout(const Duration(seconds: 2));
+    } catch (e) {
+      debugPrint('⚠️ Tray did not shut down cleanly: $e');
+    }
+  }
+
   void dispose() {
     trayManager.removeListener(this);
     _focus?.cancel();
