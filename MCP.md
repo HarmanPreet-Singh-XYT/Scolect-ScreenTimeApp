@@ -324,7 +324,7 @@ To add a tool:
 2. Add it to `kToolCategoryOf` in `mcp_categories.dart` (a test checks this).
 3. For a write tool, go through `commit` so approval, rate limit, log and undo
    apply. Add it to `McpPolicy.carefulTools` if it should start off.
-4. Add it to `assets/mcp/manifest.json` and give it a translated title
+4. Add it to `assets/mcp/mcpb_manifest.json` and give it a translated title
    (`mcp_change_text.dart`, `lib/l10n/app_en.arb`).
 5. Update this file.
 

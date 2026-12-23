@@ -79,7 +79,7 @@ test('invalid input is a parse error and does not crash', async () => {
 });
 
 test('manifest is valid JSON with the required fields', () => {
-  const m = JSON.parse(readFileSync(path.join(here, '../../assets/mcp/manifest.json'), 'utf8'));
+  const m = JSON.parse(readFileSync(path.join(here, '../../assets/mcp/mcpb_manifest.json'), 'utf8'));
   for (const k of ['manifest_version', 'name', 'version', 'description', 'author', 'server']) {
     assert.ok(m[k], k);
   }

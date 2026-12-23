@@ -11,7 +11,9 @@ class McpBundle {
   McpBundle._();
 
   static const String fileName = 'Scolect.mcpb';
-  static const String _manifestAsset = 'assets/mcp/manifest.json';
+  // Not named manifest.json as an asset: the web build copies every asset into
+  // the browser extension, and a store rejects a second manifest.json.
+  static const String _manifestAsset = 'assets/mcp/mcpb_manifest.json';
   static const String _scriptAsset = 'assets/mcp/server/index.js';
 
   static Future<List<int>> build() async {

@@ -29,6 +29,10 @@ sed -i '' 's/serviceWorkerVersion: "\([0-9]*\)"/serviceWorkerVersion: "\1" }, co
 echo "▶ Forcing local CanvasKit in buildConfig..."
 sed -i '' 's/"engineRevision"/"useLocalCanvasKit":true,"engineRevision"/g' "$BOOTSTRAP_JS"
 
+# The extension has no MCP server, so the desktop app's Claude Desktop add-on
+# files, copied in with the other Flutter assets, are left out.
+rm -rf build/web/assets/assets/mcp
+
 # 6. Generate extension ZIP archive (for distribution or Firefox loading)
 echo "▶ Creating extension ZIP archive..."
 find build/web -name ".DS_Store" -delete 2>/dev/null || true
