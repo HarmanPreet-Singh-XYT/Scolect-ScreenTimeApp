@@ -15,12 +15,14 @@ class TrayPanel extends StatefulWidget {
   /// The tray menu's rows, offered under "Options".
   final List<TrayEntry> menu;
   final void Function(String key) onSelect;
+  final VoidCallback onClose;
 
   const TrayPanel({
     super.key,
     required this.onOpen,
     required this.menu,
     required this.onSelect,
+    required this.onClose,
   });
 
   @override
@@ -117,9 +119,16 @@ class _TrayPanelState extends State<TrayPanel> {
         const SizedBox(width: AppDesign.spacingSm),
         Expanded(child: Text('Scolect', style: theme.typography.bodyStrong)),
         _IconAction(
-          icon: _options ? FluentIcons.chrome_close : FluentIcons.more,
+          // Not a cross while open: that one closes the whole popup.
+          icon: _options ? FluentIcons.back : FluentIcons.more,
           label: l10n.trayOptions,
           onPressed: () => setState(() => _options = !_options),
+        ),
+        const SizedBox(width: AppDesign.spacingXs),
+        _IconAction(
+          icon: FluentIcons.chrome_close,
+          label: l10n.closeButton,
+          onPressed: widget.onClose,
         ),
       ],
     );

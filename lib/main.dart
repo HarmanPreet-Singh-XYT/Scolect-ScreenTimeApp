@@ -1035,6 +1035,7 @@ class _AppWithTheme extends StatelessWidget {
           panel: (_) => TrayPanel(
               menu: DesktopTray.instance.entries,
               onSelect: DesktopTray.instance.select,
+              onClose: DesktopTray.instance.hidePopup,
               onOpen: (index) async {
             if (index != null) navigationState.changeIndex(index);
             await DesktopTray.instance.promoteIfOpen();
