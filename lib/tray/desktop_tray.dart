@@ -26,6 +26,10 @@ class DesktopTray with TrayListener {
 
   static const double popupWidth = 340;
 
+  // How long a single click waits for a second one: long enough that a double
+  // click does not flash the popup, short enough that one click does not drag.
+  static const Duration _doubleClickDelay = Duration(milliseconds: 175);
+
   VoidCallback? _onOpenApp;
   ValueChanged<String>? _onMenu;
   final ValueNotifier<TrayPopup?> _popup = ValueNotifier<TrayPopup?>(null);
@@ -70,7 +74,9 @@ class DesktopTray with TrayListener {
 
     if (_popup.value != null) {
       await trayManager.setPopupActions(
-          onClick: onClick, onDoubleClick: onDoubleClick);
+          onClick: onClick,
+          onDoubleClick: onDoubleClick,
+          doubleClickDelay: _doubleClickDelay);
       return;
     }
     final popup = await trayManager.setPopup(
@@ -100,6 +106,7 @@ class DesktopTray with TrayListener {
       ),
       onClick: onClick,
       onDoubleClick: onDoubleClick,
+      doubleClickDelay: _doubleClickDelay,
     );
     popup.isVisible.addListener(_onPopupVisibility);
     _popup.value = popup;
@@ -141,9 +148,8 @@ class DesktopTray with TrayListener {
             MenuItem(
               key: e.key,
               // A lone "&" in a Windows menu marks a shortcut key and is not drawn.
-              label: Platform.isWindows
-                  ? e.label.replaceAll('&', '&&')
-                  : e.label,
+              label:
+                  Platform.isWindows ? e.label.replaceAll('&', '&&') : e.label,
               disabled: e.disabled,
             ),
       ]),
