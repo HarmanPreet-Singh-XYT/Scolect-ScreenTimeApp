@@ -545,7 +545,11 @@ class AppDataStore extends ChangeNotifier {
 
   /// Periodic persistence
   Timer? _persistenceTimer;
-  final Duration _persistenceInterval = const Duration(minutes: 1);
+  Duration _persistenceInterval = const Duration(minutes: 1);
+
+  /// Shortens the write-behind delay so tests don't wait a minute.
+  @visibleForTesting
+  set persistenceInterval(Duration value) => _persistenceInterval = value;
   bool _hasDirtyData = false;
 
   factory AppDataStore() => _instance;
@@ -742,6 +746,7 @@ class AppDataStore extends ChangeNotifier {
         // One-time repair of hourly buckets saved before rounding was fixed. Runs
         // before the cache loads so the cache sees the repaired records.
         if (!kIsWeb) await _repairHourlyBuckets();
+        if (!kIsWeb) await _removeEmptyWebUsage();
 
         // Load optimized cache
         await _loadOptimizedRuntimeCache();
@@ -927,6 +932,58 @@ class AppDataStore extends ChangeNotifier {
     } catch (e) {
       // Leave the flag unset so it is tried again on the next launch.
       debugPrint('⚠️ Hourly repair failed, will retry on next launch: $e');
+    }
+  }
+
+  // ============================================================
+  // ONE-TIME CLEANUP: empty website records
+  // ============================================================
+  //
+  // Sync used to store a record for every site the extension had settings for,
+  // even with no time and no visits. Every reader treats a missing record as
+  // zero, so they only cost memory. Settings live in the metadata box and are
+  // not touched.
+  static const String _emptyWebCleanupSettingKey =
+      'migrations.emptyWebUsageCleanupDone';
+
+  Future<void> _removeEmptyWebUsage() async {
+    try {
+      if (SettingsManager().getSetting(_emptyWebCleanupSettingKey) == true) return;
+
+      final box = _webUsageBox;
+      final dirPath = _activeHiveDirPath;
+      if (box == null || dirPath == null) return;
+
+      final empty = [
+        for (final entry in box.toMap().entries)
+          if (entry.value.timeSpent == Duration.zero &&
+              entry.value.openCount == 0 &&
+              entry.value.usagePeriods.isEmpty &&
+              entry.value.archive.count == 0 &&
+              entry.value.titleSeconds.isEmpty)
+            entry.key,
+      ];
+
+      if (empty.isNotEmpty) {
+        // A failed copy throws, so nothing is deleted without a backup.
+        await box.flush();
+        final timestamp =
+            DateTime.now().toIso8601String().replaceAll(RegExp(r'[:.]'), '-');
+        final backupDir =
+            Directory('$dirPath/backup_pre_empty_cleanup_$timestamp');
+        await backupDir.create(recursive: true);
+        await File('$dirPath/$_webUsageBoxName.hive')
+            .copy('${backupDir.path}/$_webUsageBoxName.hive');
+
+        await box.deleteAll(empty);
+        await box.compact();
+      }
+
+      SettingsManager().updateSetting(_emptyWebCleanupSettingKey, true);
+      debugPrint('🧹 Removed ${empty.length} empty website records');
+    } catch (e) {
+      // Leave the flag unset so it is tried again on the next launch.
+      debugPrint('⚠️ Website record cleanup failed, will retry: $e');
     }
   }
 
@@ -1448,6 +1505,9 @@ class AppDataStore extends ChangeNotifier {
       }
     } catch (e) {
       debugPrint('❌ Error committing to Hive: $e');
+      // The data is still dirty, and [_markDirty] only schedules when it
+      // wasn't, so without this nothing would ever save again.
+      _scheduleNextPersistence();
     }
   }
 

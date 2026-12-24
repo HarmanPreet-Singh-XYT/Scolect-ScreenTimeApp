@@ -475,6 +475,83 @@ void main() {
       expect(store.getAppUsage('web:example.com', today)!.timeSpent,
           const Duration(seconds: 30));
     }, skip: !_desktop);
+
+    test('unvisited sites keep their settings but get no usage record',
+        () async {
+      HttpOverrides.global = null;
+      await seed();
+      expect(await AppDataStore().init(), isTrue);
+      SettingsManager().updateSetting(ExtensionAuth.settingKey, false);
+      expect(await BrowserExtensionServer.startServer(port: port), isTrue);
+
+      await postUsage([
+        {'domain': 'idle.com', 'seconds': 0, 'visits': 0, 'dailyLimitSeconds': 600},
+        {'domain': 'glanced.com', 'seconds': 0, 'visits': 1},
+      ]);
+
+      final today = SettingsManager().getLogicalDate(DateTime.now());
+      final store = AppDataStore();
+      expect(store.getAppUsage('web:idle.com', today), isNull);
+      expect(store.getAppMetadata('web:idle.com')!.dailyLimit,
+          const Duration(minutes: 10));
+      expect(store.getAppUsage('web:glanced.com', today)!.openCount, 1);
+    }, skip: !_desktop);
+  });
+
+  group('empty website record cleanup', () {
+    const webBox = 'scolect_web_usage_box';
+    const flag = 'migrations.emptyWebUsageCleanupDone';
+
+    AppUsageRecord record(DateTime d, {int seconds = 0, int opens = 0}) =>
+        AppUsageRecord(
+          date: d,
+          timeSpent: Duration(seconds: seconds),
+          openCount: opens,
+          usagePeriods: const [],
+        );
+
+    Future<void> seedWeb(Map<String, AppUsageRecord> usage) async {
+      await seed();
+      Hive.init(hiveDir());
+      final box = await Hive.openBox<AppUsageRecord>(webBox);
+      await box.putAll(usage);
+      await Hive.close();
+    }
+
+    List<Directory> backups() => Directory(hiveDir())
+        .listSync()
+        .whereType<Directory>()
+        .where((d) => d.path.contains('backup_pre_empty_cleanup_'))
+        .toList();
+
+    test('removes only records with nothing in them, after a backup', () async {
+      SettingsManager().updateSetting(flag, false);
+      final d = _daysAgo(1);
+      await seedWeb({
+        _key('web:idle.com', d): record(d),
+        _key('web:glanced.com', d): record(d, opens: 1),
+        _key('web:used.com', d): record(d, seconds: 40),
+      });
+
+      expect(await AppDataStore().init(), isTrue);
+
+      expect(Hive.box<AppUsageRecord>(webBox).keys,
+          unorderedEquals([_key('web:glanced.com', d), _key('web:used.com', d)]));
+      expect(AppDataStore().getAppUsage('web:idle.com', d), isNull);
+      expect(File('${backups().single.path}/$webBox.hive').existsSync(), isTrue);
+      expect(SettingsManager().getSetting(flag), isTrue);
+    }, skip: !_desktop);
+
+    test('does not run again once it has been done', () async {
+      SettingsManager().updateSetting(flag, true);
+      final d = _daysAgo(1);
+      await seedWeb({_key('web:idle.com', d): record(d)});
+
+      expect(await AppDataStore().init(), isTrue);
+
+      expect(Hive.box<AppUsageRecord>(webBox).length, 1);
+      expect(backups(), isEmpty);
+    }, skip: !_desktop);
   });
 
   group('window titles in the store', () {
@@ -1103,6 +1180,35 @@ void main() {
       expect(data.dailyTotals(7).values.fold<Duration>(Duration.zero, (a, b) => a + b),
           Duration.zero);
       expect(data.dailyTotals(60)[_daysAgo(40)], const Duration(minutes: 150));
+    }, skip: !_desktop);
+  });
+
+  group('write-behind persistence', () {
+    tearDown(() =>
+        AppDataStore().persistenceInterval = const Duration(minutes: 1));
+
+    test('a failed commit is retried', () async {
+      await seed();
+      final store = AppDataStore()
+        ..persistenceInterval = const Duration(milliseconds: 50);
+      await store.init();
+
+      // Closing the box behind the store's back makes the next putAll throw.
+      await Hive.box<AppUsageRecord>(_usageBox).close();
+      final today = _daysAgo(0);
+      await store.recordAppUsage(
+          'editor', today, const Duration(minutes: 3), 1, []);
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+      expect(store.getRuntimeCacheStats()['persistenceTimerActive'], isTrue);
+
+      // Once the box is back, the retry saves the record without any new write.
+      await store.checkAndRepairBoxes();
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+      expect(
+          Hive.box<AppUsageRecord>(_usageBox)
+              .get(_key('editor', today))
+              ?.timeSpent,
+          const Duration(minutes: 3));
     }, skip: !_desktop);
   });
 }

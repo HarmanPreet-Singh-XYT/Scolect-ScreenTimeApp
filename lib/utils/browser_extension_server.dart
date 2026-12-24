@@ -528,7 +528,11 @@ class BrowserExtensionServer {
       final now = DateTime.now();
 
       final existingUsage = _dataStore.getAppUsage(usageAppName, date);
-      final shouldUpdate = existingUsage == null || timeSpent > existingUsage.timeSpent;
+      // The extension sends every site it has settings for, visited or not.
+      // Storing those would add thousands of empty records a day.
+      final shouldUpdate = existingUsage == null
+          ? seconds > 0 || visits > 0
+          : timeSpent > existingUsage.timeSpent;
 
       if (shouldUpdate) {
         final existingPeriods = existingUsage?.usagePeriods ?? [];

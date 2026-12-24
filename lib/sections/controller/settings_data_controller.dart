@@ -309,6 +309,7 @@ class SettingsManager {
         "migrations": {
           "appIdKeyMigrationDone": false,
           "duplicateAppCleanupDone": false,
+          "emptyWebUsageCleanupDone": false,
           "categoryCatalogVersion": 0,
         },
       };
