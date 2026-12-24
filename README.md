@@ -1,510 +1,166 @@
-# Scolect - Desktop Screen Time Tracker
-
 <div align="center">
 
-**Take Control of Your Digital Habits**
+<img src="assets/icons/logo.png" width="110" alt="">
 
-[![Microsoft Store](https://img.shields.io/badge/Microsoft%20Store-Download-blue?logo=microsoft)](https://apps.microsoft.com/detail/9phbzxnpvhsq?hl=en-US&gl=CA)
-[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Download-4285F4?logo=googlechrome)](https://chromewebstore.google.com/detail/scolect-%E2%80%93-screen-time-web/bhmdflomhhikleikahmfmjbpfmfglbff)
-[![License](https://img.shields.io/badge/license-AGPL%20v3-blue.svg)](LICENSE)
-[![Flutter](https://img.shields.io/badge/Flutter-3.38+-02569B?logo=flutter)](https://flutter.dev)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Chrome-lightgrey)]()
-[![GitHub stars](https://img.shields.io/github/stars/HarmanPreet-Singh-XYT/Scolect-ScreenTimeApp?style=social)](https://github.com/HarmanPreet-Singh-XYT/Scolect-ScreenTimeApp)
+# Scolect
 
-[Features](#-features) • [Installation](#-installation) • [Usage](#-usage) • [Screenshots](#-screenshots) • [Contributing](#-contributing) • [License](#-license)
+**Take control of your digital habits**
+
+[![Release](https://img.shields.io/github/v/release/HarmanPreet-Singh-XYT/Scolect-ScreenTimeApp?color=4e7bff)](https://github.com/HarmanPreet-Singh-XYT/Scolect-ScreenTimeApp/releases/latest)
+[![Flutter](https://img.shields.io/badge/Flutter-3.38%2B-4e7bff?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Languages](https://img.shields.io/badge/languages-12-1e293b)](#more-screenshots)
+[![License](https://img.shields.io/badge/license-AGPL--3.0-1e293b)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/HarmanPreet-Singh-XYT/Scolect-ScreenTimeApp?style=flat&color=1e293b)](https://github.com/HarmanPreet-Singh-XYT/Scolect-ScreenTimeApp/stargazers)
+
+<a href="https://apps.microsoft.com/detail/9phbzxnpvhsq?hl=en-US&gl=CA"><img height="46" src="https://art.maximjsx.com/api/button?text=Windows&color=4e7bff&icon=box" alt="Get it from the Microsoft Store"></a>
+<a href="https://github.com/HarmanPreet-Singh-XYT/Scolect-ScreenTimeApp/releases/latest"><img height="46" src="https://art.maximjsx.com/api/button?text=macOS&color=1e293b&icon=box" alt="Download for macOS"></a>
+<a href="https://chromewebstore.google.com/detail/scolect-%E2%80%93-screen-time-web/bhmdflomhhikleikahmfmjbpfmfglbff"><img height="46" src="https://art.maximjsx.com/api/button?text=Chrome&color=1e293b&icon=globe" alt="Add to Chrome"></a>
+
+[Website](https://scolect.com) | [Install](#install) | [Connect an AI assistant](#connect-an-ai-assistant) | [Privacy](#privacy) | [FAQ](#faq)
+
+<img src="demo/1.png" alt="Scolect overview with today's screen time, productive time and most used apps">
 
 </div>
 
----
-<div align="center">
+Scolect is a screen time tracker for Windows, macOS and Chrome. It shows how long you use each app and website, and how much of that time was productive. You can set limits, block what distracts you and work in focus sessions. The desktop app and the browser extension work on their own or together.
 
-### Scolect - Track Screen Time & App Usage
-![Screen Time](assets/icons/logo.png)
+## What it does
 
-</div>
+| Alerts and limits | Every app in detail |
+|---|---|
+| ![Alerts and limits](demo/2.png) | ![Usage of a single app](demo/3.png) |
+| **Focus mode** | **Your own themes** |
+| ![Focus mode with a Pomodoro timer](demo/6.png) | ![Theme editor](demo/4.png) |
 
-## 📖 About
+| Area | Included |
+|---|---|
+| Tracking | Apps in the foreground, websites through the extension, idle detection, automatic categories, a productivity score |
+| Limits | For the whole day, per app or per category, with an alert, a soft block or a hard block |
+| Focus | Pomodoro timer with Deep Work (60 min), Quick Tasks (25 min) and Reading (45 min), breaks and a session history |
+| Reports | Daily trends, categories, time of day, comparison by week, any date range, Excel export |
+| Parental controls | A PIN for limits and settings, downtime schedules, requests for more time (desktop) |
+| AI | A built-in assistant with your own API key or a local model, and an MCP server for other assistants |
+| Look | Light, dark and system mode, your own themes with import and export |
+| Everyday use | Tray icon with a quick view, start with the system, backup and restore as JSON |
 
-**Scolect** is a comprehensive desktop screen time tracking and productivity application built with Flutter. Understand and manage your digital habits with detailed analytics, intelligent insights, and powerful focus tools to boost your productivity.
+### More screenshots
 
-### Why Scolect?
+| Idle detection | Backup and restore | 12 languages |
+|---|---|---|
+| ![Idle detection](demo/7.png) | ![Backup and restore](demo/5.png) | ![Languages](demo/8.png) |
 
-- 🎯 **Stay Focused** - Built-in Pomodoro timer with customizable work sessions
-- 📊 **Detailed Analytics** - Beautiful charts and reports showing your usage patterns
-- 🚀 **Boost Productivity** - Track productive vs. non-productive time
-- 🌐 **Chrome Extension** - Track web browsing activity and domain usage
-- 🔔 **Smart Alerts** - Customizable notifications when you exceed limits
-- 🎨 **Fully Customizable** - Create custom themes, categories, and workflows
-- 🔒 **Privacy First** - All data stored locally, no cloud sync required
-- 🌍 **Multi-language** - Support for multiple languages
-- 💾 **Backup & Restore** - Export and import your data easily
-- 🪟 **Native Integration** - System tray support and startup launch
+Arabic, Bengali, Chinese, English, French, Hindi, Indonesian, Japanese, Portuguese, Russian, Spanish and Urdu.
 
----
+## Install
 
-## ✨ Features
+| Platform | How |
+|---|---|
+| Windows 10 and 11 | [Microsoft Store](https://apps.microsoft.com/detail/9phbzxnpvhsq?hl=en-US&gl=CA), updates itself |
+| macOS | `.dmg` or `.zip` from the [releases](https://github.com/HarmanPreet-Singh-XYT/Scolect-ScreenTimeApp/releases/latest) |
+| Chrome | [Chrome Web Store](https://chromewebstore.google.com/detail/scolect-%E2%80%93-screen-time-web/bhmdflomhhikleikahmfmjbpfmfglbff), on its own or together with the desktop app |
+| Linux | In development |
 
-### 📱 Dashboard & Overview
-- **Real-time Tracking** - Today's screen time, productive time, and productivity score
-- **Most Used Applications** - See which apps consume most of your time
-- **Focus Session Tracking** - Monitor your Pomodoro sessions
-- **Application Usage Breakdown** - Visual representation of time distribution
-- **Productivity Scoring** - Understand your productivity levels at a glance
+> [!NOTE]
+> On macOS, right-click the app and choose **Open** the first time. Tracking needs the Accessibility permission. Keyboard tracking is optional and needs Input Monitoring.
 
-### 🖥️ Application Management
-- Track screen time for all applications
-- Flexible application management with search and filter
-- Categorize apps as productive or leisure
-- Hide/show specific apps from tracking
-- Set individual app time limits
-- Customizable tracking settings for each application
-- Visibility and productivity tagging
+After the first start, Scolect finds and sorts your apps by itself. Mark apps as productive or not in **Applications**, set your limits in **Alerts & Limits** and leave it running in the tray.
 
-### 📊 Usage Analytics & Reports
-- **Daily Trends** - Visual graphs showing usage patterns over time
-- **Category Breakdown** - Pie charts showing time distribution across categories
-- **Time of Day Analysis** - Morning, afternoon, evening, and night usage patterns
-- **Week-over-Week Trends** - Compare your habits across weeks
-- **Beautiful Excel Reports** - Export detailed analytics with charts and insights
-- **Custom Date Ranges** - Analyze any time period you want
-- **Productivity Insights** - Smart recommendations based on your patterns
+## Connect an AI assistant
 
-### 🎯 Focus Mode (Pomodoro Technique)
-- **Customizable Timer** - Set your preferred work and break durations
-- **Multiple Presets** - Deep Work (60 min), Quick Tasks (25 min), Reading (45 min)
-- **Circular Timer Interface** - Beautiful visual countdown
-- **Session History** - Track all your focus sessions
-- **Focus Trends** - Visualize your productivity patterns over time
-- **Break Management** - Automatic break reminders
-- **Time Distribution** - See how your focus time is divided
+The desktop app has an MCP server, so assistants such as Claude or Codex can read your usage, limits and focus sessions. It is off by default, listens only on your own computer, gives every assistant its own access code and is read-only until you allow changes.
 
-### ⏰ Alerts & Limits
-- **Daily Screen Time Limits** - Set overall usage goals
-- **Per-App Limits** - Individual time limits for specific applications
-- **Comprehensive Controls** - Granular notification management
-- **Multiple Alert Types** - Pop-up alerts, system notifications, sounds
-- **Flexible Configurations** - Customize when and how you're notified
-- **Smart Status Indicators** - Visual feedback on limit status
+1. Open the AI assistant in the title bar, then **AI settings > MCP server**.
+2. Switch on **Let AI assistants connect**.
+3. Choose your app under **Connect your AI app** and follow the steps.
 
-### 🎨 Customization
-- **Theme System** - Light, Dark, and System modes
-- **Custom Themes** - Create and save your own color schemes
-- **Complete Color Control** - Customize every color in the UI
-- **Theme Import/Export** - Share themes with others
-- **Live Preview** - See changes in real-time
+Setup by hand and all tools are in [MCP.md](MCP.md).
 
-### 💾 Data Management
-- **Backup & Restore** - Export all data to JSON format
-- **Import Modes** - Replace, Merge, or Append when importing
-- **Data Clearing** - Reset statistics while keeping settings
-- **Excel Export** - Beautiful formatted reports with insights
-- **Version Information** - Keep track of app updates
+## Privacy
 
-### ⚙️ Settings & Configuration
-- **Startup Behavior** - Launch at OS startup, minimized launch
-- **System Tray Integration** - Minimize to tray for background operation
-- **Notification Controls** - Granular control over all notification types
-- **Language Selection** - Multiple language support
-- **Data Management** - Easy backup, restore, and clear options
+Your usage data is stored on your device and there is no cloud sync. Two things can leave your computer:
 
----
+- **AI, only if you set it up.** The built-in assistant sends your question and the data it needs, such as app names and times, to the provider you connect. With a local model nothing is sent. You can limit what it may read.
+- **Anonymous crash reports** through Sentry, with the error details, your OS version and the app version. They contain no usage data or app names. You can turn them off in **Settings > Data > Crash Reporting**.
 
-## 🚀 Installation
+## Build it
 
-### Microsoft Store (Windows)
-
-[![Get it from Microsoft Store](demo/ms-logo.svg)](https://apps.microsoft.com/detail/9phbzxnpvhsq?hl=en-US&gl=CA)
-
-**Benefits:**
-- ✅ Automatic updates
-- ✅ Verified and secure
-- ✅ Easy installation and uninstallation
-- ✅ Windows integration
-
-1. Click the button above or visit the [Microsoft Store page](https://apps.microsoft.com/detail/9phbzxnpvhsq?hl=en-US&gl=CA)
-2. Click "Get" or "Install"
-3. Launch Scolect from the Start Menu
-
-### Chrome Web Store (Chrome Extension)
-
-[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Add%20to%20Chrome-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/scolect-%E2%80%93-screen-time-web/bhmdflomhhikleikahmfmjbpfmfglbff)
-
-**Benefits:**
-- ✅ Track web browsing time and domain activity
-- ✅ Standalone web extension or integration with Scolect desktop app
-- ✅ Automatic updates via Chrome Web Store
-- ✅ Privacy-focused local storage
-
-1. Visit the [Chrome Web Store page](https://chromewebstore.google.com/detail/scolect-%E2%80%93-screen-time-web/bhmdflomhhikleikahmfmjbpfmfglbff)
-2. Click **Add to Chrome**
-3. Pin the extension to quickly track your web screen time
-
-### macOS
-
-1. Download the latest `.dmg` file from [Releases](https://github.com/HarmanPreet-Singh-XYT/Scolect-ScreenTimeApp/releases)
-2. Open the DMG and drag Scolect to Applications
-3. Launch Scolect from Applications
-
-**Note:** On first launch on macOS, you may need to:
-- Right-click the app and select "Open" to bypass Gatekeeper
-- Grant accessibility permissions for tracking
-- Grant input monitoring permissions for keyboard tracking (optional)
-
-### Build from Source
-
-**Prerequisites:**
-- Flutter SDK 3.0 or higher
-- Dart SDK 2.17 or higher
-- Windows development environment
+You need Flutter 3.38 or newer.
 
 ```bash
-# Clone the repository
 git clone https://github.com/HarmanPreet-Singh-XYT/Scolect-ScreenTimeApp.git
 cd Scolect-ScreenTimeApp
-
-# Get dependencies
 flutter pub get
-
-# Run the app
-flutter run -d windows  # For Windows
-flutter run -d macos    # For macOS
-
-# Build release
-flutter build windows   # For Windows
-flutter build macos     # For macOS
-
-# Build Browser Extension (Chrome & Firefox)
-./build_extension.sh    # Generates build/web & build/scolect-extension.zip
+flutter run -d windows     # or: flutter run -d macos
 ```
 
-For detailed Firefox AMO build instructions and prerequisites, see [BUILD_EXTENSION.md](BUILD_EXTENSION.md).
+| Target | Command |
+|---|---|
+| Windows | `flutter build windows` |
+| macOS | `flutter build macos` |
+| Browser extension (Chrome and Firefox) | `./build_extension.sh`, see [BUILD_EXTENSION.md](BUILD_EXTENSION.md) |
 
----
+Scolect is written in Flutter with Fluent UI. Data is stored with Hive and Shared Preferences, charts come from fl_chart, and the active window is read through native Windows and macOS code.
 
-## 📸 Screenshots
+## Known issues
 
-<div align="center">
+| Where | Problem | What helps |
+|---|---|---|
+| Windows | The app opens at every startup although that is turned off | Turn on **Launch as Minimized** |
+| macOS | Nothing is tracked | Allow Scolect under **Accessibility** in the privacy settings |
+| macOS | Keyboard activity is not tracked | Allow it under **Input Monitoring** |
+| All | "Hive is not opening" | Clear the data in the settings, or delete the files in the Documents folder |
 
-### Dashboard Overview
-![Dashboard](demo/1.png)
+Everything else is in the [issues](https://github.com/HarmanPreet-Singh-XYT/Scolect-ScreenTimeApp/issues).
 
-### Application Tracking
-![Applications](demo/2.png)
-
-### Detailed Analysis
-![Alerts](demo/3.png)
-
-### Full Customization
-![Analytics](demo/4.png)
-
-### Local Data
-![Focus Mode](demo/5.png)
-
-### Focus Mode Pomodoro Timer
-![Settings](demo/6.png)
-
-### Advance Tracking with idle detection
-![Settings](demo/7.png)
-
-### MultiLanguage Support
-![Settings](demo/8.png)
-
-</div>
-
----
-
-## 🎯 Usage
-
-### Getting Started
-
-1. **First Launch** - Applications are automatically detected and categorized
-2. **Customize** - Mark apps as productive/non-productive in the Applications tab
-3. **Set Limits** - Configure daily screen time and per-app limits in Alerts & Limits
-4. **Track** - Scolect runs in the background, tracking your usage
-5. **Analyze** - View detailed analytics and trends in the Usage Analytics tab
-6. **Focus** - Start Pomodoro sessions in Focus Mode to boost productivity
-
-### Quick Tips
-
-- **System Tray** - Minimize to tray to keep Scolect running in the background
-- **Focus Mode** - Use the Pomodoro timer to structure your work sessions
-- **Reports** - Export beautiful Excel reports for deeper insights
-- **Backup** - Regularly backup your data from Settings → Data Management
-- **Startup Launch** - Enable "Launch at Startup" for continuous tracking
-
-### Navigation
-
-- 📊 **Dashboard** - Overview of your day
-- 🖥️ **Applications** - Manage tracked applications
-- 🔔 **Alerts & Limits** - Set usage boundaries
-- 📈 **Usage Analytics** - Detailed reports and trends
-- 🎯 **Focus Mode** - Pomodoro timer and session tracking
-- ⚙️ **Settings** - Customize your experience
-
----
-
-## 🏗️ Architecture
-
-Scolect is built with:
-
-- **Flutter** - Cross-platform UI framework
-- **Fluent UI** - Windows-native design system
-- **Hive** - Fast, lightweight local database
-- **Shared Preferences** - Quick settings storage
-- **fl_chart** - Beautiful charts and graphs
-- **Windows FFI** - Native Windows API integration
-- **System Tray** - Background operation support
-
-### Key Technologies
-
-- **Visualization**: fl_chart, percentage_indicator, pie_chart
-- **Storage**: hive_flutter, shared_preferences
-- **Native API**: Windows ForegroundWindow.cpp, ffi
-- **UI/UX**: Fluent_UI
-
-<!-- ### Project Structure
-
-```
-scolect/
-├── lib/
-│   ├── main.dart
-│   ├── models/          # Data models
-│   ├── services/        # Business logic
-│   ├── providers/       # State management
-│   ├── screens/         # UI screens
-│   ├── widgets/         # Reusable widgets
-│   └── utils/           # Helpers and utilities
-├── assets/
-│   ├── icons/
-│   ├── images/
-│   └── l10n/            # Localization files
-└── windows/             # Windows-specific code
-    └── runner/
-``` -->
-
-<!-- --- -->
-
-## 🌍 Platform Support
-
-### Current
-- ✅ **Windows** - Fully supported (Windows 10/11)
-  - Microsoft Store distribution
-  - Native system integration
-  - System tray support
-- ✅ **macOS** - Fully supported
-  - DMG installer available
-  - Native macOS integration
-  - System tray support
-- ✅ **Chrome Extension** - Fully supported
-  - Available on [Chrome Web Store](https://chromewebstore.google.com/detail/scolect-%E2%80%93-screen-time-web/bhmdflomhhikleikahmfmjbpfmfglbff)
-  - Track domain activity & web screen time
-
-### Coming Soon
-- 🔜 **Linux** - In development
-
----
-
-## 🤝 Contributing
-
-We love contributions! Whether it's:
-
-- 🐛 Bug reports
-- 💡 Feature requests
-- 📝 Documentation improvements
-- 🌍 Translations
-- 💻 Code contributions
-
-### How to Contribute
-
-1. **Fork** the repository
-2. **Create** a feature branch (`git checkout -b feature/AmazingFeature`)
-3. **Commit** your changes (`git commit -m 'Add some AmazingFeature'`)
-4. **Push** to the branch (`git push origin feature/AmazingFeature`)
-5. **Open** a Pull Request
-
-### Development Setup
-
-```bash
-# Clone your fork
-git clone https://github.com/yourusername/Scolect-ScreenTimeApp.git
-cd Scolect-ScreenTimeApp
-
-# Add upstream remote
-git remote add upstream https://github.com/HarmanPreet-Singh-XYT/Scolect-ScreenTimeApp.git
-
-# Create a branch
-git checkout -b feature/my-feature
-
-# Install dependencies
-flutter pub get
-
-# Make changes and test
-flutter run -d windows
-
-# Commit and push
-git add .
-git commit -m "Description of changes"
-git push origin feature/my-feature
-```
-
-### Code Style
-
-- Follow [Effective Dart](https://dart.dev/guides/language/effective-dart) guidelines
-- Run `flutter analyze` before committing
-- Add comments for complex logic
-- Write tests for new features
-
----
-
-## 🐛 Known Issues
-
-### Windows
-
-- **Issue:** App opens on every startup even when disabled
-- **Workaround:** Enable "Launch as Minimized" in Settings
-
-### macOS
-
-- **Issue:** Keyboard tracking requires Input Monitoring permission
-- **Solution:** Grant permission in System Preferences → Security & Privacy → Input Monitoring
-- **Issue:** App needs accessibility permissions for tracking
-- **Solution:** Allow access in System Preferences → Security & Privacy → Accessibility
-
-### All Platforms
-
-- **Issue:** "Hive is not opening" error
-- **Solution:** Clear data through Settings or manually delete files in Documents folder
-
-For more issues and solutions, see [Issues](https://github.com/HarmanPreet-Singh-XYT/Scolect-ScreenTimeApp/issues).
-
----
-
-## ❓ FAQ
+## FAQ
 
 <details>
-<summary><b>How does Scolect track screen time?</b></summary>
+<summary>How does Scolect track screen time?</summary>
 
-Scolect monitors foreground application activity in real-time using Windows native APIs. It tracks which application is active and records usage duration. All data is stored locally on your device.
+It looks at which app is in the foreground and measures how long it stays there. The extension does the same for website domains.
+
 </details>
 
 <details>
-<summary><b>Is my data private?</b></summary>
+<summary>Can I use it on several devices?</summary>
 
-Yes! Scolect stores all your usage data locally on your device — there is no cloud sync and your screen time history never leaves your computer.
+Yes. Export your data with **Backup & Restore** and import it on the other device. When importing you can replace, merge or append.
 
-Scolect does collect **anonymous crash reports** (via Sentry) to help fix bugs. These reports contain only error details, your OS version, and app version — no usage data, app names, or any personal information. You can opt out at any time in **Settings → Data → Crash Reporting**.
 </details>
 
 <details>
-<summary><b>Does Scolect affect system performance?</b></summary>
+<summary>Can I choose which apps are tracked?</summary>
 
-Scolect is designed to be lightweight with minimal battery and CPU impact. It runs efficiently in the background without affecting your work.
+Yes. In **Applications** you can hide an app, stop tracking it or mark it as productive or not.
+
 </details>
 
 <details>
-<summary><b>Can I use Scolect on multiple devices?</b></summary>
+<summary>What is in the Excel report?</summary>
 
-Yes! Use the Backup & Restore feature in Settings to export your data and import it on another device.
+A summary with trends, a daily breakdown, a ranking of your apps and a sheet with insights, for example when you are most active.
+
 </details>
 
 <details>
-<summary><b>How do I report a bug?</b></summary>
+<summary>Is it free?</summary>
 
-Open an issue on [GitHub Issues](https://github.com/HarmanPreet-Singh-XYT/Scolect-ScreenTimeApp/issues) or contact support at harmanpreetsingh@programmer.net.
+Yes, in both stores and here.
+
 </details>
 
-<details>
-<summary><b>Can I customize what apps are tracked?</b></summary>
+## Contributing
 
-Absolutely! In the Applications section, you can hide specific apps, disable tracking, or mark apps as productive/non-productive.
-</details>
+Bug reports, ideas, translations and code are welcome. Fork the repository, work on a branch, follow [Effective Dart](https://dart.dev/guides/language/effective-dart), run `flutter analyze` and add tests for new features. More in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-<details>
-<summary><b>Is Scolect free?</b></summary>
+## Support
 
-Yes! Scolect is completely free to download and use from the Microsoft Store and Chrome Web Store.
-</details>
+Open an [issue](https://github.com/HarmanPreet-Singh-XYT/Scolect-ScreenTimeApp/issues), write to harman@scolect.com or to `harmanpreet_singh` on Discord. If Scolect helps you, a ⭐ here or a rating in the [Microsoft Store](https://apps.microsoft.com/detail/9phbzxnpvhsq?hl=en-US&gl=CA) or the [Chrome Web Store](https://chromewebstore.google.com/detail/scolect-%E2%80%93-screen-time-web/bhmdflomhhikleikahmfmjbpfmfglbff) helps back, and you can [buy me a coffee](https://buymeacoffee.com/harmanpreetsingh.xyt).
 
----
+## License
 
-## 📊 Analytics Export Example
-
-Scolect can generate beautiful Excel reports with:
-
-- 📈 **Summary Sheet** - Key metrics with trends and emoji indicators
-- 📅 **Daily Breakdown** - Visual usage patterns with sparklines
-- 📱 **Apps Sheet** - Detailed rankings with usage levels
-- 💡 **Insights** - Smart recommendations based on your patterns
-
-Example insights:
-
-- "Excellent Productivity: 78% of your screen time is productive work! 🎯"
-- "Your most active time is around 3 PM ⏰"
-- "Consider setting app limits on leisure applications 🎮"
-
----
-<!-- 
-## 🗺️ Roadmap
-
-- [x] Windows support with Microsoft Store distribution
-- [x] macOS support with DMG installer
-- [x] Pomodoro Focus Mode
-- [x] Excel report generation
-- [x] Custom themes
-- [ ] Linux support
-- [ ] Advanced idle detection
-- [ ] Audio monitoring
-- [ ] Cloud backup (optional)
-- [ ] Mobile companion app -->
-
-See [Issues](https://github.com/HarmanPreet-Singh-XYT/Scolect-ScreenTimeApp/issues) for the full list of proposed features and known issues.
-
----
-
-## 📄 License
-
-This project is licensed under the GNU AFFERO GENERAL PUBLIC LICENSE, version 3 (AGPL-3.0) - see the [LICENSE](LICENSE) file for details.
+[GNU Affero General Public License v3.0](LICENSE)
 
 **Third-party data:** the website categories in [`assets/data/website_categories.json`](assets/data/website_categories.json) include domain lists adapted from the [UT1 Blacklists](https://dsi.ut-capitole.fr/blacklists/) by Université Toulouse 1 Capitole, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). That data file remains under CC BY-SA 4.0. Sources and the changes made are listed in [`assets/data/README.md`](assets/data/README.md).
 
----
-
-## 💖 Acknowledgments
-
-- Built with [Flutter](https://flutter.dev/)
-- UI powered by [Fluent UI](https://pub.dev/packages/fluent_ui)
-- Charts powered by [fl_chart](https://pub.dev/packages/fl_chart)
-- Inspired by productivity tools and time tracking applications
-
----
-
-## 📧 Contact & Support
-
-- **GitHub Issues**: [Report bugs or request features](https://github.com/HarmanPreet-Singh-XYT/Scolect-ScreenTimeApp/issues)
-- **Email**: harman@scolect.com
-- **Discord**: @harmanpreet_singh
-- **Site**: [scolect.com](https://scolect.com)
-
----
-
-## 🌟 Support the Project
-
-If you find Scolect useful, please:
-
-- ⭐ Star this repository
-- 📢 Share it with others
-- ⭐ Rate it on the [Microsoft Store](https://apps.microsoft.com/detail/9phbzxnpvhsq?hl=en-US&gl=CA) or [Chrome Web Store](https://chromewebstore.google.com/detail/scolect-%E2%80%93-screen-time-web/bhmdflomhhikleikahmfmjbpfmfglbff)
-- 🐛 Report bugs and suggest features
-- 🤝 Contribute to the codebase\
-[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoffee.com/harmanpreetsingh.xyt)
-
-
----
-
-<div align="center">
-
-**Created with ❤️ using Flutter**
-
-[⬆ Back to Top](#scolect---desktop-screen-time-tracker)
-
-</div>
+Built with [Flutter](https://flutter.dev/), [Fluent UI](https://pub.dev/packages/fluent_ui) and [fl_chart](https://pub.dev/packages/fl_chart).
