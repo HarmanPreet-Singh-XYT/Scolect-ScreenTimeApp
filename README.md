@@ -34,14 +34,17 @@ Scolect is a screen time tracker for Windows, macOS and Chrome. It shows how lon
 
 | Area | Included |
 |---|---|
-| Tracking | Apps in the foreground, websites through the extension, idle detection, automatic categories, a productivity score |
-| Limits | For the whole day, per app or per category, with an alert, a soft block or a hard block |
-| Focus | Pomodoro timer with Deep Work (60 min), Quick Tasks (25 min) and Reading (45 min), breaks and a session history |
-| Reports | Daily trends, categories, time of day, comparison by week, any date range, Excel export |
+| Dashboard | Today's screen time, productive time and productivity score, your most used apps, focus sessions |
+| Tracking | Apps in the foreground, websites through the extension, idle detection, automatic categories |
+| Apps | Search and filter, mark as productive or not, hide an app or stop tracking it, settings and limits per app |
+| Limits | For the whole day, per app or per category, with an alert, a soft block or a hard block. Pop-ups, system notifications and sounds can be set separately |
+| Focus | Pomodoro timer with Deep Work (60 min), Quick Tasks (25 min) and Reading (45 min), your own work and break times, break reminders, a session history, trends and how your focus time is divided |
+| Reports | Daily trends, categories, morning to night, comparison by week, any date range, recommendations based on your patterns, Excel export |
 | Parental controls | A PIN for limits and settings, downtime schedules, requests for more time (desktop) |
 | AI | A built-in assistant with your own API key or a local model, and an MCP server for other assistants |
-| Look | Light, dark and system mode, your own themes with import and export |
-| Everyday use | Tray icon with a quick view, start with the system, backup and restore as JSON |
+| Look | Light, dark and system mode, your own themes where every color can be changed, with a live preview, import and export |
+| Data | Backup and restore as JSON (replace, merge or append), reset the statistics and keep the settings |
+| Everyday use | Tray icon with a quick view, start with the system, start minimized |
 
 ### More screenshots
 
@@ -51,19 +54,46 @@ Scolect is a screen time tracker for Windows, macOS and Chrome. It shows how lon
 
 Arabic, Bengali, Chinese, English, French, Hindi, Indonesian, Japanese, Portuguese, Russian, Spanish and Urdu.
 
+<details>
+<summary>What is in the Excel report</summary>
+
+| Sheet | Content |
+|---|---|
+| Summary | Key numbers with trends |
+| Daily breakdown | Usage per day with sparklines |
+| Apps | Ranking with usage levels |
+| Insights | Recommendations based on your patterns |
+
+Examples of insights:
+
+- "Excellent Productivity: 78% of your screen time is productive work! 🎯"
+- "Your most active time is around 3 PM ⏰"
+- "Consider setting app limits on leisure applications 🎮"
+
+</details>
+
 ## Install
 
 | Platform | How |
 |---|---|
-| Windows 10 and 11 | [Microsoft Store](https://apps.microsoft.com/detail/9phbzxnpvhsq?hl=en-US&gl=CA), updates itself |
-| macOS | `.dmg` or `.zip` from the [releases](https://github.com/HarmanPreet-Singh-XYT/Scolect-ScreenTimeApp/releases/latest) |
-| Chrome | [Chrome Web Store](https://chromewebstore.google.com/detail/scolect-%E2%80%93-screen-time-web/bhmdflomhhikleikahmfmjbpfmfglbff), on its own or together with the desktop app |
+| Windows 10 and 11 | [Microsoft Store](https://apps.microsoft.com/detail/9phbzxnpvhsq?hl=en-US&gl=CA), verified and updates itself |
+| macOS | `.dmg` or `.zip` from the [releases](https://github.com/HarmanPreet-Singh-XYT/Scolect-ScreenTimeApp/releases/latest), drag Scolect to Applications |
+| Chrome | [Chrome Web Store](https://chromewebstore.google.com/detail/scolect-%E2%80%93-screen-time-web/bhmdflomhhikleikahmfmjbpfmfglbff), on its own or together with the desktop app, updates itself. Pin it to see your web time quickly |
 | Linux | In development |
 
 > [!NOTE]
 > On macOS, right-click the app and choose **Open** the first time. Tracking needs the Accessibility permission. Keyboard tracking is optional and needs Input Monitoring.
 
-After the first start, Scolect finds and sorts your apps by itself. Mark apps as productive or not in **Applications**, set your limits in **Alerts & Limits** and leave it running in the tray.
+## Using it
+
+1. Start Scolect. It finds and sorts your apps by itself.
+2. Mark apps as productive or not in **Applications**.
+3. Set your daily limit and limits per app in **Alerts & Limits**.
+4. Leave it running in the tray, and turn on **Launch at Startup** so no day is missing.
+5. Look at your trends in **Usage Analytics** and export a report from there.
+6. Start a Pomodoro session in **Focus Mode** when you want to concentrate.
+
+Back up your data now and then under **Settings > Data Management**.
 
 ## Connect an AI assistant
 
@@ -99,7 +129,7 @@ flutter run -d windows     # or: flutter run -d macos
 | macOS | `flutter build macos` |
 | Browser extension (Chrome and Firefox) | `./build_extension.sh`, see [BUILD_EXTENSION.md](BUILD_EXTENSION.md) |
 
-Scolect is written in Flutter with Fluent UI. Data is stored with Hive and Shared Preferences, charts come from fl_chart, and the active window is read through native Windows and macOS code.
+Scolect is written in Flutter with Fluent UI. Data is stored with Hive and Shared Preferences, charts come from fl_chart, percentage_indicator and pie_chart, and the active window is read through native code: `ForegroundWindow.cpp` and FFI on Windows, and its own code on macOS.
 
 ## Known issues
 
@@ -122,6 +152,13 @@ It looks at which app is in the foreground and measures how long it stays there.
 </details>
 
 <details>
+<summary>Does it slow down my computer?</summary>
+
+Scolect is designed to be lightweight, with minimal impact on battery and CPU while it runs in the background.
+
+</details>
+
+<details>
 <summary>Can I use it on several devices?</summary>
 
 Yes. Export your data with **Backup & Restore** and import it on the other device. When importing you can replace, merge or append.
@@ -136,13 +173,6 @@ Yes. In **Applications** you can hide an app, stop tracking it or mark it as pro
 </details>
 
 <details>
-<summary>What is in the Excel report?</summary>
-
-A summary with trends, a daily breakdown, a ranking of your apps and a sheet with insights, for example when you are most active.
-
-</details>
-
-<details>
 <summary>Is it free?</summary>
 
 Yes, in both stores and here.
@@ -151,7 +181,7 @@ Yes, in both stores and here.
 
 ## Contributing
 
-Bug reports, ideas, translations and code are welcome. Fork the repository, work on a branch, follow [Effective Dart](https://dart.dev/guides/language/effective-dart), run `flutter analyze` and add tests for new features. More in [CONTRIBUTING.md](CONTRIBUTING.md).
+Bug reports, ideas, translations and code are welcome. Fork the repository, work on a branch, follow [Effective Dart](https://dart.dev/guides/language/effective-dart), run `flutter analyze` before you commit, comment complex logic and add tests for new features. More in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Support
 
