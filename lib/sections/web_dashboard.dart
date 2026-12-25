@@ -5,8 +5,12 @@
 // left sidebar, top app bar, theme customization) but tailored for website tracking.
 
 import 'dart:ui' show lerpDouble;
-import 'package:screentime/ai/ui/ai_chat_page.dart';
-import 'package:screentime/ai/ui/ai_settings_page.dart';
+// Deferred so main.dart.js stays under the 5 MB per-file limit of the
+// Firefox add-on linter.
+import 'package:screentime/ai/ui/ai_chat_page.dart' deferred as ai_chat;
+import 'package:screentime/ai/ui/ai_chat_page.dart'
+    show AiNavigator, kAiChatIndex, kAiSettingsIndex;
+import 'package:screentime/ai/ui/ai_settings_page.dart' deferred as ai_settings;
 import 'package:screentime/ai/ui/ai_title_button.dart';
 import 'package:fluent_ui/fluent_ui.dart';
 import 'dart:async';
@@ -23,7 +27,7 @@ import 'package:screentime/utils/responsive.dart';
 
 import 'package:screentime/sections/overview.dart';
 import 'package:screentime/sections/applications.dart';
-import 'package:screentime/sections/reports.dart';
+import 'package:screentime/sections/reports.dart' deferred as reports;
 import 'package:screentime/sections/alerts_limits.dart';
 import 'package:screentime/sections/focus_mode.dart';
 import 'package:screentime/sections/settings.dart' as native_settings;
@@ -400,7 +404,11 @@ class _WebDashboardState extends State<WebDashboard>
       case 1:
         return const Applications(key: ValueKey('native_apps'));
       case 2:
-        return const Reports(key: ValueKey('native_reports'));
+        return _DeferredPage(
+          key: const ValueKey('native_reports'),
+          load: reports.loadLibrary,
+          builder: () => reports.Reports(),
+        );
       case 3:
         return const AlertsLimits(key: ValueKey('native_limits'));
       case 4:
@@ -413,13 +421,52 @@ class _WebDashboardState extends State<WebDashboard>
       case 6:
         return const Help(key: ValueKey('native_help'));
       case kAiChatIndex:
-        return const AiChatPage(key: ValueKey('ai_chat'));
+        return _DeferredPage(
+          key: const ValueKey('ai_chat'),
+          load: ai_chat.loadLibrary,
+          builder: () => ai_chat.AiChatPage(),
+        );
       case kAiSettingsIndex:
-        return const AiSettingsPage(key: ValueKey('ai_settings'));
+        return _DeferredPage(
+          key: const ValueKey('ai_settings'),
+          load: ai_settings.loadLibrary,
+          builder: () => ai_settings.AiSettingsPage(),
+        );
       default:
         return const SizedBox.shrink();
     }
   }
+}
+
+// ─── Deferred Page ──────────────────────────────────────────────────────────
+
+/// Shows a spinner until the page's code chunk has loaded, then the page.
+class _DeferredPage extends StatefulWidget {
+  final Future<void> Function() load;
+  final Widget Function() builder;
+
+  const _DeferredPage({super.key, required this.load, required this.builder});
+
+  @override
+  State<_DeferredPage> createState() => _DeferredPageState();
+}
+
+class _DeferredPageState extends State<_DeferredPage> {
+  late final Future<void> _loading = widget.load();
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<void>(
+        future: _loading,
+        builder: (context, snapshot) {
+          if (snapshot.hasError) {
+            return Center(child: Text('${snapshot.error}'));
+          }
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const Center(child: ProgressRing());
+          }
+          return widget.builder();
+        },
+      );
 }
 
 // ─── Web Title Bar ───────────────────────────────────────────────────────────

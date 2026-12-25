@@ -169,18 +169,21 @@ final NavigationState navigationState = NavigationState();
 
 void main(List<String> args) async {
   configureDevProfile();
+  // Keep this an if/else, not an early return: the web compiler only drops the
+  // desktop branch before splitting deferred libraries when it is the `else` of
+  // a constant condition. Otherwise deferred pages end up back in main.dart.js.
   if (kIsWeb) {
     await _appMainWeb();
-    return;
+  } else {
+    // Desktop: log uncaught errors to a file so field reports are diagnosable.
+    FlutterError.onError = (details) {
+      FlutterError.presentError(details);
+      _logStartupError('FlutterError', details.exception, details.stack);
+    };
+    runZonedGuarded(() => _appMain(args), (e, st) {
+      _logStartupError('Uncaught', e, st);
+    });
   }
-  // Desktop: log uncaught errors to a file so field reports are diagnosable.
-  FlutterError.onError = (details) {
-    FlutterError.presentError(details);
-    _logStartupError('FlutterError', details.exception, details.stack);
-  };
-  runZonedGuarded(() => _appMain(args), (e, st) {
-    _logStartupError('Uncaught', e, st);
-  });
 }
 
 /// Error log written by [_logStartupError].
