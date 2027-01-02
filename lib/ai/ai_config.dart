@@ -73,6 +73,13 @@ const List<AiPreset> kAiPresets = [
     keyUrl: 'https://console.groq.com/keys',
   ),
   AiPreset(
+    id: 'aiapi-network',
+    name: 'AI API (aiapi.network)',
+    kind: AiKind.openai,
+    baseUrl: 'https://api.aiapi.network/v1',
+    keyUrl: 'https://aiapi.network/keys',
+  ),
+  AiPreset(
     id: 'ollama',
     name: 'Ollama (on this computer)',
     kind: AiKind.openai,
